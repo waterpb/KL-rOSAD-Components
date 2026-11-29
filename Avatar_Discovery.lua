@@ -1,18 +1,18 @@
 -- NAV INDEX (tags are truth; line ranges auto-synced by apply_patch.py)
 -- [BOOT] header, env, services, M table, conn | env, M, K, conn() | deps: none | L16-47
 -- [THEME] rOSAD palette, paint registry, small helpers | col(), paint(), applyTheme(), fs(), thumb() | deps: BOOT | L48-107
--- [PURE] name classify, filter match, skin brightness | classifyNames(), filterMatch(), bodyLum() | deps: THEME | L108-185
--- [CACHE] avatar cache, lazy catalog names, per-player analyze | reclassify(), pump(), analyze(), watchPlayer() | deps: PURE | L186-378
--- [UI] window and widget builders | frame(), label(), button(), input(), scroller(), slider() | deps: THEME | L379-600
--- [HEADER] title bar, close/drag | deps: UI | L601-636
--- [FILTERS] filter chips and player list panel | paintChip() | deps: UI | L637-742
--- [RIGHT] 3D preview, details, actions, worn items panels | deps: UI | L743-860
--- [LIST] apply filters, render player rows | schedule(), tagLine(), renderList() | deps: CACHE, FILTERS | L861-939
--- [DETAILS] preview model, details, worn items | buildPreview(), showDetails(), renderItems() | deps: RIGHT, CACHE | L940-1103
--- [ACTIONS] view/listen/hide/ESP and rOSAD commands | refreshActions(), espToggle(), M.action(), selectPlayer(), M.refreshAll() | deps: DETAILS | L1104-1289
--- [LIFE] search box wiring, rOSAD hooks, open/close/toggle/Unload | M.open(), M.close(), M.toggle(), M.Unload() | deps: all | L1290-1399
--- [SELFTEST] assert self-check of pure logic | M.selftest() | deps: PURE | L1400-1428
--- [ENTRY] run selftest, open window | deps: all | L1429-1434
+-- [PURE] name classify, filter match, skin brightness | classifyNames(), filterMatch(), bodyLum() | deps: THEME | L108-206
+-- [CACHE] avatar cache, lazy catalog names, per-player analyze | reclassify(), pump(), analyze(), watchPlayer() | deps: PURE | L207-401
+-- [UI] window and widget builders | frame(), label(), button(), input(), scroller(), slider() | deps: THEME | L402-627
+-- [HEADER] title bar, close/drag | deps: UI | L628-663
+-- [FILTERS] filter chips and player list panel | paintChip() | deps: UI | L664-770
+-- [RIGHT] 3D preview, details, actions, worn items panels | deps: UI | L771-888
+-- [LIST] apply filters, render player rows | schedule(), tagLine(), renderList() | deps: CACHE, FILTERS | L889-967
+-- [DETAILS] preview model, details, worn items | buildPreview(), showDetails(), renderItems() | deps: RIGHT, CACHE | L968-1131
+-- [ACTIONS] view/listen/hide/ESP and rOSAD commands | refreshActions(), espToggle(), M.action(), selectPlayer(), M.refreshAll() | deps: DETAILS | L1132-1317
+-- [LIFE] search box wiring, rOSAD hooks, open/close/toggle/Unload | M.open(), M.close(), M.toggle(), M.Unload() | deps: all | L1318-1427
+-- [SELFTEST] assert self-check of pure logic | M.selftest() | deps: PURE | L1428-1461
+-- [ENTRY] run selftest, open window | deps: all | L1462-1467
 -- [BOOT]
 -- ===== AVATAR DISCOVERY 1.0 ==================================================
 -- Player discovery for KL rOSAD: filter players by worn items (Headless, Korblox,
@@ -166,20 +166,41 @@ local function filterMatch(e, f)
 	return true
 end
 
--- body luminance 0..1 (HSV value of the body colours only)
+-- skin lightness 0..1 as the eye sees it (CIE L*, gamma-correct), not HSV "value" which calls dark orange-brown tones bright.
+-- The visible skin counts most: head, hands/arms, legs; the torso is usually under a shirt.
 local function bodyLum(desc)
 	local sum, wsum = 0, 0
+	local function lin(c) return c <= .04045 and c / 12.92 or ((c + .055) / 1.055) ^ 2.4 end
 	local function add(c, w)
 		if typeof(c) ~= "Color3" then return end
-		local ok, _, _, v = pcall(function() return Color3.toHSV(c) end)
-		if not ok then return end
-		sum, wsum = sum + v * w, wsum + w
+		local y = .2126 * lin(c.R) + .7152 * lin(c.G) + .0722 * lin(c.B)
+		local l = y > .008856 and (116 * y ^ (1 / 3) - 16) / 100 or y * 9.033
+		sum, wsum = sum + l * w, wsum + w
 	end
-	add(desc.HeadColor, 1)
-	add(desc.TorsoColor, 3)
-	add(desc.LeftArmColor, 1); add(desc.RightArmColor, 1)
+	add(desc.HeadColor, 3)
+	add(desc.LeftArmColor, 2); add(desc.RightArmColor, 2)
 	add(desc.LeftLegColor, 1); add(desc.RightLegColor, 1)
+	add(desc.TorsoColor, .5)
 	return wsum > 0 and (sum / wsum) or nil
+end
+
+-- body colours say nothing when the skin is a worn item (skin-tone shirt/pants, layered body suit, ...). Its name usually does.
+local function skinFromNames(names)
+	local function has(n, w) return n:find("%f[%a]" .. w .. "%f[%A]") ~= nil end -- whole words only: "tan" must not match "tank"
+	for _, n in ipairs(names or {}) do
+		n = n:lower()
+		if has(n, "skin") or has(n, "melanin") or has(n, "melanated") or has(n, "ebony") then
+			if has(n, "light brown") or has(n, "tan") or has(n, "medium") or has(n, "olive")
+				or has(n, "caramel") or has(n, "bronze") or has(n, "golden") or has(n, "honey") then return .5 end
+			for _, w in ipairs({ "dark", "black", "brown", "deep", "ebony", "melanin", "melanated", "chocolate", "mocha", "cocoa", "espresso", "onyx" }) do
+				if has(n, w) then return .2 end
+			end
+			for _, w in ipairs({ "pale", "white", "fair", "light", "ivory" }) do
+				if has(n, w) then return .8 end
+			end
+		end
+	end
+	return nil
 end
 
 -- [/PURE]
@@ -210,6 +231,8 @@ local function reclassify(e)
 	for w in pairs(words) do list[#list + 1] = w end
 	table.sort(list)
 	e.tags, e.words, e.namesList, e.idset = tags, list, names, set
+	local worn = skinFromNames(names) -- a worn skin item beats the body colours
+	e.lum, e.skinItem = worn or e.lumBody, worn ~= nil
 end
 
 local batchOK, csrf = true, nil -- batch = one catalog request for up to 120 assets; falls back to GetProductInfo one by one if the executor / endpoint refuses
@@ -349,7 +372,7 @@ local function analyze(p, force)
 		e.sig, e.desc, e.status = sig, desc, nil
 		e.rig = h and h.RigType or Enum.HumanoidRigType.R15
 		e.ids = ids
-		e.lum = bodyLum(desc)
+		e.lumBody = bodyLum(desc)
 		reclassify(e)
 		for _, id in ipairs(ids) do queueName(id) end
 		if selected == p then prioritize(ids) end
@@ -405,6 +428,10 @@ winStroke.Thickness = 1.5; winStroke.Transparency = .1; winStroke.ApplyStrokeMod
 paint(winStroke, "Color", "accent")
 local winScale = Instance.new("UIScale", win)
 winScale.Scale = (K and K.cfg and K.cfg.scale) or 1
+do
+	local cam = workspace.CurrentCamera
+	if cam then winScale.Scale = math.min(winScale.Scale, (cam.ViewportSize.X - 20) / W, (cam.ViewportSize.Y - 20) / H) end
+end
 
 local function frame(parent, x, y, w, h, fill, tr, r, strokeKey, sth, stt)
 	local f = Instance.new("Frame")
@@ -652,7 +679,7 @@ local STATE_GLYPH = { "", " •", " ✓", " ×" }
 local tip = frame(win, 0, 0, 262, 108, "panel", .04, 8, "accent", 1, .35)
 tip.Visible, tip.ZIndex = false, 10
 local tipTitle = label(tip, "", 9, "text", 9, 6, 244, 14)
-local tipBody = label(tip, "Click a chip to cycle it:\n• can have — at least one • chip must match\n✓ needs — every ✓ chip must be worn\n× excluded — must not be worn\nno mark — ignored", 8, "sub", 9, 22, 244, 80, { TextWrapped = true })
+local tipBody = label(tip, "Click cycles it · right click resets:\n• can have — at least one • chip must match\n✓ needs — every ✓ chip must be worn\n× excluded — must not be worn\nno mark — ignored", 8, "sub", 9, 22, 244, 80, { TextWrapped = true })
 
 -- 0 off · 1 can have (accent text + dot) · 2 needs (accent fill, thick border) · 3 excluded (faded + ×)
 local function paintChip(b, state)
@@ -696,6 +723,7 @@ for _, key in ipairs(ITEM_KEYS) do
 	b.MouseButton1Click:Connect(function()
 		show(((b:GetAttribute("adState") or 0) + 1) % 4)
 	end)
+	b.MouseButton2Click:Connect(function() show(0) end) -- right click: back to the default (off), whatever the cycle is on
 	show(0, true)
 	chips[key] = b
 	b.MouseEnter:Connect(function()
@@ -819,7 +847,7 @@ U.pvImg.ScaleType = Enum.ScaleType.Fit
 U.pvImg.ImageTransparency = .35
 U.pvImg.Visible = false
 U.pvImg.Parent = pvWrap
-U.pvNote = label(pvWrap, "", 8, "hint", 6, 276, 184, 20, { TextXAlignment = Enum.TextXAlignment.Center })
+U.pvNote = label(pvWrap, "", 8, "hint", 6, 262, 184, 32, { TextXAlignment = Enum.TextXAlignment.Center, TextYAlignment = Enum.TextYAlignment.Bottom, TextWrapped = true })
 
 local dw = RW - 232
 local dx = 220
@@ -845,7 +873,7 @@ local actionDefs = {
 for i, a in ipairs(actionDefs) do
 	local col = (i - 1) % 3
 	local row = math.floor((i - 1) / 3)
-	actions[a.key] = button(right, a.label, 12 + col * 131, 324 + row * 32, 125, 26, "off", function()
+	actions[a.key] = button(right, a.label, 12 + col * 131, 324 + row * 32, 126, 26, "off", function()
 		M.action(a.key)
 	end, 9)
 end
@@ -921,9 +949,9 @@ function renderList()
 		av.Parent = r
 		paint(av, "BackgroundColor3", "row")
 		local ac = Instance.new("UICorner", av); ac.CornerRadius = UDim.new(1, 0)
-		label(r, p.DisplayName .. (p == lp and "  (you)" or ""), 9.5, "text2", 48, 6, LEFT_W - 80, 15, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
-		label(r, "@" .. p.Name, 8, "sub", 48, 22, LEFT_W - 80, 12, { TextTruncate = Enum.TextTruncate.AtEnd })
-		label(r, tagLine(e), 7.5, (e and e.tags and (e.tags.headless or e.tags.korblox or e.tags.crown or e.tags.opal or e.tags.female)) and "accentText" or "hint", 48, 34, LEFT_W - 90, 11, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
+		label(r, p.DisplayName .. (p == lp and "  (you)" or ""), 9.5, "text2", 48, 5, LEFT_W - 80, 15, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
+		label(r, "@" .. p.Name, 8, "sub", 48, 20, LEFT_W - 80, 12, { TextTruncate = Enum.TextTruncate.AtEnd })
+		label(r, tagLine(e), 7.5, (e and e.tags and (e.tags.headless or e.tags.korblox or e.tags.crown or e.tags.opal or e.tags.female)) and "accentText" or "hint", 48, 33, LEFT_W - 90, 11, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
 		r.MouseEnter:Connect(function() r.BackgroundTransparency = .68 end)
 		r.MouseLeave:Connect(function() r.BackgroundTransparency = .78 end)
 		r.MouseButton1Click:Connect(function() rowClicked(p) end)
@@ -963,7 +991,7 @@ local function showModel(p, model)
 	model:PivotTo(CFrame.new())
 	model.Parent = world
 	U.pvImg.Visible = false
-	U.pvNote.Text = "drag: rotate · middle: pan · wheel: zoom · right click: reset"
+	U.pvNote.Text = "drag: rotate · middle: pan\nwheel: zoom · right click: reset"
 	local okB, cf, size = pcall(function() return model:GetBoundingBox() end)
 	if not okB or not size then return end
 	local dist = math.max(size.Y * 1.35, size.X * 2.15, size.Z * 2.15, 6)
@@ -1029,7 +1057,7 @@ function showDetails(p)
 	U.dist.Text = "Distance  " .. playerDistance(p)
 	if e and e.lum then
 		U.skinSw.BackgroundColor3 = Color3.new(e.lum, e.lum, e.lum)
-		U.skinL.Text = ("Skin brightness %d%%"):format(math.floor(e.lum * 100 + .5))
+		U.skinL.Text = ("Skin brightness %d%%"):format(math.floor(e.lum * 100 + .5)) .. (e.skinItem and "  (skin item)" or "")
 	else
 		U.skinSw.BackgroundColor3 = col("row")
 		U.skinL.Text = "Skin brightness —"
@@ -1092,9 +1120,9 @@ function renderItems(p)
 			local t = classifyNames({ r.nm })
 			for _, k in ipairs(ITEM_KEYS) do if t[k] then tag = k; break end end
 		end
-		label(row, r.nm or ("Asset " .. r.id), 8, tag and "accentText" or "text2", 26, 4, RW - 150, 16, { TextTruncate = Enum.TextTruncate.AtEnd })
+		label(row, r.nm or ("Asset " .. r.id), 8, tag and "accentText" or "text2", 26, 4, RW - 166, 16, { TextTruncate = Enum.TextTruncate.AtEnd })
 		if tag then
-			label(row, tag == "crown" and "8-BIT CROWN" or tag:upper(), 7.5, "sub", RW - 140, 4, 110, 16, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Right, TextTruncate = Enum.TextTruncate.AtEnd })
+			label(row, tag == "crown" and "8-BIT CROWN" or tag:upper(), 7.5, "sub", RW - 134, 4, 110, 16, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Right, TextTruncate = Enum.TextTruncate.AtEnd })
 		end
 	end
 	U.items.CanvasSize = UDim2.fromOffset(0, #rows * 26 + 4)
@@ -1423,6 +1451,11 @@ function M.selftest()
 	assert(not filterMatch(e, { items = {}, skin = true, min = .5 }))
 	e.lum = nil
 	assert(not filterMatch(e, { items = {}, skin = true, min = .3 }))
+	assert(skinFromNames({ "Dark Brown Skin Shirt" }) == .2 and skinFromNames({ "Light Skin Pants" }) == .8 and skinFromNames({ "Cool Hat" }) == nil and skinFromNames({ "Dark Skin Tank Top" }) == .2)
+	local c = function(r, g, b) return Color3.new(r, g, b) end
+	local function body(x) return { HeadColor = x, TorsoColor = x, LeftArmColor = x, RightArmColor = x, LeftLegColor = x, RightLegColor = x } end
+	assert(bodyLum(body(c(0, 0, 0))) < .01 and bodyLum(body(c(1, 1, 1))) > .99)
+	assert(bodyLum(body(c(105 / 255, 64 / 255, 40 / 255))) < .4) -- reddish brown is dark, HSV said 41% only by luck of its channel
 	return true
 end
 -- [/SELFTEST]
