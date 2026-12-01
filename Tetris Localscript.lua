@@ -3,15 +3,15 @@
 -- [GAME] pure rules, no Roblox APIs | newGame(): press/release/update/ghost/reset/waiting/goal/progress, lock, spinKind, kicked, minKeys/finesse, loadPuzzle (spin / finesse / perfect-clear practice), fnote, modes, perfect clear | deps: DATA | L265-771
 -- [SELFTEST] load-time logic asserts | selfTest() | deps: DATA, GAME | L773-856
 -- [STATE] services, cfg, keys, best (records), lb (local top 10 per mode), save/load, game instance | cfg, keys, LIM, best, lb, save(), addScore(), refreshNames(), tet | deps: GAME | L859-974
--- [WINDOW] themes (colours + block look; Textured = blocks.png), window, playfield (gradient, starfield, flash), panels, layout | THEMES, TEX, loadBlocks(), applyTheme(), blockLook(), look(), layout(), setMini() | deps: STATE | L976-1247
--- [BUBBLE] minimized draggable logo | bubble | deps: WINDOW | L1249-1258
--- [DRAG] mouse release, drag, resize | reason(), dragger(), grip | deps: WINDOW | L1260-1327
--- [OPTIONS] options panel shell + Scores tab | settings, list, lbP, showLb(), setOptions(open, scores) | deps: WINDOW, STATE | L1329-1400
--- [INPUT] CAS key sink, focus, toggle | onKey(), bindSink(), setFocus(), toggle() | deps: OPTIONS | L1402-1458
--- [OPTROWS] collapsible options sections, rows, dropdowns, On/Off toggles, key capture | section(), hint(), row(), opt(), drop(), seg(), chips(), sub(), refreshGates(), numRows(), finishCapture() | deps: INPUT, STATE | L1460-1714
--- [FOCUS] click focus model | pointOf(), inside() | deps: INPUT | L1716-1737
--- [RENDER] paint cells, stats, records + leaderboard insert, overlay, frame loop | render(), paint(), stat(), RenderStepped | deps: STATE, WINDOW | L1739-1883
--- [LIFE] cleanup and startup | cleanup(), layout(), restore() | deps: all | L1885-1901
+-- [WINDOW] themes (colours + block look; Textured = blocks.png), window, playfield (gradient, starfield, flash), panels, layout | THEMES, TEX, loadBlocks(), applyTheme(), blockLook(), look(), layout(), setMini() | deps: STATE | L976-1242
+-- [BUBBLE] minimized draggable logo | bubble | deps: WINDOW | L1244-1253
+-- [DRAG] mouse release, drag, resize | reason(), dragger(), grip | deps: WINDOW | L1255-1322
+-- [OPTIONS] options panel shell + Scores tab | settings, list, lbP, showLb(), setOptions(open, scores) | deps: WINDOW, STATE | L1324-1395
+-- [INPUT] CAS key sink, focus, toggle | onKey(), bindSink(), setFocus(), toggle() | deps: OPTIONS | L1397-1453
+-- [OPTROWS] collapsible options sections, rows, dropdowns, On/Off toggles, key capture | section(), hint(), row(), opt(), drop(), seg(), chips(), sub(), refreshGates(), numRows(), finishCapture() | deps: INPUT, STATE | L1455-1709
+-- [FOCUS] click focus model | pointOf(), inside() | deps: INPUT | L1711-1732
+-- [RENDER] paint cells, stats, records + leaderboard insert, overlay, frame loop | render(), paint(), stat(), RenderStepped | deps: STATE, WINDOW | L1734-1878
+-- [LIFE] cleanup and startup | cleanup(), layout(), restore() | deps: all | L1880-1896
 
 --[[
     TETRIS for Roblox - one self-contained client LocalScript (no modules, no assets, no server code).
@@ -995,11 +995,11 @@ local THEMES = {
         c = {120, 240, 255, 255, 230, 120, 255, 80, 220, 80, 255, 200, 255, 80, 130, 110, 120, 255, 255, 140, 200} },
     -- flat blocks with a lighter top edge and a darker bottom edge (bevel), the four.lol look
     { n = "four.lol", gap = 0, fill = 0, r = 0, edge = 0, thick = 0, gloss = false, bevel = true, bg = {10, 10, 12, 0, 0, 0},
-        -- colours I O T S Z J L, garbage (g), and the lighter strip colour per piece + garbage (top); all colours sampled from the four.lol reference pixels
-        c = {66, 175, 225, 246, 208, 60, 151, 57, 162, 81, 184, 77, 235, 79, 101, 17, 101, 181, 243, 137, 39}, g = {134, 134, 134},
-        top = {108, 234, 255, 255, 255, 127, 217, 88, 233, 132, 248, 128, 255, 127, 121, 51, 155, 255, 255, 186, 89, 221, 221, 221} },
+        -- colours I O T S Z J L, garbage (g), and the lighter strip colour per piece + garbage (top); I O T tops are estimated
+        c = {66, 175, 225, 246, 208, 60, 173, 77, 156, 81, 184, 77, 235, 79, 101, 17, 101, 181, 243, 137, 39}, g = {134, 134, 134},
+        top = {107, 209, 255, 255, 223, 97, 242, 132, 223, 132, 248, 128, 255, 127, 121, 51, 155, 255, 255, 186, 89, 221, 221, 221} },
     -- glass bevel blocks from gems.png (replaces the old Puyo skin): row 1 = solid I O T S Z J L, row 2 = glowing ghost tiles (gh); gap 0 so blocks touch
-    { n = "Gem", file = "puyo2.png", gh = true, gap = 0, fill = 0, r = 2, edge = 0.45, thick = 1, gloss = true, bg = {10, 10, 12, 0, 0, 0},
+    { n = "Gem", file = "gems.png", gh = true, gap = 0, fill = 0, r = 2, edge = 0.45, thick = 1, gloss = true, bg = {10, 10, 12, 0, 0, 0},
         c = {6, 171, 233, 233, 185, 6, 177, 6, 233, 95, 233, 6, 233, 6, 8, 6, 110, 233, 233, 106, 6} }, -- body colours sampled from the reference blocks
 }
 local LEFT = Enum.TextXAlignment.Left
@@ -1025,8 +1025,7 @@ local fxX, fxY, skinDirty = 0, 0, true -- playfield home x/y (the clear shake mo
 local TOPC = {} -- theme's lighter top-strip colours per piece (bevel styles)
 local TEX = {} -- sheet file name -> local asset id; a sheet that is missing makes its style fall back to the drawn look
 local function loadBlocks(file) -- fetch one sheet once, cache it, then repaint (needs an executor with getcustomasset)
-    if not canFile or type(getcustomasset) ~= "function" or TEX[file .. "?"] then return end
-    TEX[file .. "?"] = true -- one attempt per sheet per run: no duplicate downloads, a missing sheet is not retried on every theme switch
+    if not canFile or type(getcustomasset) ~= "function" then return end
     -- shortcut: the cached sheet never refreshes by itself; bump the _v number in the path below whenever a sheet changes on GitHub
     local path, url = (file == "blocks.png" and "TetrisBlocks_v2.png" or "Tetris_v2_" .. file), "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/" .. file
     local ok, id = pcall(function()
@@ -1038,10 +1037,7 @@ local function loadBlocks(file) -- fetch one sheet once, cache it, then repaint 
         end
         return getcustomasset(path)
     end)
-    if ok and type(id) == "string" then
-        TEX[file] = id
-        if THEMES[cfg.theme].file == file then skinDirty = true end -- only the sheet in use repaints the board
-    end
+    if ok and type(id) == "string" then TEX[file], skinDirty = id, true end
 end
 
 local gui = mk("ScreenGui", {Name = "TetrisGui", ResetOnSpawn = false, DisplayOrder = 1000000000, IgnoreGuiInset = true,
@@ -1135,7 +1131,7 @@ local function look(cell, col, tr, n, top) -- shape, body, outline and gloss of 
     cell.f.ClipsDescendants = st.bevel ~= true -- the strip pokes out above the block
     if solid then cell.t.BackgroundColor3 = n and TOPC[n] or col:Lerp(WHITE, 0.35) end
     local sheet = st.file and TEX[st.file] -- nil until the sheet is downloaded: the drawn look shows meanwhile
-    local gh = st.gh == true and col ~= nil and tr > 0.85 -- col nil = empty cell, which comes with no tr: comparing nil with a number threw every frame -- sheet row 2 holds the ghost tiles (hold-preview dimming is 0.6, finesse target has no n)
+    local gh = st.gh == true and tr > 0.85 -- sheet row 2 holds the ghost tiles (hold-preview dimming is 0.6, finesse target has no n)
     cell.i.Visible = sheet ~= nil and n ~= nil and n <= 7 and col ~= nil and (tr < 0.5 or gh)
     if cell.i.Visible then -- the sheet is already shaded and coloured, so the drawn body steps aside
         local tile = st.tile or 64
@@ -1232,7 +1228,6 @@ end
 function applyTheme(n) -- colours, board gradient and block look of one theme; the render loop does the repaint
     n = THEMES[n] and n or 1 -- a saved theme that no longer exists falls back to the first
     cfg.theme, skinDirty = n, true
-    if THEMES[n].file then task.spawn(loadBlocks, THEMES[n].file) end -- sheets load on demand: only the selected theme's, no startup downloads for skins nobody uses
     local s, b = THEMES[n], THEMES[n].bg
     for i = 1, 7 do COL[i] = Color3.fromRGB(s.c[i * 3 - 2], s.c[i * 3 - 1], s.c[i * 3]) end
     COL[8] = s.g and Color3.fromRGB(s.g[1], s.g[2], s.g[3]) or Color3.fromRGB(110, 118, 140) -- garbage / Cheese rows
@@ -1243,7 +1238,7 @@ function applyTheme(n) -- colours, board gradient and block look of one theme; t
     accentLine.BackgroundColor3, accentLine.BackgroundTransparency = COL[1], 0.35
 end
 applyTheme(cfg.theme)
-
+for _, t in ipairs(THEMES) do if t.file then task.spawn(loadBlocks, t.file) end end -- async: the texture repaint lands once the sheet is cached (or never, and the bevel stays)
 -- [/WINDOW]
 
 -- [BUBBLE]
@@ -1668,7 +1663,7 @@ hint("T-Spin: 3-corner rule (mini if one front corner, full if kick 5). Others: 
 seg("Spin detection (Practice always detects every spin)", "spin", {"T-Spin only", "All-Spin", "All-Mini"})
 
 section("Visuals")
-hint("One theme sets the colours and the block look. Default, four.lol and Gem use the PNG sheets blocks.png, fourlol.png and puyo2.png from the GitHub repo (a drawn look shows until a sheet downloads, or if it is missing); Glossy, Flat and Neon are drawn in Roblox.")
+hint("One theme sets the colours and the block look. Default, four.lol and Gem use the PNG sheets blocks.png, fourlol.png and gems.png from the GitHub repo (a drawn look shows until a sheet downloads, or if it is missing); Glossy, Flat and Neon are drawn in Roblox.")
 local themeNames = {}
 for i, t in ipairs(THEMES) do themeNames[i] = t.n end
 seg("Theme", "theme", themeNames, 1, function() applyTheme(cfg.theme) end)
