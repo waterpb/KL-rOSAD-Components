@@ -1,26 +1,26 @@
 -- NAV INDEX (tags are truth; line ranges auto-synced by apply_patch.py)
 -- [BOOT] version, env, wait for game, single-run guard, unload old runs | VERSION, DIR, env | deps: none | L24-52
 -- [DATA] builtin slots, GitHub links, welcome/home/tip text | BUILTIN, GITHUB, WELCOME, TIPS | deps: BOOT | L54-178
--- [STATE] service cache, settings load/save, Module Cfg defaults | S, cfg, save(), MODDEF | deps: BOOT | L180-266
--- [THEME] colors, repaint registry, tween, text helpers | THEMES, col(), paint(), tw(), dur(), split(), score() | deps: STATE | L268-437
--- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L439-1138
--- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1140-1906
--- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L1908-6320
--- [UI_SHARED] gui root, widget builders, toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L6322-7328
--- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L7330-7899
--- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L7901-8273
--- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L8275-8564
--- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L8566-9123
--- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L9124-9533
--- [PG_LOOK] Look and feel page | seg controls, HSL picker | deps: UI_PANEL | L9535-9651
--- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L9653-9734
--- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L9736-9767
--- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), frow() | deps: UI_PANEL | L9769-9790
--- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L9792-9915
--- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L9917-10150
--- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L10152-10288
--- [PG_PREFS] Preferences page | refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW | L10290-10379
--- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L10381-10598
+-- [STATE] service cache, settings load/save, Module Cfg defaults | S, cfg, save(), MODDEF | deps: BOOT | L180-268
+-- [THEME] colors, repaint registry, tween, text helpers | THEMES, col(), paint(), tw(), dur(), split(), score() | deps: STATE | L270-439
+-- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L441-1148
+-- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1150-1916
+-- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L1918-6578
+-- [UI_SHARED] gui root, widget builders, toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L6580-7619
+-- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L7621-8190
+-- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L8192-8572
+-- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L8574-8863
+-- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L8865-9422
+-- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L9423-9832
+-- [PG_LOOK] Look and feel page | seg controls, HSL picker | deps: UI_PANEL | L9834-9950
+-- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L9952-10033
+-- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L10035-10066
+-- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), frow() | deps: UI_PANEL | L10068-10089
+-- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L10091-10214
+-- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L10216-10449
+-- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L10451-10582
+-- [PG_PREFS] Preferences page | refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW | L10584-10682
+-- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L10684-10909
 -- [BOOT]
 local VERSION = "1.3"
 local DIR = "KLOSAD"
@@ -201,6 +201,8 @@ local DEFAULTS = {
 	theme = "Dark", opacity = 0.8, glow = 75, banner = {}, accent = "#FFFF00", anim = 1, scale = 1,
 	lines = 12, blur = 1, pos = "Center", barKey = "Semicolon", panelKey = "RightShift",
 	toasts = true, bio = "", bios = {}, binds = {}, autoExec = false, avc = false, mod = {}, exp = {}, hist = {}, startBar = true, autostart = {},
+	fpsOff = 0, renderOff = true, ramHold = true, -- background window: FPS cap (0 = off), 3D rendering off, RAM hold while several clients run
+	wps = {}, -- waypoints per experience: { [placeId] = { { name, x, y, z }, ... } }
 	kbTabs = {}, kbActive = "default", expIcon = {}, carry = {}, sugCols = false, selfPath = "", aliases = {}, kbDefName = "Default", listenPad = 0, srvRegion = "", srvSort = "Ping", srvDesc = false, srvMax = 50, notifyUsers = {}, nuPoll = 60, plSort = "A-Z", plPoll = 1,
 }
 local cfg = {}
@@ -245,7 +247,7 @@ local MODDEF = {
 	bpDist = 1.5, bpHeight = 0.5, babyDist = 2.2, babyHeight = 0.5, babyRot = 35, babyLean = 0,
 	afRadius = 15, afThreshold = 120, afRestore = 1.5, atpMin = 40, akMax = 80, aeThreshold = 500, aeDuration = 2,
 	afkInterval = 60, spamCount = 3, avHeight = 50, defNotify = true,
-	floatStep = 3, iyFloat = false, espCustom = false, espColor = "#FF3B3B", actOn = true, actCorner = "BL",
+	floatStep = 3, espCustom = false, espColor = "#FF3B3B", actOn = true, actCorner = "BL",
 	predOn = false, predMult = 1, srvShow = false, srvHide = 0.5, attachVel = true, attachLead = 0, attachRoot = false, attachWeld = "rep", -- attachWeld: "rep" / "weld" / "both" / "off" (on by default, see ;attachweld)
 	chStyle = "Cross", chLen = 6, chGap = 4, chThick = 2, chOutline = 1, chOutlineAlpha = 1, chColor = "#00FF00", chCursor = false,
 	headDist = 1.5, headHeight = 1.5, headSide = 0, headSweep = true, headSweepAmp = 0.5, headSweepSpeed = 10,
@@ -910,15 +912,18 @@ local TOGGLES = {
 	fly = "unfly", noclip = "clip", infjump = "uninfjump", follow = "unfollow", view = "unview", esp = "unesp",
 	xray = "unxray", fullbright = "unfullbright", freeze = "thaw", invisible = "visible", noanim = "anim",
 	float = "unfloat", cfly = "uncfly", jesus = "unjesus", tpwalk = "untpwalk", backpack = "unattach", baby = "unattach",
-	headsit = "unattach", heada = "unattach", backa = "unattach", ragdoll = "unragdoll", spin = "unspin", antifling = "unantifling", antisit = "unantisit",
+	headsit = "unattach", facefuck = "unattach", bang = "unattach", ragdoll = "unragdoll", spin = "unspin", antifling = "unantifling", antisit = "unantisit",
 	antivoid = "unantivoid", antiteleport = "unantiteleport", antiknockback = "unantiknockback", antiattach = "unantiattach",
 	antiearrape = "unantiearrape", antiblur = "unantiblur", antiafk = "unantiafk", antispam = "unantispam",
 	antifreeze = "unantifreeze", blink = "unblink", ghost = "unghost", streamer = "unstreamer", name = "unname",
-	lockmouse = "unlockmouse", ctrllock = "unctrllock", showfps = "unshowfps", hide = "unhide all", placeholder1 = "unplaceholder1", noplayercollision = "playercollision", hidecursor = "unhidecursor", look = "unlook", keepemotes = "unkeepemotes",
+	lockmouse = "unlockmouse", ctrllock = "unctrllock", showfps = "unshowfps", hide = "unhide all", jerk = "unjerk", noplayercollision = "playercollision", hidecursor = "unhidecursor", look = "unlook", keepemotes = "unkeepemotes",
 }
 TOGGLES.spider, TOGGLES.serverpos = "unspider", "unserverpos"
 TOGGLES.antigameplaypaused = "unantigameplaypaused"
 TOGGLES.autovoid = "unautovoid"
+TOGGLES.autojump = "unautojump"
+TOGGLES.norender = "render"
+TOGGLES.showpos = "unshowpos"
 
 TOGGLES.freecam = "unfreecam" -- also turned off by stopall / Reset all effects / exit, so the camera always comes back
 TOGGLES.playernames = "hidenames" -- also turned off by stopall / Reset all effects / exit
@@ -1058,12 +1063,12 @@ ctx.CAT_ORDER = { "Movement", "Defense", "Offense", "Players", "Voice", "Camera"
 local CATS = {
 	Movement = "float unfloat cfly uncfly fly unfly jesus unjesus tpwalk untpwalk hheight follow unfollow sit unsit ragdoll unragdoll spin unspin look unlook speed jumppower goto tpto ptp mousetp freeze thaw infjump uninfjump noclip clip blink unblink ghost gravity clear",
 	Defense = "antiexploit antifling unantifling antisit unantisit antivoid unantivoid antiteleport unantiteleport antiknockback unantiknockback antiattach unantiattach antiearrape unantiearrape antiblur unantiblur antiafk unantiafk antispam unantispam antifreeze unantifreeze",
-	Offense = "backpack baby headsit heada backa unattach",
+	Offense = "backpack baby headsit facefuck bang unattach",
 	Players = "view unview userinfo copyid profile players friend unfriend block unblock hide unhide",
 	Voice = "mute unmute listen unlisten nostereo stereo refreshaudio arjvc",
 	Camera = "fov maxzoom minzoom freecam lockmouse unlockmouse enableshiftlock ctrllock unctrllock toggleshiftlock crosshair removecrosshair hidecursor unhidecursor",
 	Visuals = "fullbright unfullbright esp unesp xray unxray nofog time showfps unshowfps baseplate removebaseplate",
-	Character = "reset anim noanim invisible visible placeholder1 unplaceholder1 keepemotes unkeepemotes",
+	Character = "reset anim noanim invisible visible jerk unjerk keepemotes unkeepemotes",
 	Privacy = "streamer unstreamer name unname",
 	Server = "serverhop smallserver serverinfo rejoin jobid placeid",
 	Tools = "hlxp liu dex cobalt kelsec rspy alogger workwell tetris untetris workwellpf properties tooleditor klpfxp kill saveinstance freezesave tools console avatars avatar grass",
@@ -1075,9 +1080,14 @@ CATS.Visuals = CATS.Visuals .. " serverpos unserverpos"
 CATS.Visuals = CATS.Visuals .. " hideui unhideui"
 CATS.Server = (CATS.Server or "") .. " region serverbrowser scanregions serverhop leave"
 CATS.Players = CATS.Players .. " report"
+CATS.rOSAD = CATS.rOSAD .. " alt all"
 CATS.Visuals = CATS.Visuals .. " playernames hidenames"
 CATS.Tools = CATS.Tools .. " update"
-CATS.Movement = CATS.Movement .. " togglenoclip"
+CATS.Movement = CATS.Movement .. " togglenoclip autojump unautojump"
+CATS.Visuals = CATS.Visuals .. " norender render showpos unshowpos waypoints setwaypoint waypoint showwaypoints hidewaypoints deletewaypoint clearwaypoints waypointpos"
+CATS.Players = CATS.Players .. " staffwatch unstaffwatch rolewatch rolewatchstop rolewatchleave notify ping"
+CATS.Tools = CATS.Tools .. " equiptools unequiptools"
+CATS.Players = CATS.Players .. " copypos"
 CATS.Defense = CATS.Defense .. " void autovoid unautovoid"
 ctx.catOf = {}
 for cat, names in pairs(CATS) do
@@ -1983,11 +1993,9 @@ def({ "breakloop", "break" }, "[command]", "Stop loop^ loops (all, or just one c
 end)
 
 -- ===== MOVEMENT =====
--- float: an invisible client-side platform under you. Drops of up to the stair height (Module Cfg) still let you fall
--- (stairs, small ledges); anything deeper is caught by the platform, which keeps your level. E / Q move it, running float
--- again re-centres it under you, unfloat removes it.
+-- float: Infinite Yield's pad (a transparent 2 x 0.2 x 1.5 part inside your character, 3.1 under the root) with our stair rule:
+-- see the ;float command below. E / Q move it, running float again re-centres it under you, unfloat removes it.
 local function unfloat()
-	ctx.iyUnfloat() -- also removes the Infinite Yield style pad
 	ctx.disconnect("float")
 	if state.floatPart then state.floatPart:Destroy(); state.floatPart = nil end
 	if state.floatNoJump then -- stopped while E / Q was held: give the jump back
@@ -2004,33 +2012,25 @@ local function feetY()
 	local off = h.RigType == Enum.HumanoidRigType.R6 and 3 or (h.HipHeight + r.Size.Y / 2)
 	return r.Position.Y - off
 end
-def({ "float" }, "", "Float over drops deeper than the stair height (E up, Q down, run again to reset). Module Cfg can switch it to the Infinite Yield style pad", "hover levitate air step platform iy infinite yield", function()
-	if mod.iyFloat then unfloat(); return ctx.iyFloatOn() end
-	ctx.iyUnfloat()
-	local fy = feetY()
-	if not fy then return end
-	state.floatY, state.eLift = fy, nil
-	if not state.floatPart then
-		local p = Instance.new("Part")
-		p.Name, p.Anchored, p.CanCollide, p.Transparency, p.Size = "_float", true, false, 1, Vector3.new(8, 1, 8)
-		p.Parent = workspace
-		state.floatPart = p
-	end
-	local lastPos
+def({ "float" }, "", "Float on Infinite Yield's pad: stairs still work, deeper drops are caught, jumping never lifts you (E up, Q down)", "hover levitate air step platform iy infinite yield", function()
+	local c, fy = ctx.char(), feetY()
+	if not (c and fy) then return end
+	unfloat()
+	state.floatY = fy
+	local p = Instance.new("Part")
+	p.Name, p.Anchored, p.Transparency, p.Size = "_iyFloat", true, 1, Vector3.new(2, 0.2, 1.5)
+	p.Parent = c -- inside your character: it goes when the character goes, and ;noclip leaves the _iyFloat pad alone
+	state.floatPart = p
+	local last = ctx.root().Position
 	ctx.connect("float", RS.Heartbeat, function(dt)
-		local r, h, p = ctx.root(), ctx.hum(), state.floatPart
-		if not (r and h and p and p.Parent) then return end
-		local curF = feetY()
-		-- a teleport (;goto, a game tp ...): the old level means nothing at the new spot, so start over from your feet, like running float again
-		if lastPos and (r.Position - lastPos).Magnitude > 30 then state.floatY, state.eLift = curF or state.floatY, nil end
-		lastPos = r.Position
-		if down(Enum.KeyCode.E) then -- E lifts you off the ground too: the platform starts right under your feet
-			state.eLift = true
-			if curF then state.floatY = math.max(state.floatY, curF) end
-			state.floatY = state.floatY + 36 * dt
-		end
+		local r, h = ctx.root(), ctx.hum()
+		if not (p.Parent and r and h) then return unfloat() end
+		-- a teleport (;goto, a game tp ...): the old level means nothing at the new spot, so start over from your feet
+		if (r.Position - last).Magnitude > 30 then state.floatY = feetY() or state.floatY end
+		last = r.Position
+		if down(Enum.KeyCode.E) then state.floatY = state.floatY + 36 * dt end
 		if down(Enum.KeyCode.Q) then state.floatY = state.floatY - 36 * dt end
-		-- jumping while the platform moves under you flings you: no jump while E / Q is held, and no stored up-speed while rising
+		-- jumping while the pad moves under you flings you: no jump while E / Q is held, and no stored up-speed while rising
 		local lifting = down(Enum.KeyCode.E) or down(Enum.KeyCode.Q)
 		if lifting ~= (state.floatNoJump or false) then
 			state.floatNoJump = lifting
@@ -2039,47 +2039,22 @@ def({ "float" }, "", "Float over drops deeper than the stair height (E up, Q dow
 		if down(Enum.KeyCode.E) then local v = r.AssemblyLinearVelocity; r.AssemblyLinearVelocity = Vector3.new(v.X, 0, v.Z) end
 		local params = RaycastParams.new()
 		params.FilterType, params.RespectCanCollide = Enum.RaycastFilterType.Exclude, true -- solid things only; other players are not ground
-		local ex = { ctx.char(), p }
+		local ex = { c, p }
 		for _, pl in ipairs(Players:GetPlayers()) do
 			if pl ~= lp and pl.Character then ex[#ex + 1] = pl.Character end
 		end
 		params.FilterDescendantsInstances = ex
 		local hit = workspace:Raycast(r.Position, Vector3.new(0, -2000, 0), params)
-		local groundY = hit and hit.Position.Y or -math.huge
-		local cur = feetY()
-		-- standing on real ground (a stair you dropped onto, a hill): that is the new level
-		if state.eLift and state.floatY <= groundY + 0.1 then state.eLift = nil end -- back down on the ground: normal float again
-		if hit and cur and h.FloorMaterial ~= Enum.Material.Air and math.abs(cur - groundY) < 1.5 and not state.eLift then state.floatY = groundY end
-		-- you are on the real floor (not lifting): reset, so an old lift never leaves a stale platform
-		if hit and cur and h.FloorMaterial ~= Enum.Material.Air and math.abs(cur - groundY) < 1 and not down(Enum.KeyCode.E) then state.floatY, state.eLift = groundY, nil end
-		p.CFrame = CFrame.new(r.Position.X, state.floatY - 0.5, r.Position.Z)
-		p.CanCollide = state.eLift or (state.floatY - groundY) > mod.floatStep
+		local gy = hit and hit.Position.Y or -math.huge
+		-- a drop up to the stair height is just a step, so follow the ground. Deeper than that (or in the air after a jump, where the
+		-- ground under you is your own level) the pad holds where it is: you land back on it instead of being pushed up
+		if gy >= state.floatY - mod.floatStep then state.floatY = gy end
+		p.CFrame = CFrame.new(r.Position.X, state.floatY - 0.1, r.Position.Z) -- top of the pad is your feet, never tilted
+		p.CanCollide = (state.floatY - gy) > 0.1
 	end)
 	active("float", true)
 end)
 def({ "unfloat" }, "", "Remove the float platform", "hover levitate air step platform", unfloat)
-
--- Float, Infinite Yield style (Module Cfg > "Float: Infinite Yield style pad"): ;float puts a transparent 2 x 0.2 x 1.5 pad 3.1 studs under your root, inside your character (hold E: 1.5 up, hold Q: 0.5 down). ;unfloat removes it; it also goes when the pad or your root is gone.
--- shortcut: the pad follows your root's rotation like IY's does (it tilts if you do), when to upgrade: build the CFrame from the root position only
-function ctx.iyUnfloat() -- a function on ctx, not a local: the main chunk is close to Luau's 200 local limit
-	ctx.disconnect("iyfloat")
-	if state.iyFloat then state.iyFloat:Destroy(); state.iyFloat = nil end
-end
-function ctx.iyFloatOn()
-	local c = ctx.char()
-	if not (c and ctx.root()) then return end
-	ctx.iyUnfloat()
-	local pad = Instance.new("Part")
-	pad.Name, pad.Transparency, pad.Size, pad.Anchored = "_iyFloat", 1, Vector3.new(2, 0.2, 1.5), true
-	pad.Parent = c
-	state.iyFloat = pad
-	ctx.connect("iyfloat", RS.Heartbeat, function()
-		local r = ctx.root()
-		if not (pad.Parent and r) then ctx.iyUnfloat(); active("float", nil); return end
-		pad.CFrame = r.CFrame * CFrame.new(0, -3.1 + (down(Enum.KeyCode.E) and 1.5 or 0) - (down(Enum.KeyCode.Q) and 0.5 or 0), 0)
-	end)
-	active("float", true)
-end
 
 def({ "cfly" }, "[speed]", "CFrame fly (WASD, E up, Q down)", "flight air cframe", function(spd)
 	local r, h = ctx.root(), ctx.hum()
@@ -2364,11 +2339,11 @@ function ctx.srvRefresh()
 	if want ~= (SYNC.gm ~= nil) then ctx.srvApply(want) else syncBind(want or mod.predOn) end
 end
 function ctx.syncStop() ctx.srvApply(false); syncBind(false) end
-def({ "serverpos", "showpos" }, "", "Show where the server has you (a ghost; hides when it is close to your position)", "server position lag ping ghost desync", function()
+def({ "serverpos" }, "", "Show where the server has you (a ghost; hides when it is close to your position)", "server position lag ping ghost desync", function()
 	mod.srvShow = true; save()
 	ctx.srvApply(true)
 end)
-def({ "unserverpos", "unshowpos" }, "", "Hide the server position ghost", "server position lag ping ghost desync", function()
+def({ "unserverpos" }, "", "Hide the server position ghost", "server position lag ping ghost desync", function()
 	if S.alive then mod.srvShow = false; save() end
 	ctx.srvApply(false)
 end)
@@ -2534,8 +2509,8 @@ end
 def({ "backpack", "bp" }, "<player> [offset]", "Ride on a player's back (jump to detach)", "carry piggyback attach", function(q, o) attach("backpack", q, o) end)
 def({ "baby" }, "<player> [offset]", "Sit in front of a player like a baby (jump to detach)", "carry attach", function(q, o) attach("baby", q, o) end)
 def({ "headsit" }, "<player>", "Sit on a player's head (jump to detach)", "attach head", function(q) attach("headsit", q) end)
-def({ "heada", "headattach" }, "<player> [distance]", "Attach in front of a player's head, facing them (jump to detach)", "attach head face", function(q, o) attach("heada", q, o) end)
-def({ "backa", "backattach" }, "<player> [distance]", "Attach behind a player's back (jump to detach)", "attach back carry", function(q, o) attach("backa", q, o) end)
+def({ "facefuck", "facef", "heada", "headattach" }, "<player> [distance]", "Attach in front of a player's face, facing them (jump to detach)", "attach head face", function(q, o) attach("heada", q, o) end)
+def({ "bang", "fuck", "backa", "backattach" }, "<player> [distance]", "Attach behind a player's back (jump to detach)", "attach back carry", function(q, o) attach("backa", q, o) end)
 def({ "attachweld", "aweld" }, "[rep|weld|both|off]", "Welds the attach commands (backpack, baby, headsit, heada, backa) to the target for less lag. On by default (rep). rep = replicate your root relative to theirs (needs sethiddenproperty), weld = local weld, both, off. No argument toggles on / off", "attach backpack baby headsit heada backa lag latency weld replication", function(a)
 	a = (a or ""):lower()
 	if a == "" then a = (mod.attachWeld ~= "off") and "off" or "rep" end -- no argument toggles
@@ -3226,6 +3201,7 @@ do
 	-- every call takes a new generation number kept in env: a run that is still alive from before (an autostart run that errored, an old copy) sees it is outdated and drops its own lock instead of flipping the cap back to its old value (e.g. 1000)
 	function ctx.lockFps(n)
 		target = n
+		state.fpsUser = n -- what was asked for, so the background cap can hand it back
 		local gen = (tonumber(env.KLOSAD_FPSGEN) or 0) + 1
 		env.KLOSAD_FPSGEN = gen
 		ctx.disconnect("fpsLock"); ctx.disconnect("fpsFocus")
@@ -3233,17 +3209,19 @@ do
 		pcall(setfpscap, n)
 		ctx.connect("fpsLock", RS.Heartbeat, function()
 			if env.KLOSAD_FPSGEN ~= gen then ctx.disconnect("fpsLock"); ctx.disconnect("fpsFocus"); return end
+			local want = state.focusFps or target -- the background cap wins while the window is out of focus
+			if not want then return end
 			local t = os.clock()
 			if t - last < 1 then return end
 			last = t
 			if getfpscap then
 				local ok, cur = pcall(getfpscap)
-				if ok and type(cur) == "number" and math.abs(cur - target) < 0.5 then return end
+				if ok and type(cur) == "number" and math.abs(cur - want) < 0.5 then return end
 			end
-			pcall(setfpscap, target)
+			pcall(setfpscap, want)
 		end)
 		ctx.connect("fpsFocus", UIS.WindowFocused, function()
-			if env.KLOSAD_FPSGEN == gen then pcall(setfpscap, target) end
+			if env.KLOSAD_FPSGEN == gen then pcall(setfpscap, state.focusFps or target) end
 		end)
 	end
 end
@@ -3256,6 +3234,66 @@ def({ "fpscap", "fps", "fpsmax" }, "[number|off]", "Cap the frame rate (default 
 	end
 	ctx.lockFps(tonumber(n) or 60)
 end)
+
+-- ===== PERFORMANCE: focus, background FPS, rendering, RAM hold =================================
+-- "Is the Roblox window in front" comes from isrbxactive() where the executor has it: the window events miss whole alt-tabs on some
+-- setups and fire for the wrong window on others, so an event only triggers an immediate check and a 0.5 s poll is the truth.
+do
+	local native = (function() local ok = pcall(function() return isrbxactive() end); return ok end)()
+	local shown, quality, gcT, wasOff = true, nil, 0, false
+	state.focusActive, state.multi = true, false
+	local function qualitySet(low) -- IY's antilag value (level 1); put back exactly what the game had
+		local ok, s = pcall(settings)
+		if not (ok and type(s) == "table" and s.Rendering) then return end
+		if low then
+			if quality == nil then quality = s.Rendering.QualityLevel end
+			pcall(function() s.Rendering.QualityLevel = 1 end)
+		elseif quality ~= nil then
+			local q = quality
+			quality = nil
+			pcall(function() s.Rendering.QualityLevel = q end)
+		end
+	end
+	-- called on every change: background cap, 3D rendering, RAM hold. Safe to call at any time.
+	function ctx.perfApply()
+		local off = not state.focusActive
+		local cap = tonumber(cfg.fpsOff) or 0
+		state.focusFps = (off and cap > 0) and cap or nil
+		-- only touch the executor's cap when there is something to apply: a background cap, your own ;fpscap, or one we set before
+		local fpsWant = state.focusFps or state.fpsUser
+		if setfpscap and (fpsWant or state.fpsHeld) then pcall(setfpscap, fpsWant or 0); state.fpsHeld = fpsWant end
+		local want3d = not ((off and cfg.renderOff) or state.noRender) -- ;norender keeps 3D off whatever the focus does
+		if want3d ~= shown then
+			if pcall(function() RS:Set3dRenderingEnabled(want3d) end) then shown = want3d end
+		end
+		qualitySet(cfg.ramHold and state.multi and off)
+		if (off and not wasOff) or not (cfg.ramHold and state.multi) then gcT = 0 end -- first second in the background, then every 20 s
+		wasOff = off
+	end
+	ctx.perfApply()
+	local function setFocus(on)
+		if state.focusActive == on then return end
+		state.focusActive = on
+		ctx.perfApply()
+	end
+	ctx.connect("focusIn", UIS.WindowFocused, function() setFocus(true) end)
+	ctx.connect("focusOut", UIS.WindowFocusReleased, function() setFocus(false) end)
+	task.spawn(function()
+		while S.alive do
+			if native then
+				local ok, v = pcall(isrbxactive)
+				if ok then setFocus(v and true or false) end
+			end
+			if cfg.ramHold and state.multi and not state.focusActive and os.clock() - gcT > 20 then
+				gcT = os.clock()
+				pcall(collectgarbage, "collect") -- nothing a script frees is handed back until Lua collects
+			end
+			task.wait(0.5)
+		end
+		state.focusActive = true -- the script is going away but the client is not: give rendering, quality and the cap back
+		ctx.perfApply()
+	end)
+end
 
 -- ===== DEFENSE =====
 local function setNoCollide(char, on)
@@ -4676,7 +4714,7 @@ do
 			local a = Instance.new("Animation")
 			a.AnimationId = r15 and "rbxassetid://698251653" or "rbxassetid://72042024"
 			local ok, track = pcall(function() return (h:FindFirstChildOfClass("Animator") or h):LoadAnimation(a) end)
-			if not ok or not track then return ctx.notify("Placeholder1: couldn't load the animation") end
+			if not ok or not track then return ctx.notify("jerk: couldn't load the animation") end
 			if P.run ~= token then return end
 			P.track = track
 			local lo, hi = 0.6, r15 and 0.7 or 0.65
@@ -4698,31 +4736,31 @@ do
 		for _, k in ipairs({ "ph1Eq", "ph1Un", "ph1Died" }) do ctx.disconnect(k) end
 		for _, root in ipairs({ lp:FindFirstChildOfClass("Backpack"), ctx.char() }) do
 			for _, t in ipairs(root and root:GetChildren() or {}) do
-				if t:IsA("Tool") and t.Name == "Placeholder1" then t:Destroy() end
+				if t:IsA("Tool") and (t.Name == "Jerk" or t.Name == "Placeholder1") then t:Destroy() end -- "Placeholder1": the tool an older version made
 			end
 		end
 		P.tool = nil
 	end
-	def({ "placeholder1" }, "[animation speed]", "Get the Placeholder1 tool (equip it to play the animation); with a number it spawns with that speed, or changes the speed of the one you have", "tool animation hand gesture speed", function(sp)
+	def({ "jerk", "placeholder1" }, "[animation speed]", "Get the Jerk tool (equip it to play the animation); with a number it spawns with that speed, or changes the speed of the one you have", "tool animation hand gesture speed", function(sp)
 		local n = tonumber(sp)
-		if sp and not n then return ctx.notify("Placeholder1: the speed has to be a number") end
+		if sp and not n then return ctx.notify("jerk: the speed has to be a number") end
 		local bp, h = lp:FindFirstChildOfClass("Backpack"), ctx.hum()
 		if not (bp and h) then return end
 		if P.tool and (P.tool.Parent == bp or P.tool.Parent == ctx.char()) then
-			if n then P.speed = n; return ctx.notify("Placeholder1 speed: " .. n) end
-			return ctx.notify("Placeholder1 is already in your inventory")
+			if n then P.speed = n; return ctx.notify("jerk speed: " .. n) end
+			return ctx.notify("jerk is already in your inventory")
 		end
 		P.speed = n
 		stopAnim() -- a tool left over from before a death can still have a parent (the old character): it is not yours any more, drop its animation first
 		local t = Instance.new("Tool")
-		t.Name, t.ToolTip, t.RequiresHandle, t.CanBeDropped = "Placeholder1", "Placeholder1", false, false
+		t.Name, t.ToolTip, t.RequiresHandle, t.CanBeDropped = "Jerk", "Jerk", false, false
 		t.Parent = bp
 		P.tool = t
 		ctx.connect("ph1Eq", t.Equipped, function() stopAnim(); startAnim() end)
 		ctx.connect("ph1Un", t.Unequipped, stopAnim)
 		ctx.connect("ph1Died", h.Died, stopAnim)
 	end)
-	def({ "unplaceholder1" }, "", "Remove the Placeholder1 tool from your inventory", "tool animation remove", strip)
+	def({ "unjerk", "unplaceholder1" }, "", "Remove the Jerk tool from your inventory", "tool animation remove", strip)
 end
 
 -- ===== PLAYER COLLISION =====
@@ -4754,7 +4792,7 @@ do
 	end)
 end
 
--- ===== ALTS: ;sudo and the Accounts list, through region-relay.py (one relay for every instance on this PC) =====
+-- ===== ALTS: ;alt / ;all and the Accounts list, through region-relay.py (one relay for every client on this PC) =====
 do
 	local HS, BASE = S.HttpService, "http://127.0.0.1:47653/alt"
 	state.alts = {} -- userId -> info of the OTHER accounts connected to the relay
@@ -4772,42 +4810,46 @@ do
 			local d = post("/ping", { id = tostring(lp.UserId), userId = lp.UserId, name = lp.Name, displayName = lp.DisplayName, placeId = game.PlaceId, jobId = game.JobId })
 			if d then
 				fails = 0
+				local wasMulti = state.multi
+				state.pid, state.multi = tonumber(d.you) or state.pid, (tonumber(d.n) or 1) > 1 -- this client's own PID comes from the relay, see owner_pid()
+				if wasMulti ~= state.multi then ctx.perfApply() end
 				local alts, parts = {}, {}
 				for _, a in ipairs(d.alts or {}) do alts[a.userId] = a; parts[#parts + 1] = a.userId .. ":" .. tostring(a.jobId) end
 				table.sort(parts)
 				local s = table.concat(parts, ",")
 				if s ~= sig then sig, state.alts, state.altsRev = s, alts, (state.altsRev or 0) + 1 end
 				for _, c in ipairs(d.cmds or {}) do
-					if type(c) == "string" and not (c:lower():match("^%s*;?sudo") or c:lower():match("^%s*;?all%f[%A]")) then -- never sudo inside sudo: no loops between accounts
-						ctx.notify("sudo: " .. c)
+				if type(c) == "string" and not (c:lower():match("^%s*;?alt%f[%A]") or c:lower():match("^%s*;?all%f[%A]")) then -- never alt inside alt: no loops between clients
+					ctx.notify("alt: " .. c)
 						task.spawn(ctx.Run, c)
 					end
 				end
 			else
 				fails = fails + 1 -- relay not running: back off to every 5 s
 				if sig ~= "" then sig, state.alts, state.altsRev = "", {}, (state.altsRev or 0) + 1 end
+				if state.multi then state.multi = false; ctx.perfApply() end -- one client left as far as anyone can tell: drop the RAM hold
 			end
 			task.wait(fails > 3 and 5 or 1.5)
 		end
 	end)
-	-- sudo: the OTHER accounts run it (you do not); all: the other accounts and this one
+	-- alt: the OTHER clients run it (you do not); all: every client, this one included. "@name" narrows it to one alt
 	local function bcast(withSelf, ...)
 		local a = { ... }
 		local to = "others"
 		if a[1] and a[1]:sub(1, 1) == "@" then to = table.remove(a, 1):sub(2):lower() end
 		local text = table.concat(a, " ")
-		if text == "" then return ctx.notify("Usage: " .. (withSelf and "all" or "sudo") .. " [@alt] <command>") end
+		if text == "" then return ctx.notify("Usage: " .. (withSelf and "all" or "alt") .. " (@altname) <command>") end
 		local low = text:lower()
-		if low:match("^;?sudo") or low:match("^;?all%f[%A]") then return ctx.notify("Not inside sudo / all") end
+		if low:match("^;?alt%f[%A]") or low:match("^;?all%f[%A]") then return ctx.notify("Not inside alt / all") end
 		local d = post("/send", { from = tostring(lp.UserId), to = to, cmd = text })
 		if withSelf then task.spawn(ctx.Run, text) end
 		if not d then return ctx.notify("The relay does not answer (start region-relay.py)" .. (withSelf and ", ran it here only" or "")) end
 		local n = d.sent or 0
 		ctx.notify(n > 0 and ("Sent to %d account(s): %s"):format(n, text) or "No other account is connected to the relay")
 	end
-	def({ "sudo" }, "[@alt] <command>", "Run a command on your OTHER accounts (not this one; needs region-relay.py running)", "alt alts multi instance accounts everywhere execute run", function(...) bcast(false, ...) end)
-	def({ "all" }, "[@alt] <command>", "Run a command on this account AND your other accounts (needs region-relay.py running)", "alt alts multi instance accounts everywhere execute run every", function(...) bcast(true, ...) end)
-	-- while the @alt part is being typed, the bar suggests your connected accounts (Tab fills "sudo @name ")
+	def({ "alt", "alts" }, "(@altname) <command>", "Run a command on your OTHER clients (not this one). @name = only that alt, nothing = all of them (needs region-relay.py running)", "alt alts multi instance accounts everywhere execute run", function(...) bcast(false, ...) end)
+	def({ "all" }, "(@altname) <command>", "Run a command on this client AND your other clients (needs region-relay.py running)", "alt alts multi instance accounts everywhere execute run every", function(...) bcast(true, ...) end)
+	-- while the @alt part is being typed, the bar suggests your connected alts (Tab fills "@name ")
 	local function altChoices(i, partial)
 		local out = {}
 		if i == 1 and partial:sub(1, 1) == "@" then
@@ -4817,7 +4859,42 @@ do
 		end
 		return out
 	end
-	ctx.Meta.sudo.complete, ctx.Meta.all.complete = altChoices, altChoices
+	ctx.Meta.alt.complete, ctx.Meta.all.complete = altChoices, altChoices
+end
+
+-- ===== PORTED FROM INFINITE YIELD: commands rOSAD did not have (all client-side, nothing a game can see as a cheat call) =====
+do
+	def({ "equiptools", "usetools" }, "", "Equip every tool in your backpack", "tools inventory use hold", function()
+		local bp, h = lp:FindFirstChildOfClass("Backpack"), ctx.hum()
+		if not (bp and h) then return end
+		for _, t in ipairs(bp:GetChildren()) do if t:IsA("Tool") then pcall(function() h:EquipTool(t) end) end end
+	end)
+	def({ "unequiptools" }, "", "Unequip every tool you are holding", "tools inventory holster put away", function()
+		local h = ctx.hum()
+		if h then pcall(function() h:UnequipTools() end) end
+	end)
+	def({ "autojump", "ajump" }, "", "Jump again the moment you land while you are moving", "auto jump bunny hop bhop", function()
+		ctx.connect("autojump", RS.Heartbeat, function()
+			local h = ctx.hum()
+			if h and h.MoveDirection.Magnitude > 0.1 and h:GetState() == Enum.HumanoidStateType.Running then h.Jump = true end
+		end)
+	end)
+	def({ "unautojump" }, "", "Stop auto jumping", "auto jump bunny hop bhop", function() ctx.disconnect("autojump") end)
+	def({ "norender" }, "", "Turn 3D rendering off (the biggest CPU / GPU / RAM saving there is; the interface keeps drawing)", "performance lag fps memory boost", function()
+		if not pcall(function() RS:Set3dRenderingEnabled(false) end) then return ctx.notify("This executor cannot turn 3D rendering off") end
+		state.noRender = true
+		if ctx.perfApply then ctx.perfApply() end
+		ctx.notify("3D rendering off (;render brings it back)")
+	end)
+	def({ "render" }, "", "Turn 3D rendering back on", "performance lag fps memory", function()
+		state.noRender = nil
+		if ctx.perfApply then ctx.perfApply() end
+	end)
+	def({ "copypos", "copyp" }, "", "Copy your position to the clipboard", "clipboard coordinates where", function()
+		local r = ctx.root()
+		if not r then return end
+		if setclipboard then setclipboard(("%.0f, %.0f, %.0f"):format(r.Position.X, r.Position.Y, r.Position.Z)); ctx.notify("Position copied") end
+	end)
 end
 
 -- ===== MOUSE =====
@@ -4951,7 +5028,6 @@ do
 		if key:match("^esp") and ctx.espRefresh then ctx.espRefresh() end
 		if (key:match("^srv") or key:match("^pred")) and ctx.srvRefresh then ctx.srvRefresh() end
 		if key == "actCorner" and ui.actLayout then ui.actLayout() end
-		if key == "iyFloat" and state.active.float then ctx.Run("float") end -- switch style right away if float is on
 	end
 end
 def({ "crosshair", "xhair" }, "", "Show a static CS style crosshair (mode, length, gap, thickness, outline, colour in Module Cfg)", "aim reticle cs dot", function()
@@ -4982,7 +5058,7 @@ do
 end
 
 -- ===== PERFORMANCE / DISPLAY =====
-def({ "showfps", "showperf", "showping" }, "", "Show FPS and ping in a corner (corner set in Module Cfg)", "performance frame rate latency overlay", function()
+def({ "showfps", "showperf", "showping" }, "", "Show FPS and ping in a corner (corner in Preferences; ;showpos grows out of it)", "performance frame rate latency overlay", function()
 	if ui.showHud then ui.showHud(true) end
 	active("showfps", true)
 end)
@@ -4990,6 +5066,164 @@ def({ "unshowfps", "hidefps", "unshowping", "hideping", "unshowperf", "hideperf"
 	if ui.showHud then ui.showHud(false) end
 	active("showfps", nil)
 end)
+def({ "showpos", "coords", "stats" }, "", "Add coordinates, speed, yaw / pitch, state and HP under the FPS / ping pill", "position coordinates speed rotation overlay hud stats where", function()
+	if ui.showPos then ui.showPos(true) end
+	active("showpos", true)
+end)
+def({ "unshowpos" }, "", "Hide the ;showpos overlay", "position coordinates overlay", function()
+	if ui.showPos then ui.showPos(false) end
+	active("showpos", nil)
+end)
+
+-- ===== WAYPOINTS (from Infinite Yield): saved per experience in settings.json =====
+do
+	local parts = {}
+	local function list()
+		cfg.wps = type(cfg.wps) == "table" and cfg.wps or {}
+		local t = cfg.wps[tostring(game.PlaceId)]
+		if type(t) ~= "table" then t = {}; cfg.wps[tostring(game.PlaceId)] = t end
+		return t
+	end
+	local function find(name)
+		name = tostring(name or ""):lower()
+		for i, w in ipairs(list()) do if w[1]:lower() == name then return w, i end end
+	end
+	local function label(w) return ("%s  (%d, %d, %d)"):format(w[1], w[2], w[3], w[4]) end
+	local function hide()
+		for _, p in ipairs(parts) do pcall(function() p:Destroy() end) end
+		parts, state.wpShow = {}, nil
+	end
+	local function show()
+		hide()
+		state.wpShow = true
+		for _, w in ipairs(list()) do
+			local p = Instance.new("Part")
+			p.Name, p.Anchored, p.CanCollide, p.Transparency, p.Size = "KLWaypoint", true, false, 1, Vector3.new(1, 1, 1)
+			p.CFrame = CFrame.new(w[2], w[3], w[4])
+			local bb = Instance.new("BillboardGui", p)
+			bb.AlwaysOnTop, bb.Size, bb.StudsOffset = true, UDim2.fromOffset(140, 22), Vector3.new(0, 2, 0)
+			local tl = Instance.new("TextLabel", bb)
+			tl.BackgroundTransparency, tl.Size, tl.Text, tl.TextColor3, tl.TextScaled = 1, UDim2.fromScale(1, 1), w[1], Color3.new(1, 1, 1), true
+			tl.TextStrokeTransparency = 0.3
+			p.Parent = workspace
+			parts[#parts + 1] = p
+		end
+	end
+	local function add(name, x, y, z)
+		local t = list()
+		name = (name and tostring(name) ~= "") and tostring(name) or ("WP" .. (#t + 1))
+		t[#t + 1] = { name, math.floor(x), math.floor(y), math.floor(z) }
+		save()
+		if state.wpShow then show() end
+		ctx.notify("Waypoint: " .. label(t[#t]))
+	end
+	def({ "setwaypoint", "swp", "savepos", "spos" }, "[name]", "Save a waypoint where you stand", "waypoint save position remember", function(name)
+		local r = ctx.root()
+		if r then add(name, r.Position.X, r.Position.Y, r.Position.Z) end
+	end)
+	def({ "waypointpos", "wpp" }, "<name> <x> <y> <z>", "Save a waypoint at the coordinates given", "waypoint position coordinates", function(name, x, y, z)
+		x, y, z = tonumber(x), tonumber(y), tonumber(z)
+		if not (name and x and y and z) then return ctx.notify("Usage: waypointpos <name> <x> <y> <z>") end
+		add(name, x, y, z)
+	end)
+	def({ "waypoints" }, "", "List the waypoints saved for this experience", "waypoint list positions", function()
+		local t, out = list(), {}
+		if #t == 0 then return ctx.notify("No waypoints saved here") end
+		for i, w in ipairs(t) do out[i] = label(w) end
+		ctx.notify(table.concat(out, "\n"), 8)
+	end)
+	def({ "waypoint", "wp", "lpos", "loadpos" }, "[name]", "Teleport to a waypoint (no name = the last one saved)", "waypoint goto teleport position", function(name)
+		local t = list()
+		if #t == 0 then return ctx.notify("No waypoints saved here") end
+		local w = name and find(name) or t[#t]
+		if not w then return ctx.notify("No waypoint called '" .. tostring(name) .. "'") end
+		local r = ctx.root()
+		if not r then return end
+		ctx.markMove()
+		r.CFrame = CFrame.new(w[2], w[3], w[4])
+		ctx.notify("Teleported to " .. w[1])
+	end)
+	def({ "showwaypoints", "showwp" }, "", "Draw every waypoint in the world", "waypoint show markers", show)
+	def({ "hidewaypoints", "hidewp" }, "", "Hide the waypoint markers", "waypoint hide markers", hide)
+	def({ "deletewaypoint", "dwp" }, "<name>", "Delete a waypoint", "waypoint remove delete", function(name)
+		local w, i = find(name)
+		if not w then return ctx.notify("No waypoint called '" .. tostring(name) .. "'") end
+		table.remove(list(), i)
+		save()
+		if state.wpShow then show() end
+		ctx.notify("Deleted waypoint " .. w[1])
+	end)
+	def({ "clearwaypoints", "cwp" }, "", "Delete every waypoint saved for this experience", "waypoint clear all", function()
+		cfg.wps[tostring(game.PlaceId)] = {}
+		save()
+		hide()
+		ctx.notify("Waypoints cleared")
+	end)
+end
+
+-- ===== STAFF / ROLE WATCH (from Infinite Yield): tell me who to worry about =====
+do
+	local ROLES = { "mod", "admin", "staff", "dev", "founder", "owner", "supervis", "manager", "management", "executive", "president", "chairman", "chairwoman", "chairperson", "director" }
+	local RW = { group = 0, role = "", leave = false }
+	local function roleOf(p, gid)
+		local ok, r = pcall(function() return p:GetRoleInGroup(gid) end)
+		return (ok and r) and tostring(r) or ""
+	end
+	local function staffOf(p)
+		local ok, inRbx = pcall(function() return p:IsInGroup(1200769) end)
+		if ok and inRbx then return "Roblox Employee" end
+		local r = roleOf(p, game.CreatorId)
+		local low = r:lower()
+		for _, k in ipairs(ROLES) do if low:find(k, 1, true) then return r end end
+	end
+	def({ "staffwatch" }, "", "Tell me when someone from this game's group with a staff-like rank joins", "staff notify watch group admin moderator alert", function()
+		if game.CreatorType ~= Enum.CreatorType.Group then return ctx.notify("Staffwatch: this experience is not owned by a group") end
+		ctx.connect("staffwatch", S.Players.PlayerAdded, function(p)
+			task.spawn(function()
+				local r = staffOf(p)
+				if r then ctx.notify("Staffwatch: " .. p.Name .. " is " .. r, 8) end
+			end)
+		end)
+		local n = 0
+		for _, p in ipairs(S.Players:GetPlayers()) do if staffOf(p) then n = n + 1 end end
+		ctx.notify(n > 0 and ("Staffwatch on: " .. n .. " staff already here") or "Staffwatch on")
+	end)
+	def({ "unstaffwatch" }, "", "Stop staffwatch", "staff notify watch", function()
+		ctx.disconnect("staffwatch")
+		ctx.notify("Staffwatch off")
+	end)
+	def({ "rolewatch" }, "<group id> [role]", "Tell me when someone from that group joins with that role (no role = anyone in the group)", "staff notify group role watch alert", function(gid, ...)
+		gid = tonumber(gid)
+		if not gid then return ctx.notify("Usage: rolewatch <group id> [role]") end
+		RW.group, RW.role = gid, table.concat({ ... }, " ")
+		ctx.connect("rolewatch", S.Players.PlayerAdded, function(p)
+			task.spawn(function()
+				local r = roleOf(p, RW.group)
+				if r == "" or (RW.role ~= "" and r:lower() ~= RW.role:lower()) then return end
+				if RW.leave then return pcall(function() lp:Kick("Rolewatch: " .. p.Name .. " joined as " .. r) end) end
+				ctx.notify("Rolewatch: " .. p.Name .. " is " .. r, 8)
+			end)
+		end)
+		ctx.notify("Rolewatch: group " .. gid .. (RW.role ~= "" and (" role " .. RW.role) or ""))
+	end)
+	def({ "rolewatchstop", "unrolewatch" }, "", "Stop rolewatch", "staff notify group role watch", function()
+		ctx.disconnect("rolewatch")
+		RW.group, RW.role, RW.leave = 0, "", false
+		ctx.notify("Rolewatch off")
+	end)
+	def({ "rolewatchleave" }, "", "Rolewatch kicks you out instead of only telling you", "staff notify group role leave kick", function()
+		RW.leave = not RW.leave
+		ctx.notify(RW.leave and "Rolewatch: leaving when someone joins" or "Rolewatch: notify only")
+	end)
+	def({ "notify" }, "<text>", "Show yourself a notice with that text", "notice message toast", function(...)
+		local t = table.concat({ ... }, " ")
+		ctx.notify(t ~= "" and t or "notify", 6)
+	end)
+	def({ "ping" }, "", "Show your ping", "latency ms lag", function()
+		local ok, v = pcall(function() return S.Stats.Network.ServerStatsItem["Data Ping"]:GetValue() end)
+		ctx.notify(ok and ("Ping: " .. math.floor(v) .. " ms") or "Ping unavailable")
+	end)
+end
 
 -- ===== HIDE UI: ;hideui / ;unhideui =====
 -- Hides EVERY interface on your screen and gives it back exactly as it was. Two layers, because Roblox's official switches alone leave parts of its UI up
@@ -5277,8 +5511,10 @@ do
 end
 
 -- ===== REPORT: ;report <type> <player> <reason> [additional] =====
--- Sends a real Roblox report through Players:ReportAbuse (the same thing the in-game report menu uses). One player at a time, never me / all / others / random.
--- The command bar fills in the type, the player and the reason as you type (Tab accepts the highlighted one): see Meta.report.complete and ui.argSuggest.
+-- Players:ReportAbuse is LocalUserSecurity, so the engine refuses it from a normal script ("dangerous call"), and ReportAbuseV3 is
+-- RobloxScriptSecurity. ;report therefore tries the engine call with the thread identity raised, then the abuse-report POST Roblox's
+-- own report menu sends (region-relay.py holds the cookie and the csrf token for it), then copies the text and opens the menu.
+-- One player at a time, never me / all / others / random. The bar fills in types, players and reasons: see Meta.report.complete.
 do
 	local TYPES = {
 		chat = { swearing = "Swearing", bullying = "Bullying", scamming = "Scamming", dating = "Dating", personal = "Personal Question", links = "Offsite Links" },
@@ -5288,7 +5524,26 @@ do
 	}
 	local TYPE_DESC = { chat = "Something they said in chat", voice = "Something they said in voice chat", username = "Their username", exploit = "Cheating / exploiting" }
 	local function keys(t) local k = {} for n in pairs(t) do k[#k + 1] = n end table.sort(k) return table.concat(k, ", ") end
-	def({ "report" }, "<type> <player> <reason> [additional]", "Report a player to Roblox (types: chat, voice, username, exploit). The bar fills in types, players and reasons", "report abuse moderation chat exploit cheating scam bully swear", function(tp, who, rs, ...)
+	local function native(p, reason, note) -- the engine call: the executor's thread identity is what blocks it, so raise it for the call
+		local old = getthreadidentity and getthreadidentity()
+		if setthreadidentity then pcall(setthreadidentity, 8) end
+		local ok, err = pcall(function() ctx.Players:ReportAbuse(p, reason, note) end)
+		if setthreadidentity then pcall(setthreadidentity, old or 2) end -- never leave it raised, whatever getthreadidentity did
+		return ok, err
+	end
+	-- the endpoint Roblox's report menu posts to; the relay adds your user id and the csrf token, so the script never holds the cookie
+	local function api(p, reason, note)
+		local body = S.HttpService:JSONEncode({ tags = {
+			ENTRY_POINT = { valueList = { { data = "website" } } },
+			REPORTED_ABUSE_VECTOR = { valueList = { { data = "user_profile" } } },
+			REPORTED_ABUSE_CATEGORY = { valueList = { { data = reason } } },
+			REPORTER_COMMENT = { valueList = { { data = note ~= "" and note or reason } } },
+			REPORT_TARGET_USER_ID = { valueList = { { data = tostring(p.UserId) } } },
+		} })
+		local ok, r = pcall(request, { Url = "http://127.0.0.1:47653/report", Method = "POST", Headers = { ["Content-Type"] = "application/json" }, Body = body })
+		if ok and type(r) == "table" then return tonumber(r.StatusCode), tostring(r.Body or "") end
+	end
+	def({ "report" }, "<type> <player> <reason> [additional]", "Report a player to Roblox (types: chat, voice, username, exploit). The bar fills in types, players and reasons", "report abuse moderation chat voice exploit cheating scam bully swear", function(tp, who, rs, ...)
 		if not (tp and who) then return ctx.notify("Usage: report <type> <player> <reason> [additional]") end
 		local T = TYPES[tp:lower()]
 		if not T then return ctx.notify("Unknown report type '" .. tp .. "'. Types: " .. keys(TYPES), 5) end
@@ -5304,16 +5559,19 @@ do
 			else return ctx.notify("Pick a reason for " .. tp:lower() .. ": " .. keys(T), 6) end
 		end
 		local note = table.concat(extra, " "):sub(1, 200)
-		-- the report call has no voice category of its own: a voice report goes in with the normal reason and a tag in the comment
+		-- the report has no voice category of its own: a voice report goes in with the normal reason and a tag in the comment
 		if tp:lower() == "voice" then note = (("[Voice chat] " .. note):gsub("%s+$", "")):sub(1, 200) end
-		local ok, err = pcall(function() ctx.Players:ReportAbuse(p, reason, note) end)
+		local ok, err = native(p, reason, note)
 		if ok then return ctx.notify("Reported " .. p.Name .. " for " .. reason .. (note ~= "" and (": " .. note) or ""), 5) end
-		-- ReportAbuse is a secured Roblox API: the engine / executor refuses it ("dangerous call"), so a script cannot send a report.
-		-- Fallback: the text is copied and Roblox's own menu is opened, so you only pick Report > Person > the player.
+		local code, body = api(p, reason, note)
+		if code == 200 or code == 201 then return ctx.notify("Reported " .. p.Name .. " for " .. reason .. " (profile report through the API" .. (tp:lower() == "voice" and "; no voice recording attached" or "") .. ")", 6) end
+		-- a dead relay answers with status 0 (or nothing at all), which is not an HTTP error worth showing as one
+		local why = (code and code > 0) and ("engine: " .. tostring(err):sub(1, 40) .. "; report API HTTP " .. code .. ": " .. body:sub(1, 70))
+			or ("engine: " .. tostring(err):sub(1, 40) .. "; no report relay: start region-relay.py")
 		local text = ("%s | %s%s"):format(p.Name, reason, note ~= "" and (" | " .. note) or "")
 		if setclipboard then pcall(setclipboard, text) end
-		pcall(function() S.GuiService:SetMenuIsOpen(true) end)
-		ctx.notify("Scripts can't send reports (" .. tostring(err):sub(1, 70) .. "). Roblox's menu is open: Report > Person > " .. p.Name .. " > " .. reason .. (setclipboard and ". Your note is copied." or ""), 10)
+		-- not GuiService:SetMenuIsOpen(true): it switches the game's input off (no movement, no mouse) and nothing closes it again
+		ctx.notify("Could not send the report (" .. why .. "). Press Esc > Report > Person > " .. p.Name .. " > " .. reason .. (setclipboard and ". Your note is copied." or ""), 12)
 	end)
 	ctx.Meta.report.complete = function(i, partial, prev) -- i = which argument is being typed, prev = the ones before it
 		local out = {}
@@ -5332,7 +5590,7 @@ do
 end
 
 -- ===== CHAT =====
-def({ "text", "chat", "t" }, "<message>", "Send a chat message", "say talk message", function(...)
+def({ "text", "chat", "say", "t" }, "<message>", "Send a chat message", "say talk message", function(...)
 	local msg = table.concat({ ... }, " ")
 	if msg == "" then return ctx.notify("Usage: text <message>") end
 	local ok = pcall(function() ctx.TextChatService.TextChannels.RBXGeneral:SendAsync(msg) end)
@@ -6108,9 +6366,9 @@ end
 -- commands that take you out of the game never run from autostart (exec or respawn), whatever they are called (aliases resolve to the real name)
 local LEAVES = { rejoin = true, serverhop = true, smallserver = true, region = true, leave = true }
 function ctx.leaves(line)
-	local l = tostring(line):lower():gsub("^%s*;?", ""):gsub("^loop%^", "") -- loop^rejoin, "all rejoin" and "sudo @alt rejoin" leave too
+	local l = tostring(line):lower():gsub("^%s*;?", ""):gsub("^loop%^", "") -- loop^rejoin, "all rejoin" and "alt @name rejoin" leave too
 	local w, rest = l:match("^(%S+)%s*(.*)$")
-	if w == "all" or w == "sudo" then return ctx.leaves((rest:gsub("^@%S+%s*", ""))) end
+	if w == "all" or w == "alt" then return ctx.leaves((rest:gsub("^@%S+%s*", ""))) end
 	return w ~= nil and LEAVES[ctx.Aliases[w] or w] == true
 end
 function ctx.autoRun(it)
@@ -6770,7 +7028,7 @@ do
 	end
 end
 
--- activation notices: a small stack in a screen corner (Module Cfg: actOn, actCorner). One line per command with its value, fades in and out
+-- activation notices: a small stack in a screen corner (Preferences: Active effects list / corner). One line per command with its value, fades in and out
 do
 	local CORNER = { TL = { 0, 0 }, TR = { 1, 0 }, BL = { 0, 1 }, BR = { 1, 1 } }
 	local holder = new("Frame", { Name = "ActFeed", BackgroundTransparency = 1, Size = UDim2.fromOffset(300, 0), AutomaticSize = Enum.AutomaticSize.Y, ZIndex = 40 }, gui)
@@ -7093,10 +7351,10 @@ do
 	end
 end
 
--- FPS / ping overlay for ;showfps
+-- FPS / ping overlay for ;showfps: alone it is the same compact pill as before. ;showpos fuses its block into that pill, so the pair is one panel, not two boxes
 do
 	local hud = new("TextLabel", { Name = "Hud", BackgroundTransparency = 0.35, BorderSizePixel = 0, Font = FONT, TextSize = fs(10), Text = "",
-		AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.fromOffset(0, 0), Visible = false }, gui)
+		RichText = true, AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.fromOffset(0, 0), Visible = false }, gui)
 	paint(hud, "BackgroundColor3", "bar"); paint(hud, "TextColor3", "text")
 	new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, hud)
 	new("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10), PaddingTop = UDim.new(0, 5), PaddingBottom = UDim.new(0, 5) }, hud)
@@ -7107,19 +7365,52 @@ do
 		hud.AnchorPoint = Vector2.new(right and 1 or 0, bottom and 1 or 0)
 		hud.Position = UDim2.new(right and 1 or 0, right and -12 or 12, bottom and 1 or 0, bottom and -12 or 12)
 	end
+	local W = math.ceil(fs(9) * 0.66 * 27) + 20 -- 27 monospace columns (the widest showpos line) plus padding; a fixed width is what keeps the fused panel still
+	local onFps, onPos, fpsTxt, posTxt = false, false, "", ""
+	local function refresh()
+		hud.Text = (onPos and (onFps and (fpsTxt .. "\n") or "") .. '<font face="Code" size="' .. fs(9) .. '">' .. posTxt .. "</font>") or fpsTxt
+		hud.AutomaticSize = onPos and Enum.AutomaticSize.Y or Enum.AutomaticSize.XY
+		hud.Size = UDim2.fromOffset(onPos and W or 0, 0)
+		hud.TextXAlignment = onPos and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center -- alone: the old centred pill
+		hud.Visible = onFps or onPos
+	end
 	function ui.showHud(on)
-		hud.Visible = on
-		if not on then return ctx.disconnect("hud") end
-		ui.layoutHud()
-		local acc, frames = 0, 0
-		ctx.connect("hud", S.RunService.Heartbeat, function(dt)
-			acc, frames = acc + dt, frames + 1
-			if acc >= 0.5 then
+		onFps, fpsTxt = on, ""
+		ctx.disconnect("hud")
+		if on then
+			local acc, frames = 0, 0
+			ctx.connect("hud", S.RunService.Heartbeat, function(dt)
+				acc, frames = acc + dt, frames + 1
+				if acc < 0.5 then return end
 				local ok, ping = pcall(function() return S.Stats.Network.ServerStatsItem["Data Ping"]:GetValue() end)
-				hud.Text = ("%d FPS  |  %s ms"):format(math.floor(frames / acc + 0.5), ok and tostring(math.floor(ping)) or "-")
+				fpsTxt = ("%d FPS  |  %s ms"):format(math.floor(frames / acc + 0.5), ok and tostring(math.floor(ping)) or "-")
 				acc, frames = 0, 0
-			end
-		end)
+				refresh()
+			end)
+		end
+		ui.layoutHud(); refresh()
+	end
+	-- ;showpos: one line per idea in fixed monospace columns, so a changing digit never moves a column; it sits under the FPS line in the same pill
+	function ui.showPos(on)
+		onPos, posTxt = on, on and "..." or ""
+		ctx.disconnect("showposHud")
+		if on then
+			local acc = 0
+			ctx.connect("showposHud", S.RunService.RenderStepped, function(dt)
+				acc = acc + dt
+				if acc < 0.1 then return end
+				acc = 0
+				local r, h = ctx.root(), ctx.hum()
+				if not (r and h) then posTxt = "no character"; return refresh() end
+				local v, p = r.AssemblyLinearVelocity, r.Position
+				local rx, ry = r.CFrame:ToOrientation()
+				posTxt = ("POS%8.2f%8.2f%8.2f\nANG%7.2f%+7.2f\nVEL%6.2f  H%6.2f  V%+6.2f\n%s  %d HP"):format(
+					p.X, p.Y, p.Z, math.deg(ry), math.deg(rx), v.Magnitude, Vector3.new(v.X, 0, v.Z).Magnitude, v.Y,
+					(h:GetState()).Name, math.floor(h.Health + 0.5))
+				refresh()
+			end)
+		end
+		ui.layoutHud(); refresh()
 	end
 end
 
@@ -7722,9 +8013,9 @@ end)
 		local q, rest = line:match("^%s*(%S*)(.*)$")
 		q = (q or ""):lower()
 		S.pre, S.tail = "", rest
-		do -- ;sudo / ;all: suggest for the command typed after them ("sudo fly 5", "sudo @alt goto Bob"), the part before it is kept when you pick one
+		do -- ;alt / ;all: suggest for the command typed after them ("alt fly 5", "alt @name goto Bob"), the part before it is kept when you pick one
 			local c0 = ctx.Aliases[q]
-			if rest ~= "" and (c0 == "sudo" or c0 == "all") then
+			if rest ~= "" and (c0 == "alt" or c0 == "all") then
 				local after = rest:gsub("^%s+", "")
 				local alt = after:match("^@%S*")
 				local ok = true
@@ -7732,7 +8023,7 @@ end)
 					local tail = after:sub(#alt + 1)
 					if tail:match("^%s") then after = tail:gsub("^%s+", "") else ok = false end -- still typing the @name
 				end
-				if ok then -- also when nothing is typed after "sudo " / "sudo @alt " yet: the whole command list shows, as on an empty bar
+				if ok then -- also when nothing is typed after "alt " / "alt @name " yet: the whole command list shows, as on an empty bar
 					S.pre = line:sub(1, #line - #after)
 					line = after
 					q, rest = line:match("^%s*(%S*)(.*)$")
@@ -7827,7 +8118,7 @@ end
 		for _, nm in ipairs(e.names) do
 			if nm:sub(1, #q) == q then name = nm; break end
 		end
-		box.Text = (S.pre or "") .. name .. (S.tail or "") -- keeps the arguments already typed ("speed 50" + Tab stays "speed 50") and the "sudo @alt " in front
+		box.Text = (S.pre or "") .. name .. (S.tail or "") -- keeps the arguments already typed ("speed 50" + Tab stays "speed 50") and the "alt @name " in front
 		box.CursorPosition = #box.Text + 1
 	end
 
@@ -8019,7 +8310,7 @@ do
 		ui.rel = rel
 		local rdot = new("Frame", { Position = UDim2.fromOffset(L.PW - 66, 24), Size = UDim2.fromOffset(10, 10), BorderSizePixel = 0, BackgroundColor3 = rel.col.bad }, panel)
 		new("UICorner", { CornerRadius = UDim.new(1, 0) }, rdot)
-		local rpid = txt(panel, "Relay off", 8, "sub", L.PW - 172, 22, 100, 14, { TextXAlignment = Enum.TextXAlignment.Right, TextTruncate = Enum.TextTruncate.AtEnd })
+		local rpid = txt(panel, "Relay off", 8, "sub", L.PW - 262, 22, 190, 14, { TextXAlignment = Enum.TextXAlignment.Right, TextTruncate = Enum.TextTruncate.AtEnd })
 		local function poll()
 			local ok, r = pcall(request, { Url = "http://127.0.0.1:47653/sys", Method = "GET" })
 			local d
@@ -8030,10 +8321,18 @@ do
 			local f = (getgenv and getgenv() or {}).getpid or (getgenv and getgenv() or {}).get_pid
 			local pk, p = pcall(function() return f() end)
 			local ps = rel.sys.pids
-			-- shortcut: with several Roblox clients open the relay lists every PID, it cannot tell which one is this client; upgrade if an executor exposes its own PID
-			rel.pid = pk and tonumber(p) and tostring(p) or (ps and #ps > 0 and table.concat(ps, "/")) or "-"
+			-- this client's own PID: the relay matches the ping's source port to its owner in the Windows TCP table, so no executor
+			-- support is needed (getpid is used first when the executor does have it). ps lists every Roblox client on this PC.
+			rel.pid = (state.pid and tostring(state.pid)) or (pk and tonumber(p) and tostring(p)) or (ps and #ps > 0 and table.concat(ps, "/")) or "-"
+			local mem = type(rel.sys.mem) == "table" and rel.sys.mem[rel.pid] or nil
+			local cl = {}
+			for _, p in ipairs(ps or {}) do
+				local m = type(rel.sys.mem) == "table" and rel.sys.mem[p] or nil
+				cl[#cl + 1] = p .. (m and (" " .. m .. "MB") or "") .. (p == rel.pid and " (this)" or "")
+			end
+			rel.clients = #cl > 1 and table.concat(cl, "  ·  ") or nil
 			rdot.BackgroundColor3 = rel.col[rel.s]
-			rpid.Text = up and ("PID " .. rel.pid) or "Relay off"
+			rpid.Text = up and (("PID %s%s"):format(rel.pid, mem and (" · " .. mem .. " MB") or "")) or "Relay off"
 		end
 		task.spawn(function()
 			while S.alive do
@@ -8830,7 +9129,7 @@ do
 		paint(av, "BackgroundColor3", "row")
 		new("UICorner", { CornerRadius = UDim.new(1, 0) }, av)
 		txt(r, (a.displayName and a.displayName ~= "") and a.displayName or a.name, 10, "text2", 68, 10, 220, 16, { Font = FONT_B })
-		txt(r, "@" .. a.name .. "  ·  other server", 8, "sub", 68, 30, 240, 13)
+		txt(r, "@" .. a.name .. "  ·  " .. (a.pid and ("PID " .. a.pid .. "  ·  ") or "") .. "other server", 8, "sub", 68, 30, 240, 13)
 		btn(r, "Join", BX + 2 * (BW + BG), 12, BW, BH, "primary", nil, function()
 			pcall(function() game:GetService("TeleportService"):TeleportToPlaceInstance(a.placeId, a.jobId, lp) end)
 		end)
@@ -9467,7 +9766,7 @@ do
 			local list = {}
 			local function add(t, k) list[#list + 1] = { t, k } end
 			if me then add("You", "accent") end
-			if state.alts and state.alts[uid] then add("Your alt", "accent") end
+			if state.alts and state.alts[uid] then add(state.alts[uid].pid and ("Your alt · PID " .. state.alts[uid].pid) or "Your alt", "accent") end
 
 			if P.friend[uid] then add("Friend", "accent") end
 			if prop(p, "HasVerifiedBadge") then add("Verified", "info") end
@@ -10226,7 +10525,6 @@ ui.lazy("Module Cfg", function() -- built the first time the tab opens, a few ro
 	numRow("Jump power: default", "jpDef"); numRow("Jump power: multiplier", "jpMult")
 	numRow("Spin: default (rotations/s)", "spinDef"); numRow("Spin: multiplier", "spinMult")
 	numRow("Float: stair height (studs)", "floatStep")
-	togRow("Float: Infinite Yield style pad (a pad under your feet instead of the stair platform)", "iyFloat")
 	fhdr(pg, "Freecam (;freecam / ;fc)")
 	numRow("Fly: default speed", "fcDef"); numRow("Look sensitivity (multiplier, 1 = normal)", "fcSens")
 	fhdr(pg, "Spider (;spider)")
@@ -10262,16 +10560,12 @@ ui.lazy("Module Cfg", function() -- built the first time the tab opens, a few ro
 	numRow("Length", "chLen"); numRow("Gap", "chGap"); numRow("Thickness", "chThick")
 	numRow("Outline thickness (0 = none)", "chOutline"); numRow("Outline opacity (0 to 1)", "chOutlineAlpha")
 	hexRow("Colour (hex)", "chColor")
-	togRow("Replace Roblox cursor (off = screen center)", "chCursor")
-	fhdr(pg, "Notifications and display")
-	togRow("Activation notices", "actOn")
-	optRow("Notice corner", "actCorner", { { "TL", "TL" }, { "TR", "TR" }, { "BL", "BL" }, { "BR", "BR" } }, 47)
-	optRow("Show FPS corner", "fpsCorner", { { "TL", "TL" }, { "TR", "TR" }, { "BL", "BL" }, { "BR", "BR" } }, 47)
+		togRow("Replace Roblox cursor (off = screen center)", "chCursor")
 	fhdr(pg, "Ragdoll (;ragdoll)")
 	togRow("Ragdoll blocks game reset", "ragdollBlock")
 	fhdr(pg, "Streamer mode")
 	strRow("Your name", "streamMe"); strRow("Other players (comma separated)", "streamOthers")
-	fhdr(pg, "Placeholder1 (;placeholder1)")
+	fhdr(pg, "Jerk (;jerk)")
 	numRow("Animation speed (1 = default)", "ph1Mult")
 	fhdr(pg, "Server browser")
 	numRow("Ping shown = list ping x this (the list underreports)", "srvPingMult")
@@ -10296,6 +10590,14 @@ ui.lazy("Preferences", function() -- built the first time the tab opens, a few r
 	seg(frow(pg, "Auto execute", 102), 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "autoExec", function(v) ctx.setAutoExec(v) end)
 	seg(frow(pg, "Auto rejoin on VC ban", 102), 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "avc", function(v) ctx.setAvc(v) end)
 	seg(frow(pg, "Command list: up to 3 columns", 102), 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "sugCols")
+	fhdr(pg, "Performance (this window in the background)")
+	seg(frow(pg, "Lower FPS when unfocused", 252), 0, { 0, 52, 104, 156, 208 }, 44, { { "Off", 0 }, { "10", 10 }, { "15", 15 }, { "20", 20 }, { "30", 30 } }, "fpsOff", function() ctx.perfApply() end)
+	seg(frow(pg, "Disable rendering when unfocused", 102), 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "renderOff", function() ctx.perfApply() end)
+	seg(frow(pg, "RAM hold while several clients run", 102), 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "ramHold", function() ctx.perfApply() end)
+	fhdr(pg, "On-screen display")
+	seg(frow(pg, "FPS / showpos corner", 227), 0, { 0, 59, 118, 177 }, 50, { { "TL", "TL" }, { "TR", "TR" }, { "BL", "BL" }, { "BR", "BR" } }, "fpsCorner", function() if ui.layoutHud then ui.layoutHud() end end, cfg.mod)
+	seg(frow(pg, "Active effects list", 102), 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "actOn", function() if ui.syncActive then ui.syncActive() end end, cfg.mod)
+	seg(frow(pg, "Active effects corner", 227), 0, { 0, 59, 118, 177 }, 50, { { "TL", "TL" }, { "TR", "TR" }, { "BL", "BL" }, { "BR", "BR" } }, "actCorner", function() if ui.actLayout then ui.actLayout() end end, cfg.mod)
 	fhdr(pg, "Voice")
 	if cfg.listenPad == -3 then cfg.listenPad = -6 end -- old option, nearest new one
 	seg(frow(pg, "Listen pad (attenuation)", 168), 0, { 0, 59, 118 }, 50, { { "0 dB", 0 }, { "-6 dB", -6 }, { "-12 dB", -12 } }, "listenPad", function() ctx.applyListenPad() end)
@@ -10342,12 +10644,13 @@ ui.lazy("Preferences", function() -- built the first time the tab opens, a few r
 	new("UICorner", { CornerRadius = UDim.new(1, 0) }, rdot)
 	local rtx = txt(rr, "", 11, "text", 18, 0, 400, 16, { TextTruncate = Enum.TextTruncate.AtEnd })
 	local sysT = {}
-	for _, k in ipairs({ "cpu", "gpu", "ram", "mem", "ft", "ping" }) do sysT[k] = txt(pg, "", 11, "text", 0, 0, 400, 16, { LayoutOrder = nx(), TextTruncate = Enum.TextTruncate.AtEnd }) end
+	for _, k in ipairs({ "clients", "cpu", "gpu", "ram", "mem", "ft", "ping" }) do sysT[k] = txt(pg, "", 11, "text", 0, 0, 400, 16, { LayoutOrder = nx(), TextTruncate = Enum.TextTruncate.AtEnd }) end
 	local function refreshSys()
 		local r = ui.rel
 		local s = r.sys
 		rdot.BackgroundColor3, rdot.Visible = r.col[r.s or "bad"], true
-		rtx.Text = "Relay: " .. (({ ok = "connected", warn = "connected, rate limited", bad = "errors / connection lost / not running" })[r.s or "bad"]) .. "   PID " .. r.pid
+		rtx.Text = "Relay: " .. (({ ok = "connected", warn = "connected, rate limited", bad = "errors / connection lost / not running" })[r.s or "bad"]) .. "   This client: PID " .. r.pid
+		sysT.clients.Text = "Clients: " .. (r.clients or (r.pid ~= "-" and (r.pid .. " (this one)") or "needs relay"))
 		sysT.cpu.Text = "CPU: " .. (s.cpu or "needs relay")
 		sysT.gpu.Text = "GPU: " .. (s.gpu or "needs relay")
 		sysT.ram.Text = "RAM: " .. (s.ram and (s.ram .. " GB, " .. s.load .. "% used") or "needs relay")
@@ -10593,6 +10896,14 @@ if cfg.mod.autoScan and game.JobId ~= "" then
 			elseif SR.okN > 0 then ctx.notify("Region scan done: " .. SR.okN .. " new servers", 4) end
 		end)
 	end)
+end
+-- Infinite Yield names for commands that already exist here, so IY muscle memory works. Only where the name is still free.
+do
+	for a, c in pairs({ ws = "speed", walkspeed = "speed", grav = "gravity", jp = "jumppower", jpower = "jumppower", invis = "invisible",
+		fb = "fullbright", rj = "rejoin", shop = "serverhop", info = "serverinfo", hipheight = "hheight", hh = "hheight",
+		fr = "freeze", unfr = "thaw", noesp = "unesp", noxray = "unxray", unequip = "unequiptools" }) do
+		if ctx.Aliases[c] and not ctx.Aliases[a] then ctx.Aliases[a] = ctx.Aliases[c] end
+	end
 end
 warn("[KLOSAD] load run-work: " .. table.concat(PROF.n, ", ") .. ", ENTRY " .. math.floor((os.clock() - PROF.last) * 1000) .. "ms | wall " .. math.floor((os.clock() - PROF.t0) * 1000) .. "ms")
 -- [/ENTRY]
