@@ -3,6 +3,7 @@
 -- Mic Up only (18+ and the normal game): anywhere else it refuses to load.
 -- Controls: size %, height offset (0 = exactly level with the baseplate), blade length, colour, blades,
 -- and "avoid builds": no grass under or around anything built on the plate.
+-- Settings are saved to KLOSAD/grass.json, so the grass comes back the way you left it.
 -- The grass is terrain laid flush on top of the plates (workspace.Baseplate and workspace.map.extra_room.platform).
 -- The plates are never hidden or moved; their colour follows the grass colour and is put back when the grass goes.
 --
@@ -41,11 +42,45 @@ local function parseHex(s)
 	return rgb(math.floor(n / 65536), math.floor(n / 256) % 256, n % 256)
 end
 
--- ===== settings (kept in getgenv so reloading the module keeps them) =========
-local DEF = { on = false, size = 100, offset = 0.05, margin = 0.5, blade = 0.7, color = rgb(115, 231, 117), blades = true, avoid = true, base = true, rooms = true }
+-- ===== settings (getgenv + a saved file, so the grass comes back) ============
+local DEF = { on = true, size = 100, offset = -2.2, margin = 0.5, blade = 0.7, color = rgb(115, 231, 117), blades = true, avoid = true, base = true, rooms = true }
+local OFF0 = -2.2 -- the stored value that is level with the plate: the panel shows it as 0.00
+-- what the panel and ;grass use: display units, 0 = level with the plate
+local NUM = { size = { 10, 100 }, offset = { -3, 2 }, margin = { -3, 2 }, blade = { .2, 3 } }
+local HS = game:GetService("HttpService")
+local SAVEDIR, SAVEFILE = "KLOSAD", "KLOSAD/grass.json"
 env.KLGrassCfg = env.KLGrassCfg or {}
 local cfg = env.KLGrassCfg
 for k, v in pairs(DEF) do if type(cfg[k]) ~= type(v) then cfg[k] = v end end
+local function saveCfg()
+	if not writefile then return end
+	pcall(function()
+		if makefolder and isfolder and not isfolder(SAVEDIR) then makefolder(SAVEDIR) end
+		local t = {}
+		for k, v in pairs(cfg) do t[k] = v end
+		t.color = hex(cfg.color)
+		writefile(SAVEFILE, HS:JSONEncode(t))
+	end)
+end
+if readfile and isfile then -- last session's settings: numbers, toggles and the colour
+	pcall(function()
+		if not isfile(SAVEFILE) then return end
+		local t = HS:JSONDecode(readfile(SAVEFILE))
+		if type(t) ~= "table" then return end
+		for k, v in pairs(DEF) do
+			if k ~= "color" and type(t[k]) == type(v) then cfg[k] = t[k] end
+		end
+		local c = parseHex(t.color)
+		if c then cfg.color = c end
+		for k, r in pairs(NUM) do
+			local lo, hi = r[1], r[2]
+			if k == "offset" then lo, hi = lo + OFF0, hi + OFF0 end
+			cfg[k] = math.clamp(tonumber(cfg[k]) or cfg[k], lo, hi)
+		end
+	end)
+end
+-- one-time: an offset left in getgenv by an older build is a raw value (0.05 = level): move it onto the new base
+if (tonumber(cfg.offset) or OFF0) > OFF0 + 2 then cfg.offset = cfg.offset + OFF0 end
 
 -- ===== terrain =================================================================
 local DEPTH = 4 -- studs of grass buried in the plate, so the surface has no gap
@@ -102,7 +137,7 @@ local function grassRects(p, skip)
 	local hx, hz = p.Size.X * cfg.size / 200, p.Size.Z * cfg.size / 200
 	local rects, builds = { { -hx, -hz, hx, hz } }, 0
 	if not cfg.avoid then return rects, 0 end
-	local h = math.max(cfg.offset, 0) + CLEAR
+	local h = math.max(cfg.offset - OFF0, 0) + CLEAR
 	local op = OverlapParams.new()
 	op.FilterType = Enum.RaycastFilterType.Exclude
 	op.FilterDescendantsInstances = skip
@@ -147,6 +182,19 @@ local function apply()
 	info = ""
 	if not cfg.on then return restoreTerrain() end
 	local list = plates(false)
+	-- one ground level: the biggest plate sets it and only plates standing on it get grass, so the surface never steps
+	local ground, big = nil, -1
+	for _, p in ipairs(list) do
+		local a, top = p.Size.X * p.Size.Z, (p.CFrame * Vector3.new(0, p.Size.Y / 2, 0)).Y
+		if a > big then big, ground = a, top end
+	end
+	if ground then
+		local flat = {}
+		for _, p in ipairs(list) do
+			if math.abs((p.CFrame * Vector3.new(0, p.Size.Y / 2, 0)).Y - ground) <= .5 then flat[#flat + 1] = p end
+		end
+		list = flat
+	end
 	if #list == 0 then cfg.on = false; M.sync(); return notify("Grass: no Mic Up baseplate found near you (it may be streamed out)") end
 	-- never a build: the plates, every character, the terrain
 	local skip = { Terrain }
@@ -158,12 +206,13 @@ local function apply()
 		placed[p], builds = rects, builds + n
 		-- the grass top is the plate top + offset; DEPTH studs of it are buried in the plate
 		local d = math.min(DEPTH, p.Size.Y - 0.2)
-		local height = d + cfg.offset
+		local off = cfg.offset - OFF0 -- the panel's number: 0 = level with the plate
+		local height = d + off
 		if height > 0.1 then
 			for _, r in ipairs(rects) do
 				local w, dp = r[3] - r[1], r[4] - r[2]
 				if w > 0.25 and dp > 0.25 then
-					local cf = p.CFrame * CFrame.new((r[1] + r[3]) / 2, p.Size.Y / 2 + (cfg.offset - d) / 2, (r[2] + r[4]) / 2)
+					local cf = p.CFrame * CFrame.new((r[1] + r[3]) / 2, p.Size.Y / 2 + (off - d) / 2, (r[2] + r[4]) / 2)
 					local sz = Vector3.new(w, height, dp)
 					Terrain:FillBlock(cf, sz, GRASS)
 					drawn[#drawn + 1] = { cf = cf, size = sz }
@@ -176,18 +225,20 @@ local function apply()
 	bladesOk = setT("Decoration", cfg.blades) and true or false
 	if cfg.blades then setT("GrassLength", cfg.blade) end
 	if builds > 0 then info = builds .. " build" .. (builds == 1 and "" or "s") .. " skipped: no grass under them" end
-	-- a raised floor must not swallow you: lift whoever stands on grass (not inside a build)
+	-- a raised floor must not swallow you: stand whoever is on grass on top of it (an absolute height, so a rebuild never lifts twice)
 	pcall(function()
 		local hrp = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")
-		if not hrp or cfg.offset <= 0.3 then return end
+		local off = cfg.offset - OFF0
+		if not hrp or off <= 0.3 then return end
+		local hum = lp.Character:FindFirstChildOfClass("Humanoid")
+		local feet = hrp.Position.Y - hrp.Size.Y / 2 - (hum and hum.HipHeight or 0)
 		for p, rects in pairs(placed) do
 			local l = p.CFrame:PointToObjectSpace(hrp.Position)
-			if l.Y > p.Size.Y / 2 - 1 and l.Y < p.Size.Y / 2 + cfg.offset + 2 then
-				for _, r in ipairs(rects) do
-					if l.X > r[1] and l.X < r[3] and l.Z > r[2] and l.Z < r[4] then
-						hrp.CFrame = hrp.CFrame + Vector3.new(0, cfg.offset + 1, 0)
-						return
-					end
+			for _, r in ipairs(rects) do
+				if l.X > r[1] and l.X < r[3] and l.Z > r[2] and l.Z < r[4] then
+					local top = (p.CFrame * Vector3.new(l.X, p.Size.Y / 2 + off, l.Z)).Y
+					if feet < top and feet > top - 8 then hrp.CFrame = hrp.CFrame + Vector3.new(0, top - feet + .5, 0) end
+					return
 				end
 			end
 		end
@@ -199,7 +250,7 @@ local gen = 0
 local function schedule() -- sliders fire many times a second: rebuild once they settle
 	gen = gen + 1
 	local g = gen
-	task.delay(.3, function() if g == gen then apply() end end)
+	task.delay(.3, function() if g == gen then saveCfg(); apply() end end) -- save first: apply may stop when the plate is streamed out
 end
 
 -- ===== theme (rOSAD's palette, inherited live through its "look" bus) ========
@@ -244,6 +295,51 @@ local function conn(sig, fn) local c = sig:Connect(fn); cons[#cons + 1] = c; ret
 local fs = function(pt) return math.floor(pt * 4 / 3 * 1.08 + .5) end
 local FONT, FONT_B, FONT_CODE = Enum.Font.SourceSans, Enum.Font.SourceSansSemibold, Enum.Font.Code
 
+-- [WM]
+-- ===== window stacking: ONE shared table (getgenv().KLWM) that every KL script joins. Clicking a window raises it above the others, across scripts too.
+-- Nothing needs rOSAD: the first script that runs creates the table, the rest find it, and each script still works alone with its own default layering.
+-- W.reg(gui, win, body, lo) -> handle. gui = the script's ScreenGui, win = the window's top object inside it (ordered against the other windows of the same gui, nil if the
+-- gui has one), body = what listens for the click (default win). W.raise(handle) brings it to the front. shortcut: DisplayOrder only ever moves up one past the highest other gui, when to upgrade: a script that needs a fixed layer
+do
+	local g = (getgenv and getgenv()) or _G
+	if not (g.KLWM and g.KLWM.v == 1) then
+		local W = { v = 1, hs = {}, n = 0 }
+		g.KLWM = W
+		function W.raise(h)
+			if not h or h.dead or not h.gui.Parent then return end
+			local top, mine = 0, {}
+			for i = #W.hs, 1, -1 do
+				local o = W.hs[i]
+				if o.dead or not o.gui.Parent then table.remove(W.hs, i)
+				elseif o ~= h then
+					if o.gui ~= h.gui then top = math.max(top, o.gui.DisplayOrder)
+					elseif o.win then mine[#mine + 1] = o end
+				end
+			end
+			pcall(function() if h.gui.DisplayOrder <= top then h.gui.DisplayOrder = top + 1 end end)
+			if not h.win or #mine == 0 then return end
+			W.n = W.n + 1; h.at = W.n
+			mine[#mine + 1] = h
+			table.sort(mine, function(a, b) return a.at < b.at end)
+			for i, o in ipairs(mine) do pcall(function() o.win.ZIndex = o.lo + i * 2 end) end
+		end
+		function W.reg(gui, win, body, lo)
+			W.n = W.n + 1
+			local h = { gui = gui, win = win, lo = lo or 1, at = W.n }
+			W.hs[#W.hs + 1] = h
+			local o = body or win
+			if o then
+				h.c = o.InputBegan:Connect(function(i)
+					if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then W.raise(h) end
+				end)
+			end
+			return h
+		end
+	end
+end
+-- [/WM]
+local WM = ((getgenv and getgenv()) or _G).KLWM
+
 -- ===== window + widgets ====================================================
 local gui = Instance.new("ScreenGui")
 gui.Name = "KLGrass"
@@ -264,6 +360,7 @@ win.Active = true
 win.Visible = false
 win.BackgroundTransparency = 1 - ((K and K.cfg and K.cfg.opacity) or 0.88)
 win.Parent = gui
+WM.reg(gui, nil, win)
 paint(win, "BackgroundColor3", "panel")
 Instance.new("UICorner", win).CornerRadius = UDim.new(0, 12)
 local winStroke = Instance.new("UIStroke", win)
@@ -315,7 +412,8 @@ local function button(str, x, y, w, h, kind, cb, pt)
 	return b
 end
 
-local function slider(x, y, w, min, max, step, key)
+local function slider(x, y, w, min, max, step, key, base)
+	base = base or 0 -- stored value = the panel's number + base (the grass height offset uses -2.2)
 	local hit = Instance.new("TextButton")
 	hit.Text = ""; hit.AutoButtonColor = false; hit.BackgroundTransparency = 1; hit.BorderSizePixel = 0
 	hit.Position = UDim2.fromOffset(x, y); hit.Size = UDim2.fromOffset(w, 20)
@@ -335,14 +433,14 @@ local function slider(x, y, w, min, max, step, key)
 	knob.Parent = hit
 	Instance.new("UICorner", knob).CornerRadius = UDim.new(1, 0)
 	local ks = Instance.new("UIStroke", knob); ks.Thickness = 1; ks.Color = rgb(0, 0, 0); ks.Transparency = .6
-	local function place(v)
-		local f = math.clamp((v - min) / (max - min), 0, 1)
+	local function place(raw)
+		local f = math.clamp((raw - base - min) / (max - min), 0, 1)
 		fill.Size = UDim2.new(f, 0, 1, 0)
 		knob.Position = UDim2.new(f, 0, .5, 0)
 	end
 	local function apply_(px)
 		local f = math.clamp((px - track.AbsolutePosition.X) / math.max(track.AbsoluteSize.X, 1), 0, 1)
-		cfg[key] = math.clamp(math.floor((min + (max - min) * f) / step + .5) * step, min, max)
+		cfg[key] = math.clamp(math.floor((min + (max - min) * f) / step + .5) * step, min, max) + base
 		M.sync(); schedule()
 	end
 	local drag = false
@@ -389,15 +487,15 @@ local function toggle(x, y, w, text, key)
 	local b = button("", x, y, w, 30, "off", function() cfg[key] = not cfg[key]; M.sync(); schedule() end, 10)
 	U.tog[#U.tog + 1] = { b = b, key = key, text = text }
 end
-local function row(y, text, min, max, step, key, fmt)
+local function row(y, text, min, max, step, key, fmt, base)
 	label(text, 9, "sub", 18, y, 150, 16)
 	local val = label("", 9, "text", W - 168, y, 150, 16, { TextXAlignment = Enum.TextXAlignment.Right, Font = FONT_CODE, TextSize = 12 })
-	U.sl[#U.sl + 1] = { key = key, val = val, fmt = fmt, place = slider(18, y + 20, W - 36, min, max, step, key) }
+	U.sl[#U.sl + 1] = { key = key, val = val, fmt = fmt, place = slider(18, y + 20, W - 36, min, max, step, key, base) }
 end
 
 toggle(18, 56, W - 36, "Grass", "on")
 row(98, "Size", 10, 100, 5, "size", function(v) return v .. "%" end)
-row(144, "Height offset", -3, 2, .05, "offset", function(v) return string.format("%+.2f studs", v) end)
+row(144, "Height offset", -3, 2, .05, "offset", function(v) return string.format("%+.2f studs", v - OFF0) end, OFF0)
 row(190, "Build margin", -3, 2, .1, "margin", function(v) return string.format("%+.1f studs", v) end)
 row(236, "Blade length", .2, 3, .1, "blade", function(v) return string.format("%.1f", v) end)
 
@@ -442,7 +540,6 @@ function M.sync()
 end
 
 -- ===== commands (rOSAD's ;grass forwards here) ===============================
-local NUM = { size = { 10, 100 }, offset = { -3, 2 }, margin = { -3, 2 }, blade = { .2, 3 } }
 function M.cmd(a)
 	if M.dead then return end
 	local w, v = tostring(a or ""):lower():match("^%s*(%S*)%s*(.-)%s*$")
@@ -456,7 +553,7 @@ function M.cmd(a)
 	elseif NUM[w] then
 		local n = tonumber(v)
 		if not n then return notify("Usage: grass " .. w .. " <number>") end
-		cfg[w] = math.clamp(n, NUM[w][1], NUM[w][2])
+		cfg[w] = math.clamp(n, NUM[w][1], NUM[w][2]) + (w == "offset" and OFF0 or 0)
 	elseif w == "color" or w == "colour" then
 		local c = parseHex(v)
 		if not c then return notify("Usage: grass color #RRGGBB") end
@@ -485,6 +582,7 @@ end
 function M.Unload()
 	if M.dead then return end
 	M.dead = true
+	pcall(saveCfg) -- the user's own on / off, before it is forced off below
 	cfg.on = false
 	pcall(clearAll)
 	pcall(restoreTerrain)
@@ -508,6 +606,5 @@ end)
 if not okT then warn("[KLGrass] self-test failed: " .. tostring(errT)) end
 
 applyTheme()
-cfg.on = true
 M.open()
 apply()
