@@ -10,7 +10,7 @@
 
 local env = (getgenv and getgenv()) or _G
 if env.AvatarDiscovery and env.AvatarDiscovery.Unload then pcall(env.AvatarDiscovery.Unload) end
-a
+
 local Players = game:GetService("Players")
 local MarketplaceService = game:GetService("MarketplaceService")
 local UserInputService = game:GetService("UserInputService")
@@ -291,6 +291,51 @@ local function watchPlayer(p)
 	end)
 end
 
+-- [WM]
+-- ===== window stacking: ONE shared table (getgenv().KLWM) that every KL script joins. Clicking a window raises it above the others, across scripts too.
+-- Nothing needs rOSAD: the first script that runs creates the table, the rest find it, and each script still works alone with its own default layering.
+-- W.reg(gui, win, body, lo) -> handle. gui = the script's ScreenGui, win = the window's top object inside it (ordered against the other windows of the same gui, nil if the
+-- gui has one), body = what listens for the click (default win). W.raise(handle) brings it to the front. shortcut: DisplayOrder only ever moves up one past the highest other gui, when to upgrade: a script that needs a fixed layer
+do
+	local g = (getgenv and getgenv()) or _G
+	if not (g.KLWM and g.KLWM.v == 1) then
+		local W = { v = 1, hs = {}, n = 0 }
+		g.KLWM = W
+		function W.raise(h)
+			if not h or h.dead or not h.gui.Parent then return end
+			local top, mine = 0, {}
+			for i = #W.hs, 1, -1 do
+				local o = W.hs[i]
+				if o.dead or not o.gui.Parent then table.remove(W.hs, i)
+				elseif o ~= h then
+					if o.gui ~= h.gui then top = math.max(top, o.gui.DisplayOrder)
+					elseif o.win then mine[#mine + 1] = o end
+				end
+			end
+			pcall(function() if h.gui.DisplayOrder <= top then h.gui.DisplayOrder = top + 1 end end)
+			if not h.win or #mine == 0 then return end
+			W.n = W.n + 1; h.at = W.n
+			mine[#mine + 1] = h
+			table.sort(mine, function(a, b) return a.at < b.at end)
+			for i, o in ipairs(mine) do pcall(function() o.win.ZIndex = o.lo + i * 2 end) end
+		end
+		function W.reg(gui, win, body, lo)
+			W.n = W.n + 1
+			local h = { gui = gui, win = win, lo = lo or 1, at = W.n }
+			W.hs[#W.hs + 1] = h
+			local o = body or win
+			if o then
+				h.c = o.InputBegan:Connect(function(i)
+					if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then W.raise(h) end
+				end)
+			end
+			return h
+		end
+	end
+end
+-- [/WM]
+local WM = ((getgenv and getgenv()) or _G).KLWM
+
 -- ===== window + widgets ====================================================
 local gui = Instance.new("ScreenGui")
 gui.Name = "AvatarDiscovery"
@@ -313,6 +358,7 @@ win.Active = true
 win.BackgroundColor3 = col("panel")
 win.BackgroundTransparency = 1 - ((K and K.cfg and K.cfg.opacity) or 0.88)
 win.Parent = gui
+WM.reg(gui, nil, win)
 local winCorner = Instance.new("UICorner", win); winCorner.CornerRadius = UDim.new(0, 12)
 local winStroke = Instance.new("UIStroke", win)
 winStroke.Thickness = 1.5; winStroke.Transparency = .1; winStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
