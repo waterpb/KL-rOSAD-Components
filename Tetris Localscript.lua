@@ -1,17 +1,18 @@
 -- NAV INDEX (tags are truth; line ranges auto-synced by apply_patch.py)
--- [DATA] constants, piece shapes, kick tables, scoring (PTS, PCX), fmt/clock, practice drills | SHAPE, KJ, KI, K180, PTS, PCX, fmt(), DRILLS, PCDRILLS, PCL, PRACN, drillPool() | deps: none | L31-263
--- [GAME] pure rules, no Roblox APIs | newGame(): press/release/update/ghost/reset/waiting/goal/progress, lock, spinKind, kicked, minKeys/finesse, loadPuzzle (spin / finesse / perfect-clear practice), fnote, modes, perfect clear | deps: DATA | L265-771
--- [SELFTEST] load-time logic asserts | selfTest() | deps: DATA, GAME | L773-856
--- [STATE] services, cfg, keys, best (records), lb (local top 10 per mode), save/load, game instance | cfg, keys, LIM, best, lb, save(), addScore(), refreshNames(), tet | deps: GAME | L859-974
--- [WINDOW] themes (colours + block look; Textured = blocks.png), window, playfield (gradient, starfield, flash), panels, layout | THEMES, TEX, loadBlocks(), applyTheme(), blockLook(), look(), layout(), setMini() | deps: STATE | L976-1242
--- [BUBBLE] minimized draggable logo | bubble | deps: WINDOW | L1244-1253
--- [DRAG] mouse release, drag, resize | reason(), dragger(), grip | deps: WINDOW | L1255-1322
--- [OPTIONS] options panel shell + Scores tab | settings, list, lbP, showLb(), setOptions(open, scores) | deps: WINDOW, STATE | L1324-1395
--- [INPUT] CAS key sink, focus, toggle | onKey(), bindSink(), setFocus(), toggle() | deps: OPTIONS | L1397-1453
--- [OPTROWS] collapsible options sections, rows, dropdowns, On/Off toggles, key capture | section(), hint(), row(), opt(), drop(), seg(), chips(), sub(), refreshGates(), numRows(), finishCapture() | deps: INPUT, STATE | L1455-1709
--- [FOCUS] click focus model | pointOf(), inside() | deps: INPUT | L1711-1732
--- [RENDER] paint cells, stats, records + leaderboard insert, overlay, frame loop | render(), paint(), stat(), RenderStepped | deps: STATE, WINDOW | L1734-1878
--- [LIFE] cleanup and startup | cleanup(), layout(), restore() | deps: all | L1880-1896
+-- [DATA] constants, piece shapes, kick tables, scoring (PTS, PCX), fmt/clock, practice drills | SHAPE, KJ, KI, K180, PTS, PCX, fmt(), DRILLS, PCDRILLS, PCL, PRACN, drillPool() | deps: none | L32-264
+-- [GAME] pure rules, no Roblox APIs | newGame(): press/release/update/ghost/reset/waiting/goal/progress, lock, spinKind, kicked, minKeys/finesse, loadPuzzle (spin / finesse / perfect-clear practice), fnote, modes, perfect clear | deps: DATA | L266-772
+-- [SELFTEST] load-time logic asserts | selfTest() | deps: DATA, GAME | L774-857
+-- [STATE] services, cfg, keys, best (records), lb (local top 10 per mode), save/load, game instance | cfg, keys, LIM, best, lb, save(), addScore(), refreshNames(), tet | deps: GAME | L860-975
+-- [WM] shared window stacking: getgenv().KLWM, a click raises this window above other KL windows | W.reg(), W.raise() | deps: none | L1044-1086
+-- [WINDOW] themes (colours + block look; Textured = blocks.png), window, playfield (gradient, starfield, flash), panels, layout | THEMES, TEX, loadBlocks(), applyTheme(), blockLook(), look(), layout(), setMini() | deps: STATE | L977-1290
+-- [BUBBLE] minimized draggable logo | bubble | deps: WINDOW | L1292-1301
+-- [DRAG] mouse release, drag, resize | reason(), dragger(), grip | deps: WINDOW | L1303-1370
+-- [OPTIONS] options panel shell + Scores tab | settings, list, lbP, showLb(), setOptions(open, scores) | deps: WINDOW, STATE | L1372-1443
+-- [INPUT] CAS key sink, focus, toggle | onKey(), bindSink(), setFocus(), toggle() | deps: OPTIONS | L1445-1501
+-- [OPTROWS] collapsible options sections, rows, dropdowns, On/Off toggles, key capture | section(), hint(), row(), opt(), drop(), seg(), chips(), sub(), refreshGates(), numRows(), finishCapture() | deps: INPUT, STATE | L1503-1757
+-- [FOCUS] click focus model | pointOf(), inside() | deps: INPUT | L1759-1780
+-- [RENDER] paint cells, stats, records + leaderboard insert, overlay, frame loop | render(), paint(), stat(), RenderStepped | deps: STATE, WINDOW | L1782-1926
+-- [LIFE] cleanup and startup | cleanup(), layout(), restore() | deps: all | L1928-1944
 
 --[[
     TETRIS for Roblox - one self-contained client LocalScript (no modules, no assets, no server code).
@@ -1040,6 +1041,51 @@ local function loadBlocks(file) -- fetch one sheet once, cache it, then repaint 
     if ok and type(id) == "string" then TEX[file], skinDirty = id, true end
 end
 
+-- [WM]
+-- ===== window stacking: ONE shared table (getgenv().KLWM) that every KL script joins. Clicking a window raises it above the others, across scripts too.
+-- Nothing needs rOSAD: the first script that runs creates the table, the rest find it, and each script still works alone with its own default layering.
+-- W.reg(gui, win, body, lo) -> handle. gui = the script's ScreenGui, win = the window's top object inside it (ordered against the other windows of the same gui, nil if the
+-- gui has one), body = what listens for the click (default win). W.raise(handle) brings it to the front. shortcut: DisplayOrder only ever moves up one past the highest other gui, when to upgrade: a script that needs a fixed layer
+do
+    local g = (getgenv and getgenv()) or _G
+    if not (g.KLWM and g.KLWM.v == 1) then
+        local W = { v = 1, hs = {}, n = 0 }
+        g.KLWM = W
+        function W.raise(h)
+            if not h or h.dead or not h.gui.Parent then return end
+            local top, mine = 0, {}
+            for i = #W.hs, 1, -1 do
+                local o = W.hs[i]
+                if o.dead or not o.gui.Parent then table.remove(W.hs, i)
+                elseif o ~= h then
+                    if o.gui ~= h.gui then top = math.max(top, o.gui.DisplayOrder)
+                    elseif o.win then mine[#mine + 1] = o end
+                end
+            end
+            pcall(function() if h.gui.DisplayOrder <= top then h.gui.DisplayOrder = top + 1 end end)
+            if not h.win or #mine == 0 then return end
+            W.n = W.n + 1; h.at = W.n
+            mine[#mine + 1] = h
+            table.sort(mine, function(a, b) return a.at < b.at end)
+            for i, o in ipairs(mine) do pcall(function() o.win.ZIndex = o.lo + i * 2 end) end
+        end
+        function W.reg(gui, win, body, lo)
+            W.n = W.n + 1
+            local h = { gui = gui, win = win, lo = lo or 1, at = W.n }
+            W.hs[#W.hs + 1] = h
+            local o = body or win
+            if o then
+                h.c = o.InputBegan:Connect(function(i)
+                    if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then W.raise(h) end
+                end)
+            end
+            return h
+        end
+    end
+end
+-- [/WM]
+local WM = ((getgenv and getgenv()) or _G).KLWM
+
 local gui = mk("ScreenGui", {Name = "TetrisGui", ResetOnSpawn = false, DisplayOrder = 1000000000, IgnoreGuiInset = true,
     ZIndexBehavior = Enum.ZIndexBehavior.Sibling}, Players.LocalPlayer:WaitForChild("PlayerGui"))
 local function view()
@@ -1054,6 +1100,8 @@ local win = mk("Frame", {Name = "Window", Size = UDim2.fromOffset(w0, h0), Visib
     Position = UDim2.fromOffset(math.floor((vp.X - w0) / 2), math.floor((vp.Y - h0) / 2)),
     BackgroundColor3 = BG, BackgroundTransparency = 0.4, BorderSizePixel = 0, ZIndex = 1}, gui)
 round(win, 12, true)
+pcall(function() gui.Parent = (gethui and gethui()) or game:GetService("CoreGui") end) -- same layer as the other KL guis, so windows can stack across scripts (stays in PlayerGui if refused)
+WM.reg(gui, nil, win)
 mk("UIGradient", {Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(26, 30, 48), Color3.fromRGB(8, 9, 15))}, win)
 local accentLine = mk("Frame", {Name = "Accent", Size = UDim2.new(1, 0, 0, 2), Position = UDim2.fromOffset(0, TITLE),
     BackgroundColor3 = WHITE, BackgroundTransparency = 0.5, BorderSizePixel = 0, ZIndex = 12}, win)
