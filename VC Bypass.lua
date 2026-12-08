@@ -1,16 +1,17 @@
 --!nocheck
 -- NAV INDEX (tags are truth; line ranges auto-synced by apply_patch.py)
--- [BOOT] re-run guard, services, executor shims, connection bookkeeping | env, conn(), softService | deps: none | L28-65
--- [PORTS] rOSAD link: listen()/send(), env.KLOSAD.ctx.bus | listen, send, K_ctx | deps: BOOT | L67-79
--- [LOOK] rOSAD palette, accent, opacity, animation speed, repaint | THEMES, col(), paint(), opx(), tw(), applyLook() | deps: PORTS | L81-167
--- [KIT] rOSAD widgets: fr, txt, button, toast | fr(), txt(), mkBtn(), toast() | deps: LOOK | L169-258
--- [GUI_ROOT] gui container + old UI cleanup | guiRoot, attach() | deps: BOOT | L260-320
--- [PANEL] window, title bar, drag, content, placement | panel, execBtn, micBtn, chips, place() | deps: KIT, GUI_ROOT | L322-430
--- [STATE] mode/executed/muted + status text, push() | mode, executed, muted, setExec(), push() | deps: PANEL | L432-483
--- [MIC_HUD] V1 mic hud | ensureMicHud(), syncHud() | deps: STATE | L485-525
--- [BYPASS_ONE] V1 bypass | waitMicUnmuted(), runBypassV1() | deps: STATE | L527-583
--- [BYPASS_TWO] V2 bypass | runBypassV2() | deps: STATE | L585-743
--- [WIRING] buttons, ports commands, show/hide, kill, ENTRY | doCmd(), setOpen(), Kill() | deps: all | L745-877
+-- [BOOT] re-run guard, services, executor shims, keep (bypass state that survives a re-run), connection bookkeeping | env, keep, conn(), softService | deps: none | L29-69
+-- [PORTS] rOSAD link: listen()/send(), env.KLOSAD.ctx.bus | listen, send, K_ctx | deps: BOOT | L71-83
+-- [LOOK] rOSAD palette, accent, opacity, animation speed, repaint | THEMES, col(), paint(), opx(), tw(), applyLook() | deps: PORTS | L85-173
+-- [KIT] rOSAD widgets: fr, txt, button, toast | fr(), txt(), mkBtn(), toast() | deps: LOOK | L175-264
+-- [GUI_ROOT] gui container + old UI cleanup | guiRoot, attach() | deps: BOOT | L266-326
+-- [WM] shared window stacking: getgenv().KLWM, a click raises this window above other KL windows | W.reg(), W.raise() | deps: none | L333-375
+-- [PANEL] window, title bar, drag, content, placement | panel, execBtn, micBtn, chips, place() | deps: KIT, GUI_ROOT | L328-482
+-- [STATE] mode/executed/muted + status text, push() | mode, executed, muted, setExec(), push() | deps: PANEL | L484-537
+-- [MIC_HUD] V1 mic hud | ensureMicHud(), syncHud() | deps: STATE | L539-579
+-- [BYPASS_ONE] V1 bypass | waitMicUnmuted(), runBypassV1() | deps: STATE | L581-637
+-- [BYPASS_TWO] V2 bypass | runBypassV2() | deps: STATE | L639-797
+-- [WIRING] buttons, ports commands, show/hide, kill, ENTRY | doCmd(), setOpen(), Kill(), onMute() | deps: all | L799-939
 --=====================================================================
 --  VC Bypasser (KL rOSAD component)
 --  Same bypass core as before (Bypass V1 / Bypass V2 + mic mute handling).
@@ -36,6 +37,9 @@ if prev and prev.isAlive and prev.isAlive() then
 end
 if prev and prev.Kill then pcall(prev.Kill) end -- a dead copy (its gui is gone): clean up and start fresh
 
+-- the V2 mic button and V1 mic hud outlive this copy, so the state they depend on lives here: a re-run adopts it instead of redoing the bypass
+local keep = env.KLOSAD_VCB_KEEP
+if not keep then keep = {}; env.KLOSAD_VCB_KEEP = keep end
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local UIS = game:GetService("UserInputService")
@@ -147,8 +151,10 @@ local function applyLook(l)
 	if type(l) == "table" then
 		if THEMES[l.theme] then Look.theme = l.theme end
 		if typeof(l.accent) == "Color3" then Look.accent = l.accent end
-		for _, k in ipairs({ "opacity", "glow", "scale", "anim" }) do
-			if tonumber(l[k]) then Look[k] = tonumber(l[k]) end
+		-- rOSAD may send percents (80, 100) or fractions (0.8, 1): anything above the plausible max is a percent
+		for k, hi in pairs({ opacity = 1, glow = math.huge, scale = 3, anim = 10 }) do
+			local v = tonumber(l[k])
+			if v then Look[k] = v > hi and v / 100 or v end
 		end
 	end
 	Look.accentText = (typeof(l) == "table" and typeof(l.accentText) == "Color3") and l.accentText or legible(Look.accent, THEMES[Look.theme].panel)
@@ -273,17 +279,17 @@ local function resolveGuiRoot()
 	return PlayerGui
 end
 local guiRoot = resolveGuiRoot()
-local function attach(inst, preferred)
+local function attach(inst, preferred, persist)
 	local ok = pcall(function() inst.Parent = preferred or guiRoot end)
 	if not ok then pcall(function() inst.Parent = PlayerGui end) end
-	guis[#guis + 1] = inst
+	if not persist then guis[#guis + 1] = inst end -- persist = survives Kill()
 	return inst
 end
 -- never CustomVoiceController below: that is the mic button of a running V2 bypass
 -- leftovers of the old standalone script (a re-run of this one cleans up its own copy through Kill)
 for _, container in ipairs({ guiRoot, PlayerGui }) do
 	pcall(function()
-		for _, name in ipairs({ "VCBypass", "VCBypass_Toasts", "VCBypass_Mic", "VCB_Toasts", "VCB_MicToggleGUI" }) do
+		for _, name in ipairs({ "VCBypass", "VCBypass_Toasts", "VCB_Toasts", "VCB_MicToggleGUI" }) do
 			local stale = container:FindFirstChild(name)
 			if stale then stale:Destroy() end
 		end
@@ -324,6 +330,51 @@ local W, H = 300, 190
 local ICONS = { mic = "rbxasset://textures/ui/VoiceChat/MicLight/Talking0.png", micoff = "rbxasset://textures/ui/VoiceChat/MicLight/Muted.png" }
 local NOTES = { "Not supported on Xeno or Solara", "Second VCB" }
 
+-- [WM]
+-- ===== window stacking: ONE shared table (getgenv().KLWM) that every KL script joins. Clicking a window raises it above the others, across scripts too.
+-- Nothing needs rOSAD: the first script that runs creates the table, the rest find it, and each script still works alone with its own default layering.
+-- W.reg(gui, win, body, lo) -> handle. gui = the script's ScreenGui, win = the window's top object inside it (ordered against the other windows of the same gui, nil if the
+-- gui has one), body = what listens for the click (default win). W.raise(handle) brings it to the front. shortcut: DisplayOrder only ever moves up one past the highest other gui, when to upgrade: a script that needs a fixed layer
+do
+	local g = (getgenv and getgenv()) or _G
+	if not (g.KLWM and g.KLWM.v == 1) then
+		local W = { v = 1, hs = {}, n = 0 }
+		g.KLWM = W
+		function W.raise(h)
+			if not h or h.dead or not h.gui.Parent then return end
+			local top, mine = 0, {}
+			for i = #W.hs, 1, -1 do
+				local o = W.hs[i]
+				if o.dead or not o.gui.Parent then table.remove(W.hs, i)
+				elseif o ~= h then
+					if o.gui ~= h.gui then top = math.max(top, o.gui.DisplayOrder)
+					elseif o.win then mine[#mine + 1] = o end
+				end
+			end
+			pcall(function() if h.gui.DisplayOrder <= top then h.gui.DisplayOrder = top + 1 end end)
+			if not h.win or #mine == 0 then return end
+			W.n = W.n + 1; h.at = W.n
+			mine[#mine + 1] = h
+			table.sort(mine, function(a, b) return a.at < b.at end)
+			for i, o in ipairs(mine) do pcall(function() o.win.ZIndex = o.lo + i * 2 end) end
+		end
+		function W.reg(gui, win, body, lo)
+			W.n = W.n + 1
+			local h = { gui = gui, win = win, lo = lo or 1, at = W.n }
+			W.hs[#W.hs + 1] = h
+			local o = body or win
+			if o then
+				h.c = o.InputBegan:Connect(function(i)
+					if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then W.raise(h) end
+				end)
+			end
+			return h
+		end
+	end
+end
+-- [/WM]
+local WM = ((getgenv and getgenv()) or _G).KLWM
+
 local panelGui = new("ScreenGui", { Name = "VCBypass", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 180, ZIndexBehavior = Enum.ZIndexBehavior.Sibling })
 attach(panelGui)
 
@@ -333,6 +384,7 @@ paint(panel, "BackgroundColor3", "panel")
 new("UICorner", { CornerRadius = UDim.new(0, 14) }, panel)
 paint(new("UIStroke", { Thickness = 1, Transparency = 0.2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, panel), "Color", "panelEdge")
 scaleObj = new("UIScale", {}, panel)
+WM.reg(panelGui, nil, panel)
 relook.panel = function()
 	panel.BackgroundTransparency = 1 - Look.opacity
 	for _, d in ipairs(panel:GetChildren()) do
@@ -430,10 +482,12 @@ relook.place = place
 -- [/PANEL]
 
 -- [STATE]
-local version, mode, executed, muted, busy = 1, nil, false, false, false
-local v2SetMuted -- set by V2
+local mode, executed, muted = keep.mode, keep.executed or false, keep.muted or false -- adopts a bypass an earlier copy left running
+local version, busy = mode == "v2" and 2 or 1, false
+local v2SetMuted = keep.v2SetMuted -- set by V2
 
 local function push()
+	keep.mode, keep.executed, keep.muted = mode, executed, muted
 	send("vcb:state", { open = panel.Visible, version = version, mode = mode, executed = executed, muted = muted, busy = busy })
 end
 local function setStatus(text, accent)
@@ -491,7 +545,7 @@ local function ensureMicHud()
 		if top and top:IsA("ScreenGui") then order = top.DisplayOrder end
 	end)
 	local g = new("ScreenGui", { Name = "VCBypass_Mic", ResetOnSpawn = false, DisplayOrder = order + 1 })
-	attach(g)
+	attach(g, nil, true)
 	local frame = fr(g, 165, -45, 40, 40, "panel", 0.25, 20, "edge", 1, 0.5)
 	frame.Name = "StatusFrame"
 	frame.Active = true
@@ -500,12 +554,12 @@ local function ensureMicHud()
 	paint(hudIcon, "ImageColor3", "text")
 	local hit = new("TextButton", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Text = "", ZIndex = 2 }, frame)
 	hit.MouseButton1Click:Connect(function()
-		muted = not muted
-		hudIcon.Image = muted and ICONS.micoff or ICONS.mic
-		paint(hudIcon, "ImageColor3", muted and "danger" or "text")
-		applyMicVisual(muted)
-		pcall(function() clonerefFn(softService("VoiceChatInternal")):PublishPause(muted) end)
-		push()
+		local v = not keep.muted -- keep, not this copy's locals: the hud can outlive the copy that built it
+		keep.muted = v
+		hudIcon.Image = v and ICONS.micoff or ICONS.mic
+		paint(hudIcon, "ImageColor3", v and "danger" or "text")
+		pcall(function() clonerefFn(softService("VoiceChatInternal")):PublishPause(v) end)
+		if keep.onMute then keep.onMute(v) end
 	end)
 end
 local function syncHud()
@@ -696,14 +750,14 @@ local function runBypassV2()
 			hitArea.MouseButton1Click:Connect(function()
 				paused = not paused
 				applyPaused(paused)
-				muted = paused
-				applyMicVisual(paused)
-				push()
+					keep.muted = paused
+					if keep.onMute then keep.onMute(paused) end
 			end)
 			v2SetMuted = function(value)
 				paused = value
 				applyPaused(value)
 			end
+			keep.v2SetMuted = v2SetMuted
 			applyPaused(true)
 			paused = true
 
@@ -776,6 +830,13 @@ local function setMuted(value)
 	end
 	push()
 end
+local function onMute(v) -- the mic button / hud built by the bypass reports here while this copy is alive
+	muted = v
+	applyMicVisual(v)
+	pcall(syncHud)
+	push()
+end
+keep.onMute = onMute
 local function pickVersion(index)
 	if version == index then return end
 	if mode then return toast("A bypass is already on. Rejoin to switch versions", 3) end
@@ -818,6 +879,7 @@ local function Kill()
 	for _, u in ipairs(unlisten) do pcall(u) end
 	pcall(function() glowTween:Cancel() end)
 	for _, g in ipairs(guis) do pcall(function() g:Destroy() end) end
+	if keep.onMute == onMute then keep.onMute = nil end
 	if env.KLOSAD_VCB and env.KLOSAD_VCB.Kill == Kill then env.KLOSAD_VCB = nil end
 	send("vcb:state", { closed = true })
 end
@@ -869,9 +931,9 @@ end)
 env.KLOSAD_VCB = { Kill = Kill, version = VERSION, open = function() setOpen(true) end, cmd = doCmd, isAlive = function() return alive and panelGui.Parent ~= nil end }
 applyLook(nil) -- paints everything once (the "look" replay above overrides it when rOSAD is there)
 relook.title()
-setExec("idle")
-selectVersion(1)
-applyMicVisual(false)
+setExec(executed and "done" or "idle")
+selectVersion(version)
+applyMicVisual(muted)
 setOpen(true)
-toast("Unmute your mic, talk into it for 5 seconds, then press Execute Bypass", 5)
+if not executed then toast("Unmute your mic, talk into it for 5 seconds, then press Execute Bypass", 5) end
 -- [/WIRING]
