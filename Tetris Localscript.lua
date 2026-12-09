@@ -1,18 +1,17 @@
 -- NAV INDEX (tags are truth; line ranges auto-synced by apply_patch.py)
--- [DATA] constants, piece shapes, kick tables, scoring (PTS, PCX), fmt/clock, practice drills | SHAPE, KJ, KI, K180, PTS, PCX, fmt(), DRILLS, PCDRILLS, PCL, PRACN, drillPool() | deps: none | L32-264
--- [GAME] pure rules, no Roblox APIs | newGame(): press/release/update/ghost/reset/waiting/goal/progress, lock, spinKind, kicked, minKeys/finesse, loadPuzzle (spin / finesse / perfect-clear practice), fnote, modes, perfect clear | deps: DATA | L266-772
--- [SELFTEST] load-time logic asserts | selfTest() | deps: DATA, GAME | L774-857
--- [STATE] services, cfg, keys, best (records), lb (local top 10 per mode), save/load, game instance | cfg, keys, LIM, best, lb, save(), addScore(), refreshNames(), tet | deps: GAME | L860-975
--- [WM] shared window stacking: getgenv().KLWM, a click raises this window above other KL windows | W.reg(), W.raise() | deps: none | L1044-1086
--- [WINDOW] themes (colours + block look; Textured = blocks.png), window, playfield (gradient, starfield, flash), panels, layout | THEMES, TEX, loadBlocks(), applyTheme(), blockLook(), look(), layout(), setMini() | deps: STATE | L977-1290
--- [BUBBLE] minimized draggable logo | bubble | deps: WINDOW | L1292-1301
--- [DRAG] mouse release, drag, resize | reason(), dragger(), grip | deps: WINDOW | L1303-1370
--- [OPTIONS] options panel shell + Scores tab | settings, list, lbP, showLb(), setOptions(open, scores) | deps: WINDOW, STATE | L1372-1443
--- [INPUT] CAS key sink, focus, toggle | onKey(), bindSink(), setFocus(), toggle() | deps: OPTIONS | L1445-1501
--- [OPTROWS] collapsible options sections, rows, dropdowns, On/Off toggles, key capture | section(), hint(), row(), opt(), drop(), seg(), chips(), sub(), refreshGates(), numRows(), finishCapture() | deps: INPUT, STATE | L1503-1757
--- [FOCUS] click focus model | pointOf(), inside() | deps: INPUT | L1759-1780
--- [RENDER] paint cells, stats, records + leaderboard insert, overlay, frame loop | render(), paint(), stat(), RenderStepped | deps: STATE, WINDOW | L1782-1926
--- [LIFE] cleanup and startup | cleanup(), layout(), restore() | deps: all | L1928-1944
+-- [DATA] constants, piece shapes, kick tables, scoring (PTS, PCX), fmt/clock, practice drills | SHAPE, KJ, KI, K180, PTS, PCX, fmt(), DRILLS, PCDRILLS, PCL, PRACN, drillPool() | deps: none | L31-263
+-- [GAME] pure rules, no Roblox APIs | newGame(): press/release/update/ghost/reset/waiting/goal/progress, lock, spinKind, kicked, minKeys/finesse, loadPuzzle (spin / finesse / perfect-clear practice), fnote, modes, perfect clear | deps: DATA | L265-771
+-- [SELFTEST] load-time logic asserts | selfTest() | deps: DATA, GAME | L773-856
+-- [STATE] services, cfg, keys, best (records), lb (local top 10 per mode), save/load, game instance | cfg, keys, LIM, best, lb, save(), addScore(), refreshNames(), tet | deps: GAME | L859-974
+-- [WINDOW] themes (colours + block look; Textured = blocks.png), window, playfield (gradient, starfield, flash), panels, B2B/combo chips + banners (cx), layout | THEMES, TEX, loadBlocks(), applyTheme(), blockLook(), look(), layout(), setMini() | deps: STATE | L976-1261
+-- [BUBBLE] minimized draggable logo | bubble | deps: WINDOW | L1263-1272
+-- [DRAG] mouse release, drag, resize | reason(), dragger(), grip | deps: WINDOW | L1274-1341
+-- [OPTIONS] options panel shell + Scores tab | settings, list, lbP, showLb(), setOptions(open, scores) | deps: WINDOW, STATE | L1343-1414
+-- [INPUT] CAS key sink, focus, toggle | onKey(), bindSink(), setFocus(), toggle() | deps: OPTIONS | L1416-1472
+-- [OPTROWS] collapsible options sections, rows, dropdowns, On/Off toggles, key capture | section(), hint(), row(), opt(), drop(), seg(), chips(), sub(), refreshGates(), numRows(), finishCapture() | deps: INPUT, STATE | L1474-1728
+-- [FOCUS] click focus model | pointOf(), inside() | deps: INPUT | L1730-1751
+-- [RENDER] paint cells, stats, records + leaderboard insert, overlay, B2B/combo popups, frame loop | render(), paint(), stat(), RenderStepped | deps: STATE, WINDOW | L1753-1912
+-- [LIFE] cleanup and startup | cleanup(), layout(), restore() | deps: all | L1914-1930
 
 --[[
     TETRIS for Roblox - one self-contained client LocalScript (no modules, no assets, no server code).
@@ -553,8 +552,8 @@ local function kicked(t, r, x, y, d) -- first kick that fits: new rotation, x, y
         if pc then pts, atk = pts + (bonus and n == 4 and 2000 or PCX[n]), atk + 10 end -- B2B Tetris PC: 800*1.5 + 2000 = 3200
         g.score, g.attack = g.score + math.floor(pts * g.level), g.attack + atk
         if kind or n > 0 then
-            g.msg = (bonus and "B2B " or "") .. (kind and ((mini and "MINI " or "") .. p.t .. "-SPIN") or "")
-                .. (kind and n > 0 and " " or "") .. (CLEARN[n] or "") .. (g.combo > 0 and "  x" .. g.combo or "") .. (pc and "\nPERFECT CLEAR" or "")
+            g.msg = (kind and ((mini and "MINI " or "") .. p.t .. "-SPIN") or "")
+                .. (kind and n > 0 and " " or "") .. (CLEARN[n] or "") .. (pc and "\nPERFECT CLEAR" or "")
             g.msgT = 2
         end
         if cfg.fin == 1 and not tg and not (cfg.fskip == 1 and kind) then -- finesse counter (spin placements can be skipped in the options)
@@ -996,11 +995,11 @@ local THEMES = {
         c = {120, 240, 255, 255, 230, 120, 255, 80, 220, 80, 255, 200, 255, 80, 130, 110, 120, 255, 255, 140, 200} },
     -- flat blocks with a lighter top edge and a darker bottom edge (bevel), the four.lol look
     { n = "four.lol", gap = 0, fill = 0, r = 0, edge = 0, thick = 0, gloss = false, bevel = true, bg = {10, 10, 12, 0, 0, 0},
-        -- colours I O T S Z J L, garbage (g), and the lighter strip colour per piece + garbage (top); I O T tops are estimated
-        c = {66, 175, 225, 246, 208, 60, 173, 77, 156, 81, 184, 77, 235, 79, 101, 17, 101, 181, 243, 137, 39}, g = {134, 134, 134},
-        top = {107, 209, 255, 255, 223, 97, 242, 132, 223, 132, 248, 128, 255, 127, 121, 51, 155, 255, 255, 186, 89, 221, 221, 221} },
+        -- colours I O T S Z J L, garbage (g), and the lighter strip colour per piece + garbage (top); all colours sampled from the four.lol reference pixels
+        c = {66, 175, 225, 246, 208, 60, 151, 57, 162, 81, 184, 77, 235, 79, 101, 17, 101, 181, 243, 137, 39}, g = {134, 134, 134},
+        top = {108, 234, 255, 255, 255, 127, 217, 88, 233, 132, 248, 128, 255, 127, 121, 51, 155, 255, 255, 186, 89, 221, 221, 221} },
     -- glass bevel blocks from gems.png (replaces the old Puyo skin): row 1 = solid I O T S Z J L, row 2 = glowing ghost tiles (gh); gap 0 so blocks touch
-    { n = "Gem", file = "gems.png", gh = true, gap = 0, fill = 0, r = 2, edge = 0.45, thick = 1, gloss = true, bg = {10, 10, 12, 0, 0, 0},
+    { n = "Gem", file = "puyo2.png", gh = true, pad = 2, gap = 0, fill = 0, r = 0, edge = 0.45, thick = 1, gloss = true, bg = {10, 10, 12, 0, 0, 0},
         c = {6, 171, 233, 233, 185, 6, 177, 6, 233, 95, 233, 6, 233, 6, 8, 6, 110, 233, 233, 106, 6} }, -- body colours sampled from the reference blocks
 }
 local LEFT = Enum.TextXAlignment.Left
@@ -1026,7 +1025,8 @@ local fxX, fxY, skinDirty = 0, 0, true -- playfield home x/y (the clear shake mo
 local TOPC = {} -- theme's lighter top-strip colours per piece (bevel styles)
 local TEX = {} -- sheet file name -> local asset id; a sheet that is missing makes its style fall back to the drawn look
 local function loadBlocks(file) -- fetch one sheet once, cache it, then repaint (needs an executor with getcustomasset)
-    if not canFile or type(getcustomasset) ~= "function" then return end
+    if not canFile or type(getcustomasset) ~= "function" or TEX[file .. "?"] then return end
+    TEX[file .. "?"] = true -- one attempt per sheet per run: no duplicate downloads, a missing sheet is not retried on every theme switch
     -- shortcut: the cached sheet never refreshes by itself; bump the _v number in the path below whenever a sheet changes on GitHub
     local path, url = (file == "blocks.png" and "TetrisBlocks_v2.png" or "Tetris_v2_" .. file), "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/" .. file
     local ok, id = pcall(function()
@@ -1038,53 +1038,11 @@ local function loadBlocks(file) -- fetch one sheet once, cache it, then repaint 
         end
         return getcustomasset(path)
     end)
-    if ok and type(id) == "string" then TEX[file], skinDirty = id, true end
-end
-
--- [WM]
--- ===== window stacking: ONE shared table (getgenv().KLWM) that every KL script joins. Clicking a window raises it above the others, across scripts too.
--- Nothing needs rOSAD: the first script that runs creates the table, the rest find it, and each script still works alone with its own default layering.
--- W.reg(gui, win, body, lo) -> handle. gui = the script's ScreenGui, win = the window's top object inside it (ordered against the other windows of the same gui, nil if the
--- gui has one), body = what listens for the click (default win). W.raise(handle) brings it to the front. shortcut: DisplayOrder only ever moves up one past the highest other gui, when to upgrade: a script that needs a fixed layer
-do
-    local g = (getgenv and getgenv()) or _G
-    if not (g.KLWM and g.KLWM.v == 1) then
-        local W = { v = 1, hs = {}, n = 0 }
-        g.KLWM = W
-        function W.raise(h)
-            if not h or h.dead or not h.gui.Parent then return end
-            local top, mine = 0, {}
-            for i = #W.hs, 1, -1 do
-                local o = W.hs[i]
-                if o.dead or not o.gui.Parent then table.remove(W.hs, i)
-                elseif o ~= h then
-                    if o.gui ~= h.gui then top = math.max(top, o.gui.DisplayOrder)
-                    elseif o.win then mine[#mine + 1] = o end
-                end
-            end
-            pcall(function() if h.gui.DisplayOrder <= top then h.gui.DisplayOrder = top + 1 end end)
-            if not h.win or #mine == 0 then return end
-            W.n = W.n + 1; h.at = W.n
-            mine[#mine + 1] = h
-            table.sort(mine, function(a, b) return a.at < b.at end)
-            for i, o in ipairs(mine) do pcall(function() o.win.ZIndex = o.lo + i * 2 end) end
-        end
-        function W.reg(gui, win, body, lo)
-            W.n = W.n + 1
-            local h = { gui = gui, win = win, lo = lo or 1, at = W.n }
-            W.hs[#W.hs + 1] = h
-            local o = body or win
-            if o then
-                h.c = o.InputBegan:Connect(function(i)
-                    if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then W.raise(h) end
-                end)
-            end
-            return h
-        end
+    if ok and type(id) == "string" then
+        TEX[file] = id
+        if THEMES[cfg.theme].file == file then skinDirty = true end -- only the sheet in use repaints the board
     end
 end
--- [/WM]
-local WM = ((getgenv and getgenv()) or _G).KLWM
 
 local gui = mk("ScreenGui", {Name = "TetrisGui", ResetOnSpawn = false, DisplayOrder = 1000000000, IgnoreGuiInset = true,
     ZIndexBehavior = Enum.ZIndexBehavior.Sibling}, Players.LocalPlayer:WaitForChild("PlayerGui"))
@@ -1100,8 +1058,6 @@ local win = mk("Frame", {Name = "Window", Size = UDim2.fromOffset(w0, h0), Visib
     Position = UDim2.fromOffset(math.floor((vp.X - w0) / 2), math.floor((vp.Y - h0) / 2)),
     BackgroundColor3 = BG, BackgroundTransparency = 0.4, BorderSizePixel = 0, ZIndex = 1}, gui)
 round(win, 12, true)
-pcall(function() gui.Parent = (gethui and gethui()) or game:GetService("CoreGui") end) -- same layer as the other KL guis, so windows can stack across scripts (stays in PlayerGui if refused)
-WM.reg(gui, nil, win)
 mk("UIGradient", {Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(26, 30, 48), Color3.fromRGB(8, 9, 15))}, win)
 local accentLine = mk("Frame", {Name = "Accent", Size = UDim2.new(1, 0, 0, 2), Position = UDim2.fromOffset(0, TITLE),
     BackgroundColor3 = WHITE, BackgroundTransparency = 0.5, BorderSizePixel = 0, ZIndex = 12}, win)
@@ -1109,7 +1065,7 @@ local bar = mk("Frame", {Name = "TitleBar", Size = UDim2.new(1, 0, 0, TITLE), Ba
     BackgroundTransparency = 0.55, BorderSizePixel = 0, Active = true, ZIndex = 10}, win)
 mk("UIGradient", {Color = ColorSequence.new(Color3.fromRGB(44, 50, 82), Color3.fromRGB(14, 16, 26))}, bar)
 txt("TextLabel", {RichText = true, Text = '<font color="#f54040">T</font><font color="#ff9830">E</font><font color="#ffd500">T</font><font color="#50e064">R</font><font color="#00e5ff">I</font><font color="#b04cf0">S</font>', Font = Enum.Font.GothamBold, TextSize = 15, TextXAlignment = LEFT,
-    Position = UDim2.fromOffset(14, 0), Size = UDim2.new(1, -200, 1, 0), ZIndex = 11}, bar)
+    Position = UDim2.fromOffset(14, 0), Size = UDim2.new(1, -250, 1, 0), ZIndex = 11}, bar)
 local function barBtn(text, x, w, cb, hot) -- hot = hover colour
     local base = Color3.fromRGB(58, 66, 98)
     local b = txt("TextButton", {Text = text, Font = Enum.Font.GothamBold, TextSize = 12, AutoButtonColor = false, BackgroundColor3 = base,
@@ -1179,11 +1135,11 @@ local function look(cell, col, tr, n, top) -- shape, body, outline and gloss of 
     cell.f.ClipsDescendants = st.bevel ~= true -- the strip pokes out above the block
     if solid then cell.t.BackgroundColor3 = n and TOPC[n] or col:Lerp(WHITE, 0.35) end
     local sheet = st.file and TEX[st.file] -- nil until the sheet is downloaded: the drawn look shows meanwhile
-    local gh = st.gh == true and tr > 0.85 -- sheet row 2 holds the ghost tiles (hold-preview dimming is 0.6, finesse target has no n)
+    local gh = st.gh == true and col ~= nil and tr > 0.85 -- col nil = empty cell, which comes with no tr: comparing nil with a number threw every frame -- sheet row 2 holds the ghost tiles (hold-preview dimming is 0.6, finesse target has no n)
     cell.i.Visible = sheet ~= nil and n ~= nil and n <= 7 and col ~= nil and (tr < 0.5 or gh)
     if cell.i.Visible then -- the sheet is already shaded and coloured, so the drawn body steps aside
-        local tile = st.tile or 64
-        cell.i.Image, cell.i.ImageRectSize, cell.i.ImageRectOffset = sheet, Vector2.new(tile, tile), Vector2.new(tile * ((st.ord and st.ord[n] or n) - 1), gh and tile or 0)
+        local tile, pad = st.tile or 64, st.pad or 0 -- pad: extruded border around every tile, so bilinear sampling never pulls in the neighbouring tile
+        cell.i.Image, cell.i.ImageRectSize, cell.i.ImageRectOffset = sheet, Vector2.new(tile, tile), Vector2.new(pad + (tile + 2 * pad) * ((st.ord and st.ord[n] or n) - 1), pad + (gh and tile + 2 * pad or 0))
         cell.f.BackgroundTransparency, cell.s.Transparency, cell.g.Visible, cell.t.Visible, cell.h.Visible = 1, 1, false, false, false
     end
 end
@@ -1197,14 +1153,19 @@ for r = 1, VIS do
         cells[(r - 1) * W + c] = k
     end
 end
-local msgLabel = txt("TextLabel", {Font = Enum.Font.GothamBold, Text = "", TextWrapped = true, Size = UDim2.fromScale(1, 0.12),
-    Position = UDim2.fromScale(0, 0.3), ZIndex = 6}, field)
+local msgLabel = txt("TextLabel", {Font = Enum.Font.GothamBold, Text = "", TextWrapped = true, Size = UDim2.fromScale(1, 0.2),
+    Position = UDim2.fromScale(0, 0.2), ZIndex = 6}, field) -- room for 3 lines, so a long clear name never runs into the banners below
+local cx = {gold = Color3.fromRGB(255, 213, 0), cyan = Color3.fromRGB(0, 229, 255), lb = 0, lc = -1, bT = 0, cT = 0} -- B2B / combo: board banners (b2bB, cmbB) + side chips (bf/bt, cf/ct), timers and last-seen counters
+for _, d in ipairs({{"b2bB", 0.41, "gold"}, {"cmbB", 0.49, "cyan"}}) do
+    cx[d[1]] = txt("TextLabel", {Font = Enum.Font.GothamBlack, Text = "", TextColor3 = cx[d[3]], Visible = false, Size = UDim2.fromScale(1, 0.07),
+        Position = UDim2.fromScale(0, d[2]), ZIndex = 6}, field)
+end
 
 local overlay = txt("TextLabel", {Font = Enum.Font.GothamBold, Text = "", RichText = true, TextWrapped = true, Visible = false,
     BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.35, Size = UDim2.fromScale(1, 1), ZIndex = 8}, field)
 
 local function panel()
-    local f = mk("Frame", {BackgroundColor3 = Color3.fromRGB(8, 10, 18), BackgroundTransparency = 0.5, BorderSizePixel = 0, ZIndex = 2}, win)
+    local f = mk("Frame", {BackgroundColor3 = Color3.fromRGB(8, 10, 18), BackgroundTransparency = 0.5, BorderSizePixel = 0, ZIndex = 2, ClipsDescendants = true}, win)
     round(f, 8, true)
     mk("UIPadding", {PaddingLeft = UDim.new(0, 6), PaddingTop = UDim.new(0, 6)}, f)
     mk("UIListLayout", {Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder}, f)
@@ -1255,6 +1216,11 @@ local finBox = txt("TextLabel", {Text = "", RichText = true, TextWrapped = true,
 title(rightP, "NEXT", 1)
 local nextMinis = {}
 for i = 1, 5 do nextMinis[i] = mini(rightP, i + 1) end
+for i, d in ipairs({{"bf", "bt", "gold"}, {"cf", "ct", "cyan"}}) do -- B2B and combo chips under NEXT: always there, so the panel never jumps
+    cx[d[1]] = mk("Frame", {BackgroundColor3 = cx[d[3]], BackgroundTransparency = 0.92, BorderSizePixel = 0, LayoutOrder = 6 + i, ZIndex = 3}, rightP)
+    round(cx[d[1]], 6)
+    cx[d[2]] = txt("TextLabel", {Font = Enum.Font.GothamBlack, Text = "", Size = UDim2.fromScale(1, 1), ZIndex = 4}, cx[d[1]])
+end
 
 function layout() -- sizes scale with the window; cells use scale positions so only 3 containers are touched
     local w, h = win.Size.X.Offset, win.Size.Y.Offset - TITLE
@@ -1272,10 +1238,15 @@ function layout() -- sizes scale with the window; cells use scale positions so o
     msgLabel.TextSize = math.clamp(math.floor(s * 0.8), 12, 26)
     finBox.TextSize = math.clamp(math.floor(s * 0.45), 9, 15)
     overlay.TextSize = math.clamp(math.floor(s * 0.9), 14, 28)
+    local ch, cs = math.max(24, math.floor(s * 1.4)), math.clamp(math.floor(s * 0.65), 11, 20)
+    cx.bf.Size, cx.cf.Size = UDim2.fromOffset(pw - 12, ch), UDim2.fromOffset(pw - 12, ch)
+    cx.bt.TextSize, cx.ct.TextSize = cs, cs
+    cx.b2bB.TextSize, cx.cmbB.TextSize = math.clamp(math.floor(s * 0.8), 12, 24), math.clamp(math.floor(s * 0.8), 12, 24)
 end
 function applyTheme(n) -- colours, board gradient and block look of one theme; the render loop does the repaint
     n = THEMES[n] and n or 1 -- a saved theme that no longer exists falls back to the first
     cfg.theme, skinDirty = n, true
+    if THEMES[n].file then task.spawn(loadBlocks, THEMES[n].file) end -- sheets load on demand: only the selected theme's, no startup downloads for skins nobody uses
     local s, b = THEMES[n], THEMES[n].bg
     for i = 1, 7 do COL[i] = Color3.fromRGB(s.c[i * 3 - 2], s.c[i * 3 - 1], s.c[i * 3]) end
     COL[8] = s.g and Color3.fromRGB(s.g[1], s.g[2], s.g[3]) or Color3.fromRGB(110, 118, 140) -- garbage / Cheese rows
@@ -1286,7 +1257,7 @@ function applyTheme(n) -- colours, board gradient and block look of one theme; t
     accentLine.BackgroundColor3, accentLine.BackgroundTransparency = COL[1], 0.35
 end
 applyTheme(cfg.theme)
-for _, t in ipairs(THEMES) do if t.file then task.spawn(loadBlocks, t.file) end end -- async: the texture repaint lands once the sheet is cached (or never, and the bevel stays)
+
 -- [/WINDOW]
 
 -- [BUBBLE]
@@ -1382,7 +1353,7 @@ local lbP = mk("Frame", {Size = UDim2.fromScale(1, 1), Visible = false, Backgrou
 local lbMode, lbTabs, lbRows = 1, {}, {}
 local RANKCOL = {Color3.fromRGB(255, 205, 64), Color3.fromRGB(205, 212, 228), Color3.fromRGB(218, 144, 84)} -- gold, silver, bronze
 local CENTER, RIGHT = Enum.TextXAlignment.Center, Enum.TextXAlignment.Right
-local LBC = {{0, 0.09, CENTER}, {0.09, 0.40, LEFT}, {0.49, 0.25, RIGHT}, {0.74, 0.11, RIGHT}, {0.85, 0.15, RIGHT}} -- column x, width, align
+local LBC = {{0, 0.09, CENTER}, {0.09, 0.33, LEFT}, {0.42, 0.25, RIGHT}, {0.67, 0.11, RIGHT}, {0.78, 0.22, RIGHT}} -- column x, width, align
 txt("TextLabel", {Text = "LEADERBOARD", Font = Enum.Font.GothamBold, TextSize = 18, TextXAlignment = LEFT,
     Position = UDim2.fromOffset(14, 8), Size = UDim2.new(1, -28, 0, 22), ZIndex = 22}, lbP)
 txt("TextLabel", {Text = "Local top 10 per mode - names follow account renames", TextSize = 11, TextColor3 = DIM, TextXAlignment = LEFT,
@@ -1536,7 +1507,7 @@ local function row(name, class, text, extra)
     order = order + 1
     local f = mk("Frame", {Size = UDim2.new(1, 0, 0, 30), BackgroundTransparency = 1, LayoutOrder = order, ZIndex = 22}, list)
     if curSec then curSec.rows[#curSec.rows + 1] = f end
-    txt("TextLabel", {Text = name, TextXAlignment = LEFT, Size = UDim2.new(0.6, 0, 0, 30), ZIndex = 23}, f)
+    txt("TextLabel", {Text = name, TextXAlignment = LEFT, TextTruncate = Enum.TextTruncate.AtEnd, Size = UDim2.new(0.6, -6, 0, 30), ZIndex = 23}, f)
     local p = {Text = text, BackgroundColor3 = Color3.fromRGB(50, 56, 80), BackgroundTransparency = 0.2, Position = UDim2.new(0.62, 0, 0, 2),
         Size = UDim2.new(0.38, 0, 0, 26), ZIndex = 23}
     for k, v in pairs(extra or {}) do p[k] = v end
@@ -1711,7 +1682,7 @@ hint("T-Spin: 3-corner rule (mini if one front corner, full if kick 5). Others: 
 seg("Spin detection (Practice always detects every spin)", "spin", {"T-Spin only", "All-Spin", "All-Mini"})
 
 section("Visuals")
-hint("One theme sets the colours and the block look. Default, four.lol and Gem use the PNG sheets blocks.png, fourlol.png and gems.png from the GitHub repo (a drawn look shows until a sheet downloads, or if it is missing); Glossy, Flat and Neon are drawn in Roblox.")
+hint("One theme sets the colours and the block look. Default, four.lol and Gem use the PNG sheets blocks.png, fourlol.png and puyo2.png from the GitHub repo (a drawn look shows until a sheet downloads, or if it is missing); Glossy, Flat and Neon are drawn in Roblox.")
 local themeNames = {}
 for i, t in ipairs(THEMES) do themeNames[i] = t.n end
 seg("Theme", "theme", themeNames, 1, function() applyTheme(cfg.theme) end)
@@ -1867,6 +1838,22 @@ local function render(dt)
     if tet.msgT > 0 then msgLabel.Text, msgLabel.TextTransparency = tet.msg, math.clamp(1 - tet.msgT, 0, 1)
     elseif tet.waiting() then msgLabel.Text, msgLabel.TextTransparency = "PRESS A KEY", 0
     elseif msgLabel.Text ~= "" then msgLabel.Text = "" end
+    msgLabel.TextStrokeTransparency = 0.4 + 0.6 * msgLabel.TextTransparency -- outline keeps the text readable over blocks, and fades with it
+    local bl, cl = tet.b2b - 1, tet.combo -- B2B x1 = 2nd difficult clear in a row; combo 1 = 2nd clear in a row
+    if tet.b2b > cx.lb and bl > 0 then cx.bT = 1.6 end
+    if tet.combo > cx.lc and cl > 0 then cx.cT = 1.6 end
+    cx.lb, cx.lc = tet.b2b, tet.combo
+    if bl <= 0 then cx.bT = 0 end
+    if cl <= 0 then cx.cT = 0 end
+    cx.bT, cx.cT = math.max(0, cx.bT - dt), math.max(0, cx.cT - dt)
+    for _, d in ipairs({{cx.b2bB, cx.bT, "BACK-TO-BACK x" .. bl}, {cx.cmbB, cx.cT, cl .. " COMBO"}}) do -- board banners: solid, fade over the last 0.5 s
+        local a = math.clamp(1 - d[2] / 0.5, 0, 1)
+        d[1].Visible, d[1].Text, d[1].TextTransparency, d[1].TextStrokeTransparency = d[2] > 0, d[3], a, 0.3 + 0.7 * a
+    end
+    cx.bf.BackgroundTransparency = tet.b2b > 0 and 0.75 - 0.4 * math.min(cx.bT, 1) or 0.92 -- chips glow when a chain is live and flash on a new level
+    cx.bt.Text, cx.bt.TextColor3 = bl > 0 and "B2B x" .. bl or tet.b2b > 0 and "B2B ON" or "B2B", tet.b2b > 0 and cx.gold or DIM
+    cx.cf.BackgroundTransparency = cl > 0 and 0.75 - 0.4 * math.min(cx.cT, 1) or 0.92
+    cx.ct.Text, cx.ct.TextColor3 = cl > 0 and "COMBO " .. cl or "COMBO", cl > 0 and cx.cyan or DIM
     local fn = cfg.fin == 1 and tet.fmsg or "" -- finesse verdict for the last piece, in the left card
     if finBox.Text ~= fn then finBox.Text = fn end
     finTitle.Visible = fn ~= ""
@@ -1888,8 +1875,7 @@ local function render(dt)
         r[#r + 1] = stat("PIECES", tet.pieces - tet.p0)
         r[#r + 1] = stat("APM*", string.format("%.1f", tet.apm()))
         r[#r + 1] = stat("PPS", string.format("%.2f", tet.pps()))
-        if tet.b2b > 1 then r[#r + 1] = stat("B2B", "x" .. tet.b2b - 1) end
-        if tet.combo > 0 then r[#r + 1] = stat("COMBO", "x" .. tet.combo) end
+        -- B2B and combo live in the right-panel chips and board banners (cx)
         if cfg.fin == 1 and m ~= 5 and tet.fp > 0 then
             r[#r + 1] = stat("FINESSE", string.format("%d  (%d%%)", tet.ff, math.floor((tet.fp - tet.fbad) / tet.fp * 100 + 0.5)))
         end
