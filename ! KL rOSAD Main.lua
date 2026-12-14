@@ -1,30 +1,32 @@
 -- NAV INDEX (tags are truth; line ranges auto-synced by apply_patch.py)
--- [BOOT] version, env, wait for game, single-run guard, unload old runs | VERSION, DIR, env | deps: none | L28-56
--- [WM] shared window stacking: getgenv().KLWM, click raises a window above the others (also across scripts) | W.reg(), W.raise() | deps: none | L58-100
--- [LOGCORE] persistent logger in env.KLOSAD_LOG, survives unload / relaunch, backfills chat + console | LG.add(), LG.sub(), LG.tabs | deps: BOOT | L102-282
--- [DATA] builtin slots, GitHub links, welcome/home/tip text | BUILTIN, GITHUB, WELCOME, TIPS | deps: BOOT | L284-976
--- [STATE] service cache, settings load/save, Module Cfg defaults | S, cfg, save(), MODDEF | deps: BOOT | L978-1113
--- [THEME] colors, repaint registry, tween, text helpers | THEMES, col(), paint(), tw(), dur(), split(), score() | deps: STATE | L1115-1284
--- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L1286-2016
--- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L2018-2850
--- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2852-7764
--- [UI_SHARED] gui root, widget builders, toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7766-8839
--- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L8841-9411
--- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9413-9561
--- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9564-9947
--- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L9949-10238
--- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10240-10799
--- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L10800-11212
--- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE | ui.logs, rich(), rebuild(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11214-11850
--- [PG_LOOK] Look and feel page | seg controls, HSL picker | deps: UI_PANEL | L11852-11968
--- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L11970-12057
--- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12059-12099
--- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), frow() | deps: UI_PANEL | L12101-12122
--- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12124-12256
--- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L12258-12496
--- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L12498-12641
--- [PG_PREFS] Preferences page | refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW | L12643-12761
--- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L12763-12988
+-- [BOOT] version, env, wait for game, single-run guard, unload old runs | VERSION, DIR, env | deps: none | L30-58
+-- [WM] shared window stacking: getgenv().KLWM, click raises a window above the others (also across scripts) | W.reg(), W.raise() | deps: none | L60-102
+-- [LOGCORE] persistent logger in env.KLOSAD_LOG, survives unload / relaunch, backfills chat + console | LG.add(), LG.sub(), LG.tabs | deps: BOOT | L104-284
+-- [DATA] builtin slots, GitHub links, welcome/home/tip text | BUILTIN, GITHUB, WELCOME, TIPS | deps: BOOT | L286-978
+-- [STATE] service cache, settings load/save, Module Cfg defaults | S, cfg, save(), MODDEF | deps: BOOT | L980-1118
+-- [THEME] colors, repaint registry, tween, text helpers | THEMES, col(), paint(), tw(), dur(), split(), score() | deps: STATE | L1120-1289
+-- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L1291-2063
+-- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L2065-2980
+-- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2982-8190
+-- [UI_SHARED] gui root, widget builders, toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L8192-9291
+-- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9293-9863
+-- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9865-10013
+-- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L10016-10434
+-- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10436-10725
+-- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10727-11286
+-- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11287-11694
+-- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE | ui.logs, rich(), rebuild(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11696-12471
+-- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | seg controls, HSL picker | deps: UI_PANEL | L12473-12590
+-- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12592-12681
+-- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12683-12725
+-- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), frow() | deps: UI_PANEL | L12727-12749
+-- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12751-12883
+-- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the dynamic island | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L12885-13948
+-- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L13950-13969
+-- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L13971-14209
+-- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14211-14366
+-- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14368-14534
+-- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L14536-14763
 -- [BOOT]
 local VERSION = "1.3"
 local DIR = "KLOSAD"
@@ -102,7 +104,7 @@ end
 -- [LOGCORE]
 -- ===== persistent logger. Installed ONCE per session into env.KLOSAD_LOG and never taken down: closing the logs window, ;unload, ;kill, a relaunch or a re-execute of rOSAD
 -- leave it running, so nothing is missed in between and the history is still there when the window comes back. The window (LOGS) only subscribes to it.
--- Records: { n, ts, tab, tag, text, who, wcol, badge }. Tabs hold MAX lines each, the oldest fall off. shortcut: memory only, a teleport starts a fresh VM and so a fresh log, when to upgrade: flush to KLOSAD/logs on a timer
+-- Records: { n, ts, tab, tag, text, who, wcol, badge }. Tabs hold MAX lines each, the oldest fall off. The LOGS block writes them to a file of their own (KLOSAD/logs/auto); this table is still the live copy.
 do
 	local LG = env.KLOSAD_LOG
 	if not (LG and LG.v == 2) then
@@ -121,7 +123,7 @@ do
 		local function hexc(c) return ("#%02X%02X%02X"):format(math.floor(c.R * 255 + 0.5), math.floor(c.G * 255 + 0.5), math.floor(c.B * 255 + 0.5)) end
 		local function strip(s) s = tostring(s):gsub("<[^>]+>", ""); s = s:gsub("&(%a+);", ENT); return (s:gsub("[:%s]+$", ""):gsub("^%s+", "")) end
 
-		-- x = { who, wcol (#RRGGBB), t (epoch seconds), badge }
+		-- x = { who, wcol (#RRGGBB), t (epoch seconds), badge, pm }
 		function LG.add(tab, tag, text, x)
 			if not live() then return end
 			x = x or {}
@@ -130,7 +132,7 @@ do
 			LG.seq = LG.seq + 1
 			local body = tostring(text)
 			if #body > 2000 then body = body:sub(1, 2000) .. " ..." end -- shortcut: one dumped table is longer than the whole tab is worth drawing, when to upgrade: wrapping long lines in the view
-			local r = { n = LG.seq, ts = clock(x.t), tab = tab, tag = tag, text = body, who = x.who, wcol = x.wcol, badge = x.badge }
+			local r = { n = LG.seq, ts = clock(x.t), tab = tab, tag = tag, text = body, who = x.who, wcol = x.wcol, badge = x.badge, pm = x.pm }
 			list[#list + 1] = r
 			-- one C-level shift down, not #list table.remove(1) calls: that copy is what made a busy chat stutter once the cap got big
 			if #list > LG.MAX then
@@ -1003,6 +1005,7 @@ local DEFAULTS = {
 	wps = {}, -- waypoints per experience: { [placeId] = { { name, x, y, z }, ... } }
 	kbTabs = {}, kbActive = "default", expIcon = {}, carry = {}, sugCols = false, selfPath = "", aliases = {}, kbDefName = "Default", listenPad = 0, srvRegion = "", srvSort = "Ping", srvDesc = false, srvMax = 50, notifyUsers = {}, nuPoll = 60, plSort = "A-Z", plPoll = 1,
 	bakKeep = 259200, -- settings backups kept this long, in seconds (Preferences > Settings backups, 0 = none)
+	lazy = true, prefTab = "General", -- build a panel page the first time you open it; the Preferences tab you last looked at
 }
 local cfg = {}
 for k, v in pairs(DEFAULTS) do cfg[k] = v end
@@ -1040,7 +1043,7 @@ if readfile and isfile then
 end
 -- logs options (Preferences > Logs): a missing value takes its default, so an older settings file just works
 do
-	local D = { font = "Code", size = 9, gap = 1, time = "ms", tags = true, nameCol = true, tint = true, follow = true, max = 1000, tab = "Last", fx = true }
+	local D = { font = "Code", size = 9, gap = 1, time = "ms", tags = true, nameCol = true, tint = true, follow = true, max = 1000, tab = "Last", fx = true, keep = 604800 }
 	for k, v in pairs(D) do if cfg.logsOpt[k] == nil then cfg.logsOpt[k] = v end end
 	-- four caps only: an old saved 200 or 500 snaps to the nearest one instead of showing nothing selected
 	local v, best = tonumber(cfg.logsOpt.max) or D.max
@@ -1048,6 +1051,7 @@ do
 		if not best or math.abs(o - v) < math.abs(best - v) then best = o end
 	end
 	cfg.logsOpt.max = best
+	if not ({ [86400] = true, [259200] = true, [604800] = true, [1209600] = true })[cfg.logsOpt.keep] then cfg.logsOpt.keep = D.keep end
 end
 -- background FPS has five settings (0 / 5 / 15 / 30 / 60): an old saved 10 / 20 snaps to the nearest one instead of showing nothing selected
 do
@@ -1085,14 +1089,15 @@ backupCfg()
 
 -- Module Cfg defaults: every value-based command has a default and (where it makes sense) a multiplier
 local MODDEF = {
-	flyDef = 50, flyMult = 1, speedDef = 16, speedMult = 1, jpDef = 50, jpMult = 1, spinDef = 2, spinMult = 1,
-	tpMode = "Multiplier", tpDef = 2, tpCap = 10, followRadius = 5, fpsCorner = "TR", ragdollBlock = true,
+	flyDef = 50, flyMult = 1, vflyDef = 50, vflyMult = 1, cflyDef = 50, cflyMult = 1, jumpfly = 50, speedDef = 16, speedMult = 1, jpDef = 50, jpMult = 1, spinDef = 2, spinMult = 1,
+	tpMode = "Multiplier", tpDef = 2, tpCap = 10, followRadius = 5, fpsCorner = "TR", islOn = true, islClock = true, islFps = false, ragdollBlock = true,
 	streamMe = "Streamer", streamOthers = "Pasta Hater",
 	bpDist = 1.5, bpHeight = 0.5, babyDist = 2.2, babyHeight = 0.5, babyRot = 35, babyLean = 0,
+	leftDist = 3, rightDist = 3, -- ;lefta / ;righta: how far beside the target you sit
 	afRadius = 15, afThreshold = 120, afRestore = 1.5, atpMin = 40, akMax = 80, aeThreshold = 500, aeDuration = 2,
 	afkInterval = 60, spamCount = 3, avHeight = 50, defNotify = true,
-	floatStep = 2, floatSpeed = 20, floatCarry = true, floatStyle = "rosad", lockGuard = true, espCustom = false, espColor = "#FF3B3B", actOn = true, actCorner = "BL",
-	predOn = false, predMult = 1, srvShow = false, srvHide = 0.5, attachVel = true, attachLead = 0, attachRoot = false, attachWeld = "rep", -- attachWeld: "rep" / "weld" / "both" / "off" (on by default, see ;attachweld)
+	floatStep = 2, floatSpeed = 20, floatCarry = true, floatStyle = "rosad", floatDebug = false, antiManip = true, lockGuard = true, espCustom = false, espColor = "#FF3B3B", actOn = true, actCorner = "BL",
+	predOn = false, predMult = 1, srvShow = false, srvHide = 0.5, attachVel = true, attachLead = 0, attachRoot = false, attachWeld = "both", -- attachWeld: "rep" / "weld" / "both" / "off" (on by default, "both", so the weld is always made, see ;attachweld)
 	chStyle = "Cross", chLen = 6, chGap = 4, chThick = 2, chOutline = 1, chOutlineAlpha = 1, chColor = "#00FF00", chCursor = false,
 	headDist = 1.5, headHeight = 1.5, headSide = 0, headSweep = true, headSweepAmp = 0.5, headSweepSpeed = 10,
 	backDist = 1.2, backHeight = 0.5, backSide = 0, backSweep = true, backSweepAmp = 0.5, backSweepSpeed = 20, srvPingMult = 2,
@@ -1415,23 +1420,41 @@ end
 function ctx.disconnect(key)
 	if state.conns[key] then state.conns[key]:Disconnect(); state.conns[key] = nil end
 end
-do -- last seen position of every player, once a second (for ctx.reach)
-	local lastT = 0
+-- the live spot of a player, read from workspace each time it is asked for: their body's root, any body part that is
+-- in the workspace, the model that carries them, then the last spot seen while they were in range. A body that is not
+-- streamed in does not stop it, so a teleport needs no render.
+function ctx.livePos(p)
+	local c = p.Character
+	if c then
+		local r = c:FindFirstChild("HumanoidRootPart")
+		if r then return r.Position end
+		local bp = c:FindFirstChildWhichIsA("BasePart", true)
+		if bp then return bp.Position end
+		local ok, cf = pcall(function() return c:GetPivot() end)
+		if ok and cf and cf.Position.Magnitude > 0.001 then return cf.Position end
+	end
+	local m = workspace:FindFirstChild(p.Name) -- the model they stand in, when the character link is empty
+	if m and m:IsA("Model") and m:FindFirstChildOfClass("Humanoid") then
+		local bp = m.PrimaryPart or m:FindFirstChildWhichIsA("BasePart", true)
+		if bp then return bp.Position end
+	end
+	local seen = state.seen[p.UserId]
+	return seen and seen.pos or nil
+end
+
+do -- live spot of every player, every frame (for ;goto, ;view and ctx.reach)
 	ctx.connect("seenDrop", game:GetService("Players").PlayerRemoving, function(pl) state.seen[pl.UserId] = nil end)
 	ctx.connect("seenTrack", game:GetService("RunService").Heartbeat, function()
 		local now = os.clock()
-		if now - lastT < 1 then return end
-		lastT = now
 		for _, pl in ipairs(game:GetService("Players"):GetPlayers()) do
-			local c = pl.Character
-			local r = c and c:FindFirstChild("HumanoidRootPart")
-			if r then state.seen[pl.UserId] = { pos = r.Position, t = now } end
+			local pos = ctx.livePos(pl)
+			if pos then state.seen[pl.UserId] = { pos = pos, t = now } end
 		end
 	end)
 end
 
 -- antispyblacklist: user IDs that no command can target. ;view, ;goto, ;heada, all / others / random ... skip them, so they fail with the normal "No player matches" notice, with nothing else said. Add user IDs here, separated by commas. A listed player running this script can still use "me".
-local antispyblacklist = { 668486568 }
+local antispyblacklist = {} -- CEO OF ARMPITS 668486568
 -- me, all, others, random, exact name, or partial name / display name
 function ctx.findPlayers(q)
 	q = (q or "me"):lower()
@@ -1792,8 +1815,13 @@ TOGGLES.autovoid = "unautovoid"
 TOGGLES.autojump = "unautojump"
 TOGGLES.norender = "render"
 TOGGLES.showpos = "unshowpos"
+TOGGLES.timer, TOGGLES.stopwatch = "stoptimer", "stopstopwatch" -- the countdown / stopwatch lines in the feed: right click one to stop it
+TOGGLES.iyesp = "uniyesp"
+TOGGLES.orbit = "unorbit"
 
 TOGGLES.freecam = "unfreecam" -- also turned off by stopall / Reset all effects / exit, so the camera always comes back
+TOGGLES.vfly, TOGGLES.flyjump, TOGGLES.swim, TOGGLES.vnoclip = "unfly", "unflyjump", "unswim", "vclip"
+TOGGLES.fling = "unfling" -- also turned off by stopall / Reset all effects / exit
 TOGGLES.playernames = "hidenames" -- also turned off by stopall / Reset all effects / exit
 TOGGLES.hideui = "unhideui" -- also turned off by stopall / Reset all effects / exit, so the interface always comes back
 -- commands that flip themselves on and off and keep state.active up to date on their own
@@ -1878,6 +1906,9 @@ local META = {
 	userinfo = { "<player>", "Show name, ID and account age" }, copyid = { "<player>", "Copy a player's user ID" },
 	profile = { "<player>", "Copy a player's profile link" }, players = { "", "Open the Players tab" },
 	follow = { "<player>", "Walk after a player" }, unfollow = { "", "Stop following" },
+	drag = { "<player>", "Hold a player's right hand and be dragged along" }, stand = { "<player>", "Stand beside a player and move with them" },
+	fling = { "[player]", "Fling anyone who touches you, or the player you name" }, unfling = { "", "Stop the fling and go back to your spot" },
+	push = { "<player | all>", "Push players with the game's own Push tool" }, explode = { "", "Ragdoll and spin for three seconds" },
 	friend = { "<player | username | id>", "Open the friend request prompt (not in the server: copies their profile link)" }, unfriend = { "<player>", "Open the unfriend prompt" },
 	block = { "<player>", "Open the block prompt" }, unblock = { "<player>", "Open the unblock prompt" },
 	mute = { "<player>", "Mute a player's voice and hide their chat" }, unmute = { "<player>", "Hear a player and see their chat again" },
@@ -1892,6 +1923,13 @@ local META = {
 	noclip = { "", "Walk through walls" }, clip = { "", "Turn noclip off" },
 	mousetp = { "", "Teleport to where your mouse points (bind it to a key)" },
 	fly = { "[speed]", "Fly with WASD, E up and Q down" }, unfly = { "", "Stop flying" },
+	vfly = { "[speed]", "Fly while in a vehicle (WASD, E up, Q down)" }, unvfly = { "", "Stop vehicle flying" },
+	flyspeed = { "[n]", "Set the fly speed (saved)" }, vflyspeed = { "[n]", "Set the vehicle fly speed (saved)" },
+	cflyspeed = { "[n]", "Set the CFrame fly speed (saved)" }, qefly = { "on|off", "Turn the fly Q / E keys on or off" },
+	togglefly = { "", "Fly on or off" }, togglevfly = { "", "Vehicle fly on or off" },
+	vnoclip = { "", "Drive through walls (vehicle collision off)" }, vclip = { "", "Give the vehicle its collision back" },
+	flyjump = { "", "Hold space to fly up" }, unflyjump = { "", "Stop flying up with space" },
+	swim = { "", "Float like in water (gravity off)" }, unswim = { "", "Stop swim mode" },
 	reset = { "", "Respawn your character" }, invisible = { "", "Hide your avatar (only you see this)" },
 	visible = { "", "Show your avatar again" }, noanim = { "", "Stop your animations" },
 	anim = { "", "Turn your animations back on" }, tools = { "", "List the tools in your backpack" },
@@ -1919,11 +1957,17 @@ local TAGS = {
 	jobid = "server id", placeid = "game id", serverinfo = "server players uptime", speed = "walkspeed run fast", jumppower = "jump height",
 	gravity = "fall float", fov = "camera zoom field view", sit = "seat", freeze = "anchor stop", thaw = "anchor", infjump = "infinite jump air",
 	noclip = "wall collide ghost through", clip = "wall collide", mousetp = "teleport cursor click", fly = "flight air", unfly = "flight air",
+	vfly = "vehicle car flight air", unvfly = "vehicle car flight air", flyspeed = "speed flight", vflyspeed = "speed vehicle car",
+	cflyspeed = "speed cframe flight", qefly = "keys q e flight", togglefly = "flight air", togglevfly = "vehicle car flight",
+	vnoclip = "vehicle car collide wall", vclip = "vehicle car collide wall", flyjump = "jump space rise air", unflyjump = "jump space rise air",
+	swim = "water float gravity", unswim = "water float gravity",
 	reset = "respawn die kill", invisible = "hide transparent", visible = "show transparent", noanim = "animation stop", anim = "animation",
 	tools = "backpack items inventory", esp = "wallhack highlight name tag players", xray = "transparent walls see through",
 	fullbright = "light bright dark", nofog = "fog view", time = "day night clock", maxzoom = "camera zoom", minzoom = "camera zoom",
 	fpscap = "frame rate performance", console = "developer log output", cmds = "list commands help", prefix = "key bind bar",
 	alias = "shortcut", loop = "repeat", bind = "key hotkey", stopall = "reset effects off", reload = "files commands",
+	fling = "fling touch throw velocity net", unfling = "fling touch throw velocity", drag = "attach hand hold carry pull",
+	stand = "attach beside follow stand", push = "push shove tool game", explode = "spin ragdoll fall funny",
 }
 
 -- sections for the scroll-all list of the command bar. Add a command's canonical name to a line to move it; anything not listed is "Other".
@@ -1948,15 +1992,18 @@ CATS.Visuals = CATS.Visuals .. " serverpos unserverpos"
 CATS.Visuals = CATS.Visuals .. " hideui unhideui"
 CATS.Server = (CATS.Server or "") .. " region serverbrowser scanregions serverhop leave"
 CATS.Players = CATS.Players .. " report"
-CATS.rOSAD = CATS.rOSAD .. " alt all"
-CATS.Visuals = CATS.Visuals .. " playernames hidenames"
+	CATS.rOSAD = CATS.rOSAD .. " alt all timer stoptimer sw stopwatch stopstopwatch clock calc calculator"
+CATS.Visuals = CATS.Visuals .. " playernames hidenames iyesp uniyesp"
+CATS.Movement = CATS.Movement .. " orbit unorbit antimanip"
 CATS.Tools = CATS.Tools .. " update"
 CATS.Movement = CATS.Movement .. " togglenoclip autojump unautojump"
+CATS.Movement = CATS.Movement .. " vfly unvfly flyspeed vflyspeed cflyspeed qefly togglefly togglevfly vnoclip vclip flyjump unflyjump swim unswim"
 CATS.Visuals = CATS.Visuals .. " norender render showpos unshowpos waypoints setwaypoint waypoint showwaypoints hidewaypoints deletewaypoint clearwaypoints waypointpos"
 CATS.Players = CATS.Players .. " staffwatch unstaffwatch rolewatch rolewatchstop rolewatchleave notify ping"
 CATS.Tools = CATS.Tools .. " equiptools unequiptools"
 CATS.Players = CATS.Players .. " copypos"
 CATS.Defense = CATS.Defense .. " void autovoid unautovoid"
+CATS.Offense = CATS.Offense .. " fling unfling drag stand push explode"
 ctx.catOf = {}
 for cat, names in pairs(CATS) do
 	for w in names:gmatch("%S+") do ctx.catOf[w] = cat end
@@ -2127,14 +2174,13 @@ return function(ctx)
 				local h = c:FindFirstChildOfClass("Humanoid")
 				if h then workspace.CurrentCamera.CameraSubject = h end
 			end)
-			if not body() and not state.seen[p.UserId] then ctx.notify(p.Name .. " has not been in range yet: there is no spot to view", 5) end
+			if not body() and not ctx.livePos(p) then ctx.notify(p.Name .. " has not been in range yet: there is no spot to view", 5) end
 			task.spawn(function()
 				local asked, mine = 0, nil
 				while state.viewGen == my and state.viewing == p do
 					if not p.Parent then ctx.notify(p.Name .. " left the server: view ended"); ctx.Run("unview"); break end
 					local h, r = body()
-					local seen = state.seen[p.UserId]
-					local pos = r and r.Position or (seen and seen.pos)
+					local pos = r and r.Position or ctx.livePos(p)
 					if workspace.StreamingEnabled and pos and os.clock() - asked >= 1 then
 						asked = os.clock()
 						task.spawn(pcall, lp.RequestStreamAroundAsync, lp, pos, 2)
@@ -2644,6 +2690,90 @@ return function(ctx)
 end
 end)()
 CMD[#CMD + 1] = (function()
+-- iyesp.lua  |  aliases: iyesp  |  args: none
+-- Module goal: Infinite Yield's ESP look. A highlight plus a tag with the name, health, distance and the tool in hand, refreshed
+-- 0.2 s. It keeps its own tags, so ;esp and ;iyesp can run together and each removes only its own.
+return function(ctx)
+	local Players, lp, state, connect = ctx.Players, ctx.lp, ctx.state, ctx.connect
+	local function colorOf(p) return p.Team and p.TeamColor.Color or Color3.new(1, 1, 1) end
+	local function paint(p)
+		local o = state.iyesp[p]
+		if not (o and o.bb.Parent and p.Character) then return end
+		local h = p.Character:FindFirstChildOfClass("Humanoid")
+		local hrp = p.Character:FindFirstChild("HumanoidRootPart")
+		local me = ctx.root()
+		local hp, mx = h and math.max(0, math.floor(h.Health)) or 0, h and math.max(1, math.floor(h.MaxHealth)) or 100
+		local dist = (hrp and me) and math.floor((hrp.Position - me.Position).Magnitude) or 0
+		local tool = p.Character:FindFirstChildOfClass("Tool")
+		o.tl.Text = ('%s\n<font color="#7CFC7C">%d / %d</font>   %d m%s'):format(p.Name, hp, mx, dist, tool and ("   " .. tool.Name) or "")
+		o.hl.FillColor = colorOf(p)
+	end
+	local function tag(p)
+		if p == lp or not p.Character then return end
+		local o = state.iyesp[p]
+		if o then pcall(function() o.bb:Destroy(); o.hl:Destroy() end) end
+		local hl = Instance.new("Highlight")
+		hl.Name, hl.FillTransparency, hl.OutlineTransparency = "_iyesp", 0.75, 0
+		hl.Parent = p.Character
+		local bb = Instance.new("BillboardGui")
+		bb.Name, bb.Size, bb.AlwaysOnTop, bb.StudsOffset = "_iyespTag", UDim2.fromOffset(220, 40), true, Vector3.new(0, 3.4, 0)
+		local tl = Instance.new("TextLabel")
+		tl.Size, tl.BackgroundTransparency, tl.Font = UDim2.fromScale(1, 1), 1, Enum.Font.Code
+		tl.TextSize, tl.RichText, tl.TextColor3 = 11, true, Color3.new(1, 1, 1)
+		tl.TextStrokeTransparency, tl.TextStrokeColor3 = 0.3, Color3.new(0, 0, 0)
+		tl.Parent = bb
+		bb.Adornee = p.Character:FindFirstChild("Head"); bb.Parent = p.Character
+		state.iyesp[p] = { bb = bb, hl = hl, tl = tl }
+		paint(p)
+	end
+	return {
+		names = { "iyesp" },
+		desc = "Infinite Yield style ESP: name, health, distance and held tool",
+		tags = "esp wallhack highlight name tag health distance",
+		run = function()
+			state.iyesp = state.iyesp or {}
+			for _, p in ipairs(Players:GetPlayers()) do tag(p) end
+			connect("iyespAdd", Players.PlayerAdded, function(p)
+				task.wait(1)
+				if ctx.state.conns.iyespAdd and p.Parent then tag(p) end
+			end)
+			connect("iyespRem", Players.PlayerRemoving, function(p)
+				local o = state.iyesp[p]
+				if o then pcall(function() o.bb:Destroy(); o.hl:Destroy() end); state.iyesp[p] = nil end
+			end)
+			local acc = 0
+			connect("iyespTick", RS.Heartbeat, function(dt)
+				acc = acc + dt
+				if acc < 0.2 then return end
+				acc = 0
+				for _, p in ipairs(Players:GetPlayers()) do
+					local o = state.iyesp[p]
+					if not (o and o.bb.Parent) then tag(p) else paint(p) end
+				end
+			end)
+		end,
+	}
+end
+end)()
+CMD[#CMD + 1] = (function()
+-- uniyesp.lua  |  aliases: uniyesp  |  args: none
+-- Module goal: remove every tag and highlight ;iyesp made, and nothing else.
+return function(ctx)
+	local state = ctx.state
+	return {
+		names = { "uniyesp" },
+		desc = "Turn Infinite Yield style ESP off",
+		run = function()
+			ctx.disconnect("iyespAdd"); ctx.disconnect("iyespRem"); ctx.disconnect("iyespTick")
+			for p, o in pairs(state.iyesp or {}) do
+				pcall(function() o.bb:Destroy(); o.hl:Destroy() end)
+				state.iyesp[p] = nil
+			end
+		end,
+	}
+end
+end)()
+CMD[#CMD + 1] = (function()
 -- fullbright.lua  |  aliases: fullbright  |  args: none
 return function(ctx)
 	local Lighting, state = ctx.Lighting, ctx.state
@@ -2927,18 +3057,18 @@ def({ "breakloop", "break" }, "[command]", "Stop loop^ loops (all, or just one c
 end)
 
 -- ===== MOVEMENT =====
--- float: Infinite Yield's own pad (2 x 0.2 x 1.5, invisible, anchored, inside your character so it dies with you and ;noclip skips it).
--- The pad is placed from a LEVEL you control, never from your root: a pad that tracks the root while it pushes you up feeds back and
--- launches you (that was the IY fly-off). E / Q move the level at the Module Cfg speed (20 studs/s by default). Two behaviours share that base (Module Cfg or ;floatstyle):
--- "Float: ride" (on by default) flies your root up or down onto the level with velocity: WASD and jumps are left alone (a CFrame write
--- fought the humanoid), and the pad is support only, never the thing pushing you up.
---   Infinite Yield: the level only changes on the real floor, so a ledge or stairs keep the height you floated to, and a jump carries it up with you.
---   rOSAD: a drop up to "Float: step ignored" is a step, so the level follows it and no base is added; anything deeper holds the level.
--- Landing, or a teleport, puts the level back under your feet, so the base is never left behind and never pushes you up.
+-- FLOAT: one invisible base that always sits under your feet, wherever you are.
+-- It is an anchored, solid part inside your character: mousetp (which excludes your character) and ;noclip skip it, and it goes away
+-- with you. Each frame it is placed under your root at a level the step logic keeps. Nothing is ever pushed onto your body, so nothing
+-- can fling you (that was the old pad's bug).
+-- Step logic: a drop up to "Float: step ignored" is a step, so the level follows the floor and you walk down normally. Anything
+-- deeper holds your level and the base catches you there. A climb sets the level to the floor. E / Q move the level and carry you
+-- with it. A teleport starts again from your feet.
+-- Module goal: one stable floor that never flings, never fights the humanoid, and works in every experience.
 local function unfloat()
 	ctx.disconnect("float")
 	if state.floatPart then state.floatPart:Destroy(); state.floatPart = nil end
-	state.floatY, state.floatLift = nil, nil
+	state.floatY = nil
 	active("float", nil)
 end
 local function feetY()
@@ -2953,30 +3083,32 @@ local function floatRun(style)
 	style = (style == "iy" or style == "rosad") and style or cfg.mod.floatStyle or "rosad"
 	unfloat()
 	local p = Instance.new("Part")
-	p.Name, p.Anchored, p.Transparency, p.Size = "_iyFloat", true, 1, Vector3.new(2, 0.2, 1.5)
-	p.Parent = c -- inside your character: it goes when the character goes, and ;noclip leaves the _iyFloat pad alone
+	p.Name, p.Anchored, p.CanCollide = "_iyFloat", true, true
+	p.Size, p.TopSurface, p.BottomSurface = Vector3.new(8, 0.2, 8), Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
+	if cfg.mod.floatDebug then
+		p.Transparency, p.Color, p.Material = 0.4, Color3.fromRGB(0, 255, 90), Enum.Material.Neon
+	else
+		p.Transparency = 1
+	end
+	p.Parent = c -- in the character: it goes with you, and every mouse / noclip ray already skips the character
 	state.floatPart = p
 	state.floatY = feetY() or (r.Position.Y - 3.1)
 	local step = math.max(tonumber(cfg.mod.floatStep) or 2, 0.1)
 	local speed = math.max(tonumber(cfg.mod.floatSpeed) or 20, 1)
-	local ride = cfg.mod.floatCarry ~= false -- lift the root with the level instead of waiting for the pad
 	local params = RaycastParams.new()
-	params.FilterType, params.RespectCanCollide = Enum.RaycastFilterType.Exclude, true -- solid things only; other players are not ground
-	local ex, last = { c, p }, r.Position
+	params.FilterType, params.RespectCanCollide = Enum.RaycastFilterType.Exclude, true -- solid things only
+	local ex, last = { c }, r.Position
 	ctx.connect("float", RS.Heartbeat, function(dt)
 		local rr, hh = ctx.root(), ctx.hum()
 		if not (p.Parent and rr and hh) then return unfloat() end
-		-- a teleport (;goto, a game tp ...): the old level means nothing at the new spot, so start over from your feet
-		if (rr.Position - last).Magnitude > 30 then state.floatY, state.floatLift = feetY() or state.floatY, nil end
+		if (rr.Position - last).Magnitude > 30 then state.floatY = feetY() or state.floatY end -- a teleport: start again from your feet
 		last = rr.Position
-		-- E / Q move the level; the pad not being tied to your root is what stops the launch
-		-- a long frame counts as 0.1 s: the speed stays the one you set, and only a hitch is clamped
 		local d = speed * math.min(dt, 0.1)
-		local up = down(Enum.KeyCode.E)
-		local dn = not up and down(Enum.KeyCode.Q)
-		if up then state.floatY, state.floatLift = state.floatY + d, true end
-		if dn then state.floatY = state.floatY - d end
-		local k = 2
+		local up, dn = down(Enum.KeyCode.E), down(Enum.KeyCode.Q)
+		if up then state.floatY = state.floatY + d; rr.CFrame = rr.CFrame + Vector3.new(0, d, 0) end -- you rise with the level
+		if dn then state.floatY = state.floatY - d end -- the base drops away and gravity brings you down
+		-- players are never ground
+		local k = 1
 		for _, pl in ipairs(Players:GetPlayers()) do
 			if pl ~= lp and pl.Character then k = k + 1; ex[k] = pl.Character end
 		end
@@ -2984,75 +3116,104 @@ local function floatRun(style)
 		params.FilterDescendantsInstances = ex
 		local hit = workspace:Raycast(rr.Position, Vector3.new(0, -2000, 0), params)
 		local gy = hit and hit.Position.Y or -math.huge
+		if not (up or dn) and gy > state.floatY - step then
+			state.floatY = gy -- standing, climbing or a small step down: the floor is the level
+		elseif style == "iy" then
+			local feet = feetY()
+			if feet and hh.FloorMaterial == Enum.Material.Air and feet > state.floatY then state.floatY = feet end -- a jump carries it up
+		end
 		local feet = feetY()
-		-- the floor is above the level (a hill, or you got anchored): the ground is the level again. Your feet are NOT compared with it:
-		-- the pad leads the root while you climb, and above 20 studs/s that gap reset the level to the floor every frame.
-		if state.floatY <= gy then
-			state.floatY, state.floatLift = gy, nil
-		elseif not state.floatLift then
-			if feet and hh.FloorMaterial ~= Enum.Material.Air and math.abs(feet - gy) < 0.6 then
-				state.floatY = gy -- standing on it (or on a stair): the floor is the level
-			elseif style == "iy" and feet and hh.FloorMaterial == Enum.Material.Air and rr.AssemblyLinearVelocity.Y > 0 and feet > state.floatY then
-				state.floatY = feet -- IY: a jump carries the pad up with you, and the new height stays when you come back down
-			elseif style == "rosad" and state.floatY - gy <= step then
-				state.floatY = gy -- a step, not a drop: no base for it
-			end
-		end
-		-- the pad top sits 0.1 under the level, so on the ground it is inside the floor instead of vibrating under your feet.
-		-- riding, it sits under your feet instead: a pad that jumps studs into your body is what flung you at a high speed
-		-- ride: a velocity servo, not a CFrame write. Only Y is touched, so WASD and jumps behave like normal; the gap over one
-		-- frame's time is the speed it asks for, so any E speed arrives in one frame and a high one can never leave you behind.
-		local lift = ride and feet and (state.floatY - feet) or nil
-		if lift and (lift > 0.25 or (dn and lift < -0.05)) then
-			local v, want = rr.AssemblyLinearVelocity, nil
-			if up or dn then want = lift / math.max(dt, 0.001) -- the level is moving: stay on it at any E / Q speed
-			else want = math.clamp(lift * 6, -200, 200) end -- stepped off a ledge: fly back in, not a snap
-			local cap = math.max(400, speed * 1.5)
-			rr.AssemblyLinearVelocity = Vector3.new(v.X, math.clamp(want, -cap, cap), v.Z)
-		end
-		-- the pad is support only once you are at the level: while it climbs it would shove your feet up, which was the fling
-		local padY = ride and math.min(state.floatY, feet or state.floatY) or state.floatY
-		p.CFrame = CFrame.new(rr.Position.X, padY - 0.2, rr.Position.Z)
-		p.CanCollide = (style == "iy" or state.floatLift == true or state.floatY - gy > 0.1) and not (lift and (lift > 0.3 or up))
+		local baseY = feet and math.min(state.floatY, feet) or state.floatY -- never above your feet: a base that pushes you is what flung you
+		p.CFrame = CFrame.new(rr.Position.X, baseY - 0.1, rr.Position.Z)
 	end)
 	active("float", true)
 end
-function ctx.floatRestart() -- switching the style keeps a running float where it is
+function ctx.floatRestart() -- a style or debug change keeps a running float where it is
 	if state.floatPart then floatRun(cfg.mod.floatStyle) end
 end
-def({ "float" }, "[iy|rosad]", "Float on Infinite Yield's pad (E up, Q down; ;floatstyle picks the style)", "hover levitate air step platform iy infinite yield", function(a)
+def({ "float" }, "[iy|rosad]", "Put an invisible base under your feet (E up, Q down; run it again to turn it off)", "hover levitate air step platform base", function(a)
+	if state.floatPart then return unfloat() end
 	floatRun(a and a:lower() or cfg.mod.floatStyle)
 end)
-def({ "floatstyle", "floatmode" }, "[iy|rosad]", "Which float ;float gives you: iy = Infinite Yield's pad under you, rosad = a step is ignored and a deeper drop gets the base", "float platform style iy rosad stair", function(a)
+def({ "floatstyle", "floatmode" }, "[iy|rosad]", "Float step: iy = any floor below holds the level, rosad = a step down is ignored", "float platform style iy rosad stair", function(a)
 	local s = (a or ""):lower()
-	if s ~= "iy" and s ~= "rosad" then s = cfg.mod.floatStyle == "iy" and "rosad" or "iy" end -- no argument toggles
+	if s ~= "iy" and s ~= "rosad" then s = cfg.mod.floatStyle == "iy" and "rosad" or "iy" end
 	cfg.mod.floatStyle = s; save()
-	ctx.notify("Float style: " .. (s == "iy" and "Infinite Yield (the pad rides under you)" or "rOSAD (steps ignored, deeper drops get the base)"))
+	ctx.notify("Float style: " .. s)
 	ctx.floatRestart()
 end)
-def({ "unfloat" }, "", "Remove the float platform", "hover levitate air step platform", unfloat)
+def({ "unfloat" }, "", "Remove the float base", "hover levitate air step platform", unfloat)
 
-def({ "cfly" }, "[speed]", "CFrame fly (WASD, E up, Q down)", "flight air cframe", function(spd)
+-- ORBIT: circle around a player, client side (Infinite Yield's orbit). Your root is anchored and written every frame, so no mover or
+-- seat can fight it. Module goal: stay at a fixed radius and height around a moving target, and stop cleanly on death or a seat.
+def({ "orbit" }, "[player] [speed] [distance]", "Circle around a player (client side)", "circle rotate spin around", function(who, spd, dist)
+	ctx.Run("unorbit")
+	if not who or who == "" or who:lower() == "me" then return ctx.notify("Orbit: name a player (;orbit bob)") end
+	local ps = ctx.findPlayers(who)
+	local p = ps and ps[1]
+	if not p or p == lp then return ctx.notify("Player not found") end
 	local r, h = ctx.root(), ctx.hum()
 	if not (r and h) then return end
-	local s = ctx.val("fly", spd)
+	local s, rad, ang = tonumber(spd) or 1.5, tonumber(dist) or 8, 0
+	local was = r.Anchored
+	r.Anchored = true
 	h.PlatformStand = true
-	ctx.connect("cfly", RS.Heartbeat, function(dt)
-		local rr, cam = ctx.root(), workspace.CurrentCamera
-		if not rr then return end
-		local d = Vector3.zero
-		if down(Enum.KeyCode.W) then d = d + cam.CFrame.LookVector end
-		if down(Enum.KeyCode.S) then d = d - cam.CFrame.LookVector end
-		if down(Enum.KeyCode.D) then d = d + cam.CFrame.RightVector end
-		if down(Enum.KeyCode.A) then d = d - cam.CFrame.RightVector end
-		if down(Enum.KeyCode.E) then d = d + Vector3.yAxis end
-		if down(Enum.KeyCode.Q) then d = d - Vector3.yAxis end
-		rr.AssemblyLinearVelocity = Vector3.zero
-		if d.Magnitude > 0 then rr.CFrame = rr.CFrame + d.Unit * s * dt end
+	state.orbitStop = function()
+		ctx.disconnect("orbit")
+		ctx.disconnect("orbitSeat")
+		ctx.disconnect("orbitJump")
+		local rr = ctx.root()
+		if rr then rr.Anchored = was end
+		if ctx.hum() then ctx.hum().PlatformStand = false end
+		state.orbitStop = nil
+	end
+	ctx.connect("orbit", RS.RenderStepped, function(dt)
+		local t = p.Character and p.Character:FindFirstChild("HumanoidRootPart")
+		local me = ctx.root()
+		if not (t and me and state.orbitStop) then return ctx.Run("unorbit") end
+		ang = ang + s * dt
+		ctx.markMove()
+		me.CFrame = CFrame.lookAt(t.Position + Vector3.new(math.cos(ang) * rad, 2, math.sin(ang) * rad), t.Position)
 	end)
+	ctx.connect("orbitSeat", h.Seated, function(v) if v then ctx.Run("unorbit") end end)
+	ctx.connect("orbitJump", UIS.JumpRequest, function() ctx.Run("unorbit") end) -- jump cancels the orbit, the same way it cancels an attach
+	ctx.notify("Orbiting " .. p.Name)
 end)
-def({ "uncfly" }, "", "Stop CFrame flying", "flight air cframe", function()
+def({ "unorbit" }, "", "Stop orbiting", "circle rotate spin", function()
+	if state.orbitStop then state.orbitStop() end
+end)
+
+-- Infinite Yield's cframefly (credit peyton / apeyton): your head is anchored and moved through the camera. There is no
+-- BodyMover and no velocity, so anti cheats that watch speed or forces do not see a fly, and a phone thumbstick works
+-- because the move comes from the humanoid's MoveDirection, not from key reads.
+def({ "cfly", "cframefly" }, "[speed]", "CFrame fly written on your head (bypasses some anti cheats, works on mobile)", "flight air cframe mobile", function(spd)
+	local c, h = ctx.char(), ctx.hum()
+	if not (c and h) then return end
+	local head = c:FindFirstChild("Head")
+	if not head then return end
+	local s = ctx.val("cfly", spd)
+	h.PlatformStand = true
+	head.Anchored = true
+	state.cflyHead = head
+	ctx.connect("cfly", RS.Heartbeat, function(dt)
+		local hh, cam, hum = state.cflyHead, workspace.CurrentCamera, ctx.hum()
+		if not (hh and hh.Parent and cam and hum) then return ctx.Run("uncfly") end -- respawned: the head went with the old body
+		local move = hum.MoveDirection * (s * dt)
+		local ccf = cam.CFrame
+		local off = hh.CFrame:ToObjectSpace(ccf).Position
+		ccf = ccf * CFrame.new(-off.X, -off.Y, -off.Z + 1)
+		local pos, hp = ccf.Position, hh.CFrame.Position
+		local flat = CFrame.new(pos, Vector3.new(hp.X, pos.Y, hp.Z))
+		hh.CFrame = CFrame.new(hp) * (ccf - pos) * CFrame.new(flat:VectorToObjectSpace(move))
+	end)
+	ctx.connect("cflyJump", UIS.JumpRequest, function() ctx.Run("uncfly") end)
+end)
+def({ "uncfly", "uncframefly" }, "", "Stop CFrame flying", "flight air cframe", function()
 	ctx.disconnect("cfly")
+	ctx.disconnect("cflyJump")
+	local head = state.cflyHead
+	if head and head.Parent then head.Anchored = false end
+	state.cflyHead = nil
 	if ctx.hum() then ctx.hum().PlatformStand = false end
 end)
 
@@ -3125,14 +3286,17 @@ def({ "fly" }, "[speed]", "Fly with WASD, E up and Q down", "flight air", functi
 		if down(Enum.KeyCode.S) then d = d - cam.CFrame.LookVector end
 		if down(Enum.KeyCode.D) then d = d + cam.CFrame.RightVector end
 		if down(Enum.KeyCode.A) then d = d - cam.CFrame.RightVector end
-		if down(Enum.KeyCode.E) then d = d + Vector3.yAxis end
-		if down(Enum.KeyCode.Q) then d = d - Vector3.yAxis end
+		if state.qeOn ~= false then
+			if down(Enum.KeyCode.E) then d = d + Vector3.yAxis end
+			if down(Enum.KeyCode.Q) then d = d - Vector3.yAxis end
+		end
 		bv.Velocity = d.Magnitude > 0 and d.Unit * s or Vector3.zero
 		bg.CFrame = cam.CFrame
 	end)
 end)
 def({ "unfly" }, "", "Stop flying", "flight air", function()
 	ctx.disconnect("fly")
+	ctx.disconnect("vfly")
 	local r = ctx.root()
 	if r then
 		for _, n in ipairs({ "_flyBV", "_flyBG" }) do
@@ -3141,6 +3305,119 @@ def({ "unfly" }, "", "Stop flying", "flight air", function()
 		end
 	end
 	if ctx.hum() then ctx.hum().PlatformStand = false end
+end)
+
+-- Infinite Yield's vehiclefly: the same movers go on your root, but your humanoid keeps standing. The seat's weld then
+-- carries the whole vehicle with you, so you steer the car through the air instead of walking out of it.
+def({ "vfly", "vehiclefly" }, "[speed]", "Fly while in a vehicle (WASD, E up, Q down)", "flight air vehicle car seat", function(spd)
+	local s = ctx.val("vfly", spd)
+	local r = ctx.root()
+	if not r then return end
+	ctx.Run("unfly") -- one set of movers only
+	local bv = Instance.new("BodyVelocity")
+	bv.MaxForce = Vector3.one * 1e9; bv.Velocity = Vector3.zero; bv.Name = "_flyBV"
+	local bg = Instance.new("BodyGyro")
+	bg.MaxTorque = Vector3.one * 1e9; bg.P = 9e4; bg.Name = "_flyBG"
+	bv.Parent, bg.Parent = r, r
+	ctx.connect("vfly", RS.RenderStepped, function()
+		if not bv.Parent then return ctx.Run("unfly") end -- respawned or seated again: the movers died
+		local cam = workspace.CurrentCamera
+		local d = Vector3.zero
+		if down(Enum.KeyCode.W) then d = d + cam.CFrame.LookVector end
+		if down(Enum.KeyCode.S) then d = d - cam.CFrame.LookVector end
+		if down(Enum.KeyCode.D) then d = d + cam.CFrame.RightVector end
+		if down(Enum.KeyCode.A) then d = d - cam.CFrame.RightVector end
+		if state.qeOn ~= false then
+			if down(Enum.KeyCode.E) then d = d + Vector3.yAxis end
+			if down(Enum.KeyCode.Q) then d = d - Vector3.yAxis end
+		end
+		bv.Velocity = d.Magnitude > 0 and d.Unit * s or Vector3.zero
+		bg.CFrame = cam.CFrame
+	end)
+end)
+def({ "unvfly", "unvehiclefly" }, "", "Stop vehicle flying", "flight air vehicle car", function() ctx.Run("unfly") end)
+def({ "togglefly" }, "", "Fly on or off", "flight air", function() ctx.Run(state.active.fly and "unfly" or "fly") end)
+def({ "togglevfly" }, "", "Vehicle fly on or off", "flight air vehicle car", function() ctx.Run(state.active.vfly and "unfly" or "vfly") end)
+
+local function setSpeed(key, label, n)
+	if not tonumber(n) then return ctx.notify(label .. ": " .. tostring(cfg.mod[key])) end
+	cfg.mod[key] = math.max(tonumber(n), 1); save() -- saved, so the next ;fly / ;vfly / ;cfly uses it
+	ctx.notify(label .. ": " .. tostring(cfg.mod[key]))
+end
+def({ "flyspeed", "flysp" }, "[n]", "Set the fly speed (saved)", "flight air speed", function(n) setSpeed("flyDef", "Fly speed", n) end)
+def({ "vflyspeed", "vflysp" }, "[n]", "Set the vehicle fly speed (saved)", "vehicle car flight speed", function(n) setSpeed("vflyDef", "Vehicle fly speed", n) end)
+def({ "cflyspeed", "cframeflyspeed" }, "[n]", "Set the CFrame fly speed (saved)", "cframe flight speed", function(n) setSpeed("cflyDef", "CFrame fly speed", n) end)
+
+def({ "qefly", "flyqe" }, "on|off", "Turn the Q / E up-down keys on or off for fly", "flight air keys", function(a)
+	local s = (a or ""):lower()
+	state.qeOn = not (s == "false" or s == "off" or s == "0" or s == "no") -- no argument turns them back on
+	ctx.notify("Fly Q / E keys: " .. (state.qeOn and "on" or "off"))
+end)
+
+-- Infinite Yield's vnoclip: every part of the vehicle you sit in stops colliding. ;vclip puts collision back.
+local function vehicle()
+	local h = ctx.hum()
+	local seat = h and h.SeatPart
+	local v = seat and seat.Parent
+	if v and (v:IsA("Model") or v:IsA("BasePart")) then return v end
+	return nil
+end
+def({ "vnoclip", "vehiclenoclip" }, "", "Drive through walls (vehicle collision off)", "vehicle car collide wall", function()
+	local v = vehicle()
+	if not v then return ctx.notify("Sit in a vehicle first") end
+	state.vSaved = state.vSaved or {}
+	ctx.connect("vnoclip", RS.Stepped, function()
+		for _, p in ipairs(v:GetDescendants()) do
+			if p:IsA("BasePart") and p.CanCollide then
+				state.vSaved[p] = true
+				p.CanCollide = false
+			end
+		end
+	end)
+end)
+def({ "vclip", "unvnoclip" }, "", "Give the vehicle its collision back", "vehicle car collide wall", function()
+	ctx.disconnect("vnoclip")
+	for p in pairs(state.vSaved or {}) do
+		if p.Parent then pcall(function() p.CanCollide = true end) end
+	end
+	state.vSaved = nil
+end)
+
+-- Infinite Yield's flyjump: holding space lifts you, on the ground or in the air.
+def({ "flyjump" }, "", "Hold space to fly up", "jump space rise air", function()
+	ctx.connect("flyjump", RS.Heartbeat, function()
+		local r = ctx.root()
+		if not (r and down(Enum.KeyCode.Space)) then return end
+		local v = r.AssemblyLinearVelocity
+		r.AssemblyLinearVelocity = Vector3.new(v.X, tonumber(mod.jumpfly) or 50, v.Z)
+	end)
+end)
+def({ "unflyjump" }, "", "Stop flying up with space", "jump space rise air", function() ctx.disconnect("flyjump") end)
+
+-- Infinite Yield's swim: gravity off and the swimming state on, so WASD moves you through the air like water.
+def({ "swim" }, "", "Float like in water (gravity off, WASD moves you)", "water float gravity", function()
+	if not state.swimGrav then state.swimGrav = workspace.Gravity end
+	workspace.Gravity = 0
+	local h = ctx.hum()
+	if not h then return end
+	state.swimStates = state.swimStates or {}
+	for _, s in ipairs(Enum.HumanoidStateType:GetEnumItems()) do
+		if s ~= Enum.HumanoidStateType.None then
+			local ok, on = pcall(function() return h:GetStateEnabled(s) end)
+			if ok then state.swimStates[s] = on; pcall(function() h:SetStateEnabled(s, false) end) end
+		end
+	end
+	pcall(function() h:ChangeState(Enum.HumanoidStateType.Swimming) end)
+end)
+def({ "unswim" }, "", "Stop swim mode", "water float gravity", function()
+	workspace.Gravity = state.swimGrav or state.defaults.grav or 196.2
+	state.swimGrav = nil
+	local h = ctx.hum()
+	if h then
+		for s, on in pairs(state.swimStates or {}) do pcall(function() h:SetStateEnabled(s, on) end) end
+		pcall(function() h:ChangeState(Enum.HumanoidStateType.Running) end)
+	end
+	state.swimStates = nil
 end)
 
 def({ "jesus" }, "", "Walk on water", "water swim float", function()
@@ -3346,6 +3623,7 @@ local function weldPre() -- before the loop moves your root: a live weld would d
 end
 local function weldPost(r, tr, mode) -- after the loop moved your root onto the target
 	local rep, wl = mode == "rep" or mode == "both", mode == "weld" or mode == "both"
+	if rep and not sethiddenproperty then rep, wl = nil, true end -- no sethiddenproperty: the replicated offset cannot work, so the real weld is made instead (welding is always applied)
 	if wl then
 		if not (W.weld and W.weld.Parent) then
 			local w = Instance.new("WeldConstraint")
@@ -3459,7 +3737,7 @@ local function attach(kind, q, off)
 	if not p or p == lp then return end
 	detach()
 	state.attach = kind
-	local ps = kind == "heada" or kind == "backa" or kind == "lefta" or kind == "righta" -- these use PlatformStand instead of sitting
+	local ps = kind == "heada" or kind == "backa" or kind == "lefta" or kind == "righta" or kind == "drag" or kind == "stand" -- these use PlatformStand instead of sitting
 	state.attachPS = ps or nil
 	local h = ctx.hum()
 	if h then
@@ -3475,7 +3753,13 @@ local function attach(kind, q, off)
 	local function cfOf(part)
 		if not mod.attachRoot or not (curHrp and curHrp.Parent) or part == curHrp then return part.CFrame end
 		local rs = rest[part]
-		if not rs then rs = curHrp.CFrame:ToObjectSpace(part.CFrame); rest[part] = rs end
+		if not rs then
+			rs = curHrp.CFrame:ToObjectSpace(part.CFrame)
+			-- the torso and head lean a few degrees forward in the idle / run pose, and this offset is measured once, so a frozen copy of that tilt kept you leaning for the whole attach: keep where the part was, take only its turn
+			local lv = rs.LookVector
+			rs = CFrame.new(rs.Position) * CFrame.Angles(0, math.atan2(-lv.X, -lv.Z), 0)
+			rest[part] = rs
+		end
 		return curHrp.CFrame * rs
 	end
 	ctx.connect("attach", ps and RS.PreSimulation or RS.Heartbeat, function()
@@ -3494,10 +3778,24 @@ local function attach(kind, q, off)
 			cf = cfOf(tt) * CFrame.new(0, mod.bpHeight, tonumber(off) or mod.bpDist) * CFrame.Angles(0, math.pi, 0)
 		elseif kind == "baby" then
 			cf = cfOf(tt) * CFrame.new(0, mod.babyHeight, -(tonumber(off) or mod.babyDist)) * CFrame.Angles(0, math.rad(180 + mod.babyRot), 0) * CFrame.Angles(math.rad(tonumber(mod.babyLean) or 0), 0, 0)
+		elseif kind == "drag" or kind == "stand" then -- ;drag holds their right hand, ;stand stands beside them
+			local hh = ctx.hum()
+			if hh then hh.PlatformStand = true; hh.AutoRotate = false end
+			for _, part in ipairs(r.Parent:GetDescendants()) do
+				if part:IsA("BasePart") then part.CanCollide = false end
+			end
+			if kind == "drag" then
+				cf = (tc:FindFirstChild("RightHand") or tc:FindFirstChild("Right Arm") or tt).CFrame * CFrame.new(0, -2.5, 1) * CFrame.Angles(-2, -3, 0)
+			else
+				cf = (curHrp or tt).CFrame * CFrame.new(-3, 1, 0)
+			end
+			local nw = os.clock()
+			if nw - animT > 0.1 then animT = nw; animMirror(tc) end
+			r.AssemblyAngularVelocity = Vector3.zero
 		elseif ps then -- heada / backa / lefta / righta: offsets + sweep come from Module Cfg (headXxx / backXxx), read every frame so edits apply live
 			local pre = kind == "heada" and "head" or "back"
 			local side = kind == "lefta" or kind == "righta"
-			local d = tonumber(off) or (side and 6 or mod[pre .. "Dist"])
+			local d = tonumber(off) or (side and (tonumber(mod[kind == "lefta" and "leftDist" or "rightDist"]) or 3) or mod[pre .. "Dist"])
 			if mod[pre .. "Sweep"] and not side then d = math.max(0, d + math.sin(os.clock() * mod[pre .. "SweepSpeed"]) * mod[pre .. "SweepAmp"]) end
 			local hh = ctx.hum()
 			if hh then
@@ -3511,7 +3809,7 @@ local function attach(kind, q, off)
 				cf = (tc:FindFirstChild("Head") or tt).CFrame * CFrame.new(mod.headSide, mod.headHeight, -d) * CFrame.Angles(0, math.pi, 0)
 			elseif kind == "backa" then -- behind the back, looking the same way as the target
 				cf = cfOf(tt) * CFrame.new(mod.backSide, mod.backHeight, d)
-			else -- lefta / righta: beside the target, facing the same way; the distance is the argument (default 6 studs)
+			else -- lefta / righta: beside the target, facing the same way; the distance is the argument (default 3 studs, Module Cfg "Left / Right attach: distance")
 				cf = cfOf(tt) * CFrame.new(kind == "lefta" and -d or d, 0, 0)
 			end
 			if side then -- ten times a second is enough: a new track only appears when the target changes animation
@@ -3584,11 +3882,13 @@ local function cloneAttach(kind, q, o)
 	end
 	attach(kind, q, o)
 end
-def({ "lefta", "leftattach" }, "<player> [distance]", "Attach at a player's left side (default 6 studs) as a clone that copies their animation (jump to detach)", "attach clone animation copy left", function(q, o) cloneAttach("lefta", q, o) end)
-def({ "righta", "rightattach" }, "<player> [distance]", "Attach at a player's right side (default 6 studs) as a clone that copies their animation (jump to detach)", "attach clone animation copy right", function(q, o) cloneAttach("righta", q, o) end)
+	def({ "lefta", "leftattach" }, "<player> [distance]", "Attach at a player's left side (default 3 studs) as a clone that copies their animation (jump to detach)", "attach clone animation copy left", function(q, o) cloneAttach("lefta", q, o) end)
+	def({ "righta", "rightattach" }, "<player> [distance]", "Attach at a player's right side (default 3 studs) as a clone that copies their animation (jump to detach)", "attach clone animation copy right", function(q, o) cloneAttach("righta", q, o) end)
+def({ "drag" }, "<player>", "Hold a player's right hand and be dragged along (jump to detach)", "attach drag hand carry", function(q) attach("drag", q) end)
+def({ "stand" }, "<player>", "Stand beside a player and move with them (jump to detach)", "attach stand beside follow", function(q) attach("stand", q) end)
 def({ "attachweld", "aweld" }, "[rep|weld|both|off]", "Welds the attach commands (backpack, baby, headsit, heada, backa) to the target for less lag. On by default (rep). rep = replicate your root relative to theirs (needs sethiddenproperty), weld = local weld, both, off. No argument toggles on / off", "attach backpack baby headsit heada backa lag latency weld replication", function(a)
 	a = (a or ""):lower()
-	if a == "" then a = (mod.attachWeld ~= "off") and "off" or "rep" end -- no argument toggles
+	if a == "" then a = (mod.attachWeld ~= "off") and "off" or "both" end -- no argument toggles
 	if a == "on" then a = "rep" end
 	if a == "off" or a == "false" or a == "0" then
 		a = "off"
@@ -3603,7 +3903,7 @@ def({ "attachweld", "aweld" }, "[rep|weld|both|off]", "Welds the attach commands
 		ctx.notify(a ~= "off" and ("Attach weld: " .. a .. " (applies to the next attach, or right away if you are attached)") or "Attach weld off")
 	end
 end)
-def({ "unattach" }, "", "Detach from a player", "backpack baby headsit heada backa", detach)
+def({ "unattach" }, "", "Detach from a player", "backpack baby headsit heada backa lefta righta", detach)
 
 -- ===== VOID: ;void / ;fakeout / ;autovoid =====
 -- Switches the destroy height off (NaN, so nothing counts as under it), drops you 25 studs under the real destroy height, waits (default 1 s), puts you back and turns the destroy height on again.
@@ -3979,6 +4279,80 @@ def({ "unspin" }, "", "Stop spinning", "rotate turn", function()
 	if ctx.hum() then ctx.hum().AutoRotate = true end
 end)
 
+-- ===== FLING / PUSH / EXPLODE (from the System Broken fling script) =====
+-- ;fling: the root gets a huge downward and random sideways speed for one physics step, then the old speed comes back.
+-- Whoever touches you during that step is thrown with it. ;fling <player> also puts your root on that player every
+-- step (System Broken's target fling) and takes you back to your spot when it stops.
+-- shortcut: putting the spot back every step (the old way) stopped the throw, so a touch fling can drift you a little; use ;antivoid if you fall
+local flingBack
+local function flingTo(tgt)
+	ctx.disconnect("fling"); ctx.disconnect("flingKeep")
+	local r = ctx.root()
+	flingBack = tgt and r and r.CFrame or nil
+	local keep
+	ctx.connect("fling", RS.PreSimulation, function()
+		local rr = ctx.root()
+		if not rr then return end
+		keep = rr.AssemblyLinearVelocity
+		rr.AssemblyLinearVelocity = Vector3.new(math.random(-150, 150), -25000, math.random(-150, 150))
+		if tgt then
+			local t = ctx.livePos(tgt)
+			if t then ctx.markMove(); rr.CFrame = CFrame.new(t) end
+		end
+	end)
+	ctx.connect("flingKeep", RS.PostSimulation, function()
+		local rr = ctx.root()
+		if rr and keep then rr.AssemblyLinearVelocity = keep end
+	end)
+end
+def({ "fling" }, "[player]", "Fling anyone who touches you, or jump on a player and fling them (off with ;unfling)", "fling touch velocity throw net target", function(q)
+	local t
+	if q and q ~= "" then
+		t = ctx.findPlayers(q)[1]
+		if not t then return ctx.notify("No player " .. q) end
+		if t == lp then return ctx.notify("You cannot fling yourself") end
+	end
+	if not ctx.root() then return ctx.notify("No character") end
+	flingTo(t)
+end)
+def({ "unfling" }, "", "Stop the fling and go back to your spot", "fling touch velocity throw", function()
+	ctx.disconnect("fling"); ctx.disconnect("flingKeep")
+	local r, b = ctx.root(), flingBack
+	flingBack = nil
+	if r and b then ctx.markMove(); r.CFrame = b end
+end)
+
+-- ;push: the game's own Push tool, fired at the target's character the way System Broken does it. Only games that have such a tool can push.
+def({ "push" }, "<player | all>", "Push players with the game's own Push tool (a game that has one, like System Broken's)", "push shove tool game", function(q)
+	local c = ctx.char()
+	local tool = c and (c:FindFirstChild("Push") or (lp.Backpack and lp.Backpack:FindFirstChild("Push")))
+	if not tool then return ctx.notify("No Push tool in this game") end
+	local remote = tool:FindFirstChild("PushTool") or tool:FindFirstChildWhichIsA("RemoteEvent", true)
+	if not remote then return ctx.notify("The Push tool has no remote to fire") end
+	if tool.Parent ~= c then tool.Parent = c end
+	for _, p in ipairs(ctx.findPlayers(q)) do
+		if p ~= lp then
+			local ch = p.Character
+			if ch then pcall(function() remote:FireServer(ch) end); task.wait(0.05) end
+		end
+	end
+end)
+
+-- ;explode: the script's joke button, ragdoll and spin for three seconds
+def({ "explode" }, "", "Ragdoll and spin for three seconds like you exploded", "spin ragdoll fall funny", function()
+	local h, r = ctx.hum(), ctx.root()
+	if not (h and r) then return end
+	h.PlatformStand = true
+	h:ChangeState(Enum.HumanoidStateType.FallingDown)
+	local bav = Instance.new("BodyAngularVelocity")
+	bav.Name, bav.MaxTorque, bav.AngularVelocity, bav.Parent = "Spin", Vector3.new(0, math.huge, 0), Vector3.new(0, 150, 0), r
+	task.delay(3, function()
+		if bav then bav:Destroy() end
+		local hh = ctx.hum()
+		if hh then hh.PlatformStand = false; hh:ChangeState(Enum.HumanoidStateType.GettingUp) end
+	end)
+end)
+
 -- ;ptp / ;pulsetp <player> [seconds]: sit on the target for a moment, then go back to where you were
 do
 	local busy -- os.clock() of the running pulse; a stale value (error mid pulse) expires by itself
@@ -4178,9 +4552,20 @@ def({ "jumppower", "jp" }, "[n]", "Set jump power (default and multiplier in Mod
 end)
 def({ "goto", "tp" }, "<player>", "Teleport to a player", "teleport move", function(q)
 	local p = ctx.findPlayer(q)
-	local r, me = p and ctx.reach(p), ctx.root()
-	-- dex's TeleportToOffset: stand on their spot (not three studs behind), keeping the way you face
-	if r and me then ctx.markMove(); me.CFrame = CFrame.new(r.Position + Vector3.new(0, 3, 0)) * (me.CFrame - me.CFrame.Position); ctx.unpark(false) end
+	local me = ctx.root()
+	if not (p and me) then return end
+	-- Dex's Teleport To: set the CFrame straight to the target, no streaming wait, no parking.
+	-- The spot is read live from workspace (ctx.livePos), so their body does not have to be rendered.
+	ctx.markMove()
+	local pos = ctx.livePos(p)
+	if not pos then return ctx.notify(p.Name .. " is not loaded and was never seen") end
+	local spot = CFrame.new(pos + Vector3.new(0, 3, 0)) * (me.CFrame - me.CFrame.Position)
+	me.CFrame = spot
+	ctx.unpark(false)
+	task.delay(0.3, function() -- the game's own teleport check can put you back a beat later: set it once more
+		local rr = ctx.root()
+		if rr and (rr.Position - spot.Position).Magnitude > 25 then ctx.markMove(); rr.CFrame = spot end
+	end)
 end)
 def({ "tpto" }, "<x> <y> <z>", "Teleport to coordinates", "teleport position", function(x, y, z)
 	if ctx.root() then ctx.markMove(); ctx.root().CFrame = CFrame.new(tonumber(x) or 0, tonumber(y) or 0, tonumber(z) or 0) end
@@ -4572,6 +4957,45 @@ def({ "antiknockback", "antipush" }, "[max speed]", "Clamp your velocity so push
 	end)
 end)
 def({ "unantiknockback", "unantipush" }, "", "Turn anti knockback off", "push launch safe", function() ctx.disconnect("antiknockback") end)
+
+-- ANTI MANIPULATION: while you fly, vehicle-fly, CFrame-fly or float, a game script can still move your root, turn you, or throw you.
+-- It guards those modes only, so walking, jumping and normal play are never touched. Our own moves are trusted (ctx.markMove), and
+-- a fly mover that turns you with the camera is trusted too, because that turn is the player's. Module goal: keep the position and
+-- the facing the player's own mode set, and stop an explosion or a game mover from launching you.
+function ctx.antiManip()
+	ctx.disconnect("antimanip")
+	if cfg.mod.antiManip == false then return end
+	local last, warned = nil, 0
+	ctx.connect("antimanip", RS.Heartbeat, function()
+		local r = ctx.root()
+		if not r then last = nil; return end
+		local on = state.active.fly or state.active.vfly or state.active.cfly or state.active.float
+		if not on or (state.selfMove and os.clock() - state.selfMove < 0.35) then last = r.CFrame; return end
+		local cf = r.CFrame
+		if last then
+			local jump = (cf.Position - last.Position).Magnitude
+			local turn = math.deg(math.acos(math.clamp(cf.LookVector:Dot(last.LookVector), -1, 1)))
+			local steer = state.active.fly or state.active.vfly -- their gyro turns you with the camera: that turn is yours
+			if jump > 60 or (turn > 150 and not steer) then
+				r.CFrame = last
+				r.AssemblyLinearVelocity = Vector3.zero
+				r.AssemblyAngularVelocity = Vector3.zero
+				if os.clock() - warned > 4 then warned = os.clock(); dnotify("antimanip", "Anti manipulation: put you back") end
+			end
+		end
+		local v = r.AssemblyLinearVelocity
+		if v.Magnitude > 600 then r.AssemblyLinearVelocity = v.Unit * 600 end -- no mover can launch you past this
+		last = r.CFrame
+	end)
+end
+def({ "antimanip", "antimanipulation" }, "[on|off]", "Stop the game from moving, turning or throwing you while you fly or float", "teleport rotate launch protect fly safe", function(a)
+	local w = (a or ""):lower()
+	local on = (w == "" and cfg.mod.antiManip == false) or w == "on" or w == "true" or w == "1"
+	cfg.mod.antiManip = on; save()
+	ctx.antiManip()
+	ctx.notify("Anti manipulation: " .. (on and "on" or "off"))
+end)
+ctx.antiManip()
 
 def({ "antiattach" }, "", "Stop players welded or attached to you from moving you", "carry headsit weld safe collision", function()
 	for p in pairs(state.aaFlagged or {}) do if p.Character then setNoCollide(p.Character, false) end end
@@ -5050,8 +5474,8 @@ local function loadSpoofer()
 	local body, err = url and ctx.fetch(url)
 	if not body then ctx.notify("Name Spoofer: download failed (" .. tostring(err) .. ")"); return nil end
 	local list = {}
-	for n in tostring(mod.streamOthers):gmatch("[^,]+") do
-		n = n:match("^%s*(.-)%s*$")
+	for raw in tostring(mod.streamOthers):gmatch("[^,]+") do
+		local n = raw:match("^%s*(.-)%s*$")
 		if n ~= "" then list[#list + 1] = string.format("%q", n) end
 	end
 	if #list == 0 then list[1] = '"Player"' end
@@ -6214,6 +6638,8 @@ do
 		if key:match("^esp") and ctx.espRefresh then ctx.espRefresh() end
 		if (key:match("^srv") or key:match("^pred")) and ctx.srvRefresh then ctx.srvRefresh() end
 		if key == "actCorner" and ui.actLayout then ui.actLayout() end
+		if key == "antiManip" and ctx.antiManip then ctx.antiManip() end
+		if key == "floatDebug" and ctx.floatRestart then ctx.floatRestart() end
 	end
 end
 def({ "crosshair", "xhair" }, "", "Show a static CS style crosshair (mode, length, gap, thickness, outline, colour in Module Cfg)", "aim reticle cs dot", function()
@@ -8314,9 +8740,11 @@ do
 			if e.l.Parent then e.l.LayoutOrder = order(e) end
 		end
 	end
+	local UTILNAME = { timer = "Timer", stopwatch = "Stopwatch" } -- the two clock lines of the Utilities windows
 	local function textOf(k)
-		local d = (k == "vcbypass" and ui.vcbText and ui.vcbText()) or (k == "vcban" and ctx.vcbanText()) or (state.who and state.who[k]) or (state.val and state.val[k])
-		return ('<font color="%s">●</font>  <b>%s</b>%s'):format(hex(S.accent), esc(k == "vcbypass" and "VC Bypass" or k == "vcban" and "VC ban" or k), d and ("  " .. esc(tostring(d):sub(1, 26))) or "")
+		local d = (k == "vcbypass" and ui.vcbText and ui.vcbText()) or (k == "vcban" and ctx.vcbanText())
+			or (UTILNAME[k] and ui.utilLine and ui.utilLine(k)) or (state.who and state.who[k]) or (state.val and state.val[k])
+		return ('<font color="%s">●</font>  <b>%s</b>%s'):format(hex(S.accent), esc(k == "vcbypass" and "VC Bypass" or k == "vcban" and "VC ban" or UTILNAME[k] or k), d and ("  " .. esc(tostring(d):sub(1, 26))) or "")
 	end
 	local function drop(k, e)
 		pers[k] = nil
@@ -8338,6 +8766,16 @@ do
 			w.vcban = true
 			want = w
 		end
+		if ui.utilOn then -- the running timer and stopwatch: always in the feed, also with active notices off
+			local w
+			for _, k in ipairs({ "timer", "stopwatch" }) do
+				if ui.utilOn(k) then
+					if not w then w = {}; for kk in pairs(want) do w[kk] = true end end
+					w[k] = true
+				end
+			end
+			if w then want = w end
+		end
 		for k, e in pairs(pers) do
 			if not want[k] or not e.l.Parent then drop(k, e) end
 		end
@@ -8353,6 +8791,15 @@ do
 				local st = new("UIStroke", { Thickness = 1, Transparency = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, l)
 				paint(st, "Color", "accent")
 				e = { l = l, st = st, seq = seq, text = text }
+				l.Active = true
+				l.InputBegan:Connect(function(inp) -- right click: a small confirm, then that one effect stops
+					if inp.UserInputType ~= Enum.UserInputType.MouseButton2 then return end
+					local kk = k
+					ui.confirm("Turn off " .. tostring(kk) .. "?", "Its line leaves this list and the effect stops now.", function()
+						local off = TOGGLES[kk]
+						if off then ctx.Run(off) else state.active[kk] = nil; if ui.syncActive then ui.syncActive() end end
+					end, "Turn off")
+				end)
 				local go = ui.actClick and ui.actClick[k] -- a line with a click action (ui.actClick[name] = fn) is a button: it lights up on hover and press, like a rOSAD chip
 				if go then
 					l.Active = true
@@ -8592,10 +9039,12 @@ do
 		hud.AutomaticSize = onPos and Enum.AutomaticSize.Y or Enum.AutomaticSize.XY
 		hud.Size = UDim2.fromOffset(onPos and W or 0, 0)
 		hud.TextXAlignment = onPos and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center -- alone: the old centred pill
-		hud.Visible = onFps or onPos
+		hud.Visible = onPos or (onFps and not cfg.mod.islFps) -- Preferences: FPS / ping in the dynamic island moves them up there
 	end
+	ui.hudRefresh = refresh -- the preference switch redraws the pill at once
 	function ui.showHud(on)
 		onFps, fpsTxt = on, ""
+		if not on then ui.fpsTxt = "" end
 		ctx.disconnect("hud")
 		if on then
 			local acc, frames = 0, 0
@@ -8604,6 +9053,7 @@ do
 				if acc < 0.5 then return end
 				local ok, ping = pcall(function() return S.Stats.Network.ServerStatsItem["Data Ping"]:GetValue() end)
 				fpsTxt = ("%d FPS  |  %s ms"):format(math.floor(frames / acc + 0.5), ok and tostring(math.floor(ping)) or "-")
+				ui.fpsTxt = fpsTxt -- the dynamic island reads the same numbers
 				acc, frames = 0, 0
 				refresh()
 			end)
@@ -8624,7 +9074,8 @@ do
 				if not (r and h) then posTxt = "no character"; return refresh() end
 				local v, p = r.AssemblyLinearVelocity, r.Position
 				local rx, ry = r.CFrame:ToOrientation()
-				posTxt = ("POS%8.2f%8.2f%8.2f\nANG%7.2f%+7.2f\nVEL%6.2f  H%6.2f  V%+6.2f\n%s  %d HP"):format(
+				-- every column is the same width and every number after the label starts on the same column, so a changing digit never shifts a line
+				posTxt = ("POS %7.2f %7.2f %7.2f\nANG %7.2f %+7.2f\nVEL %7.2f %7.2f %+7.2f\n%s  %d HP"):format(
 					p.X, p.Y, p.Z, math.deg(ry), math.deg(rx), v.Magnitude, Vector3.new(v.X, 0, v.Z).Magnitude, v.Y,
 					(h:GetState()).Name, math.floor(h.Health + 0.5))
 				refresh()
@@ -8692,7 +9143,8 @@ end
 -- The one thing handed back is a hidden cursor icon, if the game hid it. S.mouseFree stays what the other commands (crosshair, hidecursor, lockmouse) read.
 function ui.syncMouse()
 	local UIS = S.UserInputService
-	local need = S.panelOpen or S.barOpen or S.profOpen or S.logsOpen
+	if ui.dimSync then ui.dimSync() end -- the bar and every window call this on open / close
+	local need = S.panelOpen or S.barOpen or S.profOpen or S.logsOpen or (S.utilLive and S.utilLive())
 	if need and not S.mouseFree then
 		S.mouseFree = true
 		local M = { icon = UIS.MouseIconEnabled } -- icon = whether the game wants the cursor shown, kept up to date by the step below
@@ -8843,7 +9295,7 @@ rest("UI_SHARED")
 -- ===== UI: command bar (slides 2-3: 647x51 pill at 318, list 593 wide right under it) ==============
 do
 	-- full screen CanvasGroup: fades the bar, list and popup as one (the list hangs outside the bar, so the bar itself can't be the group)
-local barFade = new("CanvasGroup", { Name = "BarFade", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, GroupTransparency = 1, Visible = false, ZIndex = 10 }, gui)
+	local barFade = new("CanvasGroup", { Name = "BarFade", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, GroupTransparency = 1, Visible = false, ZIndex = 21 }, gui)
 local bar = new("Frame", { Name = "Bar", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(647, 51), BackgroundTransparency = 1 }, barFade)
 	ui.barScale = new("UIScale", {}, bar)
 	local pill = fr(bar, 0, 0, 647, 51, "bar", 0, 25, "accent", 2, 0.35)
@@ -9356,7 +9808,7 @@ end
 		local s = ui.curScale()
 		ui.barScale.Scale = s
 		tw(ui.blur, { Size = 18 * cfg.blur }, 0.2)
-		if S.panelOpen and ui.shade then ui.shade.Visible = true end
+		ui.dimSync()
 		ui.syncMouse()
 		for _, f in ipairs(S.glowFields) do f.play() end
 		S.RunService.RenderStepped:Wait() -- lets the key press that opened the bar finish, so ";" isn't typed into the box
@@ -9375,7 +9827,7 @@ end
 		task.delay(dur(0.1), function() -- hide (and clear the text) once faded, unless reopened meanwhile
 			if not S.barOpen then barFade.Visible = false; box.Text = "" end
 		end)
-		if ui.shade then ui.shade.Visible = false end
+		ui.dimSync()
 		tw(ui.blur, { Size = 0 }, 0.2)
 		ui.syncMouse()
 	end
@@ -9811,6 +10263,25 @@ do
 	end
 	-- pages that are built the first time they open: ui.lazy(name, builder). The builder runs in its own thread and yields every few rows (ui.tick), so the panel never stalls
 	function ui.lazy(name, fn) lazy[name] = fn end
+	-- lazy loading off: build every page that is still waiting, one per frame, so the panel does not stall at once
+	function ui.warm()
+		if pending["*"] then return end
+		pending["*"] = true
+		local names = {}
+		for n in pairs(lazy) do names[#names + 1] = n end
+		for _, n in ipairs(names) do
+			local mk = lazy[n]
+			if mk then
+				lazy[n], pending[n] = nil, true
+				local ok, err = pcall(mk)
+				pending[n] = nil
+				if not ok then ctx.notify(n .. " page failed: " .. tostring(err), 6) end
+				if ui.tab == n and onShow[n] then pcall(onShow[n]) end
+				task.wait()
+			end
+		end
+		pending["*"] = nil
+	end
 	ui.building = {}
 	function ui.tick()
 		local th = coroutine.running()
@@ -9856,11 +10327,14 @@ do
 
 
 	-- sidebar: the everyday tabs on top, then what you build with (TOOLS), then how the panel behaves (SETTINGS). 32 px tabs on a 36 px pitch, a small label over each group
-	local TABS, GL, TH, ty = {}, {}, 32, L.TOP + 8
-	for _, g in ipairs({ { nil, { "Home", "Players", "Servers" } }, { "TOOLS", { "Commands", "Keybinds", "Autostart", "Load scripts" } }, { "SETTINGS", { "Look and feel", "Preferences", "Module Cfg" } } }) do
-		if g[1] then GL[#GL + 1] = { g[1], ty + 5 }; ty = ty + 22 end
-		for _, n in ipairs(g[2]) do TABS[#TABS + 1] = { n, ty }; ty = ty + 36 end
+	local TABS, GL, TH, ry = {}, {}, 32, 0
+	for _, g in ipairs({ { nil, { "Home", "Players", "Servers" } }, { "TOOLS", { "Commands", "Keybinds", "Autostart", "Load scripts", "Utilities" } }, { "SETTINGS", { "Module Cfg", "Preferences" } } }) do
+		if g[1] then GL[#GL + 1] = { g[1], ry + 5 }; ry = ry + 22 end
+		for _, n in ipairs(g[2]) do TABS[#TABS + 1] = { n, ry }; ry = ry + 36 end
 	end
+	local ty = L.TOP + math.max(8, math.floor((L.IH - ry) / 2)) -- the whole column sits in the middle of the sidebar, measured from the top
+	for _, t in ipairs(TABS) do t[2] = t[2] + ty end
+	for _, g in ipairs(GL) do g[2] = g[2] + ty end
 	ui.side = fr(panel, 0, L.TOP, L.SIDE, L.IH, "glass", 0.75, 10, "edge", 1, 0.7)
 	for _, g in ipairs(GL) do txt(panel, g[1], 7, "hint", 6, g[2], L.SIDE - 26, 14, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Right }) end -- right aligned like the tab labels
 
@@ -9916,9 +10390,22 @@ do
 		ui.showPage(name, first or prev ~= name)
 	end
 
-	-- dark layer over the panel while the command bar is open: the panel can't be clicked until the bar closes
-	ui.shade = fr(panel, 0, 0, L.PW, L.PH, "tabOff", 0.45, 9)
-	ui.shade.ZIndex, ui.shade.Active, ui.shade.Visible = 50, true, false
+	-- dark layer over a window while the command bar is open: one per window, not one over the screen (that also
+	-- dimmed the game and every other script's UI). ZIndex 50 sits above each window's own content.
+	ui.dims = {}
+	function ui.dim(parent, open)
+		local d = fr(parent, 0, 0, 0, 0, "tabOff", 0.45, ST.rPane)
+		d.Name, d.Size, d.ZIndex, d.Active, d.Visible = "BarDim", UDim2.fromScale(1, 1), 50, true, false
+		ui.dims[#ui.dims + 1] = { d = d, open = open }
+	end
+	-- run by ui.syncMouse, which the bar and every window call when they open or close
+	function ui.dimSync()
+		for _, e in ipairs(ui.dims) do
+			local v = S.barOpen == true and e.open() == true
+			if e.d.Visible ~= v then e.d.Visible = v end
+		end
+	end
+	ui.dim(panel, function() return S.panelOpen end)
 
 	function ui.setPanel(open)
 		if open and S.panelOpen then return end -- already open: openTab / ;ui / a profile used to re-play the open slide and the old tab's onShow
@@ -9933,7 +10420,7 @@ do
 			tw(panelFade, { GroupTransparency = 0 }, 0.16)
 			ui.placePanel(0, true) -- slides up into place while it fades in
 
-			ui.shade.Visible = S.barOpen and true or false
+			ui.dimSync()
 			if onShow[ui.tab] then onShow[ui.tab]() end
 		else -- shrinks away first, then hides (unless it was opened again meanwhile)
 
@@ -10886,12 +11373,7 @@ do
 	P.inner = fr(frame, 12, HD, W, H, "glass", 0.75, 10, "edge", 1, 0.7)
 	P.inner.ClipsDescendants = true
 	-- dark layer over the window while the command bar is open (same as the panel)
-	local shade = fr(frame, 0, 0, WW, WH, "tabOff", 0.45, 9)
-	shade.ZIndex, shade.Active, shade.Visible = 50, true, false
-	conn(S.RunService.Heartbeat, function()
-		local v = P.open == true and S.barOpen == true
-		if shade.Visible ~= v then shade.Visible = v end
-	end)
+	ui.dim(frame, function() return P.open == true end)
 	function P.show() -- a fresh open: slides up while it fades in
 		P.retitle()
 		if not P.placed then
@@ -11218,12 +11700,14 @@ end
 -- Ctrl+F opens a find bar (match case, whole word, wrap around; Enter / Shift+Enter or F3 step through the matches).
 -- Scripts tab: plain text is just logged as a message, "exec <lua>" runs it. Text is selectable: drag or double click a name / id and press Ctrl+C.
 -- Drag the right edge, the bottom edge or the corner to resize (never smaller than 380 wide x 384 tall; the buttons, tabs and filter rearrange when it gets narrow). Copy / Clear / Save to File act on the tab you are looking at (Copy and Save follow the filter).
+-- The same lines are written to KLOSAD/logs/auto by themselves (one file per server session) and old files are deleted after the age set in Preferences > Logs.
 do
 	local LG = env.KLOSAD_LOG
 	local TABS = { "Chat", "Players", "Scripts", "Effects", "Console" }
 	local MINW, MINH = 380, 384
 	local LO = cfg.logsOpt -- the options set in Preferences > Logs (font, size, line gap, time format, tags, name colours, tint, follow newest, lines shown, start tab, effects logging)
-	local L = { tab = "Chat", visible = false, filter = "", w = 760, h = 480 }
+	-- pm = the player the Chat tab is isolated to (nil = everyone), sent = whispers you sent (their echo is dropped), ok = per userId whisper permission
+	local L = { tab = "Chat", visible = false, filter = "", w = 760, h = 480, sent = {}, ok = {} }
 	ui.logs = L
 	LG.hist = LG.hist or { Scripts = {}, Filter = {} }
 	local TAGCOL = { ERROR = "#FF5C5C", ["CONSOLE ERR"] = "#FF5C5C", WARN = "#FFB84D", ["CONSOLE WARN"] = "#FFB84D", INFO = "#5CC8FF", OUTPUT = "#9AA4B2", PRINT = "#7FDBA2", CONSOLE = "#7FDBA2",
@@ -11266,7 +11750,15 @@ do
 		local ok, f = pcall(function() return Enum.Font[LO.font] end)
 		return ok and f or FONT_CODE
 	end
+	-- the whisper view: your own sends, lines that name the player (a whisper's prefix holds the name, not the sender field), and the whispers that name them
+	local function pmHit(r, name)
+		local low = name:lower()
+		if r.pm == name or (r.who and r.who:lower():find(low, 1, true)) then return true end
+		return r.tag == "WHISPER" and r.text ~= nil and r.text:lower():find(low, 1, true) ~= nil
+	end
 	local function passes(r) -- the filter: every word has to appear somewhere in the line
+		if L.pm and r.tab == "Chat" and not pmHit(r, L.pm) then return false end -- the whisper view is the Chat tab's only
+		if r.tag == "WHISPER" and not r.pm and L.sent[r.text] then return false end -- the chat echoes a whisper you sent, and yours is already in the list
 		if L.filter == "" then return true end
 		if L.flSrc ~= L.filter then L.flSrc, L.fl = L.filter, L.filter:lower() end -- lowered once per filter, not once per line
 		local p = r.lp or LG.plain(r):lower() -- and each line is lowered once in its life
@@ -11330,7 +11822,59 @@ do
 		if ok then ctx.notify("Saved " .. path, 6) else ctx.notify("Could not save: " .. tostring(err), 6) end
 	end
 
-	local win, frame, inner, entry, filt, status, jump, tb, fbar, fdirty -- built on the first ;logs, so a run that never opens it pays nothing
+	-- ---- auto save: every tab, to KLOSAD/logs/auto, on its own timer. A fresh VM (rejoin, teleport, relaunch) finds no logger and starts a new file;
+	-- a re-execute finds env.KLOSAD_LOG already there, so the same logger and the same file carry on and nothing is written twice from scratch.
+	-- shortcut: the whole file is rewritten when a line came in, when to upgrade: append only the new lines if an executor can
+	local AS = LG.auto or {}
+	LG.auto = AS
+	AS.dirty = true
+	local AUTO_KEEP = { [86400] = true, [259200] = true, [604800] = true, [1209600] = true }
+	local function autoDir() return DIR .. "/logs/auto" end
+	local function autoJob()
+		local j = tostring(game.JobId):gsub("[^%w%-]", "")
+		return j ~= "" and j or "studio" -- an empty JobId is single player, not a session of its own
+	end
+	AS.t = AS.t or os.time()
+	AS.path = AS.path or (autoDir() .. "/" .. ("%d - %d - %s.txt"):format(AS.t, game.PlaceId, autoJob()))
+	local function autoSave()
+		AS.dirty = false -- one failed write must not spin: the next line marks it again
+		if not (writefile and makefolder and isfolder) then return end
+		local o = {}
+		for _, tab in ipairs(TABS) do
+			o[#o + 1] = "== " .. tab .. " =="
+			for _, r in ipairs(LG.tabs[tab] or {}) do o[#o + 1] = LG.plain(r) end
+			o[#o + 1] = ""
+		end
+		pcall(function()
+			ensureDir(autoDir())
+			writefile(AS.path, table.concat(o, "\n"))
+		end)
+	end
+	local function autoPrune() -- the session start is in the name: listfiles gives no timestamps
+		local keep = cfg.logsOpt.keep
+		if not (delfile and listfiles and AUTO_KEEP[keep]) then return end
+		local ok, files = pcall(listfiles, autoDir())
+		if not (ok and type(files) == "table") then return end
+		local now = os.time()
+		for _, f in ipairs(files) do
+			local t = tonumber(tostring(f):match("([%d]+) %- %d+ %- "))
+			if t and now - t > keep then pcall(delfile, f) end
+		end
+	end
+	if LG.autoSub then LG.unsub(LG.autoSub) end
+	LG.autoSub = LG.sub(function() AS.dirty = true end)
+	pcall(function() game:GetService("Players").LocalPlayer.OnTeleport:Connect(function() autoSave() end) end)
+	task.spawn(function() -- outside the window, so a run that never opens Logs still saves
+		autoPrune()
+		local nextPrune = os.time() + 3600
+		while env.KLOSAD_LOG == LG do
+			task.wait(10)
+			if AS.dirty then autoSave() end
+			if os.time() >= nextPrune then autoPrune(); nextPrune = os.time() + 3600 end
+		end
+	end)
+
+	local win, frame, inner, entry, filt, status, jump, tb, fbar, fdirty, pmb, pmlist, pmsc, layout -- built on the first ;logs, so a run that never opens it pays nothing
 	local panes = {} -- tab -> { sc, q = rows in order, has = record numbers on screen, stick, token, filter, selFrom, selTo }
 	-- more than one line: a click marks the line, a Shift + click takes every line between it and the mark, Copy / Ctrl+C take that range
 	local function copySel()
@@ -11441,9 +11985,10 @@ do
 			task.spawn(rebuild, p)
 		elseif p.stale or p.filter ~= L.filter then task.spawn(rebuild, p) end
 		for t, q in pairs(panes) do q.sc.Visible = t == name end
-		entry.PlaceholderText = name == "Chat" and "type a message, Enter sends it"
+		entry.PlaceholderText = name == "Chat" and (L.pm and ("whisper to " .. L.pm .. ", Enter sends it") or "type a message, Enter sends it")
 			or name == "Scripts" and "type a message to log it, or  exec <lua>  to run code  (Ctrl+F finds)"
 			or "rOSAD command, Enter runs it  (Tab fills)"
+		if layout and pmb then layout() end -- the To: picker shares the entry row on Chat and leaves it alone elsewhere
 		jump.Visible = not p.stick
 		L.status()
 	end
@@ -11498,6 +12043,13 @@ do
 		s = (s or ""):gsub("^%s+", ""):gsub("%s+$", "")
 		if s == "" then return end
 		if L.tab == "Chat" then
+			if L.pm then -- the chat's own /whisper command, so Roblox filters it and its privacy settings still apply
+				local ok = pcall(function() ctx.TextChatService.TextChannels.RBXGeneral:SendAsync("/whisper @" .. L.pm .. " " .. s) end)
+				if not ok then ok = pcall(function() game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer("/w " .. L.pm .. " " .. s, "All") end) end
+				if not ok then return ctx.notify("Could not send that whisper") end
+				L.sent[s] = true -- shown at once: the echo may not name them
+				return LG.add("Chat", "WHISPER", s, { badge = "YOU", who = "to " .. L.pm, pm = L.pm })
+			end
 			-- your own line is logged like everyone else's, when the chat delivers it
 			local ok = pcall(function() ctx.TextChatService.TextChannels.RBXGeneral:SendAsync(s) end)
 			if not ok then ok = pcall(function() game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer(s, "All") end) end
@@ -11618,6 +12170,7 @@ do
 			ui.logsScale = new("UIScale", { Scale = cfg.scale }, frame)
 			local clip = S.spot(frame, WW, WH, 12, 1, frame, function() return L.visible and not S.barOpen end) -- cursor light + the input block over this window
 			clip.Size = UDim2.fromScale(1, 1)
+			ui.dim(frame, function() return L.visible == true end) -- same dark layer as the panel while the command bar is open
 			local function clampSize(w, h)
 				local vp, k = workspace.CurrentCamera.ViewportSize, ui.logsScale.Scale
 				return math.clamp(w, MINW, math.max(MINW, vp.X / k - 8)), math.clamp(h, MINH, math.max(MINH, vp.Y / k - 8))
@@ -11639,7 +12192,6 @@ do
 			end, 9)
 			local bp = btn(frame, "Copy", 0, 9, 52, 26, "btnFill", nil, copySel, 9)
 			local header = new("Frame", { Size = UDim2.new(1, -300, 0, HD - 6), BackgroundTransparency = 1 }, frame)
-			local layout -- defined below, once the find bar exists
 
 			tb = {}
 			for i, tname in ipairs(TABS) do
@@ -11718,6 +12270,64 @@ do
 				for i, off in ipairs({ 0, 34, 66, 114, 144, 174 }) do fparts[i].Position = UDim2.fromOffset(x0 + off, 3) end
 				fcount.Position, fcount.Size = UDim2.fromOffset(x0 - 62, 3), UDim2.fromOffset(58, 26)
 				fbox.Parent.Size = UDim2.fromOffset(math.max(60, x0 - 62 - 8), 26)
+				pmb.Text = L.pm and ("To: " .. L.pm) or "To: Everyone"
+				local chat, pw = L.tab == "Chat", narrow and 76 or 118
+				pmb.Visible = chat
+				pmb.AnchorPoint, pmb.Position, pmb.Size = Vector2.new(1, 1), UDim2.new(1, -12, 1, -12), UDim2.fromOffset(pw, 28)
+				entry.Parent.Size = UDim2.new(1, chat and -(32 + pw) or -24, 0, 28)
+				pmlist.Position = UDim2.new(1, -12, 1, -46)
+			end
+			-- whisper: a row per other player. Picking one isolates the Chat tab to that conversation, and the entry then whispers to them
+			local pmFill
+			pmb = btn(frame, "To: Everyone", 0, 9, 118, 26, "btnFill", nil, function() if pmlist.Visible then pmlist.Visible = false else pmFill(); pmlist.Visible = true end end, 9)
+			pmlist = new("Frame", { Name = "WhisperList", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -12, 1, -46), Size = UDim2.fromOffset(250, 240), BorderSizePixel = 0, Visible = false, Active = true, ZIndex = 30 }, frame)
+			paint(pmlist, "BackgroundColor3", "panel")
+			new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, pmlist)
+			paint(new("UIStroke", { Thickness = 1, Transparency = 0.2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, pmlist), "Color", "accent")
+			pmsc = new("ScrollingFrame", { Position = UDim2.fromOffset(4, 4), Size = UDim2.new(1, -8, 1, -8), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 3,
+				AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(), ElasticBehavior = Enum.ElasticBehavior.Never, ZIndex = 31 }, pmlist)
+			paint(pmsc, "ScrollBarImageColor3", "accent")
+			new("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 4) }, pmsc)
+			inner.InputBegan:Connect(function(i) -- a click on a log line closes the list (hover must not: the list sits over this area)
+				if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then pmlist.Visible = false end
+			end)
+			local pmRows = {}
+			-- nil = this client may not ask (a server-only call in some places), so the row is left enabled
+			local function canWhisper(p)
+				local ok, r = pcall(function() return ctx.TextChatService:CanUsersDirectChatAsync(ctx.lp.UserId, { p.UserId }) end)
+				if ok and type(r) == "table" then return #r > 0 end
+				local ok2, v = pcall(function() return ctx.TextChatService:CanUsersChatAsync(ctx.lp.UserId, p.UserId) end)
+				if ok2 and type(v) == "boolean" then return v end
+			end
+			local function pmDim(e) e.b.Active, e.b.Text = false, e.p.Name .. "   no whisper" end -- greyed: their privacy settings refuse a whisper
+			function pmFill()
+				clear(pmsc)
+				pmRows = {}
+				local list = ctx.findPlayers("others")
+				table.sort(list, function(a, b) return a.Name:lower() < b.Name:lower() end)
+				local own = btn(pmsc, "Everyone (all chat)", 0, 0, 1, 24, (L.pm == nil) and "ctrlOn" or "ctrlOff", BTN_OFF, function() L.setPm(nil) end, 9)
+				own.Size, own.TextXAlignment = UDim2.new(1, -8, 0, 24), Enum.TextXAlignment.Left
+				for i, p in ipairs(list) do
+					local b = btn(pmsc, p.Name, 0, 0, 1, 24, (L.pm == p.Name) and "ctrlOn" or "ctrlOff", BTN_OFF, function() L.setPm(p.Name) end, 9)
+					b.Size, b.LayoutOrder, b.TextXAlignment, b.TextTruncate = UDim2.new(1, -8, 0, 24), i, Enum.TextXAlignment.Left, Enum.TextTruncate.AtEnd
+					local e = { b = b, p = p }
+					pmRows[p.UserId] = e
+					if L.ok[p.UserId] == nil then -- the check yields: the row starts enabled and greys when the answer comes
+						task.spawn(function()
+							local v = canWhisper(p)
+							if v ~= nil then L.ok[p.UserId] = v end
+							if v == false and pmRows[p.UserId] then pmDim(pmRows[p.UserId]) end
+						end)
+					elseif L.ok[p.UserId] == false then pmDim(e) end
+				end
+				pmlist.Size = UDim2.fromOffset(250, math.min(300, 46 + (1 + #list) * 28))
+			end
+			function L.setPm(name) -- nil = back to the normal chat
+				L.pm = name
+				pmlist.Visible = false
+				for _, p in pairs(panes) do p.stale = true end
+				layout()
+				L.select("Chat")
 			end
 			entry = input(frame, "", 12, 0, WW - 24, 28, 10, "ctrlOff", BTN_OFF, { Font = FONT_CODE })
 			entry.Parent.AnchorPoint, entry.Parent.Position, entry.Parent.Size = Vector2.new(0, 1), UDim2.new(0, 12, 1, -12), UDim2.new(1, -24, 0, 28)
@@ -11804,6 +12414,7 @@ do
 	end
 	function L.close()
 		L.visible, S.logsOpen = false, false
+		if pmlist then pmlist.Visible = false end
 		if ui.afHide then ui.afHide() end
 		if not win then return end
 		tw(win, { GroupTransparency = 1 }, 0.12)
@@ -11818,6 +12429,16 @@ do
 		pcall(fxPoll)
 		if fdirty and fbar and fbar.Visible then fdirty = false; pcall(L.fmark) end -- new lines while the find bar is open: re-mark, at most 4 times a second
 	end)
+	do -- ;selftest also checks the whisper view of the Chat tab
+		local st0 = ctx.selftest
+		function ctx.selftest()
+			assert(pmHit({ tag = "WHISPER", text = "hey", who = "[From Bob]" }, "Bob"), "whisper view: a whisper naming them")
+			assert(pmHit({ tag = "WHISPER", text = "yo", who = "to Bob", pm = "Bob" }, "Bob"), "whisper view: your own line")
+			assert(not pmHit({ tag = "CHAT", text = "hello all", who = "Jim" }, "Bob"), "whisper view: someone else's chat")
+			assert(pmHit({ tag = "CHAT", text = "join us", who = "Bob" }, "Bob"), "whisper view: their own chat")
+			st0()
+		end
+	end
 	ctx.register(function()
 		return {
 			names = { "logs", "log", "clog" },
@@ -11850,11 +12471,12 @@ end
 -- [/LOGS]
 
 -- [PG_LOOK]
--- ===== page: Look and feel (slide 7, every control at the deck's position) ============================
-ui.lazy("Look and feel", function() -- built on first open, not at execute
-	local pg = scroller(pages["Look and feel"], 0, 0, L.IW, L.IH)
-	pg.AutomaticCanvasSize, pg.CanvasSize = Enum.AutomaticSize.None, UDim2.fromOffset(0, 462) -- fixed height so the last row is never cut off
-	local X0 = L.IW - 252 -- left edge of the control column, its right edge sits 20 px from the page edge
+-- ===== Preferences tab: Look and feel (slide 7, every control at the deck's position) ================
+-- ui.prefTab: PG_PREFS builds this tab. c = the tab container, W = its inner width
+ui.prefTab, ui.prefHide = ui.prefTab or {}, ui.prefHide or {}
+ui.prefTab["Look and feel"] = function(c, W)
+	local pg = new("Frame", { Size = UDim2.new(1, 0, 0, 430), BackgroundTransparency = 1, LayoutOrder = nx() }, c) -- absolute rows on a fixed height, so the last row is never cut off
+	local X0 = W - 252 -- left edge of the control column, its right edge sits 20 px from the edge
 	local function label(str, x, y) txt(pg, str, 12, "text", x, y, X0 - x - 10, 19) end
 	local function cols(n, step) local t = {} for i = 1, n do t[i] = X0 + (i - 1) * step end return t end
 	txt(pg, "Main", 14, "text", 21, 14, 214, 23, { Font = FONT_B })
@@ -11951,12 +12573,12 @@ ui.lazy("Look and feel", function() -- built on first open, not at execute
 			if not S.mouseIn(f) and not S.mouseIn(swatch) then f.Visible = false end
 		end)
 	end)
-	onHide["Look and feel"] = function() if picker then picker.frame.Visible = false end end
+	ui.prefHide["Look and feel"] = function() if picker then picker.frame.Visible = false end end
 	label("Animation Speed", 33, 202)
 	seg(pg, 200, cols(4, 60), 52, { { "0.5x", 0.5 }, { "1.0x", 1 }, { "2.0x", 2 }, { "none", 0 } }, "anim")
 	label("UI Scaling", 33, 240)
 	seg(pg, 238, cols(4, 60), 52, { { "70%", 0.7 }, { "80%", 0.8 }, { "90%", 0.9 }, { "100%", 1 }, { "110%", 1.1 }, { "120%", 1.2 }, { "130%", 1.3 }, { "140%", 1.4 } }, "scale")
-	fr(pg, 17, 272, L.IW - 34, 1, "edge", 0.6) -- divider between the two groups
+	fr(pg, 17, 272, W - 34, 1, "edge", 0.6) -- divider between the two groups
 	txt(pg, "Command Bar", 14, "text", 21, 288, 214, 23, { Font = FONT_B })
 	label("Max suggestion lines", 33, 326)
 	seg(pg, 324, cols(3, 80), 72, { { "6", 6 }, { "12", 12 }, { "20", 20 } }, "lines")
@@ -11964,14 +12586,14 @@ ui.lazy("Look and feel", function() -- built on first open, not at execute
 	seg(pg, 362, cols(4, 60), 52, { { "0x", 0 }, { "0.5x", 0.5 }, { "1.0x", 1 }, { "1.5x", 1.5 } }, "blur")
 	label("Position", 33, 402)
 	seg(pg, 400, cols(3, 80), 72, { { "Bottom", "Bottom" }, { "Center", "Center" }, { "Top", "Top" } }, "pos")
-end)
+end
 -- [/PG_LOOK]
 
 -- [PG_SCRIPTS]
 -- ===== page: Load scripts (slide 8: rows 76px flush, 11pt title, 8pt description, 94x23 button) ===========
 ui.lazy("Load scripts", function() -- built on first open, not at execute
 	local pg = pages["Load scripts"]
-	local sbox = input(pg, "Search scripts…", 9, 10, 299, 32, 11)
+	local sbox = input(pg, "Search scripts…", 9, 10, L.IW - 21, 32, 11)
 	ui.listFill(sbox, function()
 		local out = {}
 		for _, g in ipairs(GITHUB) do out[#out + 1] = { text = g.name, hint = g.desc } end
@@ -11979,7 +12601,8 @@ ui.lazy("Load scripts", function() -- built on first open, not at execute
 		return out
 	end)
 	local list = scroller(pg, 0, 56, L.IW, L.IH - 56)
-	new("UIListLayout", { Padding = UDim.new(0, 0), SortOrder = Enum.SortOrder.LayoutOrder }, list)
+	new("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, list)
+	new("UIPadding", { PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 12), PaddingTop = UDim.new(0, 2), PaddingBottom = UDim.new(0, 8) }, list) -- the list inset Players and Servers use: 9 from the left, 12 plus the scrollbar from the right
 
 	local function ghInfo(url)
 		local ru, rr = url:match("github%.com/([^/]+)/([^/]+)/releases/latest/")
@@ -11992,13 +12615,14 @@ ui.lazy("Load scripts", function() -- built on first open, not at execute
 		return user .. "/" .. repo .. " @ " .. (pinned and ref:sub(1, 7) or (ref .. " (unpinned)"))
 	end
 	-- first click launches, afterwards the button says Relaunch so a double click can't open two copies by accident
+	local CW = L.IW - 21 -- card width: the list is 9 in from the left and 12 plus the scrollbar from the right
 	local function item(name, desc, locked, label, key, action)
-		local r = fr(list, 0, 0, L.IW, 82, "row", 0.9)
-		r.Size, r.LayoutOrder = UDim2.new(1, 0, 0, 82), nx()
+		local r = fr(list, 0, 0, CW, 72, "row", 0.9, 8, "edge", 1, 0.55) -- one card per script, the same rounded row the Preferences tabs use
+		r.Size, r.LayoutOrder = UDim2.new(1, 0, 0, 72), nx()
 		S.lit(r)
-		txt(r, (locked and "🔒 " or "") .. name, 11, "text2", 17, 14, L.IW - 150, 18, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
-		txt(r, desc, 8, "sub", 22, 38, L.IW - 150, 28, { TextWrapped = true, TextTruncate = Enum.TextTruncate.AtEnd })
-		return btn(r, S.launched[key] and "Relaunch" or label, L.IW - 114, 29, 96, 25, "btnFill", BTN_OFF, function(b)
+		txt(r, (locked and "🔒 " or "") .. name, 12, "text2", 16, 12, CW - 136, 18, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
+		txt(r, desc, 9, "sub", 16, 33, CW - 136, 26, { TextWrapped = true, TextTruncate = Enum.TextTruncate.AtEnd })
+		return btn(r, S.launched[key] and "Relaunch" or label, CW - 112, 23, 96, 25, "btnFill", BTN_OFF, function(b)
 			if b.Text == "Loading..." then return end -- a double click used to fetch and run it twice
 			b.Text = "Loading..."
 			task.spawn(function()
@@ -12060,7 +12684,7 @@ end)
 -- ===== page: Commands (every command with its function, arguments and modifier) ======================
 ui.lazy("Commands", function() -- built on first open, not at execute
 	local pg = pages["Commands"]
-	local sbox = input(pg, "Search commands, or what they do…", 9, 10, 299, 32, 11)
+	local sbox = input(pg, "Search commands, or what they do…", 9, 10, L.IW - 21, 32, 11)
 	ui.autofill(sbox, function(t)
 		local out = {}
 		if t == "" then return out end
@@ -12071,7 +12695,9 @@ ui.lazy("Commands", function() -- built on first open, not at execute
 		return out
 	end)
 	local list = scroller(pg, 0, 56, L.IW, L.IH - 56)
-	new("UIListLayout", { Padding = UDim.new(0, 0), SortOrder = Enum.SortOrder.LayoutOrder }, list)
+	local CW = L.IW - 21 -- card width: the list is 9 in from the left and 12 plus the scrollbar from the right
+	new("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, list)
+	new("UIPadding", { PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 12), PaddingTop = UDim.new(0, 2), PaddingBottom = UDim.new(0, 8) }, list)
 	local NOLOOP = { panel = 1, cmds = 1, ui = 1, exit = 1, reload = 1, bind = 1, unbind = 1, alias = 1, prefix = 1, selftest = 1, kill = 1, ["break"] = 1, loop = 1, unloop = 1 }
 	local function render()
 		clear(list)
@@ -12079,16 +12705,16 @@ ui.lazy("Commands", function() -- built on first open, not at execute
 		local n = 0
 		for _, e in ipairs(hits) do
 			n = n + 1
-			local r = fr(list, 0, 0, L.IW, 72, "row", 0.9)
+			local r = fr(list, 0, 0, CW, 72, "row", 0.9, 8, "edge", 1, 0.55) -- one card per command, like Load scripts
 			r.Size, r.LayoutOrder = UDim2.new(1, 0, 0, 72), n
 				S.lit(r)
 			local names = {}
 			for _, nm in ipairs(e.names) do names[#names + 1] = nm end
 			local head = table.concat(names, " / ")
-			txt(r, head, 11, "text2", 17, 9, L.IW - 190, 18, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
-			if e.args ~= "" then txt(r, e.args, 9, "dim", 17, 9, L.IW - 44, 18, { TextXAlignment = Enum.TextXAlignment.Right, TextYAlignment = Enum.TextYAlignment.Center }) end
-			txt(r, e.desc ~= "" and e.desc or "-", 8, "sub", 17, 31, L.IW - 44, 22, { TextWrapped = true, TextTruncate = Enum.TextTruncate.AtEnd })
-			txt(r, NOLOOP[e.canon] and "modifier: none" or ("modifier: loop^" .. e.canon), 8, "dim", 17, 55, L.IW - 44, 12)
+			txt(r, head, 12, "text2", 16, 9, CW - 130, 18, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
+			if e.args ~= "" then txt(r, e.args, 9, "dim", 16, 9, CW - 32, 18, { TextXAlignment = Enum.TextXAlignment.Right, TextYAlignment = Enum.TextYAlignment.Center }) end
+			txt(r, e.desc ~= "" and e.desc or "-", 9, "sub", 16, 31, CW - 32, 22, { TextWrapped = true, TextTruncate = Enum.TextTruncate.AtEnd })
+			txt(r, NOLOOP[e.canon] and "modifier: none" or ("modifier: loop^" .. e.canon), 8, "dim", 16, 56, CW - 32, 12)
 		end
 		if n == 0 then empty(list, "No command matches that.") end
 	end
@@ -12116,7 +12742,8 @@ end
 local function frow(sc, str, w)
 	ui.tick()
 	local r = new("Frame", { Size = UDim2.new(1, 0, 0, 23), BackgroundTransparency = 1, LayoutOrder = nx() }, sc)
-	txt(r, str, 12, "text", 12, 2, math.max(60, L.IW - 72 - w), 19, { TextTruncate = Enum.TextTruncate.AtEnd }) -- never runs under the control
+	local t = txt(r, str, 12, "text", 12, 2, math.max(60, L.IW - 72 - w), 19, { TextTruncate = Enum.TextTruncate.AtEnd }) -- never runs under the control
+	t.Size = UDim2.new(1, -(72 + w), 0, 19) -- the row is 48 px narrower than the page inside a flow scroller, so the label is measured on the row, not on L.IW
 	return new("Frame", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 0), Size = UDim2.fromOffset(w, 23), BackgroundTransparency = 1 }, r)
 end
 -- [/PG_FLOW]
@@ -12148,7 +12775,7 @@ ui.lazy("Autostart", function() -- built on first open, not at execute
 	end
 	local function label(str) txt(list, str, 11, "sub", 0, 0, 400, 20, { LayoutOrder = nx() }) end
 	local function card(h)
-		local r = fr(list, 0, 0, 490, h, "row", 0.9, 4)
+		local r = fr(list, 0, 0, 0, h, "row", 0.9, 8, "edge", 1, 0.55) -- the same rounded row the other lists use
 		r.Size, r.LayoutOrder = UDim2.new(1, 0, 0, h), nx()
 		return r
 	end
@@ -12162,14 +12789,14 @@ ui.lazy("Autostart", function() -- built on first open, not at execute
 			local r = card(48)
 			txt(r, it.name, 11, "text2", 12, 6, 270, 18, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
 			txt(r, (KIND[it.kind] or it.kind) .. ((it.kind == "url" or it.kind == "cmd") and (": " .. it.ref) or ""), 8, "sub", 12, 27, 270, 14, { TextTruncate = Enum.TextTruncate.AtEnd })
-			local rb = btn(r, it.respawn and "After reset: On" or "After reset: Off", L.IW - 238, 12, 100, 23, "ctrlOff", BTN_OFF, function(b)
+			local rb = btn(r, it.respawn and "After reset: On" or "After reset: Off", L.IW - 244, 12, 100, 23, "ctrlOff", BTN_OFF, function(b)
 				it.respawn = not it.respawn
 				save()
 				b.Text = it.respawn and "After reset: On" or "After reset: Off"
 				setFill(b, it.respawn and "ctrlOn" or "ctrlOff", it.respawn and BTN_ON or BTN_OFF)
 			end)
 			if it.respawn then setFill(rb, "ctrlOn", BTN_ON) end
-			btn(r, "Remove", L.IW - 132, 12, 76, 23, "danger", nil, function()
+			btn(r, "Remove", L.IW - 136, 12, 76, 23, "danger", nil, function()
 				ui.confirm("Remove this autostart entry?", "\"" .. tostring(it.name) .. "\" will not start with rOSAD any more.", function()
 					local i = table.find(cfg.autostart.items, it) -- by identity: the list may have been redrawn while the popup was open
 					if i then table.remove(cfg.autostart.items, i) end
@@ -12254,6 +12881,1092 @@ ui.lazy("Autostart", function() -- built on first open, not at execute
 	onHide["Autostart"] = function() clear(list) end
 end)
 -- [/PG_AUTOSTART]
+
+-- [UTIL]
+-- FLOATING UTILITY WINDOWS: Time Tools (clock / timer / stopwatch) and Calculator.
+-- Goal: two small apps of their own, built the first time you open one and then only shown and hidden, so reopening
+-- never rebuilds, never doubles a connection and never loses a running timer or stopwatch.
+-- Nothing here uses the relay, the account or the game: local time (os.date / os.clock) and plain arithmetic only, so
+-- both windows open and keep working logged in or not, online or not.
+do
+	local U = {}
+	ui.util = U
+	if type(cfg.util) ~= "table" then cfg.util = {} end
+	local 	D = { h24 = true, secs = true, dateOn = true, weekOn = true, utcOn = true, wOff = true, wDate = false, analog = false, fmt = 1, handSec = true, sound = true, repeatT = false, deg = true, mem = 0 }
+	for k, v in pairs(D) do if type(cfg.util[k]) ~= type(v) then cfg.util[k] = v end end
+	local CF = cfg.util
+	if type(CF.zones) ~= "table" then CF.zones = {} end
+if type(CF.pos) ~= "table" then CF.pos = {} end
+	if type(CF.presets) ~= "table" or #CF.presets == 0 then
+		CF.presets = { { "30s", 30 }, { "1m", 60 }, { "3m", 180 }, { "5m", 300 }, { "10m", 600 }, { "15m", 900 }, { "25m", 1500 }, { "30m", 1800 }, { "45m", 2700 }, { "1h", 3600 } }
+	end
+	local wins, loopOn, step, TT, CV = {}, false, nil, nil, nil
+	-- the cursor light in [ENTRY] only moves while one of these windows is on screen
+	function S.utilLive()
+		for _, w in pairs(wins) do if w.win.Visible then return true end end
+		return false
+	end
+	function ui.utilRescale() for _, a in pairs(wins) do a.rescale() end end
+-- one loop for the windows, the timer and the island; it starts at load, so a timer ends with every window closed
+	local function startLoop()
+		if loopOn then return end
+		loopOn = true
+		ctx.connect("utilLoop", S.RunService.Heartbeat, function(dt) if step then step(dt) end end)
+	end
+	-- the shared window shape: header (icon, title, drag, minimise, close), hairline, clipped body.
+	-- The window is a CanvasGroup, so it fades as one piece: open scales from 0.96 while it fades in, close fades out.
+	-- The rOSAD cursor light sits inside it (the same S.spot the panel and the bar use), under every control.
+	local function mkWin(key, title, w, h, ox, oy, icon)
+		if wins[key] then return wins[key] end
+		local function fit() -- the rOSAD scale, shrunk when the window would not fit the screen
+			local v = workspace.CurrentCamera.ViewportSize
+			return math.min(cfg.scale or 1, (v.Y - 40) / h, (v.X - 40) / w)
+		end
+		-- the position is kept as a fraction of the screen and saved (cfg.util.pos), like the profile and the logs window
+local function clampPos(fx, fy) -- the whole window stays on screen, at the scale it is drawn at
+			local v, k = workspace.CurrentCamera.ViewportSize, fit()
+			local hx, hy = math.min(0.5, w * k / 2 / v.X), math.min(0.5, h * k / 2 / v.Y)
+			return math.clamp(fx, hx, 1 - hx), math.clamp(fy, hy, 1 - hy)
+		end
+		local vp, sp = workspace.CurrentCamera.ViewportSize, CF.pos[key]
+		local saved = type(sp) == "table"
+		local px, py = clampPos(saved and tonumber(sp.x) or 0.5 + ox / vp.X, saved and tonumber(sp.y) or 0.5 + oy / vp.Y)
+		local win = new("CanvasGroup", { Name = "Util_" .. key, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(w, h),
+			Position = UDim2.fromScale(px, py), BackgroundTransparency = 0.03, GroupTransparency = 1, BorderSizePixel = 0, Active = true, ClipsDescendants = true, Visible = false }, gui)
+		paint(win, "BackgroundColor3", "panel")
+		new("UICorner", { CornerRadius = UDim.new(0, ST.rPane) }, win)
+		paint(new("UIStroke", { Thickness = 1, Transparency = 0.3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, win), "Color", "accent")
+		local scale = new("UIScale", { Scale = fit() }, win)
+		local spot = S.spot(win, w, h, ST.rPane, 1, win, function() return win.Visible end)
+		spot.Position = UDim2.fromOffset(0, 0)
+		local head = new("Frame", { Size = UDim2.new(1, 0, 0, 38), BackgroundTransparency = 1, Active = true }, win)
+		icon(head)
+		txt(head, title, 11, "text", 34, 10, w - 118, 20, { Font = FONT_B })
+		fr(win, 0, 38, w, 1, "edge", 0.75)
+		local body = new("Frame", { Position = UDim2.fromOffset(0, 39), Size = UDim2.fromOffset(w, h - 39), BackgroundTransparency = 1, ClipsDescendants = true, Active = true }, win)
+		local wm = env.KLWM.reg(gui, win, win) -- a click raises it above the panel, the profile, the logs and other scripts' windows
+		local function reclamp()
+			local nx, ny = clampPos(win.Position.X.Scale, win.Position.Y.Scale)
+			win.Position = UDim2.fromScale(nx, ny)
+		end
+		local api = { win = win, body = body, h = h }
+		function api.show()
+			if win.Visible and win.GroupTransparency < 0.5 then return env.KLWM.raise(wm) end
+win.Visible = true
+			reclamp()
+			env.KLWM.raise(wm)
+			scale.Scale = fit() * 0.96
+			tw(win, { GroupTransparency = 0 }, 0.16)
+			tw(scale, { Scale = fit() }, 0.16)
+			ui.syncMouse()
+		end
+		function api.close()
+			tw(win, { GroupTransparency = 1 }, 0.1)
+			tw(scale, { Scale = fit() * 0.97 }, 0.1)
+			task.delay((cfg.anim == 0 and 0 or dur(0.1)) + 0.04, function()
+				if win.Visible and win.GroupTransparency > 0.99 then win.Visible = false; ui.syncMouse() end
+			end)
+		end
+		function api.rescale() scale.Scale = fit(); reclamp() end
+		btn(head, "×", w - 40, 8, 28, 22, "ghost", nil, function() api.close() end, 12)
+		-- drag by a strip that stops before the close button (same as the profile); the move and release are watched on UserInputService
+		local drag, moved, d0, p0 = false, false, nil, nil
+		local grab = new("Frame", { Size = UDim2.fromOffset(w - 48, 38), BackgroundTransparency = 1 }, win)
+		grab.InputBegan:Connect(function(i)
+			if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+				drag, moved, d0, p0 = true, false, i.Position, Vector2.new(win.Position.X.Scale, win.Position.Y.Scale)
+			end
+		end)
+		ctx.connect("utilDrag" .. key, S.UserInputService.InputChanged, function(i)
+			if drag and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
+				local v, d = workspace.CurrentCamera.ViewportSize, i.Position - d0
+				moved = true
+				local nx, ny = clampPos(p0.X + d.X / v.X, p0.Y + d.Y / v.Y)
+				win.Position = UDim2.fromScale(nx, ny)
+			end
+		end)
+		ctx.connect("utilDragEnd" .. key, S.UserInputService.InputEnded, function(i)
+			if drag and (i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch) then
+				drag = false
+				if moved then CF.pos[key] = { x = win.Position.X.Scale, y = win.Position.Y.Scale }; save() end
+			end
+		end)
+		wins[key] = api
+		return api
+	end
+
+local function fmtLeft(t)
+		t = math.ceil(math.max(0, t) - 1e-9) -- a countdown shows 05:00 for its first second, not 04:59
+		local h = math.floor(t / 3600)
+		return h > 0 and ("%d:%02d:%02d"):format(h, math.floor(t % 3600 / 60), math.floor(t % 60)) or ("%02d:%02d"):format(math.floor(t / 60), math.floor(t % 60))
+	end
+	local function fmtSw(t)
+		local c = math.floor(t * 100 + 1e-6) -- whole hundredths, so 59.996 cannot print as 60.00
+		return ("%02d:%02d:%02d.%02d"):format(math.floor(c / 360000), math.floor(c / 6000) % 60, math.floor(c / 100) % 60, c % 100)
+	end
+
+	-- WORLD CLOCKS: os.date knows only the device zone, so a city is a standard offset in minutes plus an optional
+	-- daylight rule. The rule is worked out for the current year, so no table of dates can go out of date.
+	-- A rule: sm/em = start / end month, sN/eN = which weekday (sL/eL = the last one), wd = weekday of the start (1 = Sunday, the default), ewd = weekday of the end (default wd),
+	-- sh/eh = the local standard hour of the change, utc = the change is at 01:00 UTC (Europe).
+	local RULES = {
+		us = { sm = 3, sN = 2, em = 11, eN = 1, sh = 2, eh = 1 }, -- 2nd Sunday March 02:00 to 1st Sunday November (01:00 standard)
+		eu = { sm = 3, sL = true, em = 10, eL = true, utc = true }, -- last Sunday March / October, 01:00 UTC
+		au = { sm = 10, sN = 1, em = 4, eN = 1, sh = 2, eh = 2 }, -- southern: 1st Sunday October to 1st Sunday April
+		nz = { sm = 9, sL = true, em = 4, eN = 1, sh = 2, eh = 2 }, -- last Sunday September to 1st Sunday April
+		il = { sm = 3, sL = true, em = 10, eL = true, wd = 6, ewd = 1, sh = 2, eh = 1 }, -- last Friday March to last Sunday October
+		eg = { sm = 4, sL = true, em = 10, eL = true, wd = 6, ewd = 5, sh = 0, eh = 23 }, -- last Friday April to last Thursday October
+		cl = { sm = 9, sN = 1, em = 4, eN = 1, sh = 0, eh = 0 },
+	}
+	local ZONES = {
+		{ "Pago Pago", -660 }, { "Honolulu", -600 }, { "Anchorage", -540, "us" }, { "Los Angeles", -480, "us" },
+		{ "Vancouver", -480, "us" }, { "Denver", -420, "us" }, { "Mexico City", -360 }, { "Chicago", -360, "us" },
+		{ "New York", -300, "us" }, { "Toronto", -300, "us" }, { "Halifax", -240, "us" }, { "St. John's", -210, "us" },
+		{ "Caracas", -240 }, { "La Paz", -240 }, { "Santiago", -240, "cl" }, { "Buenos Aires", -180 },
+		{ "Montevideo", -180 }, { "São Paulo", -180 }, { "Rio de Janeiro", -180 }, { "Nuuk", -120, "eu" },
+		{ "Reykjavík", 0 }, { "London", 0, "eu" }, { "Dublin", 0, "eu" }, { "Lisbon", 0, "eu" },
+		{ "Casablanca", 60 }, { "Accra", 0 }, { "Lagos", 60 }, { "Algiers", 60 }, { "Tunis", 60 },
+		{ "Cairo", 120, "eg" }, { "Johannesburg", 120 }, { "Nairobi", 180 }, { "Athens", 120, "eu" },
+		{ "Helsinki", 120, "eu" }, { "Kyiv", 120, "eu" }, { "Bucharest", 120, "eu" }, { "Istanbul", 180 },
+		{ "Moscow", 180 }, { "Riyadh", 180 }, { "Tehran", 210 }, { "Dubai", 240 }, { "Karachi", 300 },
+		{ "Mumbai", 330 }, { "Delhi", 330 }, { "Kathmandu", 345 }, { "Dhaka", 360 }, { "Yangon", 390 },
+		{ "Bangkok", 420 }, { "Jakarta", 420 }, { "Singapore", 480 }, { "Kuala Lumpur", 480 }, { "Manila", 480 },
+		{ "Hong Kong", 480 }, { "Beijing", 480 }, { "Shanghai", 480 }, { "Taipei", 480 }, { "Perth", 480 },
+		{ "Tokyo", 540 }, { "Seoul", 540 }, { "Brisbane", 600 }, { "Adelaide", 570, "au" }, { "Sydney", 600, "au" },
+		{ "Melbourne", 600, "au" }, { "Auckland", 720, "nz" }, { "Suva", 720 }, { "Papeete", -600 },
+	}
+	-- days since 1970-01-01 by plain arithmetic: the daylight rules never touch os.time, so the device zone (and its own daylight saving) cannot skew them
+local function dayNum(y, m, d)
+		if m <= 2 then y = y - 1 end
+		local era = math.floor(y / 400)
+		local yoe = y - era * 400
+		local doy = math.floor((153 * (m + (m > 2 and -3 or 9)) + 2) / 5) + d - 1
+		return era * 146097 + yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy - 719468
+end
+local function wdayOf(y, m, d) return (dayNum(y, m, d) + 4) % 7 + 1 end
+	local function mlen(y, m)
+		if m == 2 then return (y % 4 == 0 and (y % 100 ~= 0 or y % 400 == 0)) and 29 or 28 end
+		return ({ 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 })[m]
+	end
+	local function dayNth(y, m, n, wd)
+		if n == -1 then
+			local d = mlen(y, m)
+			while wdayOf(y, m, d) ~= wd do d = d - 1 end
+			return d
+		end
+		return 1 + (wd - wdayOf(y, m, 1)) % 7 + 7 * (n - 1)
+	end
+	local function utcAt(y, m, d, h) return dayNum(y, m, d) * 86400 + h * 3600 end
+	local function zoneOff(z, utc)
+		local std = z[2]
+		local r = RULES[z[3]]
+		if not r then return std end
+		local y = os.date("!*t", utc).year
+		local wd = r.wd or 1
+		local a = utcAt(y, r.sm, dayNth(y, r.sm, r.sN or (r.sL and -1), wd), r.utc and 1 or (r.sh - std / 60))
+		local b = utcAt(y, r.em, dayNth(y, r.em, r.eN or (r.eL and -1), r.ewd or wd), r.utc and 1 or (r.eh - std / 60))
+		local on
+		if a <= b then on = utc >= a and utc < b else on = utc >= a or utc < b end -- northern: one window; southern: the window crosses new year
+		return std + (on and 60 or 0)
+	end
+	local function offStr(m)
+		m = math.floor(m + 0.5)
+		return ("UTC%s%02d:%02d"):format(m >= 0 and "+" or "-", math.floor(math.abs(m) / 60), math.abs(m) % 60)
+	end
+local function zoneText(z, utc)
+		local off = zoneOff(z, utc)
+		local d = os.date("!*t", utc + off * 60)
+		local h, ap = d.hour, ""
+		if not CF.h24 then
+			ap = h >= 12 and " PM" or " AM"
+			h = h % 12
+			if h == 0 then h = 12 end
+		end
+		local ds = CF.fmt == 2 and ("%02d/%02d"):format(d.month, d.day) or ("%02d/%02d"):format(d.day, d.month)
+		return ((CF.secs and "%02d:%02d:%02d" or "%02d:%02d"):format(h, d.min, d.sec)) .. ap, off, ds
+	end
+
+	-- ---------- TIME TOOLS ----------
+	local tmr = { state = "idle", total = 0, left = 0, endAt = 0, name = "" }
+	local sw = { run = false, base = 0, at = 0, prev = 0, laps = {} }
+	local clk = {}
+	local tabBtn, pageOf, selTab = {}, {}, nil
+	local tmrUI, tmrTick, drawLaps, swUI, swText, clkTick, islandTick
+	tmrUI = function() end -- a timer started from the command bar keeps working before its window exists
+	-- the two clocks as plain numbers: the window, the effects list and the island all read them from here
+	local function swNow() return sw.base + (sw.run and (os.clock() - sw.at) or 0) end
+	local function tmrLeft() return tmr.state == "running" and math.max(0, tmr.endAt - os.clock()) or tmr.left end
+	local function tmrSync() state.active.timer = (tmr.state == "running" or tmr.state == "paused") or nil end -- keeps the feed line true
+	local function tmrStart(t, name)
+		tmr.total, tmr.left, tmr.state, tmr.endAt = t, t, "running", os.clock() + t
+		tmr.name = name or "" -- a new timer never inherits the last one's label
+		tmrSync()
+		tmrUI()
+	end
+
+	local function buildTime()
+		TT = mkWin("time", "Time Tools", 392, 470, -215, -20, function(head)
+			fr(head, 12, 10, 14, 14, "accent", 0.15, 7)
+			fr(head, 18, 14, 1, 5, "onAccent", 0)
+			fr(head, 19, 18, 4, 1, "onAccent", 0)
+		end)
+		local body = TT.body
+		local content = new("Frame", { Position = UDim2.fromOffset(0, 42), Size = UDim2.fromOffset(392, 389), BackgroundTransparency = 1, ClipsDescendants = true }, body)
+		selTab = function(n)
+			for t, p in pairs(pageOf) do
+				if t == n then
+					p.Visible = true
+					p.GroupTransparency = 1
+					tw(p, { GroupTransparency = 0 }, 0.16)
+				elseif p.Visible then
+					p.Visible = false
+				end
+			end
+			for t, b in pairs(tabBtn) do setFill(b, t == n and "ctrlOn" or "ctrlOff", t == n and BTN_ON or BTN_OFF) end
+			if n == "Stopwatch" then drawLaps() end
+		end
+		for i, n in ipairs({ "Clock", "Timer", "Stopwatch" }) do
+			tabBtn[n] = btn(body, n, 10 + (i - 1) * 126, 8, 120, 26, "ctrlOff", BTN_OFF, function() selTab(n) end)
+			pageOf[n] = new("CanvasGroup", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, GroupTransparency = 1, Visible = false }, content)
+		end
+
+		-- ===== CLOCK =====
+		-- One band for the clock (digital or face), then the world list. A drawer is a card over a scrim that covers the
+		-- page body, so a click can never reach through it to the clock or the world rows.
+		do
+			local pg = pageOf.Clock
+			clk.big = txt(pg, "--:--:--", 30, "text", 0, 84, 392, 44, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Center })
+			clk.sub = txt(pg, "", 9, "sub", 8, 132, 376, 32, { TextXAlignment = Enum.TextXAlignment.Center, TextWrapped = true })
+			local face = new("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 24), Size = UDim2.fromOffset(150, 150), BackgroundTransparency = 0.8, Visible = false }, pg)
+			paint(face, "BackgroundColor3", "row")
+			new("UICorner", { CornerRadius = UDim.new(1, 0) }, face)
+			paint(new("UIStroke", { Thickness = 1, Transparency = 0.35, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, face), "Color", "edge")
+			local C = 75
+			for i = 0, 59 do
+				local a = math.rad(i * 6)
+				local big = i % 5 == 0
+				local tk = fr(face, C + math.sin(a) * 66, C - math.cos(a) * 66, big and 3 or 2, big and 8 or 4, "text", big and 0.2 or 0.55, 1)
+				tk.AnchorPoint = Vector2.new(0.5, 0.5)
+				tk.Rotation = i * 6
+			end
+			local function hand(len, thick, key)
+				local hd = fr(face, C, C, thick, len, key, 0, thick / 2)
+				hd.AnchorPoint = Vector2.new(0.5, 0.5)
+				return hd
+			end
+			clk.hour, clk.minH, clk.secH = hand(38, 4, "text"), hand(54, 3, "text"), hand(60, 1.5, "accent")
+			fr(face, C - 3, C - 3, 6, 6, "accent", 0, 3)
+			clk.face = face
+
+			-- world clocks: the cities live in cfg.util.zones, and clkTick reads them every tick
+			txt(pg, "World clocks", 8, "hint", 10, 214, 240, 14)
+			local zlist = scroller(pg, 8, 230, 376, 154)
+			new("UIListLayout", { Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, zlist)
+			clk.zrows = {}
+			local function drawZones()
+				clear(zlist)
+				clk.zrows = {}
+				if #CF.zones == 0 then
+					local e = new("Frame", { Size = UDim2.new(1, 0, 0, 36), BackgroundTransparency = 1, LayoutOrder = 1 }, zlist)
+					txt(e, "No world clocks yet. Press Zones, then pick a city. Right-click a row to remove it.", 9, "hint", 4, 4, 340, 30, { TextWrapped = true })
+					return
+				end
+				for i, idx in ipairs(CF.zones) do
+					local z = ZONES[idx]
+					if z then
+						local r = new("TextButton", { Size = UDim2.new(1, 0, 0, 32), BackgroundTransparency = 0.88, BorderSizePixel = 0,
+							AutoButtonColor = false, Text = "", LayoutOrder = i }, zlist)
+						paint(r, "BackgroundColor3", "row")
+						new("UICorner", { CornerRadius = UDim.new(0, 6) }, r)
+						txt(r, z[1], 9, "text", 10, 3, 164, 16, { TextTruncate = Enum.TextTruncate.AtEnd })
+						local ti = txt(r, "--:--", 11, "accentText", 180, 0, 118, 20, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Right })
+						local of = txt(r, "", 8, "hint", 180, 18, 118, 13, { TextXAlignment = Enum.TextXAlignment.Right })
+						local dt = txt(r, "", 8, "hint", 10, 18, 164, 13)
+						clk.zrows[#clk.zrows + 1] = { z = z, t = ti, o = of, d = dt }
+						S.hover(r, function(on) tw(r, { BackgroundTransparency = on and 0.76 or 0.88 }, 0.1) end)
+						r.MouseButton2Click:Connect(function()
+							local j = table.find(CF.zones, idx)
+							if j then table.remove(CF.zones, j) end
+							save()
+							drawZones()
+						end)
+					end
+				end
+			end
+			drawZones()
+
+			local function sheet()
+				local f = fr(pg, 8, 28, 376, 360, "bar", 0.05, 8, "accent", 1, 0.55)
+				f.Visible, f.ZIndex, f.Active = false, 31, true
+				return f
+			end
+			local st, zpn = sheet(), sheet()
+			local scrim = new("TextButton", { Position = UDim2.fromOffset(0, 28), Size = UDim2.fromOffset(392, 361), BackgroundColor3 = Color3.new(0, 0, 0),
+				BackgroundTransparency = 0.55, BorderSizePixel = 0, Text = "", AutoButtonColor = false, Active = true, Visible = false, ZIndex = 30 }, pg)
+			local setB, zonB
+			local function panel(which)
+				st.Visible, zpn.Visible = which == "set", which == "zone"
+				scrim.Visible = st.Visible or zpn.Visible
+				setFill(setB, st.Visible and "ctrlOn" or "btnFill", st.Visible and BTN_ON or BTN_OFF)
+				setFill(zonB, zpn.Visible and "ctrlOn" or "btnFill", zpn.Visible and BTN_ON or BTN_OFF)
+			end
+			zonB = btn(pg, "Zones", 196, 0, 88, 24, "btnFill", BTN_OFF, function() panel(zpn.Visible and nil or "zone") end)
+			setB = btn(pg, "Settings", 292, 0, 92, 24, "btnFill", BTN_OFF, function() panel(st.Visible and nil or "set") end)
+			scrim.MouseButton1Click:Connect(function() panel(nil) end)
+			local function refreshClock()
+				if clkTick then clkTick() end
+				if ui.islandRefresh then ui.islandRefresh() end
+			end
+			-- the Settings sheet: one switch per part of the clock, spaced 28 px, in a scroller so no row can overflow
+			txt(st, "Clock settings", 10, "text", 12, 8, 200, 18, { Font = FONT_B })
+			btn(st, "×", 344, 6, 24, 22, "ghost", nil, function() panel(nil) end, 12)
+			local ssc = scroller(st, 10, 34, 352, 316)
+			local CROWS = {
+				{ "24-hour clock", "h24" }, { "Show seconds", "secs" }, { "Show date", "dateOn" }, { "Show weekday", "weekOn" },
+				{ "Show UTC time", "utcOn" }, { "World rows: offset", "wOff" }, { "World rows: date", "wDate" },
+				{ "Analog face", "analog" }, { "Second hand", "handSec" },
+			}
+			for i, r in ipairs(CROWS) do
+				txt(ssc, r[1], 9, "sub", 4, 5 + (i - 1) * 28, 168, 18)
+				seg(ssc, 2 + (i - 1) * 28, { 176, 176 }, 160, { { "On", true }, { "Off", false } }, r[2], refreshClock, CF)
+			end
+			local fy = 5 + #CROWS * 28
+			txt(ssc, "Date format", 9, "sub", 4, fy, 140, 18)
+			seg(ssc, fy - 2, { 156, 248 }, 88, { { "D/M", 1 }, { "M/D", 2 } }, "fmt", refreshClock, CF)
+			-- the Zones sheet: a search box above every city in the table, a tick marks the cities already on the clock
+			txt(zpn, "World clocks", 10, "text", 12, 8, 200, 18, { Font = FONT_B })
+			btn(zpn, "×", 344, 6, 24, 22, "ghost", nil, function() panel(nil) end, 12)
+			local zsearch = input(zpn, "search a city…", 12, 34, 228, 24, 10)
+			local zs = scroller(zpn, 8, 66, 348, 282)
+			new("UIGridLayout", { CellSize = UDim2.fromOffset(112, 24), CellPadding = UDim2.fromOffset(4, 4), SortOrder = Enum.SortOrder.LayoutOrder }, zs)
+			local function drawZoneList()
+				for _, c in ipairs(zs:GetChildren()) do if c:IsA("GuiObject") then c:Destroy() end end
+				local q = (zsearch.Text or ""):lower()
+				local n = 0
+				for idx, z in ipairs(ZONES) do
+					if q == "" or z[1]:lower():find(q, 1, true) then
+						n = n + 1
+						local on = table.find(CF.zones, idx) ~= nil
+						local b = btn(zs, (on and "✓ " or "") .. z[1], 0, 0, 112, 24, on and "ctrlOn" or "ctrlOff", on and BTN_ON or BTN_OFF, function()
+							local i = table.find(CF.zones, idx)
+							if i then table.remove(CF.zones, i) else CF.zones[#CF.zones + 1] = idx end
+							save()
+							drawZoneList()
+							drawZones()
+						end, 9)
+						b.LayoutOrder = n
+					end
+				end
+			end
+			zsearch:GetPropertyChangedSignal("Text"):Connect(drawZoneList)
+			drawZoneList()
+		end
+
+		-- ===== TIMER =====
+		do
+			local pg = pageOf.Timer
+			local W2 = 392
+			local big = txt(pg, "00:00", 30, "text", 0, 8, W2, 34, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Center })
+			local stl = txt(pg, "Ready", 9, "sub", 0, 44, W2, 16, { TextXAlignment = Enum.TextXAlignment.Center })
+			local track = fr(pg, 16, 66, W2 - 32, 4, "edge", 0.6, 2)
+			local fill = fr(track, 0, 0, W2 - 32, 4, "accent", 0, 2)
+			fill.Size = UDim2.new(0, 0, 1, 0)
+			local setup = new("Frame", { Position = UDim2.fromOffset(0, 80), Size = UDim2.fromOffset(W2, 259), BackgroundTransparency = 1 }, pg)
+			local run = new("Frame", { Position = UDim2.fromOffset(0, 80), Size = UDim2.fromOffset(W2, 259), BackgroundTransparency = 1, Visible = false }, pg)
+			local val = {}
+			local function bump(i, d)
+				val[i].Text = tostring(math.clamp(math.floor(tonumber(val[i].Text) or 0) + d, 0, 9999))
+			end
+			local function hold(b, fn) -- a held button repeats: one step at once, then every 80 ms after a short wait
+				local on = false
+				b.InputBegan:Connect(function(i)
+					if on or (i.UserInputType ~= Enum.UserInputType.MouseButton1 and i.UserInputType ~= Enum.UserInputType.Touch) then return end
+					on = true
+					fn()
+					task.spawn(function()
+						task.wait(0.35)
+						while on and TT.win.Visible do fn(); task.wait(0.08) end
+				on = false -- a window closed mid-hold never sees the release, so it must not stay stuck on
+					end)
+				end)
+				b.InputEnded:Connect(function(i)
+					if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then on = false end
+				end)
+			end
+			for i, u in ipairs({ "Hours", "Minutes", "Seconds" }) do
+				local x = 19 + (i - 1) * 122
+				txt(setup, u, 8, "hint", x, 0, 110, 14, { TextXAlignment = Enum.TextXAlignment.Center })
+				local box = input(setup, "00", x, 16, 110, 32, 16)
+				box.TextXAlignment, box.Text = Enum.TextXAlignment.Center, "0"
+				val[i] = box
+				hold(btn(setup, "−", x, 52, 52, 24, "btnFill", BTN_OFF, function() end), function() bump(i, -1) end)
+				hold(btn(setup, "+", x + 58, 52, 52, 24, "btnFill", BTN_OFF, function() end), function() bump(i, 1) end)
+			end
+			local function total()
+				local t = 0
+				for i = 1, 3 do
+					local n = math.clamp(math.floor(tonumber(val[i].Text) or 0), 0, 9999)
+					val[i].Text = tostring(n)
+					t = t + n * (i == 1 and 3600 or i == 2 and 60 or 1)
+				end
+				return t
+			end
+			local function fillBoxes(t)
+				t = math.max(0, math.floor(t))
+				val[1].Text = tostring(math.floor(t / 3600))
+				val[2].Text = tostring(math.floor(t % 3600 / 60))
+				val[3].Text = tostring(math.floor(t % 60))
+			end
+			btn(setup, "START TIMER", 16, 84, W2 - 32, 28, "primary", nil, function()
+				local t = total()
+				if t <= 0 then return ctx.notify("Timer: pick a duration first") end
+				tmrStart(t)
+			end)
+			txt(setup, "Presets", 9, "sub", 16, 118, 120, 16)
+			txt(setup, "right-click a preset to delete it", 8, "hint", 150, 118, W2 - 166, 16, { TextXAlignment = Enum.TextXAlignment.Right })
+			local psc = scroller(setup, 12, 136, W2 - 24, 84)
+			new("UIGridLayout", { CellSize = UDim2.fromOffset(82, 24), CellPadding = UDim2.fromOffset(4, 4), SortOrder = Enum.SortOrder.LayoutOrder }, psc)
+			local nameIn = input(setup, "preset name (optional)", 16, 226, 200, 24, 10)
+			local function drawPresets()
+				for _, c in ipairs(psc:GetChildren()) do if c:IsA("GuiObject") then c:Destroy() end end
+				for i, p in ipairs(CF.presets) do
+					local b = btn(psc, p[1], 0, 0, 82, 24, "ctrlOff", BTN_OFF, function() fillBoxes(p[2]) end)
+					b.LayoutOrder = i
+					b.InputBegan:Connect(function(inp)
+						if inp.UserInputType == Enum.UserInputType.MouseButton2 then
+							ui.confirm("Delete preset", "Remove the preset \"" .. p[1] .. "\"?", function()
+								table.remove(CF.presets, i)
+								save()
+								drawPresets()
+							end)
+						end
+					end)
+				end
+			end
+			btn(setup, "Save current", 226, 226, W2 - 242, 24, "btnFill", BTN_OFF, function()
+				local t = total()
+				if t <= 0 then return ctx.notify("Timer: pick a duration first") end
+				local nm = (nameIn.Text or ""):gsub("^%s+", ""):gsub("%s+$", "")
+				if nm == "" then nm = t .. "s" end
+				CF.presets[#CF.presets + 1] = { nm, t }
+				nameIn.Text = ""
+				save()
+				drawPresets()
+			end)
+			drawPresets()
+
+			local function qadd(s)
+				if tmr.state == "running" then
+					tmr.endAt = tmr.endAt + s
+					tmr.total = tmr.total + s
+				elseif tmr.state == "paused" or tmr.state == "done" then
+					tmr.left, tmr.total = tmr.left + s, math.max(tmr.total, tmr.left + s)
+					if tmr.state == "done" then tmr.state = "paused" end
+				else return end
+				tmrUI()
+			end
+			for i, q in ipairs({ { "+10s", 10 }, { "+30s", 30 }, { "+1m", 60 }, { "+5m", 300 } }) do
+				btn(run, q[1], 16 + (i - 1) * 92, 0, 84, 26, "btnFill", BTN_OFF, function() qadd(q[2]) end)
+			end
+			local mainB = btn(run, "Pause", 16, 32, 100, 28, "primary", nil, function()
+				if tmr.state == "running" then
+					tmr.left = math.max(0, tmr.endAt - os.clock())
+					tmr.state = "paused"
+				elseif tmr.state == "paused" then
+					tmr.endAt, tmr.state = os.clock() + tmr.left, "running"
+				elseif tmr.state == "done" then
+					tmr.endAt, tmr.left, tmr.state = os.clock() + tmr.total, tmr.total, "running"
+				end
+				tmrUI()
+			end)
+			local resetB = btn(run, "Reset", 122, 32, 78, 28, "btnFill", BTN_OFF, function()
+				tmr.state, tmr.left = "idle", 0
+				tmrUI()
+			end)
+			local restartB = btn(run, "Restart", 206, 32, 82, 28, "btnFill", BTN_OFF, function()
+				tmr.endAt, tmr.left, tmr.state = os.clock() + tmr.total, tmr.total, "running"
+				tmrUI()
+			end)
+			local cancelB = btn(run, "Cancel", 294, 32, 82, 28, "danger", nil, function()
+				tmr.state, tmr.left = "idle", 0
+				tmrUI()
+			end)
+			local labelIn = input(run, "timer label (optional)", 16, 66, 216, 24, 10)
+			labelIn:GetPropertyChangedSignal("Text"):Connect(function() tmr.name = labelIn.Text end)
+			txt(run, "Repeat when it ends", 9, "sub", 16, 100, 170, 20)
+			seg(run, 96, { 196, 196 }, 180, { { "On", true }, { "Off", false } }, "repeatT", nil, CF)
+			txt(run, "Sound at zero", 9, "sub", 16, 130, 170, 20)
+			seg(run, 126, { 196, 196 }, 180, { { "On", true }, { "Off", false } }, "sound", nil, CF)
+			local doneT = txt(run, "", 9, "accentText", 16, 156, W2 - 32, 18, { Font = FONT_B })
+			local snd = new("Sound", { SoundId = "rbxasset://sounds/electronicpingshort.wav", Volume = 0.6 }, gui)
+			tmrUI = function()
+				local s = tmr.state
+				setup.Visible = (s == "idle")
+				run.Visible = (s ~= "idle")
+				mainB.Text = s == "running" and "Pause" or s == "paused" and "Resume" or "Start again"
+				resetB.Visible = (s == "running" or s == "paused")
+				restartB.Visible = (s == "paused")
+				cancelB.Text = s == "done" and "Dismiss" or "Cancel"
+				if labelIn.Text ~= tmr.name then labelIn.Text = tmr.name end
+				doneT.Text = s == "done" and (tmr.name ~= "" and (tmr.name .. " finished") or "Timer finished") or ""
+				tmrSync()
+			end
+			tmrTick = function()
+				local s, left = tmr.state, tmr.left
+				if s == "running" then
+					left = tmr.endAt - os.clock()
+					if left <= 0 then
+						left = 0
+						if CF.sound then pcall(function() snd:Play() end) end
+						ctx.notify(tmr.name ~= "" and (tmr.name .. " finished") or "Timer: finished")
+						if CF.repeatT then
+							tmr.endAt, tmr.left = os.clock() + tmr.total, tmr.total
+						else
+							tmr.left, tmr.state = 0, "done"
+							tmrUI()
+						end
+					end
+				end
+				big.Text = fmtLeft(left)
+				fill.Size = UDim2.new(tmr.total > 0 and math.clamp(left / tmr.total, 0, 1) or 0, 0, 1, 0)
+				stl.Text = (tmr.state == "running" and "Running" or tmr.state == "paused" and "Paused" or tmr.state == "done" and "Finished" or "Ready") .. (tmr.name ~= "" and ("  ·  " .. tmr.name) or "")
+			end
+		end
+
+		-- ===== STOPWATCH =====
+		do
+			local pg = pageOf.Stopwatch
+			local W2 = 392
+			local big = txt(pg, "00:00:00.00", 30, "text", 0, 8, W2, 34, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Center })
+			local lsc = scroller(pg, 12, 86, W2 - 24, 292)
+			new("UIListLayout", { Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, lsc)
+			local mainB, lapB, resetB
+			swText = fmtSw
+			swUI = function()
+				mainB.Text = sw.run and "Pause" or ((sw.base > 0 or #sw.laps > 0) and "Resume" or "Start")
+				lapB.Visible = sw.run
+				resetB.Visible = not sw.run
+			end
+			mainB = btn(pg, "Start", 16, 50, 112, 28, "primary", nil, function()
+				if sw.run then sw.base, sw.run = swNow(), false else sw.at, sw.run = os.clock(), true end
+				swUI()
+			end)
+			lapB = btn(pg, "Lap", 140, 50, 112, 28, "btnFill", BTN_OFF, function()
+				local t = swNow()
+				sw.laps[#sw.laps + 1] = { n = #sw.laps + 1, split = t - sw.prev, total = t }
+				sw.prev = t
+				drawLaps()
+			end)
+			resetB = btn(pg, "Reset", 264, 50, 112, 28, "btnFill", BTN_OFF, function()
+				sw.run, sw.base, sw.prev, sw.laps, sw.at = false, 0, 0, {}, 0
+				big.Text = "00:00:00.00"
+				drawLaps()
+				swUI()
+			end)
+			drawLaps = function()
+				for _, c in ipairs(lsc:GetChildren()) do if c:IsA("GuiObject") then c:Destroy() end end
+				local best, worst
+				if #sw.laps > 1 then
+					for _, L in ipairs(sw.laps) do
+						if not best or L.split < best.split then best = L end
+						if not worst or L.split > worst.split then worst = L end
+					end
+				end
+				for i, L in ipairs(sw.laps) do
+					local r = new("Frame", { Size = UDim2.new(1, 0, 0, 22), BackgroundTransparency = 0.82, BorderSizePixel = 0, LayoutOrder = i }, lsc)
+					paint(r, "BackgroundColor3", "row")
+					new("UICorner", { CornerRadius = UDim.new(0, 6) }, r)
+					local bold = L == best or L == worst
+					txt(r, "Lap " .. L.n, 9, bold and "text" or "sub", 8, 3, 56, 16)
+					txt(r, fmtSw(L.split), 9, L == best and "accentText" or L == worst and "danger" or "text", 70, 3, 96, 16, { Font = bold and FONT_B or FONT })
+					txt(r, fmtSw(L.total), 9, "sub", 172, 3, 100, 16)
+					txt(r, i > 1 and ("%+.2f"):format(L.split - sw.laps[i - 1].split) or "-", 9, "sub", 276, 3, 80, 16, { TextXAlignment = Enum.TextXAlignment.Right })
+				end
+				if #sw.laps == 0 then
+					local e = new("Frame", { Size = UDim2.new(1, 0, 0, 34), BackgroundTransparency = 1, LayoutOrder = 1 }, lsc)
+					txt(e, "No laps yet. Start the stopwatch, then press Lap.", 9, "hint", 8, 8, 320, 20, { TextWrapped = true })
+				end
+			end
+			drawLaps()
+			swUI()
+			sw.big = big
+		end
+
+		selTab("Clock")
+	end
+
+	-- ---------- CALCULATOR ----------
+	local hist = {}
+	local drawHist
+	-- safe evaluator: a small recursive descent parser. No loadstring and no globals, so a typed character can never
+	-- run code: numbers, + - * / % ^ brackets, ! and the named functions below only.
+	local function evalExpr(src, deg)
+		local s = tostring(src):gsub("%s+", ""):gsub("×", "*"):gsub("÷", "/"):gsub("−", "-"):gsub("–", "-")
+		local pos, n = 1, #s
+		local function eat(t)
+			if s:sub(pos, pos + #t - 1) == t then pos = pos + #t; return true end
+			return false
+		end
+		local function fact(v)
+			if v < 0 or v ~= math.floor(v) or v > 170 then error("factorial needs 0 to 170") end
+			local r = 1
+			for i = 2, v do r = r * i end
+			return r
+		end
+local expr, post -- post is used by prim (unary minus), so it is declared first
+		local function prim()
+			if eat("(") then
+				local v = expr()
+				if not eat(")") then error("brackets do not match") end
+				return v
+			end
+			if eat("-") then return -post() end -- so -2^2 is -4
+			if eat("+") then return prim() end
+			for _, f in ipairs({ { "sqrt", math.sqrt }, { "sin", function(v) return math.sin(deg and math.rad(v) or v) end },
+				{ "cos", function(v) return math.cos(deg and math.rad(v) or v) end }, { "tan", function(v) return math.tan(deg and math.rad(v) or v) end },
+				{ "log", math.log10 }, { "ln", math.log }, { "abs", math.abs } }) do
+				if eat(f[1]) then return f[2](prim()) end
+			end
+			if eat("pi") then return math.pi end
+			if eat("e") then return math.exp(1) end
+			local v = s:match("^%d+%.?%d*", pos) or s:match("^%.%d+", pos) -- "5." and ".5" both read
+			if not v or v == "" then error("not enough numbers") end
+			pos = pos + #v
+			return tonumber(v)
+		end
+		post = function()
+			local v = prim()
+			while true do
+				if eat("!") then v = fact(v)
+				elseif eat("%") then v = v / 100
+				elseif eat("^") then v = v ^ post() -- right to left: 2^3^2 is 2^9
+				else return v end
+			end
+		end
+local function term() -- * and / bind tighter than + and -
+			local v = post()
+			while true do
+				if eat("*") then v = v * post()
+				elseif eat("/") then
+					local d = post()
+					if d == 0 then error("cannot divide by zero") end
+					v = v / d
+				else return v end
+			end
+		end
+		expr = function()
+			local v = term()
+			while true do
+				if eat("+") then v = v + term()
+				elseif eat("-") then v = v - term()
+				else return v end
+			end
+		end
+		local v = expr()
+		if pos <= n then error("not enough numbers") end
+		if v ~= v or v == math.huge or v == -math.huge then error("result is too large") end
+		return v
+	end
+	local function fmtNum(v)
+		if v == math.floor(v) and math.abs(v) < 1e15 then return tostring(math.floor(v)) end
+		return (("%.10g"):format(v))
+	end
+
+	local function buildCalc()
+		CV = mkWin("calc", "Calculator", 360, 500, 225, -10, function(head)
+			fr(head, 12, 10, 14, 14, "accent", 0.15, 3)
+			txt(head, "=", 9, "onAccent", 12, 11, 14, 14, { TextXAlignment = Enum.TextXAlignment.Center, Font = FONT_B })
+		end)
+		local body = CV.body
+		local W2 = 360
+		-- no TextTruncate here: Roblox has no AtStart, and the old value threw at build time, which left the window empty
+		local exprL = txt(body, "", 9, "sub", 14, 8, W2 - 28, 18, { TextXAlignment = Enum.TextXAlignment.Right })
+		local resL = txt(body, "0", 24, "text", 14, 26, W2 - 28, 40, { TextXAlignment = Enum.TextXAlignment.Right, Font = FONT_B })
+		local expr, sciOn, degB, fresh = "", false, nil, false
+		local memL = txt(body, "", 8, "accentText", 14, 72, 80, 18)
+		local stdB = btn(body, "Standard", 100, 70, 78, 24, "ctrlOn", BTN_ON, function() CV.setSci(false) end)
+		local sciB = btn(body, "Scientific", 182, 70, 82, 24, "ctrlOff", BTN_OFF, function() CV.setSci(true) end)
+		local hisB = btn(body, "History", 268, 70, 78, 24, "ctrlOff", BTN_OFF, function() end) -- the drawer assigns hisOpen below
+		local sci = new("Frame", { Position = UDim2.fromOffset(0, 102), Size = UDim2.fromOffset(W2, 81), BackgroundTransparency = 1, Visible = false }, body)
+		local pad = new("Frame", { Position = UDim2.fromOffset(0, 102), Size = UDim2.fromOffset(W2, 260), BackgroundTransparency = 1 }, body)
+		local function draw()
+			exprL.Text = expr
+			memL.Text = CF.mem ~= 0 and ("M  " .. fmtNum(CF.mem)) or ""
+		end
+		function CV.setSci(v)
+			sciOn = v
+			sci.Visible = v
+			pad.Position = UDim2.fromOffset(0, v and 188 or 102)
+			setFill(stdB, v and "ctrlOff" or "ctrlOn", v and BTN_OFF or BTN_ON)
+			setFill(sciB, v and "ctrlOn" or "ctrlOff", v and BTN_ON or BTN_OFF)
+		end
+		local function value()
+			if expr == "" then error("not enough numbers") end
+			return evalExpr(expr, CF.deg)
+		end
+		local function calc()
+			if expr == "" then return end
+			local ok, v = pcall(value)
+			if not ok then
+				local m = tostring(v)
+				resL.Text = m:find("zero", 1, true) and "Cannot divide by zero" or m:find("bracket", 1, true) and "Brackets do not match"
+					or m:find("factorial", 1, true) and "Factorial needs 0 to 170" or m:find("large", 1, true) and "Result is too large" or "Not a valid expression"
+				return
+			end
+			local out = fmtNum(v)
+			hist[#hist + 1] = { e = expr, r = out }
+			if #hist > 40 then table.remove(hist, 1) end
+			resL.Text = out
+			resL.TextTransparency = 0.4 -- a short fade so the new result reads as new
+			tw(resL, { TextTransparency = 0 }, 0.1)
+			exprL.Text = expr -- the line above keeps the expression that was worked out
+			expr, fresh = out, true
+			memL.Text = CF.mem ~= 0 and ("M  " .. fmtNum(CF.mem)) or ""
+			drawHist()
+		end
+-- the key after "=": a number or a function starts a new sum, an operator carries on with the result
+		local NEWSUM = { ["."] = true, ["("] = true, ["π"] = true, e = true, ["√"] = true, sin = true, cos = true, tan = true, ln = true, log = true }
+		for d = 0, 9 do NEWSUM[tostring(d)] = true end
+		local function press(k)
+			if fresh then
+				fresh = false
+				if NEWSUM[k] then expr = "" end
+			end
+			if k == "AC" then
+				expr, resL.Text = "", "0"
+			elseif k == "⌫" then
+				expr = expr:sub(1, math.max(0, #expr - 1))
+			elseif k == "=" then
+				return calc()
+			elseif k == "±" then
+local pre, num = expr:match("^(.-)(%d*%.?%d+)$")
+				if pre then -- a "-" in front of the number is its sign only at the start or after an operator; after a number it is a subtraction
+					local p = pre:sub(1, -2)
+					local q = (p:gsub("×", "*"):gsub("÷", "/"):gsub("−", "-"))
+					if pre:sub(-1) == "-" and (q == "" or q:find("[%+%-%*/%^%(]$")) then expr = p .. num else expr = pre .. "-" .. num end
+				end
+			elseif k == "MC" then CF.mem = 0; save()
+			elseif k == "MR" then expr = expr .. fmtNum(CF.mem)
+			elseif k == "M+" or k == "M-" then
+				local ok, v = pcall(value)
+				if ok then CF.mem = CF.mem + (k == "M+" and v or -v); save() else resL.Text = "Not a valid expression" end
+			elseif k == "MS" then
+				local ok, v = pcall(value)
+				if ok then CF.mem = v; save() else resL.Text = "Not a valid expression" end
+			elseif k == "√" then expr = expr .. "sqrt("
+			elseif k == "x²" then expr = expr .. "^2"
+			elseif k == "1/x" then expr = "1/(" .. expr .. ")"
+			elseif k == "x^y" then expr = expr .. "^"
+			elseif k == "n!" then expr = expr .. "!"
+			elseif k == "π" then expr = expr .. "pi"
+			elseif k == "e" then expr = expr .. "e"
+			elseif k == "sin" or k == "cos" or k == "tan" or k == "ln" or k == "log" then expr = expr .. k .. "("
+			elseif k == "DEG" or k == "RAD" then
+				CF.deg = not CF.deg
+				save()
+				if degB then degB.Text = CF.deg and "DEG" or "RAD" end
+			elseif k == "." then
+				local tail = expr:match("[%d%.]*$") or ""
+				if tail:find("%.") then return end
+				expr = expr .. (tail == "" and "0." or ".")
+			else expr = expr .. k end
+			draw()
+		end
+		local CW, CH, GAP, X0 = 63, 38, 5, 12 -- 5 columns centred in the 360 px window, so the last key is not clipped
+		local function grid(parent, rows)
+			for r, row in ipairs(rows) do
+				for c, k in ipairs(row) do
+					local b = btn(parent, k, X0 + (c - 1) * (CW + GAP), (r - 1) * (CH + GAP), CW, CH,
+						k == "=" and "primary" or k == "AC" and "danger" or "btnFill", nil, function() press(k) end, 11)
+					if k == "DEG" or k == "RAD" then degB = b end
+				end
+			end
+		end
+		grid(pad, {
+			{ "MC", "MR", "M+", "M-", "MS" },
+			{ "AC", "⌫", "(", ")", "%" },
+			{ "7", "8", "9", "÷", "×" },
+			{ "4", "5", "6", "−", "+" },
+			{ "1", "2", "3", "±", "=" },
+			{ "0", ".", "√", "x²", "1/x" },
+		})
+		grid(sci, {
+			{ "sin", "cos", "tan", "ln", "log" },
+			{ "π", "e", "x^y", "n!", CF.deg and "DEG" or "RAD" },
+		})
+		-- history drawer: a card over a scrim that covers the whole body, so no key below it can take a click
+		local scrim = new("TextButton", { Position = UDim2.fromOffset(0, 96), Size = UDim2.fromOffset(W2, 365), BackgroundColor3 = Color3.new(0, 0, 0),
+			BackgroundTransparency = 0.55, BorderSizePixel = 0, Text = "", AutoButtonColor = false, Active = true, Visible = false, ZIndex = 30 }, body)
+		local hisPanel = fr(body, 8, 96, W2 - 16, 356, "bar", 0.05, 8, "accent", 1, 0.55)
+		hisPanel.Visible, hisPanel.ZIndex, hisPanel.Active = false, 31, true
+		local function hisOpen(v)
+			if v == nil then v = not hisPanel.Visible end
+			hisPanel.Visible, scrim.Visible = v, v
+			setFill(hisB, v and "ctrlOn" or "ctrlOff", v and BTN_ON or BTN_OFF)
+		end
+		scrim.MouseButton1Click:Connect(function() hisOpen(false) end)
+		txt(hisPanel, "History", 10, "text", 12, 8, 140, 18, { Font = FONT_B })
+		btn(hisPanel, "×", 312, 6, 24, 22, "ghost", nil, function() hisOpen(false) end, 12)
+		local hs = scroller(hisPanel, 8, 34, W2 - 32, 288)
+		new("UIListLayout", { Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, hs)
+		btn(hisPanel, "Clear history", 12, 328, 110, 24, "danger", nil, function() hist = {}; drawHist() end)
+		drawHist = function()
+			for _, c in ipairs(hs:GetChildren()) do if c:IsA("GuiObject") then c:Destroy() end end
+			for i = #hist, 1, -1 do
+				local L = hist[i]
+				local b = new("TextButton", { Size = UDim2.new(1, 0, 0, 30), BackgroundTransparency = 0.85, BorderSizePixel = 0, Text = "",
+					AutoButtonColor = false, LayoutOrder = #hist - i, ZIndex = 21 }, hs)
+				paint(b, "BackgroundColor3", "row")
+				new("UICorner", { CornerRadius = UDim.new(0, 6) }, b)
+				txt(b, L.e, 8, "sub", 8, 2, W2 - 90, 14, { TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 22 })
+				txt(b, "= " .. L.r, 9, "text", 8, 14, W2 - 90, 14, { Font = FONT_B, ZIndex = 22 })
+				S.hover(b, function(on) tw(b, { BackgroundTransparency = on and 0.7 or 0.85 }, 0.1) end)
+				b.MouseButton1Click:Connect(function()
+					expr, resL.Text = L.r, L.r
+					draw()
+					exprL.Text = L.e -- the line above keeps the sum that made the result
+					resL.TextTransparency = 0.5
+					tw(resL, { TextTransparency = 0 }, 0.1)
+					hisOpen(false)
+				end)
+			end
+			if #hist == 0 then
+				local e = new("Frame", { Size = UDim2.new(1, 0, 0, 30), BackgroundTransparency = 1, LayoutOrder = 1 }, hs)
+				txt(e, "Nothing calculated yet.", 9, "hint", 8, 8, 200, 20)
+			end
+		end
+		drawHist()
+		hisB.MouseButton1Click:Connect(function() hisOpen() end)
+		-- keyboard: only while this window is on screen and the mouse is over it, and never while a text box owns the
+		-- keys, so a game action or a rOSAD shortcut keeps its key everywhere else
+		local KMAP = {
+			[Enum.KeyCode.Return] = "=", [Enum.KeyCode.KeypadEnter] = "=", [Enum.KeyCode.Backspace] = "⌫", [Enum.KeyCode.Escape] = "AC",
+			[Enum.KeyCode.Period] = ".", [Enum.KeyCode.KeypadPeriod] = ".", [Enum.KeyCode.Slash] = "÷", [Enum.KeyCode.KeypadDivide] = "÷",
+			[Enum.KeyCode.Asterisk] = "×", [Enum.KeyCode.KeypadMultiply] = "×", [Enum.KeyCode.Minus] = "−", [Enum.KeyCode.KeypadMinus] = "−",
+			[Enum.KeyCode.Plus] = "+", [Enum.KeyCode.Equals] = "=", [Enum.KeyCode.KeypadPlus] = "+",
+			[Enum.KeyCode.LeftParenthesis] = "(", [Enum.KeyCode.RightParenthesis] = ")",
+		}
+		for i, nm in ipairs({ "Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine" }) do
+			KMAP[Enum.KeyCode[nm]] = tostring(i - 1)
+			KMAP[Enum.KeyCode["Keypad" .. nm]] = tostring(i - 1)
+		end
+		-- with Shift held the keyboard sends the digit's key, so ( ) x % ^ ! + have to be read from it
+		local SHIFTED = { [Enum.KeyCode.Nine] = "(", [Enum.KeyCode.Zero] = ")", [Enum.KeyCode.Eight] = "×", [Enum.KeyCode.Five] = "%", [Enum.KeyCode.Six] = "x^y", [Enum.KeyCode.One] = "n!", [Enum.KeyCode.Equals] = "+" }
+		ctx.connect("utilCalcKeys", S.UserInputService.InputBegan, function(i, typing)
+			if typing or not CV.win.Visible or not S.mouseIn(CV.win) then return end
+			if S.UserInputService:GetFocusedTextBox() then return end
+local UIS = S.UserInputService
+			local shift = UIS:IsKeyDown(Enum.KeyCode.LeftShift) or UIS:IsKeyDown(Enum.KeyCode.RightShift)
+			local k = shift and SHIFTED[i.KeyCode] or (not shift and KMAP[i.KeyCode])
+			if k then press(k) end
+		end)
+		draw()
+	end
+
+	function U.openTime(tab)
+		if not TT then
+			local ok, e = pcall(buildTime)
+			if not ok then return ctx.notify("Time Tools: " .. tostring(e)) end
+		end
+		TT.show()
+		if tab then selTab(tab) end
+	end
+	function U.openCalc()
+		if not CV then
+			local ok, e = pcall(buildCalc)
+			if not ok then return ctx.notify("Calculator: " .. tostring(e)) end
+		end
+		CV.show()
+	end
+
+	-- the effects list and the island: one hook for "is it on", one for the value next to its name
+	function ui.utilOn(key)
+		if key == "timer" then return tmr.state == "running" or tmr.state == "paused" end
+		if key == "stopwatch" then return sw.run or sw.base > 0 end
+		return false
+	end
+	function ui.utilLine(key)
+		if key == "timer" then return fmtLeft(tmrLeft()) end
+		if key == "stopwatch" then return fmtSw(swNow()) end
+		return ""
+	end
+	ui.actClick = ui.actClick or {}
+	ui.actClick.timer = function() U.openTime("Timer") end
+	ui.actClick.stopwatch = function() U.openTime("Stopwatch") end
+
+	-- dynamic island: one pill at the top centre. It shows the clock (and, if Preferences says so, the frame rate).
+	-- The timer and the stopwatch stay in Active effects, so the island never shows two clocks at once.
+	local isl, islShown
+	local function islShow(v)
+		if islShown == v then return end
+		islShown = v
+		if v then
+			isl.Visible = true
+			tw(isl, { BackgroundTransparency = 0.12, TextTransparency = 0 }, 0.16)
+		else
+			tw(isl, { BackgroundTransparency = 1, TextTransparency = 1 }, 0.1)
+			task.delay(0.25, function() if isl and not islShown then isl.Visible = false end end)
+		end
+	end
+	islandTick = function()
+		if cfg.mod.islOn == false then if isl and islShown then islShow(false) end return end
+		local parts = {}
+		if cfg.mod.islClock ~= false then
+			local now = os.time()
+			local d = os.date("*t", now)
+			local h, ap = d.hour, ""
+			if not CF.h24 then
+				ap = h >= 12 and " PM" or " AM"
+				h = h % 12
+				if h == 0 then h = 12 end
+			end
+			local t = ("%02d:%02d"):format(h, d.min)
+			if CF.secs then t = t .. (":%02d"):format(d.sec) end
+			parts[#parts + 1] = "<b>" .. t .. ap .. "</b>"
+			if CF.dateOn then parts[#parts + 1] = os.date(CF.fmt == 2 and "%m/%d/%Y" or "%d/%m/%Y", now) end
+			if CF.utcOn then parts[#parts + 1] = "UTC " .. os.date("!%H:%M", now) end
+local z = ZONES[CF.zones[1] or 0] -- read from the saved list, so it shows before the clock window was ever opened
+			if z then parts[#parts + 1] = z[1] .. " " .. zoneText(z, now) end
+		end
+		if cfg.mod.islFps and ui.fpsTxt and ui.fpsTxt ~= "" then parts[#parts + 1] = ui.fpsTxt end
+		local s = #parts > 0 and table.concat(parts, "   ·   ") or ""
+		if s == "" then if isl and islShown then islShow(false) end return end
+		if not isl then
+			isl = new("TextButton", { Name = "UtilIsland", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 6),
+				AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.fromOffset(0, 0), BackgroundTransparency = 1, BorderSizePixel = 0,
+				AutoButtonColor = false, RichText = true, Font = FONT, TextSize = fs(10), Text = "", TextTransparency = 1,
+				TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 46 }, gui)
+			paint(isl, "BackgroundColor3", "bar"); paint(isl, "TextColor3", "text")
+			new("UICorner", { CornerRadius = UDim.new(1, 0) }, isl)
+			new("UIPadding", { PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) }, isl)
+			S.hover(isl, function(on) tw(isl, { BackgroundTransparency = on and 0.04 or 0.12 }, 0.1) end)
+			isl.MouseButton1Click:Connect(function() U.openTime("Clock") end)
+		end
+		if isl.Text ~= s then isl.Text = s end
+		if not islShown then islShow(true) end
+	end
+	ui.islandRefresh = islandTick
+
+	-- ;timer 500 / 5m / 5m30 / 50m30s / 1h30m30. A number takes the unit that follows it; a number with no unit is seconds,
+	-- which is what makes "5m30" five minutes and thirty seconds (and "1h30m30" one hour, thirty minutes, thirty seconds).
+	local function parseDur(s)
+		s = tostring(s or ""):lower():gsub("%s+", "")
+		if s == "" then return nil end
+		local total, i = 0, 1
+		while i <= #s do
+			local num, nxt = s:match("^(%d+%.?%d*)()", i)
+			if not num then return nil end
+			i = nxt
+			local u, mult = s:sub(i, i), 1
+			if u == "h" then mult = 3600 elseif u == "m" then mult = 60 end
+			if u == "h" or u == "m" or u == "s" then i = i + 1 end
+			total = total + tonumber(num) * mult
+		end
+		return total > 0 and math.floor(total + 0.5) or nil
+	end
+	local function cmd(names, args, desc, tags, run)
+		ctx.register(function() return { names = names, args = args, desc = desc, tags = tags, run = run } end)
+	end
+	cmd({ "timer" }, "[duration]", "Countdown: ;timer 500 (seconds), ;timer 5m, ;timer 5m30, ;timer 1h30m30. No time opens the window", "countdown clock alarm time minutes hours seconds", function(a)
+		if not a then return U.openTime("Timer") end
+		local t = parseDur(a)
+		if not t then return ctx.notify("Timer: bad time, try 500, 5m, 5m30 or 1h30m30") end
+		tmrStart(t)
+		U.openTime("Timer")
+	end)
+	cmd({ "stoptimer" }, "", "Stop the countdown and clear it (right click its line in Active effects does the same)", "timer countdown stop cancel", function()
+		tmr.state, tmr.left = "idle", 0
+		tmrSync()
+		tmrUI()
+	end)
+	cmd({ "sw", "stopwatch" }, "", "Open the stopwatch window (Start, Lap, Reset)", "stopwatch lap timer time", function() U.openTime("Stopwatch") end)
+	cmd({ "stopstopwatch" }, "", "Stop the stopwatch and clear the laps", "stopwatch lap stop reset", function()
+		sw.run, sw.base, sw.prev, sw.laps, sw.at = false, 0, 0, {}, 0
+		if sw.big then sw.big.Text = "00:00:00.00" end
+		if drawLaps then drawLaps() end
+		if swUI then swUI() end
+	end)
+	cmd({ "clock" }, "", "Open the clock window", "time clock date", function() U.openTime("Clock") end)
+	cmd({ "calc", "calculator" }, "", "Open the calculator window", "math arithmetic calculate sum", function() U.openCalc() end)
+
+	-- one step for the window, the effects list and the island. The timer ticks always, so it still finishes and sounds with
+	-- its window closed; the clock and the big stopwatch readout only while the window is on screen.
+	local acc = 0
+	step = function(dt)
+		acc = acc + dt
+		if acc >= 0.1 then
+			acc = 0
+			if clkTick then clkTick() end
+		end
+		if tmrTick then tmrTick() end
+		if TT and TT.win.Visible and sw.big then sw.big.Text = fmtSw(swNow()) end
+		if islandTick then islandTick() end
+	end
+	startLoop() -- one loop from load: a timer must end even when nothing is on screen
+
+	clkTick = function()
+		if not clk.big then return end
+		local now = os.time()
+		local d = os.date("*t", now)
+		local h, ap = d.hour, ""
+		if not CF.h24 then
+			ap = h >= 12 and " PM" or " AM"
+			h = h % 12
+			if h == 0 then h = 12 end
+		end
+		clk.big.Text = ((CF.secs and "%02d:%02d:%02d" or "%02d:%02d"):format(h, d.min, d.sec)) .. ap
+		local p = {}
+		if CF.weekOn then p[#p + 1] = os.date("%A", now) end
+		if CF.dateOn then p[#p + 1] = os.date(CF.fmt == 2 and "%m/%d/%Y" or "%d/%m/%Y", now) end
+		if CF.utcOn then p[#p + 1] = "UTC " .. os.date("!%H:%M", now) end
+		local ok, zn = pcall(os.date, "%Z", now)
+		if ok and type(zn) == "string" and zn ~= "" and zn ~= "UTC" then p[#p + 1] = zn end -- no name is better than a wrong one
+		clk.face.Visible = CF.analog
+		clk.big.Visible = not CF.analog
+		clk.sub.Position = UDim2.fromOffset(8, CF.analog and 178 or 132)
+		clk.sub.Text = table.concat(p, "   ·   ")
+		-- every added city: its own offset and daylight rule, worked out from UTC and the device offset
+		if clk.zrows and #clk.zrows > 0 then
+for _, row in ipairs(clk.zrows) do
+				local tx, off, ds = zoneText(row.z, now)
+				row.t.Text = tx
+				row.o.Text = CF.wOff and offStr(off) or ""
+				row.d.Text = CF.wDate and ds or ""
+			end
+		end
+		local function place(hand, ang, len)
+			local a = math.rad(ang)
+			hand.Rotation = ang
+			hand.Position = UDim2.fromOffset(75 + math.sin(a) * len / 2, 75 - math.cos(a) * len / 2)
+		end
+		place(clk.hour, (d.hour % 12) * 30 + d.min * 0.5, 38)
+		place(clk.minH, d.min * 6 + d.sec * 0.1, 54)
+		clk.secH.Visible = CF.handSec
+		place(clk.secH, d.sec * 6, 60)
+	end
+end
+-- [/UTIL]
+
+-- [PG_UTIL]
+-- Utilities: the launcher for the two floating windows above. Two cards, nothing else, so the page costs nothing.
+-- Goal: one place to open Time Tools and the Calculator. The windows keep their own state, so leaving this page never
+-- stops a running timer or loses a lap.
+ui.lazy("Utilities", function()
+	local pg = flow("Utilities")
+	fhdr(pg, "Utilities")
+	local W = L.IW - 48
+	local function launch(title, sub, open)
+		local c = fr(pg, 0, 0, W, 64, "row", 0.9, 8, "edge", 1, 0.55)
+		c.Size, c.LayoutOrder = UDim2.new(1, 0, 0, 64), nx()
+		txt(c, title, 12, "text", 16, 12, W - 130, 20, { Font = FONT_B })
+		txt(c, sub, 9, "sub", 16, 34, W - 130, 18, { TextTruncate = Enum.TextTruncate.AtEnd })
+		btn(c, "Open", W - 100, 18, 84, 28, "primary", nil, open)
+	end
+	launch("Time Tools", "Clock, countdown timer and stopwatch in one window.", function() local ok, e = pcall(ui.util.openTime); if not ok then ctx.notify("Time Tools: " .. tostring(e)) end end)
+	launch("Calculator", "Standard and scientific calculator with memory and history.", function() local ok, e = pcall(ui.util.openCalc); if not ok then ctx.notify("Calculator: " .. tostring(e)) end end)
+	txt(pg, ";timer 5m, ;timer 1h30m30, ;stopwatch, ;clock and ;calc open these from the command bar. Both windows float over the game and over this panel, keep their own position and minimise state, and need no relay and no login: the clock reads your device time and the calculator only does arithmetic. A running timer or stopwatch also shows in Active effects and in the pill at the top of the screen.", 9, "sub", 0, 0, W, 84, { TextWrapped = true, LayoutOrder = nx() })
+end)
+-- [/PG_UTIL]
 
 -- [PG_KEYS]
 ui.lazy("Keybinds", function() -- built on first open, not at execute
@@ -12497,7 +14210,7 @@ end)
 
 -- [PG_MODCFG]
 -- Module Cfg: default values and multipliers for commands. Typing a number commits on Enter / click away.
-ui.lazy("Module Cfg", function() -- built the first time the tab opens, a few rows per frame
+ui.lazy("Module Cfg", function() -- built on first open, not at execute
 	local pg = flow("Module Cfg")
 	-- search: every header / row made below is recorded per section, so a match keeps the WHOLE section (header + all its rows), never a single row
 	local secs, cur = {}, nil
@@ -12522,7 +14235,7 @@ ui.lazy("Module Cfg", function() -- built the first time the tab opens, a few ro
 		table.sort(pool)
 		return ui.rank(last, pool)
 	end, { apply = function(t, pick) return (t:gsub("%S*$", pick)) end })
-	sb.Parent.Size = UDim2.new(1, 0, 1, 0)
+	sb.Parent.Size = UDim2.new(1, 0, 0, 28)
 	sb:GetPropertyChangedSignal("Text"):Connect(function()
 		local words = {}
 		for w in sb.Text:lower():gmatch("%S+") do words[#words + 1] = w end
@@ -12581,7 +14294,7 @@ ui.lazy("Module Cfg", function() -- built the first time the tab opens, a few ro
 	seg(frow(pg, "Float style (;floatstyle)", 248), 0, { 0, 128 }, 120, { { "Infinite Yield", "iy" }, { "rOSAD", "rosad" } }, "floatStyle", function() if ctx.floatRestart then ctx.floatRestart() end end, M)
 	numRow("Float: step ignored (studs, rOSAD style)", "floatStep")
 	numRow("Float: speed (studs/s, E / Q)", "floatSpeed")
-	seg(frow(pg, "Float: ride (lift you onto the level)", 248), 0, { 0, 128 }, 120, { { "On", true }, { "Off", false } }, "floatCarry", function() if ctx.floatRestart then ctx.floatRestart() end end, M)
+	togRow("Float: show the base under your feet (debug)", "floatDebug")
 	fhdr(pg, "Freecam (;freecam / ;fc)")
 	numRow("Fly: default speed", "fcDef"); numRow("Look sensitivity (multiplier, 1 = normal)", "fcSens")
 	fhdr(pg, "Spider (;spider)")
@@ -12597,6 +14310,7 @@ ui.lazy("Module Cfg", function() -- built the first time the tab opens, a few ro
 	togRow("Attach: follow the target's root part (steadier when they speed up / stop)", "attachRoot")
 	numRow("Backpack: distance", "bpDist"); numRow("Backpack: height", "bpHeight")
 	numRow("Baby: distance", "babyDist"); numRow("Baby: height", "babyHeight"); numRow("Baby: rotation (degrees)", "babyRot"); numRow("Baby: lean back (degrees)", "babyLean")
+	numRow("Left attach: distance", "leftDist"); numRow("Right attach: distance", "rightDist")
 	fhdr(pg, "Head attach (;heada / ;headattach)")
 	numRow("Distance (in front of the face)", "headDist"); numRow("Height above the head", "headHeight"); numRow("Side", "headSide")
 	togRow("Sweep front / back", "headSweep"); numRow("Sweep amplitude (studs)", "headSweepAmp"); numRow("Sweep speed (radians/s)", "headSweepSpeed")
@@ -12631,65 +14345,116 @@ ui.lazy("Module Cfg", function() -- built the first time the tab opens, a few ro
 	togRow("Scan server regions automatically on start", "autoScan")
 	fhdr(pg, "Defense")
 	togRow("Defense notifications", "defNotify")
+	togRow("Anti manipulation (keep your position and facing while flying)", "antiManip", function() if ctx.antiManip then ctx.antiManip() end end)
 	numRow("Anti fling: radius", "afRadius"); numRow("Anti fling: velocity threshold", "afThreshold"); numRow("Anti fling: restore time (s)", "afRestore")
 	numRow("Anti teleport: min distance", "atpMin"); numRow("Anti knockback: max speed", "akMax")
 	numRow("Anti void: height above destroy", "avHeight")
 	numRow("Anti ear rape: threshold", "aeThreshold"); numRow("Anti ear rape: window (s)", "aeDuration")
 	numRow("Anti afk: interval (s)", "afkInterval"); numRow("Anti spam: messages", "spamCount")
-	onShow["Module Cfg"] = function() if ui.layoutHud and state.active.showfps then ui.layoutHud() end end
+	fhdr(pg, "Utilities (;timer / ;stopwatch / ;clock / ;calc)")
+	fhdr(pg, "Dynamic island (top of the screen)")
+	togRow("Show the dynamic island", "islOn")
+	togRow("Clock in the island", "islClock")
+	togRow("Seconds in the island", "secs")
+	togRow("24-hour clock in the island", "h24")
+	togRow("Date in the island", "dateOn")
+	togRow("UTC in the island", "utcOn")
+	togRow("City / zone in the island", "wOff")
+	togRow("FPS / ping in the island", "islFps")
+	if ui.layoutHud and state.active.showfps then ui.layoutHud() end
 end)
 -- [/PG_MODCFG]
 
 -- [PG_PREFS]
 ui.lazy("Preferences", function() -- built the first time the tab opens, a few rows per frame
 	local pg = flow("Preferences")
-	fhdr(pg, "General")
-	seg(frow(pg, "Notifications", 102), 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "toasts")
-	seg(frow(pg, "Open command bar on start", 102), 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "startBar")
-	seg(frow(pg, "Auto execute", 102), 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "autoExec", function(v) ctx.setAutoExec(v) end)
-	seg(frow(pg, "Auto rejoin on VC ban", 102), 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "avc", function(v) ctx.setAvc(v) end)
-	seg(frow(pg, "Command list: up to 3 columns", 102), 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "sugCols")
-	seg(frow(pg, "Settings backups (keep for)", 227), 0, { 0, 59, 118, 177 }, 50, { { "1 day", 86400 }, { "3 days", 259200 }, { "1 week", 604800 }, { "None", 0 } }, "bakKeep", function() backupCfg() end)
-	fhdr(pg, "Performance (this window in the background)")
-	seg(frow(pg, "FPS when unfocused", 252), 0, { 0, 52, 104, 156, 208 }, 44, { { "Off", 0 }, { "5", 5 }, { "15", 15 }, { "30", 30 }, { "60", 60 } }, "fpsOff", function() ctx.perfApply() end)
-	seg(frow(pg, "Disable rendering when unfocused", 102), 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "renderOff", function() ctx.perfApply() end)
-	seg(frow(pg, "RAM hold while several clients run (trims memory, needs the relay)", 102), 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "ramHold", function() ctx.perfApply() end)
-	fhdr(pg, "On-screen display")
-	seg(frow(pg, "FPS / showpos corner", 227), 0, { 0, 59, 118, 177 }, 50, { { "TL", "TL" }, { "TR", "TR" }, { "BL", "BL" }, { "BR", "BR" } }, "fpsCorner", function() if ui.layoutHud then ui.layoutHud() end end, cfg.mod)
-	seg(frow(pg, "Active effects list", 102), 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "actOn", function() if ui.syncActive then ui.syncActive() end end, cfg.mod)
-	seg(frow(pg, "Active effects corner", 227), 0, { 0, 59, 118, 177 }, 50, { { "TL", "TL" }, { "TR", "TR" }, { "BL", "BL" }, { "BR", "BR" } }, "actCorner", function() if ui.actLayout then ui.actLayout() end end, cfg.mod)
-	fhdr(pg, "Voice")
+	-- one flat row of tabs across the page width, one container per tab: the tabs you are not looking at stay hidden, so they cost no layout work
+	local W, body, btns, mark = L.IW - 48, {}, {}, {}
+	local TABS = { "General", "Look and feel", "Performance", "Logs", "System" }
+	local strip = new("Frame", { Size = UDim2.new(1, 0, 0, 34), BackgroundTransparency = 1, LayoutOrder = nx() }, pg)
+	fr(strip, 0, 32, W, 1, "edge", 0.5) -- hairline under the row, the same divider the pages use
+	local function preftab(n, quiet)
+		if ui.prefCur and ui.prefCur ~= n and ui.prefHide[ui.prefCur] then pcall(ui.prefHide[ui.prefCur]) end -- leaving a tab closes what it opened (the colour picker)
+		ui.prefCur = n
+		for k, c in pairs(body) do c.Visible = (k == n) end
+		for k, b in pairs(btns) do -- plain labels: the tab you are on turns accent and its underline fades in, no filled button
+			local on = k == n
+			paint(b, "TextColor3", on and "accentText" or "sub")
+			tw(b, { TextTransparency = on and 0 or 0.3 }, 0.14)
+			tw(mark[k], { BackgroundTransparency = on and 0 or 1 }, 0.18)
+		end
+		cfg.prefTab = n
+		if not quiet then save() end
+	end
+
+	local cw = math.floor(W / #TABS) -- equal cells fill the row, so the labels read as one line of tabs
+	for i, n in ipairs(TABS) do
+		local x = (i - 1) * cw
+		mark[n] = fr(strip, x + 20, 31, cw - 40, 2, "accent", 1, 1) -- only the tab you are on fills, and only with this underline
+		local b = new("TextButton", { Position = UDim2.fromOffset(x, 0), Size = UDim2.fromOffset(cw, 32), AutoButtonColor = false, BorderSizePixel = 0,
+			BackgroundTransparency = 1, Text = n, Font = FONT, TextSize = fs(10.5), TextXAlignment = Enum.TextXAlignment.Center }, strip)
+		paint(b, "TextColor3", "sub")
+		b.MouseEnter:Connect(function() if ui.prefCur ~= n then paint(b, "TextColor3", "text") end end)
+		b.MouseLeave:Connect(function() if ui.prefCur ~= n then paint(b, "TextColor3", "sub") end end)
+		b.MouseButton1Click:Connect(function() preftab(n) end)
+		btns[n] = b
+		local c = new("Frame", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = nx(), Visible = false }, pg)
+		new("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder }, c)
+		body[n] = c
+	end
+	local gen, itf, perf, lgp, syt = body.General, body["Look and feel"], body.Performance, body.Logs, body.System
+	local OO = { { "On", true }, { "Off", false } }
+	fhdr(gen, "General")
+	seg(frow(gen, "Notifications", 102), 0, { 0, 55 }, 47, OO, "toasts")
+	seg(frow(gen, "Open command bar on start", 102), 0, { 0, 55 }, 47, OO, "startBar")
+	seg(frow(gen, "Auto execute", 102), 0, { 0, 55 }, 47, OO, "autoExec", function(v) ctx.setAutoExec(v) end)
+	seg(frow(gen, "Auto rejoin on VC ban", 102), 0, { 0, 55 }, 47, OO, "avc", function(v) ctx.setAvc(v) end)
+	seg(frow(gen, "Command list: up to 3 columns", 102), 0, { 0, 55 }, 47, OO, "sugCols")
+	seg(frow(gen, "Settings backups (keep for)", 227), 0, { 0, 59, 118, 177 }, 50, { { "1 day", 86400 }, { "3 days", 259200 }, { "1 week", 604800 }, { "None", 0 } }, "bakKeep", function() backupCfg() end)
+	fhdr(gen, "Server browser")
+	seg(frow(gen, "Max servers to scan", 227), 0, { 0, 59, 118, 177 }, 50, { { "25", 25 }, { "50", 50 }, { "75", 75 }, { "100", 100 } }, "srvMax")
+	fhdr(itf, "On-screen display")
+	seg(frow(itf, "FPS / showpos corner", 227), 0, { 0, 59, 118, 177 }, 50, { { "TL", "TL" }, { "TR", "TR" }, { "BL", "BL" }, { "BR", "BR" } }, "fpsCorner", function() if ui.layoutHud then ui.layoutHud() end end, cfg.mod)
+	seg(frow(itf, "Clock in the dynamic island", 102), 0, { 0, 55 }, 47, OO, "islClock", function() if ui.islandRefresh then ui.islandRefresh() end end, cfg.mod)
+	seg(frow(itf, "FPS / ping in the dynamic island", 102), 0, { 0, 55 }, 47, OO, "islFps", function() if ui.hudRefresh then ui.hudRefresh() end end, cfg.mod)
+	seg(frow(itf, "Active effects list", 102), 0, { 0, 55 }, 47, OO, "actOn", function() if ui.syncActive then ui.syncActive() end end, cfg.mod)
+	seg(frow(itf, "Active effects corner", 227), 0, { 0, 59, 118, 177 }, 50, { { "TL", "TL" }, { "TR", "TR" }, { "BL", "BL" }, { "BR", "BR" } }, "actCorner", function() if ui.actLayout then ui.actLayout() end end, cfg.mod)
+	fhdr(itf, "Voice")
 	if cfg.listenPad == -3 then cfg.listenPad = -6 end -- old option, nearest new one
-	seg(frow(pg, "Listen pad (attenuation)", 168), 0, { 0, 59, 118 }, 50, { { "0 dB", 0 }, { "-6 dB", -6 }, { "-12 dB", -12 } }, "listenPad", function() ctx.applyListenPad() end)
-	fhdr(pg, "Server browser")
-	seg(frow(pg, "Max servers to scan", 227), 0, { 0, 59, 118, 177 }, 50, { { "25", 25 }, { "50", 50 }, { "75", 75 }, { "100", 100 } }, "srvMax")
-	fhdr(pg, "Players tab")
-	seg(frow(pg, "Sort refresh, 0 = no delay", 286), 0, { 0, 59, 118, 177, 236 }, 50, { { "0", 0 }, { "1", 1 }, { "2", 2 }, { "3", 3 }, { "5", 5 } }, "plPoll", function() end)
-	fhdr(pg, "Logs")
+	seg(frow(itf, "Listen pad (attenuation)", 168), 0, { 0, 59, 118 }, 50, { { "0 dB", 0 }, { "-6 dB", -6 }, { "-12 dB", -12 } }, "listenPad", function() ctx.applyListenPad() end)
+	fhdr(perf, "This window in the background")
+	seg(frow(perf, "FPS when unfocused", 252), 0, { 0, 52, 104, 156, 208 }, 44, { { "Off", 0 }, { "5", 5 }, { "15", 15 }, { "30", 30 }, { "60", 60 } }, "fpsOff", function() ctx.perfApply() end)
+	seg(frow(perf, "Disable rendering when unfocused", 102), 0, { 0, 55 }, 47, OO, "renderOff", function() ctx.perfApply() end)
+	seg(frow(perf, "RAM hold while several clients run (trims memory, needs the relay)", 102), 0, { 0, 55 }, 47, OO, "ramHold", function() ctx.perfApply() end)
+	fhdr(perf, "Panel")
+	seg(frow(perf, "Lazy loading (build a page when you open it)", 102), 0, { 0, 55 }, 47, OO, "lazy", function(v) if not v and ui.warm then ui.warm() end end)
+	fhdr(perf, "Players tab")
+	seg(frow(perf, "Sort refresh, 0 = no delay", 286), 0, { 0, 59, 118, 177, 236 }, 50, { { "0", 0 }, { "1", 1 }, { "2", 2 }, { "3", 3 }, { "5", 5 } }, "plPoll", function() end)
+	fhdr(lgp, "Logs")
 	local LOP = cfg.logsOpt
 	local function lrestyle() if ui.logs and ui.logs.restyle then ui.logs.restyle() end end
-	local OO = { { "On", true }, { "Off", false } }
-	btn(frow(pg, "Open the logs window", 102), "Open logs", 0, 0, 102, 23, "primary", nil, function() ctx.Run("logs") end)
-	seg(frow(pg, "Font", 276), 0, { 0, 56, 112, 168, 224 }, 52, { { "Code", "Code" }, { "Roboto", "RobotoMono" }, { "Incons.", "Inconsolata" }, { "Source", "SourceSans" }, { "Arial", "Arial" } }, "font", lrestyle, LOP)
-	seg(frow(pg, "Text size", 304), 0, { 0, 52, 104, 156, 208, 260 }, 44, { { "7", 7 }, { "8", 8 }, { "9", 9 }, { "10", 10 }, { "12", 12 }, { "14", 14 } }, "size", lrestyle, LOP)
-	seg(frow(pg, "Space between lines", 252), 0, { 0, 52, 104, 156, 208 }, 44, { { "0", 0 }, { "1", 1 }, { "2", 2 }, { "4", 4 }, { "6", 6 } }, "gap", lrestyle, LOP)
-	seg(frow(pg, "Time on each line", 230), 0, { 0, 78, 156 }, 74, { { "Off", "off" }, { "HH:MM:SS", "sec" }, { "With ms", "ms" } }, "time", lrestyle, LOP)
-	seg(frow(pg, "Show [TAG] labels", 102), 0, { 0, 55 }, 47, OO, "tags", lrestyle, LOP)
-	seg(frow(pg, "Colour player names (chat / team colours)", 102), 0, { 0, 55 }, 47, OO, "nameCol", lrestyle, LOP)
-	seg(frow(pg, "Tint error and warning lines", 102), 0, { 0, 55 }, 47, OO, "tint", lrestyle, LOP)
-	seg(frow(pg, "Scroll to the newest line by itself", 102), 0, { 0, 55 }, 47, OO, "follow", function() end, LOP)
-	seg(frow(pg, "Lines shown per tab", 227), 0, { 0, 59, 118, 177 }, 50, { { "1000", 1000 }, { "2500", 2500 }, { "5000", 5000 }, { "10000", 10000 } }, "max", lrestyle, LOP)
-	seg(frow(pg, "Log effects (fly on / off, attach...)", 102), 0, { 0, 55 }, 47, OO, "fx", function() end, LOP)
-	seg(frow(pg, "Tab the window opens on", 360), 0, { 0, 60, 120, 180, 240, 300 }, 56, { { "Last", "Last" }, { "Chat", "Chat" }, { "Players", "Players" }, { "Scripts", "Scripts" }, { "Effects", "Effects" }, { "Console", "Console" } }, "tab", function() end, LOP)
-	fhdr(pg, "User notifier")
-	seg(frow(pg, "Status refresh (seconds)", 227), 0, { 0, 59, 118, 177 }, 50, { { "30", 30 }, { "45", 45 }, { "60", 60 }, { "90", 90 } }, "nuPoll")
-	local nr = new("Frame", { Size = UDim2.new(1, 0, 0, 23), BackgroundTransparency = 1, LayoutOrder = nx() }, pg)
+	btn(frow(lgp, "Open the logs window", 102), "Open logs", 0, 0, 102, 23, "primary", nil, function() ctx.Run("logs") end)
+	seg(frow(lgp, "Font", 276), 0, { 0, 56, 112, 168, 224 }, 52, { { "Code", "Code" }, { "Roboto", "RobotoMono" }, { "Incons.", "Inconsolata" }, { "Source", "SourceSans" }, { "Arial", "Arial" } }, "font", lrestyle, LOP)
+	seg(frow(lgp, "Text size", 304), 0, { 0, 52, 104, 156, 208, 260 }, 44, { { "7", 7 }, { "8", 8 }, { "9", 9 }, { "10", 10 }, { "12", 12 }, { "14", 14 } }, "size", lrestyle, LOP)
+	seg(frow(lgp, "Space between lines", 252), 0, { 0, 52, 104, 156, 208 }, 44, { { "0", 0 }, { "1", 1 }, { "2", 2 }, { "4", 4 }, { "6", 6 } }, "gap", lrestyle, LOP)
+	seg(frow(lgp, "Time on each line", 230), 0, { 0, 78, 156 }, 74, { { "Off", "off" }, { "HH:MM:SS", "sec" }, { "With ms", "ms" } }, "time", lrestyle, LOP)
+	seg(frow(lgp, "Show [TAG] labels", 102), 0, { 0, 55 }, 47, OO, "tags", lrestyle, LOP)
+	seg(frow(lgp, "Colour player names (chat / team colours)", 102), 0, { 0, 55 }, 47, OO, "nameCol", lrestyle, LOP)
+	seg(frow(lgp, "Tint error and warning lines", 102), 0, { 0, 55 }, 47, OO, "tint", lrestyle, LOP)
+	seg(frow(lgp, "Scroll to the newest line by itself", 102), 0, { 0, 55 }, 47, OO, "follow", function() end, LOP)
+	seg(frow(lgp, "Lines shown per tab", 227), 0, { 0, 59, 118, 177 }, 50, { { "1000", 1000 }, { "2500", 2500 }, { "5000", 5000 }, { "10000", 10000 } }, "max", lrestyle, LOP)
+	seg(frow(lgp, "Delete auto-saved logs after", 252), 0, { 0, 59, 118, 177 }, 50, { { "1 day", 86400 }, { "3 days", 259200 }, { "1 week", 604800 }, { "2 weeks", 1209600 } }, "keep", function() end, LOP)
+	seg(frow(lgp, "Log effects (fly on / off, attach...)", 102), 0, { 0, 55 }, 47, OO, "fx", function() end, LOP)
+	seg(frow(lgp, "Tab the window opens on", 360), 0, { 0, 60, 120, 180, 240, 300 }, 56, { { "Last", "Last" }, { "Chat", "Chat" }, { "Players", "Players" }, { "Scripts", "Scripts" }, { "Effects", "Effects" }, { "Console", "Console" } }, "tab", function() end, LOP)
+	fhdr(syt, "User notifier")
+	seg(frow(syt, "Status refresh (seconds)", 227), 0, { 0, 59, 118, 177 }, 50, { { "30", 30 }, { "45", 45 }, { "60", 60 }, { "90", 90 } }, "nuPoll")
+	local nr = new("Frame", { Size = UDim2.new(1, 0, 0, 23), BackgroundTransparency = 1, LayoutOrder = nx() }, syt)
 	local nb = input(nr, "username to watch (also ;notifyuser)…", 0, 0, 330, 23, 11)
 	ui.nameFill(nb)
 	local function addNu() ctx.nuAdd(nb.Text); nb.Text = "" end
 	btn(nr, "Add", 336, 0, 60, 23, "primary", nil, addNu)
 	nb.FocusLost:Connect(function(enter) if enter then addNu() end end)
-	local nl = new("Frame", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = nx() }, pg)
+	local nl = new("Frame", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = nx() }, syt)
 	new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, nl)
 	function ui.refreshNu()
 		for _, c in ipairs(nl:GetChildren()) do if c:IsA("GuiObject") then c:Destroy() end end
@@ -12717,13 +14482,13 @@ ui.lazy("Preferences", function() -- built the first time the tab opens, a few r
 		end
 	end
 	ui.refreshNu()
-	fhdr(pg, "System")
-	local rr = new("Frame", { Size = UDim2.new(1, 0, 0, 16), BackgroundTransparency = 1, LayoutOrder = nx() }, pg)
+	fhdr(syt, "System")
+	local rr = new("Frame", { Size = UDim2.new(1, 0, 0, 16), BackgroundTransparency = 1, LayoutOrder = nx() }, syt)
 	local rdot = new("Frame", { Position = UDim2.fromOffset(2, 3), Size = UDim2.fromOffset(10, 10), BorderSizePixel = 0 }, rr)
 	new("UICorner", { CornerRadius = UDim.new(1, 0) }, rdot)
 	local rtx = txt(rr, "", 11, "text", 18, 0, 400, 16, { TextTruncate = Enum.TextTruncate.AtEnd })
 	local sysT = {}
-	for _, k in ipairs({ "clients", "cpu", "gpu", "ram", "mem", "ft", "ping" }) do sysT[k] = txt(pg, "", 11, "text", 0, 0, 400, 16, { LayoutOrder = nx(), TextTruncate = Enum.TextTruncate.AtEnd }) end
+	for _, k in ipairs({ "clients", "cpu", "gpu", "ram", "mem", "ft", "ping" }) do sysT[k] = txt(syt, "", 11, "text", 0, 0, 400, 16, { LayoutOrder = nx(), TextTruncate = Enum.TextTruncate.AtEnd }) end
 	local function refreshSys()
 		local r = ui.rel
 		local s = r.sys
@@ -12744,9 +14509,9 @@ ui.lazy("Preferences", function() -- built the first time the tab opens, a few r
 			task.wait(2)
 		end
 	end)
-	fhdr(pg, "Active effects")
-	local active = txt(pg, "none", 11, "sub", 0, 0, 400, 20, { LayoutOrder = nx(), TextWrapped = true })
-	local br = new("Frame", { Size = UDim2.new(1, 0, 0, 23), BackgroundTransparency = 1, LayoutOrder = nx() }, pg)
+	fhdr(syt, "Active effects")
+	local active = txt(syt, "none", 11, "sub", 0, 0, 400, 20, { LayoutOrder = nx(), TextWrapped = true })
+	local br = new("Frame", { Size = UDim2.new(1, 0, 0, 23), BackgroundTransparency = 1, LayoutOrder = nx() }, syt)
 	local function refresh()
 		local names = {}
 		for k in pairs(state.active) do names[#names + 1] = (state.who and state.who[k]) and (k:sub(1, 1):upper() .. k:sub(2) .. ": " .. state.who[k]) or k end
@@ -12755,7 +14520,15 @@ ui.lazy("Preferences", function() -- built the first time the tab opens, a few r
 	end
 	btn(br, "Reset all effects", 0, 0, 120, 23, "danger", nil, function() ctx.resetAll(); refresh() end)
 	btn(br, "Unload panel", 126, 0, 100, 23, "danger", nil, function() ui.unload() end)
-	txt(pg, "KL rOSAD v" .. VERSION, 8, "dim", 0, 0, 300, 14, { LayoutOrder = nx() })
+	txt(syt, "KL rOSAD v" .. VERSION, 8, "dim", 0, 0, 300, 14, { LayoutOrder = nx() })
+	-- the two tabs that were pages of their own build last, so the tab strip and the plain rows are on screen first
+	for n, mk in pairs(ui.prefTab) do
+		if body[n] then
+			local ok, err = pcall(mk, body[n], W, pg)
+			if not ok then ctx.notify(n .. " tab failed: " .. tostring(err), 6) end
+		end
+	end
+	preftab(body[cfg.prefTab] and cfg.prefTab or "General", true)
 	onShow["Preferences"] = function() refresh(); ui.refreshNu(); pcall(refreshSys) end
 end)
 -- [/PG_PREFS]
@@ -12771,6 +14544,7 @@ function ui.rescale()
 	ui.actScale.Scale = s
 	if ui.profScale then ui.profScale.Scale = s end
 	if ui.logsScale then ui.logsScale.Scale = s end
+		if ui.utilRescale then ui.utilRescale() end
 end
 
 -- Roblox's shift lock listens on both Shift keys. When one of them is the panel / bar key, a higher priority action eats it
@@ -12869,7 +14643,7 @@ do
 	S.spotDY = 0
 	pcall(function() S.spotDY = S.GuiService:GetGuiInset().Y end)
 	conn(S.RunService.RenderStepped, function()
-		local m = (S.panelOpen or S.barOpen or S.profOpen or S.logsOpen) and S.UserInputService:GetMouseLocation() or nil
+		local m = (S.panelOpen or S.barOpen or S.profOpen or S.logsOpen or (S.utilLive and S.utilLive())) and S.UserInputService:GetMouseLocation() or nil
 		if not m then if idle then return end; idle = true else idle = false end -- UI closed: one pass hides the lights, then no per-frame work
 		local over = false
 		for _, sp in ipairs(S.spots) do
@@ -12951,6 +14725,7 @@ do -- experience-specific keybind tabs: leave a tab that belongs to another expe
 	end
 end
 ui.selectTab("Home")
+if not cfg.lazy then task.defer(ui.warm) end -- lazy loading is off in Preferences > Performance: build the other pages now
 env.KLOSAD = { Unload = ui.unload, ctx = ctx, cfg = cfg, ui = ui, S = S, version = VERSION }
 env.KLOSAD_BOOT = nil
 env.KLOSAD_ALL = env.KLOSAD_ALL or {}
