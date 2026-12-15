@@ -4,6 +4,12 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.3.7 - 2026-12-15 (VC Bypass mic sits on the real one)
+--------------------------------------------------
+- VC Bypass 1.3: the V2 mic button lies exactly on Roblox's own mic, with the same size and picture, and follows it when
+  the top bar moves or the screen changes. It stood on a guessed spot before, because the check that reads the real
+  place never passed. This replaces the fixed offset from 885c0a7. Running it again still fixes a button that is already there.
+
 1.3.6 - 2026-12-15 (logs without a limit, new Kelsec editor, accent outline moves again)
 --------------------------------------------------
 Logs
