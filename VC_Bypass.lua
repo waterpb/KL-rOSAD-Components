@@ -1,17 +1,17 @@
 --!nocheck
 -- NAV INDEX (tags are truth; line ranges auto-synced by apply_patch.py)
--- [BOOT] re-run guard, services, executor shims, keep (bypass state that survives a re-run), connection bookkeeping | env, keep, conn(), softService | deps: none | L29-69
--- [PORTS] rOSAD link: listen()/send(), env.KLOSAD.ctx.bus | listen, send, K_ctx | deps: BOOT | L71-83
--- [LOOK] style tokens, rOSAD palette, accent, opacity, animation speed, repaint | ST, new(), THEMES, col(), paint(), opx(), tw(), applyLook() | deps: PORTS | L85-206
--- [KIT] rOSAD widgets: fr, txt, button, toast | fr(), txt(), mkBtn(), toast() | deps: LOOK | L208-290
--- [GUI_ROOT] gui container + old UI cleanup | guiRoot, attach() | deps: BOOT | L292-352
--- [WM] shared window stacking: getgenv().KLWM, a click raises this window above other KL windows | W.reg(), W.raise() | deps: none | L359-401
--- [PANEL] window, title bar, drag, content, placement | panel, execBtn, micBtn, chips, place() | deps: KIT, GUI_ROOT | L354-517
--- [STATE] mode/executed/muted + status text, push() | mode, executed, muted, setExec(), push() | deps: PANEL | L519-574
--- [MIC_HUD] V1 mic hud | ensureMicHud(), syncHud() | deps: STATE | L576-616
--- [BYPASS_ONE] V1 bypass | waitMicUnmuted(), runBypassV1() | deps: STATE | L618-674
--- [BYPASS_TWO] V2 bypass | runBypassV2() | deps: STATE | L676-834
--- [WIRING] buttons, ports commands, show/hide, kill, ENTRY | doCmd(), setOpen(), Kill(), onMute() | deps: all | L836-974
+-- [BOOT] re-run guard, services, executor shims, keep (bypass state that survives a re-run), connection bookkeeping, V2 mic button placement + re-apply on re-run | env, keep, conn(), softService, MIC_OFF, applyMicOffset | deps: none | L29-95
+-- [PORTS] rOSAD link: listen()/send(), env.KLOSAD.ctx.bus | listen, send, K_ctx | deps: BOOT | L97-109
+-- [LOOK] style tokens, rOSAD palette, accent, opacity, animation speed, repaint | ST, new(), THEMES, col(), paint(), opx(), tw(), applyLook() | deps: PORTS | L111-232
+-- [KIT] rOSAD widgets: fr, txt, button, toast | fr(), txt(), mkBtn(), toast() | deps: LOOK | L234-316
+-- [GUI_ROOT] gui container + old UI cleanup | guiRoot, attach() | deps: BOOT | L318-378
+-- [WM] shared window stacking: getgenv().KLWM, a click raises this window above other KL windows | W.reg(), W.raise() | deps: none | L385-427
+-- [PANEL] window, title bar, drag, content, placement | panel, execBtn, micBtn, chips, place() | deps: KIT, GUI_ROOT | L380-543
+-- [STATE] mode/executed/muted + status text, push() | mode, executed, muted, setExec(), push() | deps: PANEL | L545-600
+-- [MIC_HUD] V1 mic hud | ensureMicHud(), syncHud() | deps: STATE | L602-642
+-- [BYPASS_ONE] V1 bypass | waitMicUnmuted(), runBypassV1() | deps: STATE | L644-700
+-- [BYPASS_TWO] V2 bypass | runBypassV2() | deps: STATE | L702-862
+-- [WIRING] buttons, ports commands, show/hide, kill, ENTRY | doCmd(), setOpen(), Kill(), onMute() | deps: all | L864-1002
 --=====================================================================
 --  VC Bypasser (KL rOSAD component)
 --  Same bypass core as before (Bypass V1 / Bypass V2 + mic mute handling).
@@ -29,13 +29,39 @@
 -- [BOOT]
 local VERSION = "1.2"
 local env = (getgenv and getgenv()) or _G
+-- V2 mic button placement, 1080p Roblox top-bar pill. The offset is added to the base the button was created at (the real mic node, else the fallback 150, 4).
+-- The applied offset is stored on the button itself, so applyMicOffset is idempotent and only ever moves a running button, it never rebuilds it
+local MIC_OFF = { x = -44, y = 13, size = 35 }
+local MIC_LEGACY_OFF = { x = 14, y = 13 } -- buttons built by copies that did not store their offset yet
+local function applyMicOffset()
+	local roots, hit = {}, nil
+	pcall(function() if gethui then roots[#roots + 1] = gethui() end end)
+	pcall(function() roots[#roots + 1] = game:GetService("CoreGui") end)
+	pcall(function() roots[#roots + 1] = game:GetService("Players").LocalPlayer.PlayerGui end)
+	for _, r in ipairs(roots) do
+		local g = r:FindFirstChild("CustomVoiceController")
+		hit = g and g:FindFirstChild("MicHitArea")
+		if hit then break end
+	end
+	if not hit then return false end
+	local ox = hit:GetAttribute("VCB_OX") or MIC_LEGACY_OFF.x
+	local oy = hit:GetAttribute("VCB_OY") or MIC_LEGACY_OFF.y
+	local p = hit.Position
+	hit.Position = UDim2.new(0, p.X.Offset - ox + MIC_OFF.x, 0, p.Y.Offset - oy + MIC_OFF.y)
+	hit.Size = UDim2.fromOffset(MIC_OFF.size, MIC_OFF.size)
+	hit:SetAttribute("VCB_OX", MIC_OFF.x)
+	hit:SetAttribute("VCB_OY", MIC_OFF.y)
+	return true
+end
 -- re-running while a copy is alive only brings its panel back. Nothing is rebuilt, so the bypass that is already running (mode, mic controller, mute state) is left alone
 local prev = env.KLOSAD_VCB
 if prev and prev.isAlive and prev.isAlive() then
 	pcall(prev.open)
+	pcall(applyMicOffset) -- re-run while the bypass is active: only move the live mic button to the current offset, rebuild nothing
 	return
 end
 if prev and prev.Kill then pcall(prev.Kill) end -- a dead copy (its gui is gone): clean up and start fresh
+pcall(applyMicOffset) -- the V2 mic button outlives its copy: if one is still running, move it to the current offset
 
 -- the V2 mic button and V1 mic hud outlive this copy, so the state they depend on lives here: a re-run adopts it instead of redoing the bypass
 local keep = env.KLOSAD_VCB_KEEP
@@ -681,7 +707,7 @@ local function runBypassV2()
 	setExec("busy")
 	task.spawn(function()
 		local ok, err = pcall(function()
-			local HIT_OFFSET_X, HIT_OFFSET_Y, HIT_SIZE = 14, 13, 35
+			local HIT_OFFSET_X, HIT_OFFSET_Y, HIT_SIZE = MIC_OFF.x, MIC_OFF.y, MIC_OFF.size
 			local voiceService = clonerefFn(softService("VoiceChatService"))
 			local voiceInternal = clonerefFn(softService("VoiceChatInternal"))
 			local coreGui = clonerefFn(softService("CoreGui")) or guiRoot
@@ -812,7 +838,9 @@ local function runBypassV2()
 				hitArea.Position = UDim2.new(0, anchor.X + HIT_OFFSET_X, 0, anchor.Y + HIT_OFFSET_Y)
 				hitArea.Size = UDim2.fromOffset(HIT_SIZE, HIT_SIZE)
 			end
-			if redDot and redDot:IsA("GuiObject") then redDot.Visible = not paused end
+			hitArea:SetAttribute("VCB_OX", HIT_OFFSET_X) -- remembered so a later re-run can re-offset this running button
+hitArea:SetAttribute("VCB_OY", HIT_OFFSET_Y)
+if redDot and redDot:IsA("GuiObject") then redDot.Visible = not paused end
 			voiceInternal.StateChanged:Connect(function()
 				pcall(function() paused = voiceInternal:IsPublishPaused() end)
 				if redDot and redDot.Parent then redDot.Visible = not paused end
