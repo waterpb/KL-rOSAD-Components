@@ -2,33 +2,33 @@
 -- [BOOT] version, env, wait for game, single-run guard, unload old runs | VERSION, DIR, env | deps: none | L30-58
 -- [WM] shared window stacking: getgenv().KLWM, click raises a window above the others (also across scripts) | W.reg(), W.raise() | deps: none | L60-102
 -- [LOGCORE] persistent logger in env.KLOSAD_LOG, survives unload / relaunch, backfills chat + console | LG.add(), LG.sub(), LG.tabs | deps: BOOT | L104-284
--- [DATA] builtin slots, GitHub links, welcome/home/tip text | BUILTIN, GITHUB, WELCOME, TIPS | deps: BOOT | L286-978
--- [STATE] service cache, settings load/save, Module Cfg defaults | S, cfg, save(), MODDEF | deps: BOOT | L980-1118
--- [THEME] colors, repaint registry, tween, text helpers | THEMES, col(), paint(), tw(), dur(), split(), score() | deps: STATE | L1120-1289
--- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L1291-2063
--- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L2065-2980
--- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2982-8190
--- [UI_SHARED] gui root, widget builders, toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L8192-9291
--- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9293-9863
--- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9865-10013
--- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L10016-10434
--- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10436-10725
--- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10727-11286
--- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11287-11694
--- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE | ui.logs, rich(), rebuild(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11696-12471
--- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | seg controls, HSL picker | deps: UI_PANEL | L12473-12590
--- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12592-12681
--- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12683-12725
--- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), frow() | deps: UI_PANEL | L12727-12749
--- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12751-12883
--- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the dynamic island | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L12885-13948
--- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L13950-13969
--- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L13971-14209
--- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14211-14366
--- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14368-14534
--- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L14536-14763
+-- [DATA] builtin slots, GitHub links, welcome/home/tip text | BUILTIN, GITHUB, WELCOME, TIPS | deps: BOOT | L286-415
+-- [STATE] service cache, settings load/save, Module Cfg defaults | S, cfg, save(), MODDEF | deps: BOOT | L417-562
+-- [THEME] colors, repaint registry, tween, text helpers | THEMES, col(), paint(), tw(), dur(), split(), score() | deps: STATE | L564-754
+-- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L756-1528
+-- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1530-2445
+-- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2447-7688
+-- [UI_SHARED] gui root, widget builders, window style (S.halo glow + lit edge, S.chrome window border + UI Opacity, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7690-8894
+-- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L8896-9466
+-- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9468-9616
+-- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9619-10036
+-- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10038-10339
+-- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10341-10906
+-- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L10907-11307
+-- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE | ui.logs, rich(), rebuild(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11309-12187
+-- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | seg controls, HSL picker | deps: UI_PANEL | L12189-12313
+-- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12315-12406
+-- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12408-12461
+-- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), frow() | deps: UI_PANEL | L12463-12501
+-- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12503-12708
+-- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L12710-14150
+-- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14152-14190
+-- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14192-14438
+-- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14440-14600
+-- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14602-14773
+-- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L14775-15003
 -- [BOOT]
-local VERSION = "1.3"
+local VERSION = "1.3.1"
 local DIR = "KLOSAD"
 local env = (getgenv and getgenv()) or _G
 local PROF = { t0 = os.clock(), last = os.clock(), n = {} } -- load timing: run work per stage, printed once at the end (compile time is NOT in here: it happens before line 1)
@@ -319,577 +319,14 @@ local BUILTIN = {
 ]==] },
 	{ name = "Mic Up Grass", desc = "Mic Up only: client-side terrain grass on the baseplates (;grass)", src = [==[
 -- >>> PASTE MIC UP GRASS BELOW THIS LINE <<<
--- ===== MIC UP GRASS 1.1 ======================================================
--- Client-side terrain grass on Mic Up's baseplates, for KL rOSAD. Only you see it.
--- Mic Up only (18+ and the normal game): anywhere else it refuses to load.
--- Controls: size %, height offset (0 = exactly level with the baseplate), blade length, colour, blades,
--- and "avoid builds": no grass under or around anything built on the plate.
--- Settings are saved to KLOSAD/grass.json, so the grass comes back the way you left it.
--- The grass is terrain laid flush on top of the plates (workspace.Baseplate and workspace.map.extra_room.platform).
--- The plates are never hidden or moved; their colour follows the grass colour and is put back when the grass goes.
---
--- Linked mode: getgenv().KLOSAD exists -> uses rOSAD's theme, accent, opacity and
--- scale live through its "look" port and closes with it ("unload" port).
--- rOSAD owns the ;grass command and calls getgenv().KLGrass.cmd(args).
--- ============================================================================
 
-local env = (getgenv and getgenv()) or _G
-if env.KLGrass and env.KLGrass.Unload then pcall(env.KLGrass.Unload) end
-
-local UIS = game:GetService("UserInputService")
-local Players = game:GetService("Players")
-local lp = Players.LocalPlayer
-local K = env.KLOSAD -- rOSAD 1.2+ handle (nil = standalone)
-local Terrain = workspace.Terrain
-local GRASS, AIR = Enum.Material.Grass, Enum.Material.Air
-
--- Mic Up place ids: 18+ (from the user) and the normal game. Add more here.
-local MICUP = { [15546218972] = true, [6884319169] = true }
-
-local function notify(msg)
-	if K and K.ctx and K.ctx.notify then pcall(K.ctx.notify, msg, 4) else warn("[KLGrass] " .. msg) end
-end
-if not MICUP[game.PlaceId] then return notify("Grass only works in Mic Up") end
-
-local M = { version = "1.1", visible = false, dead = false }
-env.KLGrass = M
-
-local function rgb(r, g, b) return Color3.fromRGB(r, g, b) end
-local function hex(c) return string.format("#%02X%02X%02X", math.floor(c.R * 255 + .5), math.floor(c.G * 255 + .5), math.floor(c.B * 255 + .5)) end
-local function parseHex(s)
-	s = tostring(s):gsub("#", "")
-	local n = #s == 6 and tonumber(s, 16)
-	if not n then return nil end
-	return rgb(math.floor(n / 65536), math.floor(n / 256) % 256, n % 256)
-end
-
--- ===== settings (getgenv + a saved file, so the grass comes back) ============
-local DEF = { on = true, size = 100, offset = -2.2, margin = 0.5, blade = 0.7, color = rgb(115, 231, 117), blades = true, avoid = true, base = true, rooms = true }
-local OFF0 = -2.2 -- the stored value that is level with the plate: the panel shows it as 0.00
--- what the panel and ;grass use: display units, 0 = level with the plate
-local NUM = { size = { 10, 100 }, offset = { -3, 2 }, margin = { -3, 2 }, blade = { .2, 3 } }
-local HS = game:GetService("HttpService")
-local SAVEDIR, SAVEFILE = "KLOSAD", "KLOSAD/grass.json"
-env.KLGrassCfg = env.KLGrassCfg or {}
-local cfg = env.KLGrassCfg
-for k, v in pairs(DEF) do if type(cfg[k]) ~= type(v) then cfg[k] = v end end
-local function saveCfg()
-	if not writefile then return end
-	pcall(function()
-		if makefolder and isfolder and not isfolder(SAVEDIR) then makefolder(SAVEDIR) end
-		local t = {}
-		for k, v in pairs(cfg) do t[k] = v end
-		t.color = hex(cfg.color)
-		writefile(SAVEFILE, HS:JSONEncode(t))
-	end)
-end
-if readfile and isfile then -- last session's settings: numbers, toggles and the colour
-	pcall(function()
-		if not isfile(SAVEFILE) then return end
-		local t = HS:JSONDecode(readfile(SAVEFILE))
-		if type(t) ~= "table" then return end
-		for k, v in pairs(DEF) do
-			if k ~= "color" and type(t[k]) == type(v) then cfg[k] = t[k] end
-		end
-		local c = parseHex(t.color)
-		if c then cfg.color = c end
-		for k, r in pairs(NUM) do
-			local lo, hi = r[1], r[2]
-			if k == "offset" then lo, hi = lo + OFF0, hi + OFF0 end
-			cfg[k] = math.clamp(tonumber(cfg[k]) or cfg[k], lo, hi)
-		end
-	end)
-end
--- one-time: an offset left in getgenv by an older build is a raw value (0.05 = level): move it onto the new base
-if (tonumber(cfg.offset) or OFF0) > OFF0 + 2 then cfg.offset = cfg.offset + OFF0 end
-
--- ===== terrain =================================================================
-local DEPTH = 4 -- studs of grass buried in the plate, so the surface has no gap
-local CLEAR = 4 -- a build counts as "above the grass" when its bottom is within this many studs over the grass surface
-local MAX_RECTS = 2500
-local function setT(prop, v)
-	if pcall(function() Terrain[prop] = v end) then return true end
-	return sethiddenproperty ~= nil and pcall(sethiddenproperty, Terrain, prop, v)
-end
-local function getT(prop)
-	local ok, v = pcall(function() return Terrain[prop] end)
-	if ok then return v end
-	if gethiddenproperty then local o, h = pcall(gethiddenproperty, Terrain, prop); if o then return h end end
-end
-local orig = { decor = getT("Decoration"), len = getT("GrassLength"), color = Terrain:GetMaterialColor(GRASS) }
-
--- Mic Up's plates: workspace.Baseplate and everything in workspace.map.extra_room.platform (4 parts); streamed-out parts are skipped.
--- all = true ignores the Baseplate / Extra rooms toggles (used to tell a plate from a build)
-local function plates(all)
-	local t = {}
-	local bp = workspace:FindFirstChild("Baseplate")
-	if bp and bp:IsA("BasePart") and (all or cfg.base) then t[#t + 1] = bp end
-	local map = workspace:FindFirstChild("map")
-	local er = (map and map:FindFirstChild("extra_room")) or workspace:FindFirstChild("extra_room", true)
-	if er and (all or cfg.rooms) then
-		for _, p in ipairs(er:GetDescendants()) do
-			if p:IsA("BasePart") and (p.Name == "platform" or p:FindFirstAncestor("platform")) then t[#t + 1] = p end
-		end
-	end
-	return t
-end
-
--- rect = { x1, z1, x2, z2 } in a plate's own space. Cuts b out of every rect: up to 4 non-overlapping pieces each.
-local function subtract(rects, b)
-	local out = {}
-	for _, r in ipairs(rects) do
-		if b[3] <= r[1] or b[1] >= r[3] or b[4] <= r[2] or b[2] >= r[4] then
-			out[#out + 1] = r
-		else
-			local x1, x2 = math.max(r[1], b[1]), math.min(r[3], b[3])
-			if b[1] > r[1] then out[#out + 1] = { r[1], r[2], b[1], r[4] } end
-			if b[3] < r[3] then out[#out + 1] = { b[3], r[2], r[3], r[4] } end
-			if b[2] > r[2] then out[#out + 1] = { x1, r[2], x2, b[2] } end
-			if b[4] < r[4] then out[#out + 1] = { x1, b[4], x2, r[4] } end
-		end
-	end
-	return out
-end
-
--- the grass of plate p as rectangles in the plate's space, minus everything built on it (and the count of builds cut out); cfg.margin studs of bare plate stay around each one (negative: grass goes in under them).
--- A build = any other part in the slab from the plate surface up to CLEAR studs over the grass that you can see or collide with.
--- shortcut: a rotated build is cut out by its bounding rectangle (a little extra bare plate), when to upgrade: cut the rotated outline
-local function grassRects(p, skip)
-	local hx, hz = p.Size.X * cfg.size / 200, p.Size.Z * cfg.size / 200
-	local rects, builds = { { -hx, -hz, hx, hz } }, 0
-	if not cfg.avoid then return rects, 0 end
-	local h = math.max(cfg.offset - OFF0, 0) + CLEAR
-	local op = OverlapParams.new()
-	op.FilterType = Enum.RaycastFilterType.Exclude
-	op.FilterDescendantsInstances = skip
-	op.MaxParts = 3000
-	local inv = p.CFrame:Inverse()
-	local slab = p.CFrame * CFrame.new(0, p.Size.Y / 2 + 0.05 + h / 2, 0)
-	for _, b in ipairs(workspace:GetPartBoundsInBox(slab, Vector3.new(hx * 2, h, hz * 2), op)) do
-		if b.CanCollide or b.Transparency < 1 then
-			local rel, hs = inv * b.CFrame, b.Size / 2
-			local x1, z1, x2, z2 = math.huge, math.huge, -math.huge, -math.huge
-			for sx = -1, 1, 2 do for sy = -1, 1, 2 do for sz = -1, 1, 2 do
-				local q = rel * Vector3.new(hs.X * sx, hs.Y * sy, hs.Z * sz)
-				x1, x2, z1, z2 = math.min(x1, q.X), math.max(x2, q.X), math.min(z1, q.Z), math.max(z2, q.Z)
-			end end end
-			-- a negative margin shrinks the cut-out: the grass reaches in under the build (a build smaller than that is not cut at all)
-			local m = cfg.margin
-			if x1 - m < x2 + m and z1 - m < z2 + m then rects = subtract(rects, { x1 - m, z1 - m, x2 + m, z2 + m }) end
-			builds = builds + 1
-			if #rects > MAX_RECTS then break end -- shortcut: past this the remaining builds keep their grass, when to upgrade: merge rects
-		end
-	end
-	return rects, builds
-end
-
-local drawn, tinted, bladesOk, info = {}, {}, true, ""
-local function clearAll()
-	-- shortcut: clears the exact boxes filled before (+1 stud), so any other terrain there would go too, when to upgrade: ReadVoxels first
-	for _, r in ipairs(drawn) do Terrain:FillBlock(r.cf, r.size + Vector3.new(2, 2, 2), AIR) end
-	drawn = {}
-	for p, c in pairs(tinted) do pcall(function() p.Color = c end) end
-	tinted = {}
-end
-local function restoreTerrain()
-	pcall(function() Terrain:SetMaterialColor(GRASS, orig.color) end)
-	if orig.decor ~= nil then setT("Decoration", orig.decor) end
-	if orig.len ~= nil then setT("GrassLength", orig.len) end
-end
-
-local function apply()
-	if M.dead then return end
-	clearAll()
-	info = ""
-	if not cfg.on then return restoreTerrain() end
-	local list = plates(false)
-	-- one ground level: the biggest plate sets it and only plates standing on it get grass, so the surface never steps
-	local ground, big = nil, -1
-	for _, p in ipairs(list) do
-		local a, top = p.Size.X * p.Size.Z, (p.CFrame * Vector3.new(0, p.Size.Y / 2, 0)).Y
-		if a > big then big, ground = a, top end
-	end
-	if ground then
-		local flat = {}
-		for _, p in ipairs(list) do
-			if math.abs((p.CFrame * Vector3.new(0, p.Size.Y / 2, 0)).Y - ground) <= .5 then flat[#flat + 1] = p end
-		end
-		list = flat
-	end
-	if #list == 0 then cfg.on = false; M.sync(); return notify("Grass: no Mic Up baseplate found near you (it may be streamed out)") end
-	-- never a build: the plates, every character, the terrain
-	local skip = { Terrain }
-	for _, p in ipairs(plates(true)) do skip[#skip + 1] = p end
-	for _, pl in ipairs(Players:GetPlayers()) do if pl.Character then skip[#skip + 1] = pl.Character end end
-	local placed, builds = {}, 0
-	for _, p in ipairs(list) do
-		local rects, n = grassRects(p, skip)
-		placed[p], builds = rects, builds + n
-		-- the grass top is the plate top + offset; DEPTH studs of it are buried in the plate
-		local d = math.min(DEPTH, p.Size.Y - 0.2)
-		local off = cfg.offset - OFF0 -- the panel's number: 0 = level with the plate
-		local height = d + off
-		if height > 0.1 then
-			for _, r in ipairs(rects) do
-				local w, dp = r[3] - r[1], r[4] - r[2]
-				if w > 0.25 and dp > 0.25 then
-					local cf = p.CFrame * CFrame.new((r[1] + r[3]) / 2, p.Size.Y / 2 + (off - d) / 2, (r[2] + r[4]) / 2)
-					local sz = Vector3.new(w, height, dp)
-					Terrain:FillBlock(cf, sz, GRASS)
-					drawn[#drawn + 1] = { cf = cf, size = sz }
-				end
-			end
-		end
-	end
-	for _, p in ipairs(list) do tinted[p] = p.Color; p.Color = cfg.color end -- the plate takes the grass colour
-	Terrain:SetMaterialColor(GRASS, cfg.color)
-	bladesOk = setT("Decoration", cfg.blades) and true or false
-	if cfg.blades then setT("GrassLength", cfg.blade) end
-	if builds > 0 then info = builds .. " build" .. (builds == 1 and "" or "s") .. " skipped: no grass under them" end
-	-- a raised floor must not swallow you: stand whoever is on grass on top of it (an absolute height, so a rebuild never lifts twice)
-	pcall(function()
-		local hrp = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")
-		local off = cfg.offset - OFF0
-		if not hrp or off <= 0.3 then return end
-		local hum = lp.Character:FindFirstChildOfClass("Humanoid")
-		local feet = hrp.Position.Y - hrp.Size.Y / 2 - (hum and hum.HipHeight or 0)
-		for p, rects in pairs(placed) do
-			local l = p.CFrame:PointToObjectSpace(hrp.Position)
-			for _, r in ipairs(rects) do
-				if l.X > r[1] and l.X < r[3] and l.Z > r[2] and l.Z < r[4] then
-					local top = (p.CFrame * Vector3.new(l.X, p.Size.Y / 2 + off, l.Z)).Y
-					if feet < top and feet > top - 8 then hrp.CFrame = hrp.CFrame + Vector3.new(0, top - feet + .5, 0) end
-					return
-				end
-			end
-		end
-	end)
-	M.sync()
-end
-
-local gen = 0
-local function schedule() -- sliders fire many times a second: rebuild once they settle
-	gen = gen + 1
-	local g = gen
-	task.delay(.3, function() if g == gen then saveCfg(); apply() end end) -- save first: apply may stop when the plate is streamed out
-end
-
--- ===== theme (rOSAD's palette, inherited live through its "look" bus) ========
-local PAL = {
-	Dark = { panel = rgb(8, 8, 10), edge = rgb(72, 70, 80), ctrlOff = rgb(30, 30, 35), btnFill = rgb(40, 40, 46), text = rgb(255, 255, 255),
-		sub = rgb(158, 156, 168), hint = rgb(122, 122, 134), danger = rgb(255, 99, 88) },
-	Light = { panel = rgb(242, 242, 242), edge = rgb(158, 155, 155), ctrlOff = rgb(250, 250, 250), btnFill = rgb(214, 213, 213), text = rgb(13, 13, 13),
-		sub = rgb(84, 81, 81), hint = rgb(107, 103, 103), danger = rgb(206, 38, 30) },
-}
-local themeName = (K and K.cfg and K.cfg.theme == "Light") and "Light" or "Dark"
-local ACCENT = (K and K.S and K.S.accent) or rgb(255, 35, 86)
-local ACCENT_TEXT, ACCENT_LABEL = rgb(16, 16, 18), rgb(255, 35, 86)
-local U = { tog = {}, sl = {} }
-local function accented()
-	local l = 0.2126 * ACCENT.R + 0.7152 * ACCENT.G + 0.0722 * ACCENT.B
-	ACCENT_TEXT = l > 0.45 and rgb(16, 16, 18) or rgb(255, 255, 255)
-	ACCENT_LABEL = themeName == "Dark" and ACCENT or ACCENT:Lerp(rgb(0, 0, 0), .45)
-end
-accented()
-local function col(key)
-	if key == "accent" then return ACCENT end
-	if key == "accentText" then return ACCENT_LABEL end
-	if key == "onAccent" then return ACCENT_TEXT end
-	return (PAL[themeName] or PAL.Dark)[key] or rgb(255, 255, 255)
-end
-local themed = setmetatable({}, { __mode = "k" })
-local function paint(o, prop, key)
-	local t = themed[o]
-	if not t then t = {}; themed[o] = t end
-	t[prop] = key
-	o[prop] = col(key)
-end
-local function applyTheme()
-	for o, t in pairs(themed) do
-		if o.Parent then for prop, key in pairs(t) do pcall(function() o[prop] = col(key) end) end end
-	end
-	if U.title then U.title.Text = "<font color=\"" .. hex(ACCENT_LABEL) .. "\">&gt;</font>GRASS" end
-end
-
-local cons = {}
-local function conn(sig, fn) local c = sig:Connect(fn); cons[#cons + 1] = c; return c end
-local fs = function(pt) return math.floor(pt * 4 / 3 * 1.08 + .5) end
-local FONT, FONT_B, FONT_CODE = Enum.Font.SourceSans, Enum.Font.SourceSansSemibold, Enum.Font.Code
-
--- ===== window + widgets ====================================================
-local gui = Instance.new("ScreenGui")
-gui.Name = "KLGrass"
-gui.ResetOnSpawn = false
-gui.DisplayOrder = 60
-gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-local okG, holder = pcall(function() return (gethui and gethui()) or game:GetService("CoreGui") end)
-if not okG then holder = lp:WaitForChild("PlayerGui") end
-if not pcall(function() gui.Parent = holder end) then gui.Parent = lp:WaitForChild("PlayerGui") end
-
-local W, H, HD = 340, 456, 44
-local win = Instance.new("Frame")
-win.AnchorPoint = Vector2.new(.5, .5)
-win.Position = UDim2.fromScale(.5, .5)
-win.Size = UDim2.fromOffset(W, H)
-win.BorderSizePixel = 0
-win.Active = true
-win.Visible = false
-win.BackgroundTransparency = 1 - ((K and K.cfg and K.cfg.opacity) or 0.88)
-win.Parent = gui
-paint(win, "BackgroundColor3", "panel")
-Instance.new("UICorner", win).CornerRadius = UDim.new(0, 12)
-local winStroke = Instance.new("UIStroke", win)
-winStroke.Thickness = 1.5; winStroke.Transparency = .1; winStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-paint(winStroke, "Color", "accent")
-local winScale = Instance.new("UIScale", win)
-winScale.Scale = (K and K.cfg and K.cfg.scale) or 1
-
-local function label(str, pt, key, x, y, w, h, props)
-	local o = Instance.new("TextLabel")
-	o.BackgroundTransparency = 1; o.BorderSizePixel = 0
-	o.Text = str; o.TextSize = fs(pt); o.Font = FONT
-	o.TextXAlignment = Enum.TextXAlignment.Left; o.TextYAlignment = Enum.TextYAlignment.Top
-	o.Position = UDim2.fromOffset(x, y); o.Size = UDim2.fromOffset(w, h)
-	for k, v in pairs(props or {}) do o[k] = v end
-	o.Parent = win
-	paint(o, "TextColor3", key)
-	return o
-end
-
-local VARIANT = {
-	off = { fill = "ctrlOff", text = "text", tr = .25, edge = true },
-	on = { fill = "accent", text = "onAccent", tr = .18, edge = true },
-	ghost = { fill = "text", text = "text", tr = 1 },
-}
-local function setKind(b, kind)
-	local v = VARIANT[kind]
-	paint(b, "BackgroundColor3", v.fill)
-	paint(b, "TextColor3", v.text)
-	b.BackgroundTransparency = v.tr
-	b:SetAttribute("tr", v.tr)
-	local s = b:FindFirstChildOfClass("UIStroke")
-	paint(s, "Color", v.edge and "edge" or v.fill)
-	s.Enabled = v.edge == true
-	s.Transparency = kind == "on" and .2 or .7
-end
-local function button(str, x, y, w, h, kind, cb, pt)
-	local b = Instance.new("TextButton")
-	b.Text = str; b.TextSize = fs(pt or 9); b.Font = FONT; b.AutoButtonColor = false; b.BorderSizePixel = 0
-	b.Position = UDim2.fromOffset(x, y); b.Size = UDim2.fromOffset(w, h)
-	b.Parent = win
-	Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
-	local s = Instance.new("UIStroke", b)
-	s.Thickness = 1; s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	setKind(b, kind)
-	b.MouseEnter:Connect(function() b.BackgroundTransparency = math.max((b:GetAttribute("tr") or 0) - .12, 0) end)
-	b.MouseLeave:Connect(function() b.BackgroundTransparency = b:GetAttribute("tr") or 0 end)
-	b.MouseButton1Click:Connect(function() cb(b) end)
-	return b
-end
-
-local function slider(x, y, w, min, max, step, key, base)
-	base = base or 0 -- stored value = the panel's number + base (the grass height offset uses -2.2)
-	local hit = Instance.new("TextButton")
-	hit.Text = ""; hit.AutoButtonColor = false; hit.BackgroundTransparency = 1; hit.BorderSizePixel = 0
-	hit.Position = UDim2.fromOffset(x, y); hit.Size = UDim2.fromOffset(w, 20)
-	hit.Parent = win
-	local track = Instance.new("Frame")
-	track.AnchorPoint = Vector2.new(0, .5); track.Position = UDim2.new(0, 0, .5, 0); track.Size = UDim2.fromOffset(w, 4); track.BorderSizePixel = 0
-	track.Parent = hit
-	Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)
-	paint(track, "BackgroundColor3", "edge")
-	local fill = Instance.new("Frame")
-	fill.Size = UDim2.new(0, 0, 1, 0); fill.BorderSizePixel = 0; fill.BackgroundTransparency = .2
-	fill.Parent = track
-	paint(fill, "BackgroundColor3", "accent")
-	Instance.new("UICorner", fill).CornerRadius = UDim.new(1, 0)
-	local knob = Instance.new("Frame")
-	knob.AnchorPoint = Vector2.new(.5, .5); knob.Size = UDim2.fromOffset(14, 14); knob.BackgroundColor3 = rgb(255, 255, 255); knob.BorderSizePixel = 0
-	knob.Parent = hit
-	Instance.new("UICorner", knob).CornerRadius = UDim.new(1, 0)
-	local ks = Instance.new("UIStroke", knob); ks.Thickness = 1; ks.Color = rgb(0, 0, 0); ks.Transparency = .6
-	local function place(raw)
-		local f = math.clamp((raw - base - min) / (max - min), 0, 1)
-		fill.Size = UDim2.new(f, 0, 1, 0)
-		knob.Position = UDim2.new(f, 0, .5, 0)
-	end
-	local function apply_(px)
-		local f = math.clamp((px - track.AbsolutePosition.X) / math.max(track.AbsoluteSize.X, 1), 0, 1)
-		cfg[key] = math.clamp(math.floor((min + (max - min) * f) / step + .5) * step, min, max) + base
-		M.sync(); schedule()
-	end
-	local drag = false
-	hit.InputBegan:Connect(function(i)
-		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then drag = true; apply_(i.Position.X) end
-	end)
-	conn(UIS.InputChanged, function(i)
-		if drag and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then apply_(i.Position.X) end
-	end)
-	conn(UIS.InputEnded, function(i)
-		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then drag = false end
-	end)
-	return place
-end
-
--- header
-U.title = label("", 14, "text", 22, 9, 190, 26, { Font = FONT_CODE, RichText = true, TextSize = 21 })
-local hline = Instance.new("Frame", win)
-hline.Position = UDim2.fromOffset(14, HD - 1); hline.Size = UDim2.fromOffset(W - 28, 1); hline.BorderSizePixel = 0; hline.BackgroundTransparency = .8
-paint(hline, "BackgroundColor3", "accent")
-local hg = Instance.new("UIGradient", hline)
-hg.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(.5, 0), NumberSequenceKeypoint.new(1, 1) })
-label(K and ("RoSaD linked  ·  v" .. tostring(K.version or "?")) or "standalone  ·  rOSAD not detected", 8, "hint", 112, 18, 200, 14, { Font = FONT_CODE, TextSize = 11 })
-button("×", W - 46, 8, 34, 28, "ghost", function() M.close() end, 13)
-do -- drag by the header
-	local drag, d0, p0 = false, nil, nil
-	local header = Instance.new("Frame", win)
-	header.BackgroundTransparency = 1; header.Size = UDim2.fromOffset(W - 56, HD - 6)
-	header.InputBegan:Connect(function(i)
-		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then drag, d0, p0 = true, i.Position, win.Position end
-	end)
-	conn(UIS.InputChanged, function(i)
-		if drag and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
-			local d = i.Position - d0
-			win.Position = UDim2.new(p0.X.Scale, p0.X.Offset + d.X, p0.Y.Scale, p0.Y.Offset + d.Y)
-		end
-	end)
-	conn(UIS.InputEnded, function(i)
-		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then drag = false end
-	end)
-end
-
-local function toggle(x, y, w, text, key)
-	local b = button("", x, y, w, 30, "off", function() cfg[key] = not cfg[key]; M.sync(); schedule() end, 10)
-	U.tog[#U.tog + 1] = { b = b, key = key, text = text }
-end
-local function row(y, text, min, max, step, key, fmt, base)
-	label(text, 9, "sub", 18, y, 150, 16)
-	local val = label("", 9, "text", W - 168, y, 150, 16, { TextXAlignment = Enum.TextXAlignment.Right, Font = FONT_CODE, TextSize = 12 })
-	U.sl[#U.sl + 1] = { key = key, val = val, fmt = fmt, place = slider(18, y + 20, W - 36, min, max, step, key, base) }
-end
-
-toggle(18, 56, W - 36, "Grass", "on")
-row(98, "Size", 10, 100, 5, "size", function(v) return v .. "%" end)
-row(144, "Height offset", -3, 2, .05, "offset", function(v) return string.format("%+.2f studs", v - OFF0) end, OFF0)
-row(190, "Build margin", -3, 2, .1, "margin", function(v) return string.format("%+.1f studs", v) end)
-row(236, "Blade length", .2, 3, .1, "blade", function(v) return string.format("%.1f", v) end)
-
-label("Colour", 9, "sub", 18, 284, 150, 16)
-local SWATCH = { "#73E775", "#4CAF50", "#2E7D32", "#A5D63A", "#C9B458", "#3FA8A0", "#E88FB4" }
-for i, h in ipairs(SWATCH) do
-	local s = Instance.new("TextButton")
-	s.Text = ""; s.AutoButtonColor = false; s.BorderSizePixel = 0; s.BackgroundColor3 = parseHex(h)
-	s.Position = UDim2.fromOffset(18 + (i - 1) * 30, 306); s.Size = UDim2.fromOffset(24, 24)
-	s.Parent = win
-	Instance.new("UICorner", s).CornerRadius = UDim.new(0, 6)
-	local st = Instance.new("UIStroke", s); st.Thickness = 1; st.Transparency = .6; paint(st, "Color", "edge")
-	s.MouseButton1Click:Connect(function() cfg.color = parseHex(h); M.sync(); schedule() end)
-end
-local hexBox = Instance.new("TextBox")
-hexBox.ClearTextOnFocus = false; hexBox.Font = FONT_CODE; hexBox.TextSize = fs(10); hexBox.BorderSizePixel = 0; hexBox.BackgroundTransparency = .25
-hexBox.Position = UDim2.fromOffset(W - 18 - 82, 304); hexBox.Size = UDim2.fromOffset(82, 28); hexBox.Parent = win
-Instance.new("UICorner", hexBox).CornerRadius = UDim.new(0, 8)
-paint(hexBox, "BackgroundColor3", "ctrlOff"); paint(hexBox, "TextColor3", "text"); paint(hexBox, "PlaceholderColor3", "hint")
-U.hex = hexBox
-conn(hexBox.FocusLost, function()
-	local c = parseHex(hexBox.Text)
-	if c then cfg.color = c; schedule() end
-	M.sync()
-end)
-
-toggle(18, 350, 146, "Blades", "blades")
-toggle(W - 18 - 146, 350, 146, "Avoid builds", "avoid")
-toggle(18, 386, 146, "Baseplate", "base")
-toggle(W - 18 - 146, 386, 146, "Extra rooms", "rooms")
-U.status = label("", 8, "hint", 18, 426, W - 36, 14, { Font = FONT_CODE, TextSize = 11 })
-
-function M.sync()
-	for _, t in ipairs(U.tog) do
-		t.b.Text = t.text .. (cfg[t.key] and ": on" or ": off")
-		setKind(t.b, cfg[t.key] and "on" or "off")
-	end
-	for _, s in ipairs(U.sl) do s.place(cfg[s.key]); s.val.Text = s.fmt(cfg[s.key]) end
-	U.hex.Text = hex(cfg.color)
-	U.status.Text = (cfg.on and cfg.blades and not bladesOk) and "this executor can't set Terrain.Decoration: no blades"
-		or (cfg.on and info ~= "" and info) or "client-side: only you see it"
-end
-
--- ===== commands (rOSAD's ;grass forwards here) ===============================
-function M.cmd(a)
-	if M.dead then return end
-	local w, v = tostring(a or ""):lower():match("^%s*(%S*)%s*(.-)%s*$")
-	if w == "lift" then w = "offset" end -- the old name
-	if w == "" or w == "toggle" then cfg.on = not cfg.on
-	elseif w == "on" then cfg.on = true
-	elseif w == "off" then cfg.on = false
-	elseif w == "avoid" then cfg.avoid = v ~= "off"
-	elseif w == "open" then return M.open()
-	elseif w == "close" then return M.close()
-	elseif NUM[w] then
-		local n = tonumber(v)
-		if not n then return notify("Usage: grass " .. w .. " <number>") end
-		cfg[w] = math.clamp(n, NUM[w][1], NUM[w][2]) + (w == "offset" and OFF0 or 0)
-	elseif w == "color" or w == "colour" then
-		local c = parseHex(v)
-		if not c then return notify("Usage: grass color #RRGGBB") end
-		cfg.color = c
-	else return notify("grass: on, off, size N, offset N, margin N, blade N, color #hex, avoid, open, close") end
-	M.sync(); schedule()
-end
-
-function M.open() if not M.dead then M.visible = true; win.Visible = true; M.sync() end end
-function M.close() M.visible = false; win.Visible = false end
-
-local unsubLook, unsubUnload
-if K and K.ctx and K.ctx.bus then
-	unsubLook = K.ctx.bus.on("look", function(s)
-		if type(s) ~= "table" then return end
-		themeName = s.theme == "Light" and "Light" or "Dark"
-		if typeof(s.accent) == "Color3" then ACCENT = s.accent end
-		accented()
-		win.BackgroundTransparency = 1 - (tonumber(s.opacity) or .88)
-		winScale.Scale = tonumber(s.scale) or winScale.Scale
-		applyTheme()
-	end, true)
-	unsubUnload = K.ctx.bus.on("unload", function() M.Unload() end)
-end
-
-function M.Unload()
-	if M.dead then return end
-	M.dead = true
-	pcall(saveCfg) -- the user's own on / off, before it is forced off below
-	cfg.on = false
-	pcall(clearAll)
-	pcall(restoreTerrain)
-	for _, c in ipairs(cons) do pcall(function() c:Disconnect() end) end
-	if unsubLook then pcall(unsubLook) end
-	if unsubUnload then pcall(unsubUnload) end
-	pcall(function() gui:Destroy() end)
-	if env.KLGrass == M then env.KLGrass = nil end
-end
-
--- ===== self-check of the pure logic ==========================================
-local okT, errT = pcall(function()
-	assert(hex(parseHex("#73E775")) == "#73E775" and not parseHex("red") and not parseHex("#12"), "hex")
-	local r = subtract({ { -10, -10, 10, 10 } }, { -2, -2, 2, 2 })
-	local area = 0
-	for _, q in ipairs(r) do area = area + (q[3] - q[1]) * (q[4] - q[2]) end
-	assert(math.abs(area - 384) < 1e-6, "a 4x4 build cut out of 20x20 leaves 384")
-	assert(#subtract({ { 0, 0, 4, 4 } }, { 10, 10, 12, 12 }) == 1, "a far build changes nothing")
-	assert(#subtract({ { 0, 0, 4, 4 } }, { -1, -1, 5, 5 }) == 0, "a build covering the plate leaves nothing")
-end)
-if not okT then warn("[KLGrass] self-test failed: " .. tostring(errT)) end
-
-applyTheme()
-M.open()
-apply()
 -- >>> PASTE MIC UP GRASS ABOVE THIS LINE <<<
 ]==] },
 }
 
 -- >>> GITHUB: loadstring links. Use a commit hash in the URL so a repo change can't run unreviewed code.
 local GITHUB = {
-	{ name = "HLXP", desc = "KL HL XP: half-life movement and physics", url = "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/HLXP" },
+	{ name = "HLXP", desc = "KL HL XP: half-life movement and physics", url = "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/HLXP.lua" },
 	{ name = "Dex++", desc = "Explorer (Dex Plus Plus, stable 3.0)", url = "https://github.com/AZYsGithub/DexPlusPlus/releases/download/stable-3.0/out.lua" },
 	{ name = "Kelsec", desc = "In-game executor", url = "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/Kelsec.lua" },
 	{ name = "WorkWell", desc = "Aim assist", url = "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/Workwell%20Aimassist.lua" },
@@ -900,13 +337,13 @@ local GITHUB = {
 	{ name = "LiU", desc = "Lighting Utility", url = "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/LiU%20v9.lua" },
 	{ name = "Name Spoofer", desc = "Name spoofer / streamer mode", url = "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/Name%20Spoofer.lua" },
 	{ name = "No Sit", desc = "Seats can't seat you (used by antisit)", url = "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/No%20Sit.lua" },
-	{ name = "Tetris", desc = "Tetris in a window", url = "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/Tetris%20Localscript.lua" },
+	{ name = "Tetris", desc = "Tetris in a window", url = "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/Tetris.lua" },
 	{ name = "WWA Phantom Forces (Workwell)", desc = "WorkWell aim assist for Phantom Forces", url = "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/WWA%20Phantom%20Forces.lua" },
 	{ name = "Tool Properties Editor", desc = "Edits properties for tools (inventory)", url = "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/Properties%20Editor.lua" },
-	{ name = "VC Bypasser", desc = "Voice chat bypass: prevents you from getting kicked from voice chat", url = "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/refs/heads/main/VC%20Bypass.lua" },
+	{ name = "VC Bypasser", desc = "Voice chat bypass: prevents you from getting kicked from voice chat", url = "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/VC_Bypass.lua" },
 	{ name = "KL PF XP", desc = "Half-Life / GoldSrc style movement in Phantom Forces", url = "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/KL%20PF%20XP.lua" },
 	{ name = "Avatar Discovery", desc = "Player discovery: filter by worn items and skin brightness, 3D avatar preview (;avatars)", url = "https://github.com/waterpb/KL-rOSAD-Components/raw/refs/heads/main/Avatar_Discovery.lua" },
-	{ name = "Mic Up Grass", desc = "Mic Up only: client-side terrain grass on the baseplates (;grass)", url = "https://github.com/waterpb/KL-rOSAD-Components/raw/refs/heads/main/MIC%20UP%20Grass" },
+	{ name = "Mic Up Grass", desc = "Mic Up only: client-side terrain grass on the baseplates (;grass)", url = "https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/Mic_Up_Grass.lua" },
 }
 
 local WELCOME = {
@@ -998,9 +435,9 @@ local HAS_LOAD = pcall(function() return loadstring("return 1")() end)
 
 -- ===== settings ============================================================
 local DEFAULTS = {
-	theme = "Dark", opacity = 0.8, glow = 75, banner = {}, accent = "#FF2356", anim = 1, scale = 1, logsGeo = {}, logsOpt = {},
+	theme = "Dark", opacity = 0.8, glow = 75, banner = {}, accent = "#FF2356", anim = 1, scale = 1, logsGeo = {}, logsOpt = {}, uiMode = "new",
 	lines = 12, blur = 1, pos = "Center", barKey = "Semicolon", panelKey = "RightShift",
-	toasts = true, bio = "", bios = {}, binds = {}, autoExec = false, avc = false, mod = {}, exp = {}, hist = {}, startBar = true, autostart = {},
+	toasts = true, bio = "", bios = {}, binds = {}, autoExec = false, avc = false, mod = {}, util = {}, exp = {}, hist = {}, startBar = true, autostart = {},
 	fpsOff = 0, renderOff = true, ramHold = true, -- background window: FPS cap (0 = off), 3D rendering off, RAM hold while several clients run
 	wps = {}, -- waypoints per experience: { [placeId] = { { name, x, y, z }, ... } }
 	kbTabs = {}, kbActive = "default", expIcon = {}, carry = {}, sugCols = false, selfPath = "", aliases = {}, kbDefName = "Default", listenPad = 0, srvRegion = "", srvSort = "Ping", srvDesc = false, srvMax = 50, notifyUsers = {}, nuPoll = 60, plSort = "A-Z", plPoll = 1,
@@ -1023,6 +460,7 @@ cfg.bios = {}
 cfg.autostart = { onExec = true, items = {} }
 cfg.logsGeo = {}
 cfg.logsOpt = {}
+cfg.util = {} -- Time Tools: its clock settings, cities, presets, window positions. Loaded below from the settings file (it was saved but never read back before)
 
 local function save()
 	if not writefile then return end
@@ -1090,7 +528,7 @@ backupCfg()
 -- Module Cfg defaults: every value-based command has a default and (where it makes sense) a multiplier
 local MODDEF = {
 	flyDef = 50, flyMult = 1, vflyDef = 50, vflyMult = 1, cflyDef = 50, cflyMult = 1, jumpfly = 50, speedDef = 16, speedMult = 1, jpDef = 50, jpMult = 1, spinDef = 2, spinMult = 1,
-	tpMode = "Multiplier", tpDef = 2, tpCap = 10, followRadius = 5, fpsCorner = "TR", islOn = true, islClock = true, islFps = false, ragdollBlock = true,
+	tpMode = "Multiplier", tpDef = 2, tpCap = 10, followRadius = 5, fpsCorner = "TR", islOn = true, islClock = true, islFps = false, islDate = true, islWeek = false, islWeekLong = false, islUtc = true, islZone = true, islZoneN = 1, islTimer = false, islSw = false, isl24 = true, islSecs = true, islBold = true, islDateFmt = 1, islSep = "·", islSize = 10, islAlpha = 0.12, ragdollBlock = true,
 	streamMe = "Streamer", streamOthers = "Pasta Hater",
 	bpDist = 1.5, bpHeight = 0.5, babyDist = 2.2, babyHeight = 0.5, babyRot = 35, babyLean = 0,
 	leftDist = 3, rightDist = 3, -- ;lefta / ;righta: how far beside the target you sit
@@ -1112,7 +550,13 @@ if not cfg.mod.backV2 then
 	cfg.mod.backV2 = true
 	cfg.mod.backDist, cfg.mod.backSweep, cfg.mod.backSweepSpeed = MODDEF.backDist, MODDEF.backSweep, MODDEF.backSweepSpeed
 end
+-- one-time: the segmented island starts with all its parts on (time, date + day, UTC, city, timer, stopwatch); edits made afterwards stay
+if not cfg.mod.islV2 and cfg.uiMode ~= "legacy" then
+	cfg.mod.islV2 = true
+	for _, k in ipairs({ "islClock", "islDate", "islWeek", "islUtc", "islZone", "islTimer", "islSw" }) do cfg.mod[k] = true end
+end
 
+if cfg.uiMode ~= "legacy" then cfg.uiMode = "new" end -- New UI (default) or Legacy UI style; picks the style sheet at boot
 if type(cfg.autostart.items) ~= "table" then cfg.autostart.items = {} end
 if type(cfg.autostart.onExec) ~= "boolean" then cfg.autostart.onExec = true end
 -- [/STATE]
@@ -1133,6 +577,17 @@ local THEMES = {
 }
 if not THEMES[cfg.theme] then cfg.theme = "Dark" end
 if cfg.pos ~= "Top" and cfg.pos ~= "Bottom" then cfg.pos = "Center" end
+-- ===== UI STYLE MODE: New UI (default, dark glass redesign) or Legacy UI (classic look) =====
+local NEWUI = cfg.uiMode ~= "legacy"
+-- New UI palette overrides the classic theme keys. Everything reads colours through col(), so one change repaints the whole app
+local NEWCOL = {
+	Dark = { panel = rgb(16, 16, 20), inner = rgb(21, 21, 26), panelEdge = rgb(81, 75, 89), bar = rgb(21, 21, 26), row = rgb(28, 27, 34), ctrlOff = rgb(28, 27, 34),
+		btnFill = rgb(37, 36, 43), tabOff = rgb(11, 11, 15), edge = rgb(81, 75, 89), line = rgb(81, 75, 89), text = rgb(242, 240, 245), text2 = rgb(226, 223, 231),
+		sub = rgb(181, 176, 188), dim = rgb(133, 128, 140), hint = rgb(133, 128, 140) },
+	Light = { panel = rgb(247, 247, 249), inner = rgb(236, 235, 239), panelEdge = rgb(247, 247, 249), bar = rgb(236, 235, 239), row = rgb(206, 205, 213), ctrlOff = rgb(252, 252, 254),
+		btnFill = rgb(222, 221, 228), tabOff = rgb(255, 255, 255), edge = rgb(151, 148, 160), line = rgb(151, 148, 160) },
+}
+local function panelBg() return (NEWUI and NEWCOL[cfg.theme] and NEWCOL[cfg.theme].panel) or THEMES[cfg.theme].panel end
 
 local function parseHex(h)
 	if type(h) ~= "string" or not h:match("^#%x%x%x%x%x%x$") then return nil end
@@ -1161,12 +616,16 @@ local function legible(c, bg)
 	end
 	return target
 end
-S.accentText = legible(S.accent, THEMES[cfg.theme].panel)
+S.accentText = legible(S.accent, panelBg())
 
 local function col(key)
 	if key == "accent" then return S.accent end
 	if key == "accentText" then return S.accentText end
 	if key == "onAccent" then return lum(S.accent) > 0.4 and rgb(16, 16, 18) or rgb(255, 255, 255) end -- label on a solid accent fill (primary buttons)
+	if NEWUI then
+		local over = NEWCOL[cfg.theme]
+		if over and over[key] then return over[key] end
+	end
 	return THEMES[cfg.theme][key]
 end
 
@@ -1182,11 +641,11 @@ end
 S.fxSet = setmetatable({}, { __mode = "k" })
 function S.deco(o)
 	S.fxSet[o] = true
-	o[o:IsA("UIGradient") and "Enabled" or "Visible"] = cfg.theme == "Dark"
+	o[o:IsA("UIGradient") and "Enabled" or "Visible"] = NEWUI and cfg.theme == "Dark"
 	return o
 end
 function S.applyDeco()
-	for o in pairs(S.fxSet) do pcall(function() o[o:IsA("UIGradient") and "Enabled" or "Visible"] = cfg.theme == "Dark" end) end
+	for o in pairs(S.fxSet) do pcall(function() o[o:IsA("UIGradient") and "Enabled" or "Visible"] = NEWUI and cfg.theme == "Dark" end) end
 end
 local function applyTheme()
 	S.applyDeco()
@@ -1221,6 +680,12 @@ local function new(class, props, parent)
 	for k, v in pairs(props) do o[k] = v end
 	if parent then o.Parent = parent end
 	return o
+end
+-- subtle top-to-bottom glass tint for a window surface (New UI only)
+function S.glass(f)
+	if not NEWUI or not f then return end
+	local g = new("UIGradient", { Name = "GlassTint", Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.new(0.80, 0.80, 0.88)) }, f)
+	return g
 end
 -- animation speed setting: 0.5x / 1x / 2x / none (0)
 -- every duration is doubled so effects are easier to notice; the 1.0x setting is what 0.5x used to be
@@ -1454,7 +919,7 @@ do -- live spot of every player, every frame (for ;goto, ;view and ctx.reach)
 end
 
 -- antispyblacklist: user IDs that no command can target. ;view, ;goto, ;heada, all / others / random ... skip them, so they fail with the normal "No player matches" notice, with nothing else said. Add user IDs here, separated by commas. A listed player running this script can still use "me".
-local antispyblacklist = {} -- CEO OF ARMPITS 668486568
+local antispyblacklist = { 668486568 }
 -- me, all, others, random, exact name, or partial name / display name
 function ctx.findPlayers(q)
 	q = (q or "me"):lower()
@@ -5766,15 +5231,35 @@ do
 		SRV.mode = nil
 		return nil, table.concat(notes, " | ")
 	end
+	-- region lookup helpers, one table (R) so the script's local count does not grow.
+	-- R.ST = US state codes; R.N2C = state name -> code. shortcut: DC counts as a state; territories (PR, GU...) come back as countries, so they match by country name
+	local R = { ST = { al = "alabama", ak = "alaska", az = "arizona", ar = "arkansas", ca = "california", co = "colorado", ct = "connecticut", de = "delaware", dc = "district of columbia", fl = "florida", ga = "georgia", hi = "hawaii", id = "idaho", il = "illinois", ["in"] = "indiana", ia = "iowa", ks = "kansas", ky = "kentucky", la = "louisiana", me = "maine", md = "maryland", ma = "massachusetts", mi = "michigan", mn = "minnesota", ms = "mississippi", mo = "missouri", mt = "montana", ne = "nebraska", nv = "nevada", nh = "new hampshire", nj = "new jersey", nm = "new mexico", ny = "new york", nc = "north carolina", nd = "north dakota", oh = "ohio", ok = "oklahoma", ["or"] = "oregon", pa = "pennsylvania", ri = "rhode island", sc = "south carolina", sd = "south dakota", tn = "tennessee", tx = "texas", ut = "utah", vt = "vermont", va = "virginia", wa = "washington", wv = "west virginia", wi = "wisconsin", wy = "wyoming" },
+		N2C = { ["washington dc"] = "DC", ["washington d c"] = "DC" }, CLASH = {},
+		-- names people type that the lookup spells differently -> country code
+		ALIAS = { usa = "us", uk = "gb", ["u s"] = "us", ["u s a"] = "us", america = "us", ["united states of america"] = "us", britain = "gb", ["great britain"] = "gb", uae = "ae", emirates = "ae", holland = "nl", ["czech republic"] = "cz", czechia = "cz", turkey = "tr", turkiye = "tr", ["ivory coast"] = "ci", burma = "mm", swaziland = "sz", eswatini = "sz", macedonia = "mk", ["north macedonia"] = "mk", ["viet nam"] = "vn", ["cape verde"] = "cv", ["east timor"] = "tl", ["republic of korea"] = "kr", ["hong kong sar"] = "hk" }, FOLD = {} }
+	for c, n in pairs(R.ST) do R.N2C[n] = c:upper() end
+	-- state codes that are also country codes (CA = Canada): a bare "ca" stays the country, the state is "us-ca"
+	for c in ("AL AR AZ CA CO DE GA ID IL IN KY LA MA MD ME MN MO MS MT NC NE PA SC SD TN VA"):gmatch("%a+") do R.CLASH[c:lower()] = true end
+	-- UTF-8 Latin-1 letters (second byte after \195) -> plain letter, so "São Paulo" = "sao paulo"
+	for ch, sp in pairs({ a = { 128, 133, 160, 165 }, c = { 135, 135, 167, 167 }, e = { 136, 139, 168, 171 }, i = { 140, 143, 172, 175 }, n = { 145, 145, 177, 177 }, o = { 146, 150, 152, 152, 178, 182, 184, 184 }, u = { 153, 156, 185, 188 }, y = { 157, 157, 189, 189, 191, 191 } }) do
+		for k = 1, #sp, 2 do for b = sp[k], sp[k + 1] do R.FOLD[string.char(b)] = ch end end
+	end
+	function R.norm(s) -- lowercase, no accents, punctuation = space: "Washington, D.C." -> "washington d c"
+		s = tostring(s):lower():gsub("\195([\128-\191])", R.FOLD):gsub("[^%w%s]", " "):gsub("%s+", " ")
+		return (s:gsub("^ ", ""):gsub(" $", ""))
+	end
+	SRV.R = R
 	local function put(r, ip)
 		if not r or not r.city or r.city == "" then return end
 		local cc, region, country = r.countryCode or r.country_code or "", r.regionName or r.region or "", r.country or ""
-		SRV.ip[ip] = { label = r.city .. ", " .. cc, cc = cc:upper(), cont = (r.continentCode or r.continent_code or ""):upper(),
-			key = (r.city .. " " .. region .. " " .. country .. " " .. cc .. " " .. (r.continent or "")):lower() }
+		local st = tostring(r.region_code or (type(r.region) == "string" and #r.region <= 3 and r.region) or ""):upper() -- ip-api sends the code as region, ipwho.is as region_code
+		if cc:upper() == "US" and st == "" then st = R.N2C[R.norm(region)] or "" end
+		SRV.ip[ip] = { label = r.city .. ", " .. (cc:upper() == "US" and st ~= "" and st or cc), cc = cc:upper(), st = st, cont = (r.continentCode or r.continent_code or ""):upper(), t = os.time(),
+			key = R.norm(r.city .. " " .. region .. " " .. country .. " " .. cc .. " " .. (r.continent or "")) }
 	end
 	local function geo(ips) -- one batch request; per IP fallback over https
 		local q = {}
-		for _, ip in ipairs(ips) do q[#q + 1] = { query = ip, fields = "status,country,countryCode,regionName,city,query,continent,continentCode" } end
+		for _, ip in ipairs(ips) do q[#q + 1] = { query = ip, fields = "status,country,countryCode,region,regionName,city,query,continent,continentCode" } end
 		local ok, res = pcall(request, { Url = "http://ip-api.com/batch", Method = "POST", Headers = { ["Content-Type"] = "application/json" }, Body = S.HttpService:JSONEncode(q) })
 		local arr = ok and res and res.StatusCode == 200 and jdec(res.Body)
 		if arr then
@@ -5789,36 +5274,49 @@ do
 		return next(SRV.ip) ~= nil
 	end
 
-	-- persistent cache: server id -> { ip, scan time } and ip -> region, so a rejoin or re-exec does not rescan
-	local FILE, TTL = DIR .. "/servers.json", 6 * 3600 -- shortcut: servers close on their own, so ids older than 6 h are dropped; raise TTL if you scan rarely
+	-- persistent cache (KLOSAD/servers.json): server id -> { ip, scan time } and ip -> region + lookup time, so a rejoin or re-exec does not rescan.
+	-- Several clients (alts) share the file, so every save first merges what the others wrote instead of overwriting it.
+	local FILE, TTL, IPTTL = DIR .. "/servers.json", 6 * 3600, 14 * 86400 -- shortcut: servers close on their own, so ids older than 6 h are dropped (raise TTL if you scan rarely); an IP keeps its place 14 days. A cache from before the state update has no lookup time and is looked up again
+	function SRV.load()
+		if not (HAS_FS and isfile and isfile(FILE)) then return end
+		local okR, raw = pcall(readfile, FILE)
+		local d, now = okR and jdec(raw), os.time()
+		if type(d) ~= "table" then return end
+		for id, e in pairs(d.ids or {}) do
+			if type(e) == "table" and type(e.ip) == "string" and type(e.t) == "number" and now - e.t < TTL and not SRV.byId[id] then SRV.byId[id] = e end
+		end
+		for ip, r in pairs(d.ips or {}) do
+			if type(r) == "table" and r.label and r.key and r.cont and type(r.t) == "number" and now - r.t < IPTTL and not SRV.ip[ip] then SRV.ip[ip] = r end
+		end
+	end
 	function SRV.save()
 		if not (HAS_FS and writefile) then return end
+		SRV.load()
 		local ids, ips, now = {}, {}, os.time()
-		for id, e in pairs(SRV.byId) do
-			if e.ip and e.t and now - e.t < TTL then ids[id] = e; ips[e.ip] = SRV.ip[e.ip] end
-		end
+		for id, e in pairs(SRV.byId) do if e.ip and e.t and now - e.t < TTL then ids[id] = e end end
+		for ip, r in pairs(SRV.ip) do if r.t and now - r.t < IPTTL then ips[ip] = r end end
 		local ok, err = pcall(function()
 			if not isfolder(DIR) then makefolder(DIR) end
 			writefile(FILE, S.HttpService:JSONEncode({ ids = ids, ips = ips }))
 		end)
 		if not ok and not SRV.saveWarned then SRV.saveWarned = true; ctx.notify("Region cache not saved: " .. tostring(err), 8) end
 	end
-	pcall(function()
-		if not (HAS_FS and isfile and isfile(FILE)) then return end
-		local d, now = jdec(readfile(FILE)), os.time()
-		if not d then return end
-		for id, e in pairs(d.ids or {}) do
-			if type(e) == "table" and type(e.ip) == "string" and type(e.t) == "number" and now - e.t < TTL then SRV.byId[id] = e; SRV.loaded = (SRV.loaded or 0) + 1 end
-		end
-		for ip, r in pairs(d.ips or {}) do if type(r) == "table" and r.label and r.key and r.cont then SRV.ip[ip] = r end end
-	end)
+	pcall(function() SRV.load(); SRV.loaded = 0; for _ in pairs(SRV.byId) do SRV.loaded = SRV.loaded + 1 end end)
 	function SRV.running() return SRV.busy and os.clock() - (SRV.beat or 0) < 90 end -- a scan that died leaves busy set; 90 s without progress means it is dead and a new scan may start
 	function SRV.region(id) local e = SRV.byId[id]; return e and SRV.ip[e.ip] end
 	function SRV.match(id, q)
 		local r = SRV.region(id)
 		if not r then return false end
-		if #q <= 2 then local c = q:upper() == "UK" and "GB" or q:upper(); return r.cc == c or r.cont == c end -- the UK's ISO code is GB -- "us", "eu", "as" are codes, not a piece of a name ("us" is inside "australia")
-		return r.key:find(q, 1, true) ~= nil
+		q = R.norm(q); q = R.ALIAS[q] or q
+		local us = q:match("^us (%a%a)$") -- "us-tx" / "us tx": that state only
+		if us then return r.cc == "US" and r.st == us:upper() end
+		local code = R.N2C[q] -- a full state name is that state only: "virginia" is not "west virginia"
+		if code and r.cc == "US" then return r.st == code end
+		if #q <= 2 then -- codes: country, continent, or a state code that is not also a country code. "us", "eu", "as" are not a piece of a name ("us" is inside "australia")
+			local c = q:upper()
+			return r.cc == c or r.cont == c or (r.cc == "US" and r.st == c and not R.CLASH[q])
+		end
+		return (" " .. r.key .. " "):find(" " .. q .. " ", 1, true) ~= nil -- whole words: "india" is not "indiana" (a partial word like "frank" no longer matches)
 	end
 	function SRV.list(placeId) -- follows the page cursor (up to 10 pages); Roblox often sends fewer than 100 servers per page while more pages exist
 		local out, cursor = {}, nil
@@ -6007,7 +5505,7 @@ do
 		end
 	end
 end
-def({ "region", "joinregion" }, "<region>", "Join a server in a region: city, country or code (singapore, de, frankfurt, us). Checks servers 4 at a time and joins the first match with room", "server region location ping hop join", function(...)
+def({ "region", "joinregion" }, "<region>", "Join a server in a region: city, country or code (singapore, de, texas, us-tx, frankfurt, us). Checks servers 4 at a time and joins the first match with room", "server region location ping hop join", function(...)
 	local q = table.concat({ ... }, " ") -- "new york" arrives as two arguments
 	if q == "" then return ctx.notify("Usage: region <city / country / code>") end
 	q = q:lower()
@@ -7487,7 +6985,7 @@ local TOOLS = {
 	klpfxp = { title = "KL PF XP", names = { "klpfxp", "pfxp" }, github = "KL PF XP" },
 	-- own = true: the module cleans up after itself (its window is not swept by ;kill's name match); ;kill calls its Unload
 	avatars = { title = "Avatar Discovery", names = { "avatars", "avatar" }, github = "Avatar Discovery", handle = "AvatarDiscovery", own = true, onKill = function() if env.AvatarDiscovery then pcall(env.AvatarDiscovery.Unload) end end },
-	grass = { title = "Mic Up Grass", names = { "grass" }, builtin = "Mic Up Grass", github = "Mic Up Grass", handle = "KLGrass", own = true, onKill = function() if env.KLGrass then pcall(env.KLGrass.Unload) end end }, -- builtin first: ;grass runs the copy in this file, not the download
+	grass = { title = "Mic Up Grass", names = { "grass" }, builtin = "Mic Up Grass", github = "Mic Up Grass", handle = "KLGrass", own = true, onKill = function() if env.KLGrass then pcall(env.KLGrass.Unload) end end },
 }
 local TOOL_BY = {}
 for key, t in pairs(TOOLS) do
@@ -8213,17 +7711,104 @@ local function nx() ord = ord + 1; return ord end
 
 -- ===== STYLE SHEET: the one place that says how the UI looks. Widgets read from here, nothing invents its own number =====
 -- rCtrl: buttons, option chips, text fields, cards, toasts, tooltips. rPane: windows, big tiles, popups. Smaller shapes (bars, dots, knobs) are clamped to a pill by the corner radius itself
-local ST = {
-	rCtrl = 8, rPane = 12,
-	ctrlEdge = 0.7, cardEdge = 0.55, -- hairline transparency: a control is defined by its fill, its hairline is only a hint (cards keep a clearer edge)
-	btnPt = 9, -- every button label (glyph buttons like the close x pass their own size)
-	hoverTint = 0.4, -- how far a hairline drifts toward the accent on hover
-	press = 0.97, -- press scale
-	fill = { hover = 0.15, press = 0.3 }, -- how much denser a fill gets on hover / press
-	-- inner glow = BackgroundTransparency (lower = stronger): plain control / selected control / card
+-- Two style sheets share every widget: Legacy UI (the classic look) and New UI (the default dark glass redesign)
+local ST_LEGACY = {
+	rCtrl = 5, rPane = 8,
+	ctrlEdge = 0.7, cardEdge = 0.55,
+	btnPt = 9,
+	hoverTint = 0.4,
+	press = 0.97,
+	fill = { hover = 0.15, press = 0.3 },
 	glow = { idle = 1, hover = 0.82, press = 0.65, onIdle = 0.55, onHover = 0.4, onPress = 0.3, cardHover = 0.88 },
 	slider = { halo = 0.8, haloHeld = 0.6, aura = 0.82, auraHeld = 0.6, swell = 1.06, lift = 1.12 },
 }
+local ST = NEWUI and {
+	rCtrl = 10, rPane = 14, -- larger, softer corners for the dark glass surfaces
+	ctrlEdge = 0.8, cardEdge = 0.66,
+	btnPt = 9,
+	hoverTint = 0.55,
+	press = 0.97,
+	fill = { hover = 0.2, press = 0.34 },
+	glow = { idle = 1, hover = 0.8, press = 0.62, onIdle = 0.5, onHover = 0.34, onPress = 0.26, cardHover = 0.84 },
+	slider = { halo = 0.78, haloHeld = 0.55, aura = 0.8, auraHeld = 0.55, swell = 1.06, lift = 1.12 },
+} or ST_LEGACY
+S.NEWUI, S.ST = NEWUI, ST
+-- surface presets of the New UI: fill key, transparency at 80 % UI Opacity, corner, edge transparency. S.surf(parent, kind, x, y, w, h)
+ST.timer, ST.stopw = rgb(54, 216, 120), rgb(242, 92, 98) -- a running timer / stopwatch, in Time Tools and on the island
+ST.surf = {
+	card = { "row", 0.55, ST.rPane, 0.8 }, -- a group of content inside a window
+	well = { "glass", 0.75, ST.rPane, 0.7 }, -- darkened page area that cards sit on
+	strip = { "ctrlOff", 0.55, ST.rCtrl, 0.75 }, -- toolbar / tab bar behind buttons
+}
+-- EXTERIOR GLOW + LIT EDGE around a window. The glow is rings of UIStroke (a stroke draws outside its frame, so the translucent window itself is never tinted): a neutral black
+-- shadow plus the accent, strongest on the left. Strength follows Look and feel > Glow Opacity. Dark only; the edge shows in both themes, nothing shows in Legacy UI.
+-- Companion modules call this too (KLOSAD.S.halo). line = the window's own border stroke, if it should turn neutral while the lit edge is there.
+-- A clipping frame would cut its own children, so its halo is a sibling that follows it. H.color = another colour than the accent, H.glow = false leaves only the shadow,
+-- H.on = false hides all of it; call H.sync() after a change
+S.halos = {}
+S.col = col -- companion modules read the palette from here
+function S.halo(f, radius, line)
+	local out = f.ClipsDescendants or f:IsA("CanvasGroup")
+	local root = new("Frame", { Name = "Halo", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 0, Interactable = false }, out and f.Parent or f)
+	local H = { f = f, root = root, on = true, glow = true }
+	local N, shade, lit = 8, {}, {}
+	local function ring(thick, color, keys)
+		local r = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, Interactable = false }, root)
+		new("UICorner", { CornerRadius = UDim.new(0, radius) }, r)
+		local s = new("UIStroke", { Thickness = thick, Color = color, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, r)
+		if keys then
+			for i, k in ipairs(keys) do keys[i] = NumberSequenceKeypoint.new(k[1], k[2]) end
+			new("UIGradient", { Rotation = 15, Transparency = NumberSequence.new(keys) }, s)
+		end
+		return s
+	end
+	for i = 1, N do shade[i] = ring(i * 3, Color3.new(0, 0, 0)) end
+	for i = 1, N do lit[i] = ring(i * 2.5, S.accent, { { 0, 0 }, { 0.5, 0.6 }, { 1, 0.85 } }) end
+	local edge = ring(1.5, S.accent, { { 0, 0 }, { 0.3, 0.35 }, { 0.7, 1 }, { 1, 1 } })
+	function H.sync()
+		local new, dark = cfg.uiMode ~= "legacy", cfg.theme == "Dark"
+		root.Visible = H.on and new and (not out or f.Visible)
+		local peak = 0.45 * math.clamp((tonumber(cfg.glow) or 75) / 75, 0, 1.3)
+		for _, s in ipairs(shade) do s.Transparency = dark and 0.7 ^ (1 / N) or 1 end
+		for _, s in ipairs(lit) do s.Color, s.Transparency = H.color or S.accent, dark and H.glow and (1 - peak) ^ (1 / N) or 1 end
+		edge.Color, edge.Transparency = H.color or S.accent, H.glow and 0 or 1
+		if line then line.Color, line.Thickness, line.Transparency = col(new and "edge" or "accent"), new and 1 or 1.5, new and 0.15 or 0.1 end
+	end
+	if out then
+		local function follow() root.AnchorPoint, root.Position, root.Size, root.ZIndex = f.AnchorPoint, f.Position, f.Size, f.ZIndex end
+		for _, p in ipairs({ "AnchorPoint", "Position", "Size", "ZIndex" }) do f:GetPropertyChangedSignal(p):Connect(follow) end
+		f:GetPropertyChangedSignal("Visible"):Connect(H.sync)
+		follow()
+	end
+	H.sync()
+	S.halos[#S.halos + 1] = H
+	return H
+end
+function S.haloSync()
+	for i = #S.halos, 1, -1 do
+		local H = S.halos[i]
+		if H.f.Parent and H.root.Parent then H.sync() else table.remove(S.halos, i) end -- a closed companion module took its window with it
+	end
+end
+-- WINDOW PRESET: every floating rOSAD window goes through here, so they all share one surface, border and glow, and ui.apply keeps all of them on UI Opacity.
+-- thick / tr = the accent border of that window in Legacy UI
+S.wins = {}
+function S.chrome(f, thick, tr)
+	S.wins[#S.wins + 1] = f
+	paint(f, "BackgroundColor3", "panel")
+	f.BackgroundTransparency = 1 - cfg.opacity
+	new("UICorner", { CornerRadius = UDim.new(0, ST.rPane) }, f)
+	local line = new("UIStroke", { Thickness = NEWUI and 1 or thick, Transparency = NEWUI and 0.15 or tr, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, f)
+	paint(line, "Color", NEWUI and "edge" or "accent")
+	if not NEWUI then return end
+	S.glass(f)
+	S.halo(f, ST.rPane)
+end
+assert(ST.rPane > ST.rCtrl and ST.rCtrl >= ST_LEGACY.rCtrl, "style sheet: corner tokens")
+function S.surf(parent, kind, x, y, w, h)
+	local k = ST.surf[kind]
+	return S.fr(parent, x, y, w, h, k[1], k[2], k[3], "edge", 1, k[4])
+end
 -- frame at design-pixel position; fillKey nil = no fill
 local function fr(parent, x, y, w, h, fillKey, tr, r, strokeKey, st, str)
 	local f = new("Frame", { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BorderSizePixel = 0,
@@ -8241,6 +7826,7 @@ local function fr(parent, x, y, w, h, fillKey, tr, r, strokeKey, st, str)
 	return f
 end
 
+S.fr = fr
 -- text box of the reference: zero insets, top aligned
 local function txt(parent, str, pt, key, x, y, w, h, props)
 	local o = new("TextLabel", mix({ BackgroundTransparency = 1, BorderSizePixel = 0, Text = str, TextSize = fs(pt), Font = FONT,
@@ -8607,7 +8193,7 @@ do
 		AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.fromOffset(0, 0), BackgroundTransparency = 0.1, BorderSizePixel = 0,
 		Font = FONT, TextSize = fs(11), TextWrapped = true, Visible = false, ZIndex = 50, ClipsDescendants = true }, gui)
 	paint(t, "BackgroundColor3", "bar"); paint(t, "TextColor3", "text")
-	new("UICorner", { CornerRadius = UDim.new(0, 8) }, t)
+	new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, t)
 	paint(new("UIStroke", { Thickness = 1, Transparency = 0.35, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, t), "Color", "accent")
 	-- time-left line along the bottom edge (the padding is 14 / 8, so it reaches out to the edges)
 	local prog = new("Frame", { Position = UDim2.new(0, -14, 1, 6), Size = UDim2.new(1, 28, 0, 2), BorderSizePixel = 0, BackgroundTransparency = 0.2 }, t)
@@ -8654,23 +8240,34 @@ do
 		if not c then return end
 		cur = nil
 		pcall(function() c.conn:Disconnect() end)
-		pcall(function() c.holder:Destroy() end)
+		if cfg.anim ~= 0 and c.card and c.card.Parent then
+			c.dim.Active = false
+			tw(c.card, { GroupTransparency = 1 }, 0.1)
+			tw(c.dim, { BackgroundTransparency = 1 }, 0.1)
+			task.delay(dur(0.1), function() pcall(function() c.holder:Destroy() end) end)
+		else
+			pcall(function() c.holder:Destroy() end)
+		end
 	end
 	function ui.confirm(title, text, onYes, yesLabel)
 		close()
 		local dim = new("TextButton", { Name = "KLConfirm", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
 			BackgroundTransparency = 0.45, BorderSizePixel = 0, Text = "", AutoButtonColor = false, ZIndex = 900 }, gui)
-		local card = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(368, 172),
-			BackgroundTransparency = 0.02, BorderSizePixel = 0, ZIndex = 901, Active = true }, dim)
+		local card = new("CanvasGroup", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(368, 172),
+			BackgroundTransparency = 0.02, BorderSizePixel = 0, ZIndex = 901, Active = true, GroupTransparency = 1 }, dim)
+		local cs = new("UIScale", { Scale = cfg.anim == 0 and 1 or 0.96 }, card)
+		tw(card, { GroupTransparency = 0 }, 0.16)
+		tw(cs, { Scale = 1 }, 0.16)
 		paint(card, "BackgroundColor3", "panel")
 		new("UICorner", { CornerRadius = UDim.new(0, ST.rPane) }, card)
+		S.glass(card)
 		paint(new("UIStroke", { Thickness = 1, Transparency = 0.3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, card), "Color", "edge")
 		txt(card, title or "Are you sure?", 12, "text", 18, 16, 332, 20, { Font = FONT_B })
 		txt(card, text or "", 9, "sub", 18, 42, 332, 60, { TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top })
 		btn(card, "Cancel", 128, 128, 104, 26, "btnFill", BTN_OFF, close)
 		btn(card, yesLabel or "Delete", 240, 128, 110, 26, "danger", nil, function() close(); if onYes then onYes() end end)
 		dim.MouseButton1Click:Connect(close) -- the card sits on top of it, so this is only the click outside
-		cur = { holder = dim, conn = S.UserInputService.InputBegan:Connect(function(i) if i.KeyCode == Enum.KeyCode.Escape then close() end end) }
+		cur = { holder = dim, card = card, conn = S.UserInputService.InputBegan:Connect(function(i) if i.KeyCode == Enum.KeyCode.Escape then close() end end) }
 	end
 end
 
@@ -8700,7 +8297,7 @@ do
 			local l = new("TextLabel", { AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.fromOffset(0, 0), BackgroundTransparency = 1, TextTransparency = 1,
 				BorderSizePixel = 0, Font = FONT, TextSize = fs(10), RichText = true, Text = txt, LayoutOrder = top and -n or n, ZIndex = 40 }, holder)
 			paint(l, "BackgroundColor3", "bar"); paint(l, "TextColor3", "text")
-			new("UICorner", { CornerRadius = UDim.new(0, 8) }, l)
+			new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, l)
 			new("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10), PaddingTop = UDim.new(0, 5), PaddingBottom = UDim.new(0, 5) }, l)
 			local st = new("UIStroke", { Thickness = 1, Transparency = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, l)
 			paint(st, "Color", "accent")
@@ -8786,7 +8383,7 @@ do
 				local l = new("TextLabel", { AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.fromOffset(0, 0), BackgroundTransparency = 1, TextTransparency = 1,
 					BorderSizePixel = 0, Font = FONT, TextSize = fs(10), RichText = true, Text = text, ZIndex = 40 }, H)
 				paint(l, "BackgroundColor3", "bar"); paint(l, "TextColor3", "text")
-				new("UICorner", { CornerRadius = UDim.new(0, 8) }, l)
+				new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, l)
 				new("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10), PaddingTop = UDim.new(0, 5), PaddingBottom = UDim.new(0, 5) }, l)
 				local st = new("UIStroke", { Thickness = 1, Transparency = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, l)
 				paint(st, "Color", "accent")
@@ -9020,11 +8617,17 @@ end
 
 -- FPS / ping overlay for ;showfps: alone it is the same compact pill as before. ;showpos fuses its block into that pill, so the pair is one panel, not two boxes
 do
-	local hud = new("TextLabel", { Name = "Hud", BackgroundTransparency = 0.35, BorderSizePixel = 0, Font = FONT, TextSize = fs(10), Text = "",
-		RichText = true, AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.fromOffset(0, 0), Visible = false }, gui)
+	local hud = new("TextLabel", { Name = "Hud", BackgroundTransparency = NEWUI and 0.28 or 0.35, BorderSizePixel = 0, Font = FONT, TextSize = fs(10), Text = "",
+		RichText = true, AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.fromOffset(0, 0), Visible = false, ZIndex = 45 }, gui)
 	paint(hud, "BackgroundColor3", "bar"); paint(hud, "TextColor3", "text")
 	new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, hud)
-	new("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10), PaddingTop = UDim.new(0, 5), PaddingBottom = UDim.new(0, 5) }, hud)
+	if NEWUI then
+		paint(new("UIStroke", { Thickness = 1, Transparency = 0.45, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, hud), "Color", "edge")
+		local hdot = new("Frame", { AnchorPoint = Vector2.new(0, 0), Position = UDim2.fromOffset(11, 9), Size = UDim2.fromOffset(5, 5), BorderSizePixel = 0, ZIndex = 46 }, hud)
+		paint(hdot, "BackgroundColor3", "accent")
+		new("UICorner", { CornerRadius = UDim.new(1, 0) }, hdot)
+	end
+	new("UIPadding", { PaddingLeft = UDim.new(0, NEWUI and 24 or 10), PaddingRight = UDim.new(0, NEWUI and 12 or 10), PaddingTop = UDim.new(0, NEWUI and 7 or 5), PaddingBottom = UDim.new(0, NEWUI and 7 or 5) }, hud)
 	ui.hudScale = new("UIScale", {}, hud)
 	function ui.layoutHud()
 		local c = cfg.mod.fpsCorner
@@ -10029,22 +9632,14 @@ S.opScope = true -- from here on fr() registers its fills for opacity scaling (t
 do
 	local panelFade = new("CanvasGroup", { Name = "PanelFade", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, GroupTransparency = 1, Visible = false }, gui)
 	local panel = new("Frame", { Name = "Panel", AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(L.PW, L.PH), BorderSizePixel = 0, Active = true }, panelFade) -- Active: a click on the panel never reaches the game
-	paint(panel, "BackgroundColor3", "panel") -- transparency comes from the UI Opacity setting (reference: 80%)
 	S.sink(panel)
 	ui.wmPanel = env.KLWM.reg(gui, panelFade, panel)
-	new("UICorner", { CornerRadius = UDim.new(0, 12) }, panel)
-	-- border: an accent comet circles the window (the gradient on the stroke rotates; seamless because both ends match)
-	local pst = new("UIStroke", { Thickness = 1.5, Transparency = 0.1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, panel)
-	paint(pst, "Color", "accent")
-	local pgr = new("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.3, 0.88), NumberSequenceKeypoint.new(0.7, 0.88), NumberSequenceKeypoint.new(1, 0) }) }, pst)
-	S.deco(pgr) -- light mode: a plain accent border
-	ui.borderTween = S.TweenService:Create(pgr, TweenInfo.new(7, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1), { Rotation = 360 })
-	if cfg.anim ~= 0 then ui.borderTween:Play() end
+	S.chrome(panel, 1, 0.45)
 	-- soft glows drifting behind the content: big, faint, each picks a random spot and drifts there over 14 to 28 s (Sine in / out), and its strength wanders by a few percent. A glow is stacked circles at tiny alpha inside a CanvasGroup (UIGradient is linear only; the group lets GroupTransparency vary the whole glow). Dark mode only (S.deco)
-	do
+	if NEWUI then
 		-- a CanvasGroup clips to its UICorner (ClipsDescendants only clips to a rectangle, so the glows poked out of the rounded window corners)
 		local clip = new("CanvasGroup", { Size = UDim2.fromOffset(L.PW, L.PH), BackgroundTransparency = 1, BorderSizePixel = 0 }, panel)
-		new("UICorner", { CornerRadius = UDim.new(0, 12) }, clip)
+		new("UICorner", { CornerRadius = UDim.new(0, ST.rPane) }, clip)
 
 		local holds, tws, live, gen = {}, {}, false, 0
 		-- accent?, diameter, alpha in the middle
@@ -10098,9 +9693,9 @@ do
 	ui.panelScale = new("UIScale", {}, panel)
 	-- ZIndex 1 and created right after the drifting glows, before the sidebar / inner area / pages: it draws over the glows and under every tile, card and button
 	S.spot(panel, L.PW, L.PH, 12, 1, panel, function() return S.panelOpen and not S.barOpen end)
-	-- accent line along the top edge: a dim base plus a highlight that glides across (paused with Animation Speed: none)
-	fr(panel, 14, 0, L.PW - 28, 2, "accent", 0.7)
-	do
+	if NEWUI then
+		-- accent line along the top edge: a dim base plus a highlight that glides across
+		fr(panel, 14, 0, L.PW - 28, 2, "accent", 0.7)
 		local glow = fr(panel, 14, 0, L.PW - 28, 2, "accent", 0)
 		local g = new("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0), NumberSequenceKeypoint.new(1, 1) }), Offset = Vector2.new(-1, 0) }, glow)
 		ui.glowTween = S.TweenService:Create(g, TweenInfo.new(5, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1), { Offset = Vector2.new(1, 0) })
@@ -10119,24 +9714,31 @@ do
 	end
 	ui.centerPanel()
 
-	ui.title = txt(panel, "", 14, "text", 22, 17, 150, 26, { Font = FONT_CODE, RichText = true, TextSize = 21 })
+	ui.title = txt(panel, "", 14, "text", NEWUI and 22 or 22, NEWUI and 18 or 17, 150, 26, { Font = FONT_CODE, RichText = true, TextSize = 21 })
 	S.deco(new("UIGradient", { Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(165, 165, 178)) }, ui.title)) -- metallic title
-	do -- hairline under the header that fades out at both ends
-		local hd = fr(panel, 14, L.TOP - 1, L.PW - 28, 1, "accent", 0.8)
-		new("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0), NumberSequenceKeypoint.new(1, 1) }) }, hd)
-		S.deco(hd)
+	do -- header rule: New UI uses a quiet edge line with a short accent segment under the brand; Legacy keeps the fading accent hairline
+		if NEWUI then
+			fr(panel, 14, L.TOP - 1, L.PW - 28, 1, "edge", 0.55)
+			fr(panel, 22, L.TOP - 2, 56, 2, "accent", 0, 2)
+		else
+			local hd = fr(panel, 14, L.TOP - 1, L.PW - 28, 1, "accent", 0.8)
+			new("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0), NumberSequenceKeypoint.new(1, 1) }) }, hd)
+			S.deco(hd)
+		end
 	end
-	txt(panel, "open-source admin/dev panel", 8, "hint", 172, 25, 220, 14, { Font = FONT_CODE, TextSize = 11 })
+	txt(panel, "open-source admin/dev panel", 8, "hint", NEWUI and 188 or 172, NEWUI and 26 or 25, 220, 14, { Font = FONT_CODE, TextSize = 11 })
 
-	btn(panel, "×", L.PW - 46, 14, 34, 28, "ghost", nil, function() ui.setPanel(false) end, 13)
+	btn(panel, "×", NEWUI and (L.PW - 44) or (L.PW - 46), NEWUI and 13 or 14, NEWUI and 30 or 34, NEWUI and 30 or 28, "ghost", nil, function() ui.setPanel(false) end, 13)
 
 	-- relay indicator, always shown beside the close button: green = region-relay.py connected, orange = Roblox rate limited it, red = relay errors, connection lost or not running. PID beside it
 	do
 		local rel = { sys = {}, pid = "-", col = { ok = Color3.fromRGB(70, 200, 90), warn = Color3.fromRGB(255, 165, 40), bad = Color3.fromRGB(230, 60, 60) } }
 		ui.rel = rel
-		local rdot = new("Frame", { Position = UDim2.fromOffset(L.PW - 66, 24), Size = UDim2.fromOffset(10, 10), BorderSizePixel = 0, BackgroundColor3 = rel.col.bad }, panel)
+		local pill = fr(panel, NEWUI and (L.PW - 284) or 0, NEWUI and 14 or 0, NEWUI and 228 or 1, NEWUI and 28 or 1, "ctrlOff", 0.6, ST.rCtrl, "edge", 1, 0.75)
+		if not NEWUI then pill.BackgroundTransparency = 1; local ps = pill:FindFirstChildOfClass("UIStroke"); if ps then ps:Destroy() end end
+		local rdot = new("Frame", { Position = UDim2.fromOffset(NEWUI and 11 or (L.PW - 66), NEWUI and 9 or 24), Size = UDim2.fromOffset(NEWUI and 8 or 10, NEWUI and 8 or 10), BorderSizePixel = 0, BackgroundColor3 = rel.col.bad }, pill)
 		new("UICorner", { CornerRadius = UDim.new(1, 0) }, rdot)
-		local rpid = txt(panel, "Relay off", 8, "sub", L.PW - 262, 22, 190, 14, { TextXAlignment = Enum.TextXAlignment.Right, TextTruncate = Enum.TextTruncate.AtEnd })
+		local rpid = txt(pill, "Relay off", 8, "sub", NEWUI and 26 or (L.PW - 262), NEWUI and 0 or 22, 190, NEWUI and 28 or 14, { TextXAlignment = NEWUI and Enum.TextXAlignment.Left or Enum.TextXAlignment.Right, TextYAlignment = NEWUI and Enum.TextYAlignment.Center or Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd })
 		local function poll()
 			local ok, r = pcall(request, { Url = "http://127.0.0.1:47653/sys", Method = "GET" })
 			local d
@@ -10251,7 +9853,7 @@ do
 	-- the ambient loops (drifting glows, border comet, loading sweep) only run while the panel is open and animations are on; the glow layer also stops at Glow Opacity 0
 	function ui.ambient()
 		local on = S.panelOpen and cfg.anim ~= 0
-		for _, tn in ipairs({ "glowTween", "borderTween", "orbitTween", "busyTween" }) do
+		for _, tn in ipairs({ "glowTween", "orbitTween", "busyTween" }) do
 			local t = ui[tn]
 			if t then
 				pcall(function()
@@ -10336,29 +9938,29 @@ do
 	for _, t in ipairs(TABS) do t[2] = t[2] + ty end
 	for _, g in ipairs(GL) do g[2] = g[2] + ty end
 	ui.side = fr(panel, 0, L.TOP, L.SIDE, L.IH, "glass", 0.75, 10, "edge", 1, 0.7)
-	for _, g in ipairs(GL) do txt(panel, g[1], 7, "hint", 6, g[2], L.SIDE - 26, 14, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Right }) end -- right aligned like the tab labels
+	for _, g in ipairs(GL) do txt(panel, g[1], 7, "hint", NEWUI and 10 or 6, g[2], L.SIDE - 32, 14, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Right }) end
 
 
 	 -- one dark column behind every tab
 	for _, t in ipairs(TABS) do
 		local name = t[1]
 		-- every tab owns a glow (strongest on the text side, fading to the left) and an accent bar that fade in when it is selected
-		local fx = { glow = fr(panel, 6, t[2], L.SIDE - 12, TH, nil) }
+		local fx = { glow = fr(panel, NEWUI and 8 or 6, t[2], NEWUI and (L.SIDE - 16) or (L.SIDE - 12), TH, nil) }
 		paint(fx.glow, "BackgroundColor3", "accent")
 		fx.glow.BackgroundTransparency = 1
 		S.deco(fx.glow)
-		new("UICorner", { CornerRadius = UDim.new(0, 8) }, fx.glow)
+		new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, fx.glow)
 		new("UIGradient", { Transparency = NumberSequence.new(1, 0.75) }, fx.glow)
 		ui.tabFx = ui.tabFx or {}
 		ui.tabFx[name] = fx
-		local b = new("TextButton", { Position = UDim2.fromOffset(6, t[2]), Size = UDim2.fromOffset(L.SIDE - 12, TH), AutoButtonColor = false, BorderSizePixel = 0,
+		local b = new("TextButton", { Position = UDim2.fromOffset(NEWUI and 8 or 6, t[2]), Size = UDim2.fromOffset(NEWUI and (L.SIDE - 16) or (L.SIDE - 12), TH), AutoButtonColor = false, BorderSizePixel = 0,
 			Text = name, Font = FONT, TextSize = fs(10.5), TextXAlignment = Enum.TextXAlignment.Right }, panel)
-		new("UICorner", { CornerRadius = UDim.new(0, 8) }, b)
+		new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, b)
 		new("UIPadding", { PaddingRight = UDim.new(0, 14) }, b)
 		paint(b, "TextColor3", "text")
 		b.BackgroundTransparency = 1
 		tabs[name] = b
-		fx.bar = fr(panel, 12, t[2] + 8, 3, 16, "accent", 1, 2)
+		fx.bar = fr(panel, NEWUI and 10 or 12, t[2] + (NEWUI and 9 or 8), 3, NEWUI and 14 or 16, "accent", 1, 2)
 
 		S.hover(b, function(v) -- hover previews the selected look, with the same glow strength every control uses
 			if ui.tab ~= name then
@@ -10456,7 +10058,7 @@ do
 
 	-- ===== hero: the experience's own screenshots (Roblox media API) cross-fade and drift slowly behind its icon, name and server =====
 	local rise = {} -- { object, x, y }: slides up when Home opens
-	local LW, GAP = math.floor(L.IW * 0.4), 12 -- left column (you) width and the gap
+	local LW, GAP = math.floor(L.IW * (NEWUI and 0.39 or 0.4)), 12 -- left column (you) width and the gap
 	local RX = 18 + LW + GAP -- right column (server) x
 	local HW = L.IW - RX - 18 -- right column width
 	local hero = new("CanvasGroup", { Position = UDim2.fromOffset(RX, 16), Size = UDim2.fromOffset(HW, 132), BorderSizePixel = 0, BackgroundTransparency = 0.1 }, h)
@@ -10500,8 +10102,8 @@ do
 		chip.MouseButton1Click:Connect(function()
 			if setclipboard and game.JobId ~= "" then pcall(setclipboard, game.JobId); ui.toast("Server ID copied", 1.5) end
 		end)
-		-- page dots (bottom right, built once the screenshots are known)
-		dotBox = new("Frame", { AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromOffset(HW - 12, 120), Size = UDim2.fromOffset(0, 14), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = Color3.new(0, 0, 0),
+		-- page dots (top right, built once the screenshots are known)
+		dotBox = new("Frame", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromOffset(HW - 12, 13), -- level with the server chip: at the bottom it covered the end of the avatar value line Size = UDim2.fromOffset(0, 14), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = Color3.new(0, 0, 0),
 			BackgroundTransparency = 0.55, BorderSizePixel = 0, Visible = false, ZIndex = 6 }, hero)
 		new("UICorner", { CornerRadius = UDim.new(1, 0) }, dotBox)
 		new("UIPadding", { PaddingLeft = UDim.new(0, 7), PaddingRight = UDim.new(0, 7) }, dotBox)
@@ -10581,10 +10183,10 @@ do
 	local TW = math.floor((HW - TG) / 2)
 	for i, name in ipairs({ "Players", "Region", "Latency", "Uptime" }) do
 		local x, y = RX + ((i - 1) % 2) * (TW + TG), TY + math.floor((i - 1) / 2) * (62 + TG)
-		local t = fr(h, x, y, TW, 62, "row", 0.6, 12, "edge", 1, 0.6)
+		local t = fr(h, x, y, TW, 62, NEWUI and "ctrlOff" or "row", NEWUI and 0.55 or 0.6, NEWUI and ST.rCtrl or 12, "edge", 1, NEWUI and 0.8 or 0.6)
 		rise[#rise + 1] = { t, x, y }
-		txt(t, name:upper(), 7.5, "sub", 14, 10, TW - 28, 12, { Font = FONT_B })
-		vals[name] = txt(t, "-", 13, "text", 14, 24, TW - 28, 22, { Font = FONT_B, TextYAlignment = Enum.TextYAlignment.Center, TextScaled = name == "Region" })
+		txt(t, name:upper(), 7.5, NEWUI and "dim" or "sub", 14, 10, TW - 40, 12, { Font = FONT_B })
+		vals[name] = txt(t, "-", NEWUI and 14 or 13, "text", 14, NEWUI and 26 or 24, TW - 28, 22, { Font = FONT_B, TextYAlignment = Enum.TextYAlignment.Center, TextScaled = name == "Region" })
 		if name == "Region" then new("UITextSizeConstraint", { MaxTextSize = fs(13) }, vals[name]) end -- a long city shrinks to fit instead of being cut
 		if name == "Players" then
 			local track = fr(t, 14, 51, TW - 28, 3, "edge", 0.5, 2)
@@ -10596,11 +10198,12 @@ do
 	local PWD = LW
 	local function pchFor(msg) -- profile card height: the welcome message sits under the name block (y 92) and may wrap to any number of lines
 		local ok, sz = pcall(function() return S.TextService:GetTextSize(msg, fs(9.5), FONT, Vector2.new(PWD - 32, 1000)) end)
-		return ok and math.max(126, 92 + math.ceil(sz.Y) + 14) or 126
+		local mn = NEWUI and 132 or 126
+		return ok and math.max(mn, 92 + math.ceil(sz.Y) + 14) or mn
 	end
 	local msg0 = HOME_MSGS[math.random(#HOME_MSGS)]
 	local PCH = pchFor(msg0)
-	local pc = fr(h, 18, 16, PWD, PCH, "row", 0.6, 14, "edge", 1, 0.6)
+	local pc = fr(h, 18, 16, PWD, PCH, "row", NEWUI and 0.55 or 0.6, ST.rPane, "edge", 1, NEWUI and 0.75 or 0.6)
 	rise[#rise + 1] = { pc, 18, 16 }
 	local av = new("ImageLabel", { Position = UDim2.fromOffset(16, 16), Size = UDim2.fromOffset(62, 62), BorderSizePixel = 0, BackgroundTransparency = 0.9, Image = thumb("AvatarHeadShot", lp.UserId, 150) }, pc)
 	paint(av, "BackgroundColor3", "row")
@@ -10613,15 +10216,18 @@ do
 
 	local BX0, BWD, BY = 18, LW, 16 + PCH + 10
 	local CH = L.IH - BY - 18
-	local bc = fr(h, BX0, BY, BWD, CH, "row", 0.6, 14, "edge", 1, 0.6)
+	local bc = fr(h, BX0, BY, BWD, CH, "row", NEWUI and 0.55 or 0.6, ST.rPane, "edge", 1, NEWUI and 0.75 or 0.6)
 	local bcRise = { bc, BX0, BY }
 	rise[#rise + 1] = bcRise
 	if cfg.bio ~= "" then cfg.bios[tostring(lp.UserId)] = cfg.bios[tostring(lp.UserId)] or cfg.bio; cfg.bio = ""; save() end -- old single bio -> this account
-	local bio = new("TextBox", { Position = UDim2.fromOffset(14, 14), Size = UDim2.fromOffset(BWD - 28, CH - 80), BorderSizePixel = 0, BackgroundTransparency = 0.8,
+	if NEWUI then
+		txt(bc, "BIO", 7.5, "dim", 14, 10, 80, 12, { Font = FONT_B })
+	end
+	local bio = new("TextBox", { Position = UDim2.fromOffset(14, NEWUI and 30 or 14), Size = UDim2.fromOffset(BWD - 28, CH - (NEWUI and 112 or 80)), BorderSizePixel = 0, BackgroundTransparency = 0.8,
 		Font = FONT, TextSize = fs(9.5), MultiLine = true, TextWrapped = true, ClearTextOnFocus = false, Text = cfg.bios[tostring(lp.UserId)] or "", PlaceholderText = "customizable bio",
 		TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top }, bc)
 	paint(bio, "BackgroundColor3", "tabOff"); paint(bio, "TextColor3", "text"); paint(bio, "PlaceholderColor3", "dim")
-	new("UICorner", { CornerRadius = UDim.new(0, 8) }, bio)
+	new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, bio)
 	local bst = new("UIStroke", { Thickness = 1, Transparency = 0.8, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, bio)
 	paint(bst, "Color", "tabOff")
 	new("UIPadding", { PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 6) }, bio)
@@ -10630,9 +10236,11 @@ do
 		tw(bst, { Color = col("tabOff"), Transparency = 0.8 }, 0.12)
 		cfg.bios[tostring(lp.UserId)] = bio.Text ~= "" and bio.Text or nil; save()
 	end)
-	local tipBar = fr(bc, 14, CH - 56, 3, 36, "accent", 0, 2)
-	local tipLbl = txt(bc, "TIP", 7.5, "accentText", 24, CH - 58, 100, 12, { Font = FONT_B })
-	local tip = txt(bc, TIPS[1], 9, "dim", 24, CH - 43, BWD - 40, 30, { TextWrapped = true, TextTruncate = Enum.TextTruncate.AtEnd })
+	local tipCard = NEWUI and fr(bc, 14, CH - 74, BWD - 28, 60, "ctrlOff", 0.55, ST.rCtrl, "edge", 1, 0.75) or nil
+	local tpar = tipCard or bc
+	local tipBar = fr(tpar, NEWUI and 10 or 14, NEWUI and 10 or (CH - 56), 3, NEWUI and 40 or 36, "accent", 0, 2)
+	local tipLbl = txt(tpar, "TIP", 7.5, "accentText", NEWUI and 22 or 24, NEWUI and 7 or (CH - 58), 100, 12, { Font = FONT_B })
+	local tip = txt(tpar, TIPS[1], 9, "dim", NEWUI and 22 or 24, NEWUI and 20 or (CH - 43), NEWUI and (BWD - 60) or (BWD - 40), NEWUI and 36 or 30, { TextWrapped = true, TextTruncate = Enum.TextTruncate.AtEnd })
 	-- a new welcome message: the profile card resizes to it and the bio / tip card takes the rest
 	local function fit(msg)
 		PCH = pchFor(msg)
@@ -10641,14 +10249,19 @@ do
 		pc.Size, welcomeTxt.Size = UDim2.fromOffset(PWD, PCH), UDim2.fromOffset(PWD - 32, PCH - 100)
 		bcRise[3] = BY
 		bc.Position, bc.Size = UDim2.fromOffset(BX0, BY), UDim2.fromOffset(BWD, CH)
-		bio.Size = UDim2.fromOffset(BWD - 28, CH - 80)
-		tipBar.Position, tipLbl.Position, tip.Position = UDim2.fromOffset(14, CH - 56), UDim2.fromOffset(24, CH - 58), UDim2.fromOffset(24, CH - 43)
+		bio.Size = UDim2.fromOffset(BWD - 28, CH - (NEWUI and 112 or 80))
+		if tipCard then tipCard.Position = UDim2.fromOffset(14, CH - 74) end
+		if NEWUI then
+			tipBar.Position, tipLbl.Position, tip.Position = UDim2.fromOffset(10, 10), UDim2.fromOffset(22, 7), UDim2.fromOffset(22, 20)
+		else
+			tipBar.Position, tipLbl.Position, tip.Position = UDim2.fromOffset(14, CH - 56), UDim2.fromOffset(24, CH - 58), UDim2.fromOffset(24, CH - 43)
+		end
 	end
 
 	-- ===== server actions (right column, anchored to the bottom); Rejoin / Server hop need a second click so a stray click can't throw you out =====
 	local AW = math.floor((HW - 8) / 2)
 	local function quick(label, x, y, w, cb)
-		local b = btn(h, label, x, y, w, 28, nil, nil, cb)
+		local b = btn(h, label, x, y, w, NEWUI and 30 or 28, nil, nil, cb)
 		rise[#rise + 1] = { b, x, y }
 		return b
 	end
@@ -10661,12 +10274,13 @@ do
 			task.delay(3, function() if armed and b.Parent then armed = false; b.Text = label; setFill(b) end end)
 		end)
 	end
-	local AY = L.IH - 18 - 28 -- bottom row
+	local AY = L.IH - 18 - (NEWUI and 30 or 28) -- bottom row
+	local R2, R3 = NEWUI and 36 or 34, NEWUI and 72 or 68
 	quick("Open server browser", RX, AY, HW, function() ctx.openTab("Servers") end)
-	confirmBtn("Rejoin", RX, AY - 34, "rejoin")
-	confirmBtn("Server hop", RX + AW + 8, AY - 34, "serverhop")
-	quick("Copy Job ID", RX, AY - 68, AW, function() ctx.Run("jobid") end)
-	quick("Copy Place ID", RX + AW + 8, AY - 68, AW, function() ctx.Run("placeid") end)
+	confirmBtn("Rejoin", RX, AY - R2, "rejoin")
+	confirmBtn("Server hop", RX + AW + 8, AY - R2, "serverhop")
+	quick("Copy Job ID", RX, AY - R3, AW, function() ctx.Run("jobid") end)
+	quick("Copy Place ID", RX + AW + 8, AY - R3, AW, function() ctx.Run("placeid") end)
 
 	-- opening: the hero fades in, the tiles and cards rise one after another
 	onShow["Home"] = function()
@@ -10729,10 +10343,12 @@ rest("UI_PANEL+HOME")
 -- ===== page: Players: search 299x32 at 9,10 + status text; cards 511 wide (80 tall, 64 for you) in a list with 6px gaps; group headers 20 tall =====
 do
 	local pg = pages["Players"]
-	local sbox = input(pg, "Search for player…", 9, 10, 230, 32, 11)
+	if NEWUI then fr(pg, 8, 8, L.IW - 16, 44, "ctrlOff", 0.55, ST.rCtrl, "edge", 1, 0.75) end
+	local sbox = input(pg, "Search for player…", NEWUI and 16 or 9, NEWUI and 14 or 10, NEWUI and 250 or 230, 32, 11)
 	ui.nameFill(sbox)
-	local stat = txt(pg, "", 9, "sub", L.IW - 176, 10, 167, 32, { TextXAlignment = Enum.TextXAlignment.Right, TextYAlignment = Enum.TextYAlignment.Center })
-	local plist = scroller(pg, 0, 56, L.IW, L.IH - 56)
+	local stat = txt(pg, "", 9, "sub", NEWUI and (L.IW - 184) or (L.IW - 176), NEWUI and 14 or 10, NEWUI and 166 or 167, 32, { TextXAlignment = Enum.TextXAlignment.Right, TextYAlignment = Enum.TextYAlignment.Center })
+	local PLY = NEWUI and 60 or 56
+	local plist = scroller(pg, 0, PLY, L.IW, L.IH - PLY)
 	plist.AutomaticCanvasSize = Enum.AutomaticSize.None -- the height is known exactly, so the scroll position survives a rebuild
 	new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, plist)
 	new("UIPadding", { PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 12), PaddingTop = UDim.new(0, 2), PaddingBottom = UDim.new(0, 8) }, plist)
@@ -10774,11 +10390,11 @@ do
 		end
 	end
 	local sortMenu
-	local sortBtn = btn(pg, "Sort: " .. tostring(cfg.plSort), 246, 10, 104, 32, nil, nil, function() sortMenu.Visible = not sortMenu.Visible end)
-	sortMenu = fr(pg, 246, 44, 104, #SORTS * 28 + 4, "ctrlOff", 0, 5, "edge", 1, 0.3)
+	local sortBtn = btn(pg, "Sort: " .. tostring(cfg.plSort), NEWUI and 274 or 246, NEWUI and 14 or 10, NEWUI and 112 or 104, 32, nil, nil, function() sortMenu.Visible = not sortMenu.Visible end)
+	sortMenu = fr(pg, NEWUI and 274 or 246, NEWUI and 50 or 44, NEWUI and 112 or 104, #SORTS * 28 + 4, "ctrlOff", 0, NEWUI and ST.rCtrl or 5, "edge", 1, 0.3)
 	sortMenu.ZIndex, sortMenu.Visible = 20, false
 	for i, v in ipairs(SORTS) do
-		btn(sortMenu, v, 2, 2 + (i - 1) * 28, 100, 26, nil, nil, function()
+		btn(sortMenu, v, 2, 2 + (i - 1) * 28, NEWUI and 108 or 100, 26, nil, nil, function()
 			cfg.plSort, sortMenu.Visible = v, false
 			sortBtn.Text = "Sort: " .. v
 			save(); render()
@@ -10906,17 +10522,19 @@ do
 	local CW, BW, BH, BG = L.IW - 21, 80, 26, 6 -- card width, button size and gap
 	local BX = CW - 12 - (3 * BW + 2 * BG) -- left edge of the 3 x 2 button grid
 	local TITLE = { accounts = "Accounts", listening = "Listening", friends = "Friends", players = "Players", hidden = "Blocked / Hidden" }
+	local HH = NEWUI and 24 or 20
 	local function header(key, count, order)
-		local h = new("Frame", { Size = UDim2.new(1, 0, 0, 20), BackgroundTransparency = 1, LayoutOrder = order }, plist)
-		fr(h, 2, 5, 3, 11, "accent", 0, 2)
-		txt(h, (TITLE[key]):upper() .. "  ·  " .. count, 8, "sub", 12, 0, 400, 20, { Font = FONT_B, TextYAlignment = Enum.TextYAlignment.Center })
+		local h = new("Frame", { Size = UDim2.new(1, 0, 0, HH), BackgroundTransparency = 1, LayoutOrder = order }, plist)
+		fr(h, 2, NEWUI and 6 or 5, 3, NEWUI and 12 or 11, "accent", 0, 2)
+		if NEWUI then local dv = fr(h, 0, HH - 1, 400, 1, "edge", 0.6); dv.Size = UDim2.new(1, 0, 0, 1) end
+		txt(h, (TITLE[key]):upper() .. "  ·  " .. count, 8, NEWUI and "dim" or "sub", 12, 0, 400, HH, { Font = FONT_B, TextYAlignment = Enum.TextYAlignment.Center })
 	end
 
 	local function card(p, order, key, blocked, q)
 		local uid, me = p.UserId, p == lp
 		local h = me and 64 or 80
 		local listening = state.listen[uid] ~= nil
-		local r = fr(plist, 0, 0, CW, h, "row", 0.85, 8, "edge", 1, 0.55)
+		local r = fr(plist, 0, 0, CW, h, "row", NEWUI and 0.82 or 0.85, NEWUI and ST.rCtrl or 8, "edge", 1, NEWUI and 0.7 or 0.55)
 		r.Size, r.LayoutOrder = UDim2.new(1, 0, 0, h), order
 		if listening then paint(r:FindFirstChildOfClass("UIStroke"), "Color", "accent"); r:FindFirstChildOfClass("UIStroke").Transparency = 0.4 end
 		S.lit(r)
@@ -10985,7 +10603,7 @@ do
 
 	-- an alt that is in another server: avatar, name, Join
 	local function altRow(a, order)
-		local r = fr(plist, 0, 0, CW, 56, "row", 0.85, 8, "edge", 1, 0.55)
+		local r = fr(plist, 0, 0, CW, 56, "row", NEWUI and 0.82 or 0.85, NEWUI and ST.rCtrl or 8, "edge", 1, NEWUI and 0.7 or 0.55)
 		r.Size, r.LayoutOrder = UDim2.new(1, 0, 0, 56), order
 		S.lit(r)
 		local av = new("ImageLabel", { Position = UDim2.fromOffset(12, 6), Size = UDim2.fromOffset(44, 44), BorderSizePixel = 0, BackgroundTransparency = 0.9, Image = thumb("AvatarHeadShot", a.userId, 150) }, r)
@@ -11039,7 +10657,7 @@ do
 			local list = groups[key]
 			local extra = key == "accounts" and off or {}
 			if #list + #extra > 0 then
-				order = order + 1; add(20); header(key, #list + #extra, order); hdr[key] = order
+				order = order + 1; add(HH); header(key, #list + #extra, order); hdr[key] = order
 				for _, p in ipairs(list) do
 					order = order + 1; add(80); local o = order; jobs[#jobs + 1] = function() card(p, o, key, blocked, q) end
 				end
@@ -11121,12 +10739,14 @@ end
 do
 	local pg = pages["Servers"]
 	local SR = ctx.SRV
-	local box = input(pg, "Region (city, country or code)…", 9, 10, 299, 32, 11)
+	if NEWUI then fr(pg, 8, 8, L.IW - 16, 44, "ctrlOff", 0.55, ST.rCtrl, "edge", 1, 0.75) end
+	local box = input(pg, "Region (city, state, country or code)…", NEWUI and 16 or 9, NEWUI and 14 or 10, NEWUI and 294 or 299, 32, 11)
 	box.Text = cfg.srvRegion or ""
 	ui.listFill(box, { { text = "US", hint = "United States" }, { text = "EU", hint = "Europe" }, { text = "AS", hint = "Asia" }, { text = "Singapore" }, { text = "Tokyo" }, { text = "Frankfurt" }, { text = "London" }, { text = "Amsterdam" }, { text = "Paris" }, { text = "Sydney" }, { text = "Mumbai" }, { text = "Ashburn" }, { text = "Dallas" }, { text = "Los Angeles" }, { text = "Seattle" }, { text = "Miami" } }, true)
 	
-	local stat = txt(pg, "", 9, "sub", L.IW - 216, 46, 207, 26, { TextXAlignment = Enum.TextXAlignment.Right, TextYAlignment = Enum.TextYAlignment.Center, TextTruncate = Enum.TextTruncate.AtEnd })
-	local list = scroller(pg, 0, 80, L.IW, L.IH - 80)
+	local stat = txt(pg, "", 9, "sub", NEWUI and (L.IW - 206) or (L.IW - 216), NEWUI and 58 or 46, 197, 26, { TextXAlignment = Enum.TextXAlignment.Right, TextYAlignment = Enum.TextYAlignment.Center, TextTruncate = Enum.TextTruncate.AtEnd })
+	local SRY = NEWUI and 92 or 80
+	local list = scroller(pg, 0, SRY, L.IW, L.IH - SRY)
 	list.AutomaticCanvasSize = Enum.AutomaticSize.None
 	new("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, list)
 	new("UIPadding", { PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 12), PaddingTop = UDim.new(0, 2), PaddingBottom = UDim.new(0, 8) }, list)
@@ -11167,7 +10787,7 @@ do
 		end)
 		for i, row in ipairs(rows) do
 			local s, r = row.s, row.r
-			local c = fr(list, 0, 0, L.IW - 21, 50, "row", 0.85, 8, "edge", 1, 0.55)
+			local c = fr(list, 0, 0, L.IW - 21, 50, "row", NEWUI and 0.82 or 0.85, NEWUI and ST.rCtrl or 8, "edge", 1, NEWUI and 0.7 or 0.55)
 			c.Size, c.LayoutOrder = UDim2.new(1, 0, 0, 50), i
 			S.lit(c)
 			local e = SR.byId[s.id]
@@ -11246,12 +10866,12 @@ do
 		end)
 		if started then tick() else scanBtn.Text = "Scan regions" end
 	end
-	scanBtn = btn(pg, "Scan regions", L.IW - 216, 13, 100, 26, nil, nil, function()
+	scanBtn = btn(pg, "Scan regions", NEWUI and (L.IW - 210) or (L.IW - 216), NEWUI and 17 or 13, NEWUI and 96 or 100, NEWUI and 28 or 26, nil, nil, function()
 		if SR.running() then SR.stop = true; return end
 		startScan()
 	end)
-	rescanBtn = btn(pg, "Rescan", 241, 46, 68, 26, nil, nil, function() refresh(true) end) -- new servers only: shown as "Not scanned yet" until Scan regions
-	btn(pg, "Join match", L.IW - 110, 13, 100, 26, "primary", nil, function()
+	rescanBtn = btn(pg, "Rescan", NEWUI and 318 or 241, NEWUI and 58 or 46, NEWUI and 62 or 68, 26, nil, nil, function() refresh(true) end) -- new servers only: shown as "Not scanned yet" until Scan regions
+	btn(pg, "Join match", NEWUI and (L.IW - 106) or (L.IW - 110), NEWUI and 17 or 13, NEWUI and 96 or 100, NEWUI and 28 or 26, "primary", nil, function()
 		local q = box.Text:lower():match("^%s*(.-)%s*$")
 		if q == "" then return ctx.notify("Type a region first (city, country or code)") end
 		ctx.Run("region " .. q)
@@ -11259,17 +10879,17 @@ do
 	box:GetPropertyChangedSignal("Text"):Connect(function() render() end)
 	local SORTS = { "Ping", "Players", "Region", "Age" } -- Age = time since the region was scanned
 	local sortBtn
-	menu = fr(pg, 9, 74, 120, #SORTS * 28 + 4, "ctrlOff", 0, 5, "edge", 1, 0.3)
+	menu = fr(pg, NEWUI and 16 or 9, NEWUI and 86 or 74, NEWUI and 128 or 120, #SORTS * 28 + 4, "ctrlOff", 0, NEWUI and ST.rCtrl or 5, "edge", 1, 0.3)
 	menu.ZIndex, menu.Visible = 20, false
 	for i, v in ipairs(SORTS) do
-		btn(menu, v, 2, 2 + (i - 1) * 28, 116, 26, nil, nil, function()
+		btn(menu, v, 2, 2 + (i - 1) * 28, NEWUI and 124 or 116, 26, nil, nil, function()
 			cfg.srvSort, menu.Visible = v, false
 			sortBtn.Text = "Sort: " .. v .. "  v"
 			save(); render()
 		end)
 	end
-	sortBtn = btn(pg, "Sort: " .. tostring(cfg.srvSort) .. "  v", 9, 46, 120, 26, nil, nil, function() menu.Visible = not menu.Visible end)
-	btn(pg, cfg.srvDesc and "Descending" or "Ascending", 135, 46, 100, 26, nil, nil, function(b)
+	sortBtn = btn(pg, "Sort: " .. tostring(cfg.srvSort) .. "  v", NEWUI and 16 or 9, NEWUI and 58 or 46, NEWUI and 128 or 120, 26, nil, nil, function() menu.Visible = not menu.Visible end)
+	btn(pg, cfg.srvDesc and "Descending" or "Ascending", NEWUI and 148 or 135, NEWUI and 58 or 46, NEWUI and 104 or 100, 26, nil, nil, function(b)
 		cfg.srvDesc = not cfg.srvDesc
 		b.Text = cfg.srvDesc and "Descending" or "Ascending"
 		save(); render()
@@ -11323,15 +10943,8 @@ do
 	local frame = new("Frame", { Name = "ProfileWindow", AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(WW, WH), BorderSizePixel = 0, Active = true }, win)
 	S.sink(frame)
 	ui.wmProf = env.KLWM.reg(gui, win, frame)
-	paint(frame, "BackgroundColor3", "panel")
-	frame.BackgroundTransparency = 1 - cfg.opacity
-	new("UICorner", { CornerRadius = UDim.new(0, 12) }, frame)
-	local pst = new("UIStroke", { Thickness = 1.5, Transparency = 0.1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, frame)
-	paint(pst, "Color", "accent")
-	local pgr = new("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.3, 0.88), NumberSequenceKeypoint.new(0.7, 0.88), NumberSequenceKeypoint.new(1, 0) }) }, pst)
-	S.deco(pgr)
-	P.comet = S.TweenService:Create(pgr, TweenInfo.new(7, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1), { Rotation = 360 }) -- only runs while the window is open
-	ui.profWin, ui.profScale = frame, new("UIScale", { Scale = cfg.scale }, frame)
+	S.chrome(frame, 1, 0.45)
+	ui.profScale = new("UIScale", { Scale = cfg.scale }, frame)
 	S.spot(frame, WW, WH, 12, 1, frame, function() return P.open and not S.barOpen end) -- cursor light, under everything else in the window
 	fr(frame, 14, 0, WW - 28, 2, "accent", 0.7)
 	local ttl = txt(frame, "", 14, "text", 22, 9, 200, 26, { Font = FONT_CODE, RichText = true, TextSize = 21 })
@@ -11386,12 +10999,12 @@ do
 		P.place(18, false)
 		tw(win, { GroupTransparency = 0 }, 0.16)
 		P.place(0, true)
-		if cfg.anim ~= 0 then P.comet:Play() end
+
 		ui.syncMouse()
 	end
 	function P.hideHook()
 		S.profOpen = false
-		pcall(function() P.comet:Pause() end)
+
 		ui.syncMouse()
 	end
 	-- (the window's own fill is on `frame`)
@@ -11710,6 +11323,7 @@ do
 	local L = { tab = "Chat", visible = false, filter = "", w = 760, h = 480, sent = {}, ok = {} }
 	ui.logs = L
 	LG.hist = LG.hist or { Scripts = {}, Filter = {} }
+		LG.hist.Whisper = LG.hist.Whisper or {} -- the people you whispered, newest first: they lead the list
 	local TAGCOL = { ERROR = "#FF5C5C", ["CONSOLE ERR"] = "#FF5C5C", WARN = "#FFB84D", ["CONSOLE WARN"] = "#FFB84D", INFO = "#5CC8FF", OUTPUT = "#9AA4B2", PRINT = "#7FDBA2", CONSOLE = "#7FDBA2",
 		EXEC = "#C792FF", MSG = "#C8D0DC", ON = "#5CE08A", OFF = "#FF7A7A", CHANGE = "#FFB84D", CHAT = "#8FB8FF", TEAM = "#6FE3A5", WHISPER = "#FF9AE0", SYSTEM = "#FFD866", JOIN = "#5CE08A", LEFT = "#FF7A7A", HERE = "#9AA4B2" }
 	local BADGECOL = { YOU = "#FFD866", FRIEND = "#5CE0D8", BLOCKED = "#FF5C5C", ALT = "#FF9AE0", PLAYER = "#9AA4B2" }
@@ -11751,14 +11365,31 @@ do
 		return ok and f or FONT_CODE
 	end
 	-- the whisper view: your own sends, lines that name the player (a whisper's prefix holds the name, not the sender field), and the whispers that name them
+	-- who a chat line is from (or was whispered to / from), when that player is in the server
+	local function rowPerson(r)
+		local w = r.who or ""
+		local n = w:match("^%[From (.-)%]$") or w:match("^%[To (.-)%]$") or w:match("^to (.+)$") or w
+		local p = game:GetService("Players"):FindFirstChild(n)
+		return p and p ~= ctx.lp and p.Name or nil
+	end
+	local function hasName(s, low) -- the whole name: "bob" is not found inside "bobby" or "bob_2"
+		local i = 1
+		while true do
+			local a, b = s:find(low, i, true)
+			if not a then return false end
+			if not s:sub(a - 1, a - 1):find("[%w_]") and not s:sub(b + 1, b + 1):find("[%w_]") then return true end
+			i = a + 1
+		end
+	end
 	local function pmHit(r, name)
 		local low = name:lower()
-		if r.pm == name or (r.who and r.who:lower():find(low, 1, true)) then return true end
-		return r.tag == "WHISPER" and r.text ~= nil and r.text:lower():find(low, 1, true) ~= nil
+		if r.pm == name or (r.who and hasName(r.who:lower(), low)) then return true end
+		return r.tag == "WHISPER" and r.text ~= nil and hasName(r.text:lower(), low)
 	end
 	local function passes(r) -- the filter: every word has to appear somewhere in the line
 		if L.pm and r.tab == "Chat" and not pmHit(r, L.pm) then return false end -- the whisper view is the Chat tab's only
-		if r.tag == "WHISPER" and not r.pm and L.sent[r.text] then return false end -- the chat echoes a whisper you sent, and yours is already in the list
+		local sq = L.sent[r.text] -- the row count when you sent it: only the lines right after it can be its echo, not an older or much later whisper with the same words
+		if r.tag == "WHISPER" and not r.pm and sq and r.n > sq and r.n <= sq + 60 then return false end -- the chat echoes a whisper you sent, and yours is already in the list
 		if L.filter == "" then return true end
 		if L.flSrc ~= L.filter then L.flSrc, L.fl = L.filter, L.filter:lower() end -- lowered once per filter, not once per line
 		local p = r.lp or LG.plain(r):lower() -- and each line is lowered once in its life
@@ -11912,7 +11543,12 @@ do
 		end)
 		local row = { l = l, r = r }
 		p.q[#p.q + 1] = row
-		b.InputBegan:Connect(function(i)
+b.InputBegan:Connect(function(i)
+			if i.UserInputType == Enum.UserInputType.MouseButton2 then -- right-click a chat line: whisper whoever wrote it
+				local who = r.tab == "Chat" and rowPerson(r)
+				if who then L.setPm(who) end
+				return
+			end
 			if i.UserInputType ~= Enum.UserInputType.MouseButton1 then return end
 			local sh = S.UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) or S.UserInputService:IsKeyDown(Enum.KeyCode.RightShift)
 			if not (sh and p.selFrom) then p.selFrom = row end
@@ -11954,7 +11590,7 @@ do
 			AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(), ElasticBehavior = Enum.ElasticBehavior.Never }, inner)
 		paint(sc, "ScrollBarImageColor3", "accent")
 		local lay = new("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, LO.gap) }, sc)
-		new("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 12), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) }, sc)
+		new("UIPadding", { PaddingLeft = UDim.new(0, NEWUI and 16 or 10), PaddingRight = UDim.new(0, NEWUI and 16 or 12), PaddingTop = UDim.new(0, NEWUI and 10 or 6), PaddingBottom = UDim.new(0, NEWUI and 10 or 6) }, sc)
 		local p = { tab = tab, sc = sc, lay = lay, q = {}, has = {}, stick = true, token = 0, cap = math.min(LG.MAX, LO.max) }
 		-- follow the newest line only while you are at the bottom; scrolling up lets go, "Latest" (or scrolling back down) picks it up again
 		sc:GetPropertyChangedSignal("CanvasPosition"):Connect(function()
@@ -12044,10 +11680,11 @@ do
 		if s == "" then return end
 		if L.tab == "Chat" then
 			if L.pm then -- the chat's own /whisper command, so Roblox filters it and its privacy settings still apply
+				if not game:GetService("Players"):FindFirstChild(L.pm) then return ctx.notify(L.pm .. " is not in this server") end
 				local ok = pcall(function() ctx.TextChatService.TextChannels.RBXGeneral:SendAsync("/whisper @" .. L.pm .. " " .. s) end)
 				if not ok then ok = pcall(function() game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer("/w " .. L.pm .. " " .. s, "All") end) end
 				if not ok then return ctx.notify("Could not send that whisper") end
-				L.sent[s] = true -- shown at once: the echo may not name them
+				L.sent[s] = LG.seq -- shown at once: the echo may not name them
 				return LG.add("Chat", "WHISPER", s, { badge = "YOU", who = "to " .. L.pm, pm = L.pm })
 			end
 			-- your own line is logged like everyone else's, when the chat delivers it
@@ -12163,10 +11800,7 @@ do
 			win = new("CanvasGroup", { Name = "Logs", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, GroupTransparency = 1, Visible = false, ZIndex = 15 }, gui)
 			frame = new("Frame", { Name = "LogsWindow", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(WW, WH), BorderSizePixel = 0, Active = true }, win)
 			S.sink(frame)
-			paint(frame, "BackgroundColor3", "panel")
-			frame.BackgroundTransparency = 1 - cfg.opacity
-			new("UICorner", { CornerRadius = UDim.new(0, ST.rPane) }, frame)
-			paint(new("UIStroke", { Thickness = 1.5, Transparency = 0.15, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, frame), "Color", "accent")
+			S.chrome(frame, 1.5, 0.15)
 			ui.logsScale = new("UIScale", { Scale = cfg.scale }, frame)
 			local clip = S.spot(frame, WW, WH, 12, 1, frame, function() return L.visible and not S.barOpen end) -- cursor light + the input block over this window
 			clip.Size = UDim2.fromScale(1, 1)
@@ -12181,8 +11815,9 @@ do
 
 			local line = fr(frame, 14, 0, WW - 28, 2, "accent", 0.7)
 			line.Size = UDim2.new(1, -28, 0, 2)
-			txt(frame, '<font color="' .. hex(S.accent) .. '">&gt;</font>LOGS', 14, "text", 22, 9, 110, 26, { Font = FONT_CODE, RichText = true, TextSize = 21 })
+			ui.logsTitle = txt(frame, '<font color="' .. hex(S.accent) .. '">&gt;</font>LOGS', 14, "text", 22, 9, 110, 26, { Font = FONT_CODE, RichText = true, TextSize = 21 })
 			status = txt(frame, "", 9, "sub", 134, 9, 160, 26, { TextYAlignment = Enum.TextYAlignment.Center, Font = FONT_CODE })
+			local toolBar = NEWUI and S.surf(frame, "strip", 0, 7, 100, 30) or nil
 			local bx = btn(frame, "×", 0, 8, 34, 28, "ghost", nil, function() L.close() end, 13)
 			local bs = btn(frame, "Save to File", 0, 9, 104, 26, "btnFill", nil, function()
 				ui.confirm("Save " .. L.tab .. " logs to file?", DIR .. "/logs/saved/" .. fileName(), saveTab, "Save")
@@ -12193,14 +11828,16 @@ do
 			local bp = btn(frame, "Copy", 0, 9, 52, 26, "btnFill", nil, copySel, 9)
 			local header = new("Frame", { Size = UDim2.new(1, -300, 0, HD - 6), BackgroundTransparency = 1 }, frame)
 
+			local tabBar = NEWUI and S.surf(frame, "strip", 12, HD, 100, 34) or nil
 			tb = {}
 			for i, tname in ipairs(TABS) do
 				tb[i] = btn(frame, tname, 16 + (i - 1) * 96, HD, 90, 27, "ctrlOff", BTN_OFF, function() L.select(tname) end, 9)
 			end
 			filt = input(frame, "filter this tab…", 0, HD, 210, 27, 9, "ctrlOff", BTN_OFF, { Font = FONT_CODE })
 			filt.Parent.AnchorPoint, filt.Parent.Position, filt.Parent.Size = Vector2.new(1, 0), UDim2.new(1, -12, 0, HD), UDim2.new(0, 210, 0, 27)
-			inner = fr(frame, 12, HD + 34, WW - 24, WH - HD - 34 - 54, "glass", 0.75, 10, "edge", 1, 0.7)
-			inner.Size = UDim2.new(1, -24, 1, -(HD + 34 + 54))
+			local TOP0 = NEWUI and (HD + 46) or (HD + 34)
+			inner = fr(frame, 12, TOP0, WW - 24, WH - TOP0 - 54, "glass", 0.75, NEWUI and ST.rPane or 10, "edge", 1, 0.7)
+			inner.Size = UDim2.new(1, -24, 1, -(TOP0 + 54))
 			inner.ClipsDescendants = true
 			jump = btn(inner, "Latest ↓", 0, 0, 84, 24, "primary", nil, function()
 				local p = panes[L.tab]
@@ -12251,47 +11888,85 @@ do
 					e[1].Position = UDim2.new(1, -x, 0, e[1] == bx and 8 or 9)
 					x = x + e[2] + 8
 				end
+				if toolBar then toolBar.Position, toolBar.Size = UDim2.new(1, -(x - 4), 0, 6), UDim2.fromOffset(x - 12, 32) end
 				header.Size = UDim2.new(1, -x, 0, HD - 6)
 				status.Visible = W >= 600
-				local tw = math.min(90, math.floor((W - 32 - 24) / 5))
-				for i, b in ipairs(tb) do b.Size, b.Position = UDim2.fromOffset(tw, 27), UDim2.fromOffset(16 + (i - 1) * (tw + 6), HD) end
+				local tw = NEWUI and math.min(88, math.floor((W - 44 - 24) / 5)) or math.min(90, math.floor((W - 32 - 24) / 5))
+				if tabBar then tabBar.Size = UDim2.fromOffset(tw * 5 + 32, 34) end
+				for i, b in ipairs(tb) do
+					if NEWUI then
+						b.Size, b.Position = UDim2.fromOffset(tw, 26), UDim2.fromOffset(16 + (i - 1) * (tw + 6), HD + 4)
+					else
+						b.Size, b.Position = UDim2.fromOffset(tw, 27), UDim2.fromOffset(16 + (i - 1) * (tw + 6), HD)
+					end
+				end
 				local top
 				if W >= 740 then
-					filt.Parent.AnchorPoint, filt.Parent.Position, filt.Parent.Size = Vector2.new(1, 0), UDim2.new(1, -12, 0, HD), UDim2.fromOffset(210, 27)
-					top = HD + 34
+					if NEWUI then
+						local fx = 12 + tw * 5 + 32 + 8
+						filt.Parent.AnchorPoint, filt.Parent.Position, filt.Parent.Size = Vector2.new(0, 0), UDim2.fromOffset(fx, HD + 4), UDim2.fromOffset(math.max(80, W - fx - 12), 26)
+						top = HD + 46
+					else
+						filt.Parent.AnchorPoint, filt.Parent.Position, filt.Parent.Size = Vector2.new(1, 0), UDim2.new(1, -12, 0, HD), UDim2.fromOffset(210, 27)
+						top = HD + 34
+					end
 				else
-					filt.Parent.AnchorPoint, filt.Parent.Position, filt.Parent.Size = Vector2.new(0, 0), UDim2.fromOffset(12, HD + 32), UDim2.new(1, -24, 0, 27)
-					top = HD + 66
+					if NEWUI then
+						filt.Parent.AnchorPoint, filt.Parent.Position, filt.Parent.Size = Vector2.new(0, 0), UDim2.fromOffset(12, HD + 42), UDim2.new(1, -24, 0, 28)
+						top = HD + 80
+					else
+						filt.Parent.AnchorPoint, filt.Parent.Position, filt.Parent.Size = Vector2.new(0, 0), UDim2.fromOffset(12, HD + 32), UDim2.new(1, -24, 0, 27)
+						top = HD + 66
+					end
 				end
-				inner.Position, inner.Size = UDim2.fromOffset(12, top), UDim2.new(1, -24, 1, -(top + 54))
+				inner.Position, inner.Size = UDim2.fromOffset(12, top), UDim2.new(1, -24, 1, -(top + (NEWUI and 60 or 54)))
 				local BW = math.min(448, W - 24)
 				local x0 = BW - 200
-				fbar.Size, fbar.Position = UDim2.fromOffset(BW, 32), UDim2.new(1, -20, 0, top + 6)
+				fbar.Size, fbar.Position = UDim2.fromOffset(BW, 32), UDim2.new(1, -18, 0, top + 6)
 				for i, off in ipairs({ 0, 34, 66, 114, 144, 174 }) do fparts[i].Position = UDim2.fromOffset(x0 + off, 3) end
 				fcount.Position, fcount.Size = UDim2.fromOffset(x0 - 62, 3), UDim2.fromOffset(58, 26)
 				fbox.Parent.Size = UDim2.fromOffset(math.max(60, x0 - 62 - 8), 26)
 				pmb.Text = L.pm and ("To: " .. L.pm) or "To: Everyone"
 				local chat, pw = L.tab == "Chat", narrow and 76 or 118
 				pmb.Visible = chat
-				pmb.AnchorPoint, pmb.Position, pmb.Size = Vector2.new(1, 1), UDim2.new(1, -12, 1, -12), UDim2.fromOffset(pw, 28)
-				entry.Parent.Size = UDim2.new(1, chat and -(32 + pw) or -24, 0, 28)
-				pmlist.Position = UDim2.new(1, -12, 1, -46)
+				if NEWUI then
+					pmb.AnchorPoint, pmb.Position, pmb.Size = Vector2.new(1, 0), UDim2.new(1, -10, 0, 7), UDim2.fromOffset(pw, 28)
+					entry.Parent.Size = UDim2.new(1, chat and -(30 + pw) or -24, 0, 28)
+					pmlist.Position = UDim2.new(1, -12, 1, -60)
+				else
+					pmb.AnchorPoint, pmb.Position, pmb.Size = Vector2.new(1, 1), UDim2.new(1, -12, 1, -12), UDim2.fromOffset(pw, 28)
+					entry.Parent.Size = UDim2.new(1, chat and -(32 + pw) or -24, 0, 28)
+					pmlist.Position = UDim2.new(1, -12, 1, -46)
+				end
 			end
 			-- whisper: a row per other player. Picking one isolates the Chat tab to that conversation, and the entry then whispers to them
-			local pmFill
-			pmb = btn(frame, "To: Everyone", 0, 9, 118, 26, "btnFill", nil, function() if pmlist.Visible then pmlist.Visible = false else pmFill(); pmlist.Visible = true end end, 9)
+local pmFill, pmRows, pmPeople, psearch, pmDraw, pmFirst = nil, {}, {}, nil, nil, nil
+			local comp = NEWUI and new("Frame", { Name = "Composer", AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 8, 1, -6), Size = UDim2.new(1, -16, 0, 42), BorderSizePixel = 0, ZIndex = 2 }, frame) or nil
+			if comp then
+				paint(comp, "BackgroundColor3", "ctrlOff"); comp.BackgroundTransparency = 0.55
+				new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, comp)
+				paint(new("UIStroke", { Thickness = 1, Transparency = 0.3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, comp), "Color", "edge")
+			end
+			pmb = btn(comp or frame, "To: Everyone", 0, 9, 118, 26, "btnFill", nil, function() if pmlist.Visible then pmlist.Visible = false else pmFill(); pmlist.Visible = true; psearch:CaptureFocus() end end, 9)
 			pmlist = new("Frame", { Name = "WhisperList", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -12, 1, -46), Size = UDim2.fromOffset(250, 240), BorderSizePixel = 0, Visible = false, Active = true, ZIndex = 30 }, frame)
 			paint(pmlist, "BackgroundColor3", "panel")
 			new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, pmlist)
 			paint(new("UIStroke", { Thickness = 1, Transparency = 0.2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, pmlist), "Color", "accent")
-			pmsc = new("ScrollingFrame", { Position = UDim2.fromOffset(4, 4), Size = UDim2.new(1, -8, 1, -8), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 3,
+			pmsc = new("ScrollingFrame", { Position = UDim2.fromOffset(4, 38), Size = UDim2.new(1, -8, 1, -42), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 3,
 				AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(), ElasticBehavior = Enum.ElasticBehavior.Never, ZIndex = 31 }, pmlist)
 			paint(pmsc, "ScrollBarImageColor3", "accent")
 			new("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 4) }, pmsc)
+			-- search: type a username or a display name, the list narrows as you type, Enter takes the first match, Esc closes
+			psearch = input(pmlist, "search players…", 6, 6, 258, 26, 9)
+			psearch:GetPropertyChangedSignal("Text"):Connect(function() if pmDraw then pmDraw() end end)
+			psearch.FocusLost:Connect(function(enter, i)
+				if enter and pmFirst and psearch.Text ~= "" then L.setPm(pmFirst)
+				elseif i and i.KeyCode == Enum.KeyCode.Escape then pmlist.Visible = false end
+			end)
 			inner.InputBegan:Connect(function(i) -- a click on a log line closes the list (hover must not: the list sits over this area)
 				if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then pmlist.Visible = false end
 			end)
-			local pmRows = {}
+			-- (pmRows, pmPeople, psearch, pmDraw and pmFirst are declared with pmFill above)
 			-- nil = this client may not ask (a server-only call in some places), so the row is left enabled
 			local function canWhisper(p)
 				local ok, r = pcall(function() return ctx.TextChatService:CanUsersDirectChatAsync(ctx.lp.UserId, { p.UserId }) end)
@@ -12300,37 +11975,76 @@ do
 				if ok2 and type(v) == "boolean" then return v end
 			end
 			local function pmDim(e) e.b.Active, e.b.Text = false, e.p.Name .. "   no whisper" end -- greyed: their privacy settings refuse a whisper
-			function pmFill()
+			function pmDraw() -- Everyone first, then who matches the search (by username or display name); with nothing typed, the people you whispered lead
 				clear(pmsc)
-				pmRows = {}
-				local list = ctx.findPlayers("others")
-				table.sort(list, function(a, b) return a.Name:lower() < b.Name:lower() end)
+				pmRows, pmFirst = {}, nil
+				local q = (psearch.Text or ""):lower():match("^%s*@?(.-)%s*$")
 				local own = btn(pmsc, "Everyone (all chat)", 0, 0, 1, 24, (L.pm == nil) and "ctrlOn" or "ctrlOff", BTN_OFF, function() L.setPm(nil) end, 9)
-				own.Size, own.TextXAlignment = UDim2.new(1, -8, 0, 24), Enum.TextXAlignment.Left
-				for i, p in ipairs(list) do
-					local b = btn(pmsc, p.Name, 0, 0, 1, 24, (L.pm == p.Name) and "ctrlOn" or "ctrlOff", BTN_OFF, function() L.setPm(p.Name) end, 9)
+				own.Size, own.TextXAlignment, own.LayoutOrder = UDim2.new(1, -8, 0, 24), Enum.TextXAlignment.Left, 0
+				local recent = {}
+				for i, n in ipairs(LG.hist.Whisper) do recent[n] = i end
+				local rows = {}
+				for _, p in ipairs(pmPeople) do
+					local nm, dn, rank = p.Name:lower(), p.DisplayName:lower(), nil
+					if q == "" then rank = recent[p.Name] or 100
+					elseif nm == q or dn == q then rank = 0
+					elseif nm:sub(1, #q) == q or dn:sub(1, #q) == q then rank = 1
+					elseif nm:find(q, 1, true) or dn:find(q, 1, true) then rank = 2 end
+					if rank then rows[#rows + 1] = { p = p, rank = rank, k = nm } end
+				end
+				table.sort(rows, function(a, b) if a.rank ~= b.rank then return a.rank < b.rank end return a.k < b.k end)
+				local shown = math.min(#rows, 60)
+				for i = 1, shown do
+					local p = rows[i].p
+					local label = p.DisplayName ~= p.Name and (p.DisplayName .. "  @" .. p.Name) or p.Name
+					local b = btn(pmsc, label, 0, 0, 1, 24, (L.pm == p.Name) and "ctrlOn" or "ctrlOff", BTN_OFF, function() L.setPm(p.Name) end, 9)
 					b.Size, b.LayoutOrder, b.TextXAlignment, b.TextTruncate = UDim2.new(1, -8, 0, 24), i, Enum.TextXAlignment.Left, Enum.TextTruncate.AtEnd
 					local e = { b = b, p = p }
 					pmRows[p.UserId] = e
-					if L.ok[p.UserId] == nil then -- the check yields: the row starts enabled and greys when the answer comes
-						task.spawn(function()
-							local v = canWhisper(p)
-							if v ~= nil then L.ok[p.UserId] = v end
-							if v == false and pmRows[p.UserId] then pmDim(pmRows[p.UserId]) end
-						end)
-					elseif L.ok[p.UserId] == false then pmDim(e) end
+					if L.ok[p.UserId] == false then pmDim(e) else pmFirst = pmFirst or p.Name end
 				end
-				pmlist.Size = UDim2.fromOffset(250, math.min(300, 46 + (1 + #list) * 28))
+				if shown == 0 then
+					local none = txt(pmsc, q == "" and "no one else is here" or "no one matches", 9, "dim", 6, 0, 200, 20)
+					none.LayoutOrder = 1
+				end
+				pmlist.Size = UDim2.fromOffset(270, math.clamp(52 + (1 + math.max(shown, 1)) * 28, 120, math.min(300, L.h - 90)))
+			end
+			function pmFill()
+				pmPeople = ctx.findPlayers("others")
+				psearch.Text = ""
+				pmDraw()
+				-- one question for everyone not asked yet; the rows that cannot be whispered grey when the answer comes
+				local ask, ids = {}, {}
+				for _, p in ipairs(pmPeople) do
+					if L.ok[p.UserId] == nil then ask[#ask + 1] = p; ids[#ids + 1] = p.UserId end
+				end
+				if #ids == 0 then return end
+				task.spawn(function()
+					local ok, r = pcall(function() return ctx.TextChatService:CanUsersDirectChatAsync(ctx.lp.UserId, ids) end)
+					if ok and type(r) == "table" then
+						local allowed = {}
+						for _, id in ipairs(r) do allowed[id] = true end
+						for _, p in ipairs(ask) do L.ok[p.UserId] = allowed[p.UserId] == true end
+					else
+						for _, p in ipairs(ask) do local v = canWhisper(p); if v ~= nil then L.ok[p.UserId] = v end end
+					end
+					if pmlist.Visible then pmDraw() end
+				end)
 			end
 			function L.setPm(name) -- nil = back to the normal chat
-				L.pm = name
+L.pm = name
+				if name then remember("Whisper", name) end
 				pmlist.Visible = false
 				for _, p in pairs(panes) do p.stale = true end
 				layout()
 				L.select("Chat")
 			end
-			entry = input(frame, "", 12, 0, WW - 24, 28, 10, "ctrlOff", BTN_OFF, { Font = FONT_CODE })
-			entry.Parent.AnchorPoint, entry.Parent.Position, entry.Parent.Size = Vector2.new(0, 1), UDim2.new(0, 12, 1, -12), UDim2.new(1, -24, 0, 28)
+			entry = input(comp or frame, "", 12, 0, WW - 24, 28, 10, "ctrlOff", BTN_OFF, { Font = FONT_CODE })
+			if NEWUI then
+				entry.Parent.AnchorPoint, entry.Parent.Position, entry.Parent.Size = Vector2.new(0, 0), UDim2.fromOffset(12, 7), UDim2.new(1, -24, 0, 28)
+			else
+				entry.Parent.AnchorPoint, entry.Parent.Position, entry.Parent.Size = Vector2.new(0, 1), UDim2.new(0, 12, 1, -12), UDim2.new(1, -24, 0, 28)
+			end
 			entry.FocusLost:Connect(function(enter)
 				if not enter then return end
 				local s = entry.Text
@@ -12436,6 +12150,8 @@ do
 			assert(pmHit({ tag = "WHISPER", text = "yo", who = "to Bob", pm = "Bob" }, "Bob"), "whisper view: your own line")
 			assert(not pmHit({ tag = "CHAT", text = "hello all", who = "Jim" }, "Bob"), "whisper view: someone else's chat")
 			assert(pmHit({ tag = "CHAT", text = "join us", who = "Bob" }, "Bob"), "whisper view: their own chat")
+			assert(not pmHit({ tag = "CHAT", text = "hi", who = "Bobby" }, "Bob"), "whisper view: a longer name that contains theirs")
+			assert(pmHit({ tag = "WHISPER", text = "yo", who = "[To Bob]" }, "Bob"), "whisper view: a whisper you sent them")
 			st0()
 		end
 	end
@@ -12475,7 +12191,7 @@ end
 -- ui.prefTab: PG_PREFS builds this tab. c = the tab container, W = its inner width
 ui.prefTab, ui.prefHide = ui.prefTab or {}, ui.prefHide or {}
 ui.prefTab["Look and feel"] = function(c, W)
-	local pg = new("Frame", { Size = UDim2.new(1, 0, 0, 430), BackgroundTransparency = 1, LayoutOrder = nx() }, c) -- absolute rows on a fixed height, so the last row is never cut off
+	local pg = new("Frame", { Size = UDim2.new(1, 0, 0, 524), BackgroundTransparency = 1, LayoutOrder = nx() }, c) -- absolute rows on a fixed height, so the last row is never cut off
 	local X0 = W - 252 -- left edge of the control column, its right edge sits 20 px from the edge
 	local function label(str, x, y) txt(pg, str, 12, "text", x, y, X0 - x - 10, 19) end
 	local function cols(n, step) local t = {} for i = 1, n do t[i] = X0 + (i - 1) * step end return t end
@@ -12586,6 +12302,13 @@ ui.prefTab["Look and feel"] = function(c, W)
 	seg(pg, 362, cols(4, 60), 52, { { "0x", 0 }, { "0.5x", 0.5 }, { "1.0x", 1 }, { "1.5x", 1.5 } }, "blur")
 	label("Position", 33, 402)
 	seg(pg, 400, cols(3, 80), 72, { { "Bottom", "Bottom" }, { "Center", "Center" }, { "Top", "Top" } }, "pos")
+	fr(pg, 17, 434, W - 34, 1, "edge", 0.6)
+	txt(pg, "Interface", 14, "text", 21, 446, 214, 23, { Font = FONT_B })
+	label("Interface style", 33, 484)
+	seg(pg, 482, { X0, X0 + 116 }, 108, { { "New UI", "new" }, { "Legacy UI", "legacy" } }, "uiMode", function(v)
+		ctx.notify((v == "legacy" and "Legacy UI" or "New UI") .. " selected. Restart rOSAD (run the script again) to apply it.", 7)
+	end)
+	txt(pg, "New UI is the dark glass redesign. Legacy UI is the original look. A change applies after rOSAD is run again.", 8, "sub", 33, 510, W - 80, 14)
 end
 -- [/PG_LOOK]
 
@@ -12593,14 +12316,16 @@ end
 -- ===== page: Load scripts (slide 8: rows 76px flush, 11pt title, 8pt description, 94x23 button) ===========
 ui.lazy("Load scripts", function() -- built on first open, not at execute
 	local pg = pages["Load scripts"]
-	local sbox = input(pg, "Search scripts…", 9, 10, L.IW - 21, 32, 11)
+	if NEWUI then fr(pg, 8, 8, L.IW - 16, 44, "ctrlOff", 0.55, ST.rCtrl, "edge", 1, 0.75) end
+	local sbox = input(pg, "Search scripts…", NEWUI and 16 or 9, NEWUI and 14 or 10, NEWUI and (L.IW - 48) or (L.IW - 21), 32, 11)
 	ui.listFill(sbox, function()
 		local out = {}
 		for _, g in ipairs(GITHUB) do out[#out + 1] = { text = g.name, hint = g.desc } end
 		for _, b in ipairs(BUILTIN) do out[#out + 1] = { text = b.name, hint = b.desc } end
 		return out
 	end)
-	local list = scroller(pg, 0, 56, L.IW, L.IH - 56)
+	local LY = NEWUI and 62 or 56
+	local list = scroller(pg, 0, LY, L.IW, L.IH - LY)
 	new("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, list)
 	new("UIPadding", { PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 12), PaddingTop = UDim.new(0, 2), PaddingBottom = UDim.new(0, 8) }, list) -- the list inset Players and Servers use: 9 from the left, 12 plus the scrollbar from the right
 
@@ -12617,12 +12342,12 @@ ui.lazy("Load scripts", function() -- built on first open, not at execute
 	-- first click launches, afterwards the button says Relaunch so a double click can't open two copies by accident
 	local CW = L.IW - 21 -- card width: the list is 9 in from the left and 12 plus the scrollbar from the right
 	local function item(name, desc, locked, label, key, action)
-		local r = fr(list, 0, 0, CW, 72, "row", 0.9, 8, "edge", 1, 0.55) -- one card per script, the same rounded row the Preferences tabs use
+		local r = fr(list, 0, 0, CW, 72, "row", NEWUI and 0.82 or 0.9, NEWUI and ST.rCtrl or 8, "edge", 1, NEWUI and 0.72 or 0.55) -- one card per script
 		r.Size, r.LayoutOrder = UDim2.new(1, 0, 0, 72), nx()
 		S.lit(r)
 		txt(r, (locked and "🔒 " or "") .. name, 12, "text2", 16, 12, CW - 136, 18, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
 		txt(r, desc, 9, "sub", 16, 33, CW - 136, 26, { TextWrapped = true, TextTruncate = Enum.TextTruncate.AtEnd })
-		return btn(r, S.launched[key] and "Relaunch" or label, CW - 112, 23, 96, 25, "btnFill", BTN_OFF, function(b)
+		return btn(r, S.launched[key] and "Relaunch" or label, NEWUI and (CW - 118) or (CW - 112), 23, NEWUI and 100 or 96, NEWUI and 27 or 25, "btnFill", BTN_OFF, function(b)
 			if b.Text == "Loading..." then return end -- a double click used to fetch and run it twice
 			b.Text = "Loading..."
 			task.spawn(function()
@@ -12684,7 +12409,8 @@ end)
 -- ===== page: Commands (every command with its function, arguments and modifier) ======================
 ui.lazy("Commands", function() -- built on first open, not at execute
 	local pg = pages["Commands"]
-	local sbox = input(pg, "Search commands, or what they do…", 9, 10, L.IW - 21, 32, 11)
+	if NEWUI then fr(pg, 8, 8, L.IW - 16, 44, "ctrlOff", 0.55, ST.rCtrl, "edge", 1, 0.75) end
+	local sbox = input(pg, "Search commands, or what they do…", NEWUI and 16 or 9, NEWUI and 14 or 10, NEWUI and (L.IW - 48) or (L.IW - 21), 32, 11)
 	ui.autofill(sbox, function(t)
 		local out = {}
 		if t == "" then return out end
@@ -12694,7 +12420,8 @@ ui.lazy("Commands", function() -- built on first open, not at execute
 		end
 		return out
 	end)
-	local list = scroller(pg, 0, 56, L.IW, L.IH - 56)
+	local CLY = NEWUI and 62 or 56
+	local list = scroller(pg, 0, CLY, L.IW, L.IH - CLY)
 	local CW = L.IW - 21 -- card width: the list is 9 in from the left and 12 plus the scrollbar from the right
 	new("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, list)
 	new("UIPadding", { PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 12), PaddingTop = UDim.new(0, 2), PaddingBottom = UDim.new(0, 8) }, list)
@@ -12705,16 +12432,25 @@ ui.lazy("Commands", function() -- built on first open, not at execute
 		local n = 0
 		for _, e in ipairs(hits) do
 			n = n + 1
-			local r = fr(list, 0, 0, CW, 72, "row", 0.9, 8, "edge", 1, 0.55) -- one card per command, like Load scripts
+			local r = fr(list, 0, 0, CW, 72, "row", NEWUI and 0.82 or 0.9, NEWUI and ST.rCtrl or 8, "edge", 1, NEWUI and 0.72 or 0.55) -- one card per command, like Load scripts
 			r.Size, r.LayoutOrder = UDim2.new(1, 0, 0, 72), n
 				S.lit(r)
 			local names = {}
 			for _, nm in ipairs(e.names) do names[#names + 1] = nm end
 			local head = table.concat(names, " / ")
-			txt(r, head, 12, "text2", 16, 9, CW - 130, 18, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
-			if e.args ~= "" then txt(r, e.args, 9, "dim", 16, 9, CW - 32, 18, { TextXAlignment = Enum.TextXAlignment.Right, TextYAlignment = Enum.TextYAlignment.Center }) end
-			txt(r, e.desc ~= "" and e.desc or "-", 9, "sub", 16, 31, CW - 32, 22, { TextWrapped = true, TextTruncate = Enum.TextTruncate.AtEnd })
-			txt(r, NOLOOP[e.canon] and "modifier: none" or ("modifier: loop^" .. e.canon), 8, "dim", 16, 56, CW - 32, 12)
+			local chipW = math.min(CW - 170, #e.args * 6 + 16)
+			if NEWUI then
+				txt(r, head, 11, "text2", 16, 10, CW - 170, 20, { Font = FONT_CODE, TextTruncate = Enum.TextTruncate.AtEnd })
+				if e.args ~= "" then
+					local chip = fr(r, CW - 16 - chipW, 10, chipW, 20, "ctrlOff", 0.5, 8, "edge", 1, 0.8)
+					txt(chip, e.args, 8, "accentText", 0, 3, chipW, 14, { TextXAlignment = Enum.TextXAlignment.Center, Font = FONT_CODE, TextTruncate = Enum.TextTruncate.AtEnd })
+				end
+			else
+				txt(r, head, 12, "text2", 16, 9, CW - 130, 18, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
+				if e.args ~= "" then txt(r, e.args, 9, "dim", 16, 9, CW - 32, 18, { TextXAlignment = Enum.TextXAlignment.Right, TextYAlignment = Enum.TextYAlignment.Center }) end
+			end
+			txt(r, e.desc ~= "" and e.desc or "-", 9, "sub", 16, NEWUI and 34 or 31, CW - 32, 22, { TextWrapped = true, TextTruncate = Enum.TextTruncate.AtEnd })
+			txt(r, NOLOOP[e.canon] and "modifier: none" or ("modifier: loop^" .. e.canon), 8, "dim", 16, NEWUI and 58 or 56, CW - 32, 12)
 		end
 		if n == 0 then empty(list, "No command matches that.") end
 	end
@@ -12734,6 +12470,14 @@ local function flow(name)
 end
 local function fhdr(sc, str)
 	ui.tick()
+	if NEWUI then -- section heading: accent mark, title and a hairline divider under it
+		local wrap = new("Frame", { Size = UDim2.new(1, 0, 0, 28), BackgroundTransparency = 1, LayoutOrder = nx() }, sc)
+		fr(wrap, 0, 5, 3, 16, "accent", 0, 2)
+		txt(wrap, str, 14, "text", 14, 0, 400, 24, { Font = FONT_B })
+		local dv = fr(wrap, 0, 27, 400, 1, "edge", 0.6)
+		dv.Size = UDim2.new(1, 0, 0, 1)
+		return wrap
+	end
 	local h = txt(sc, str, 14, "text", 0, 0, 400, 23, { LayoutOrder = nx(), Font = FONT_B })
 	fr(h, -10, 4, 3, 15, "accent", 0, 2) -- accent mark in the left margin
 	return h
@@ -12741,6 +12485,14 @@ end
 -- label on the left, a right-anchored group (width w) on the right
 local function frow(sc, str, w)
 	ui.tick()
+	if NEWUI then -- New UI: each setting sits on its own card row
+		local r = fr(sc, 0, 0, 0, 32, "row", 0.82, ST.rCtrl, "edge", 1, 0.75)
+		r.Size, r.LayoutOrder = UDim2.new(1, 0, 0, 32), nx()
+		local t = txt(r, str, 11.5, "text2", 14, 0, 0, 32, { TextTruncate = Enum.TextTruncate.AtEnd, TextYAlignment = Enum.TextYAlignment.Center })
+		t.Size = UDim2.new(1, -(28 + w), 0, 32)
+		local c = new("Frame", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0.5, 0), Size = UDim2.fromOffset(w, 23), BackgroundTransparency = 1 }, r)
+		return c
+	end
 	local r = new("Frame", { Size = UDim2.new(1, 0, 0, 23), BackgroundTransparency = 1, LayoutOrder = nx() }, sc)
 	local t = txt(r, str, 12, "text", 12, 2, math.max(60, L.IW - 72 - w), 19, { TextTruncate = Enum.TextTruncate.AtEnd }) -- never runs under the control
 	t.Size = UDim2.new(1, -(72 + w), 0, 19) -- the row is 48 px narrower than the page inside a flow scroller, so the label is measured on the row, not on L.IW
@@ -12753,9 +12505,19 @@ end
 ui.lazy("Autostart", function() -- built on first open, not at execute
 	local pg = flow("Autostart")
 	fhdr(pg, "Autostart")
-	seg(frow(pg, "Start these when rOSAD runs", 102), 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "onExec", function() end, cfg.autostart)
+	local CW = L.IW - 48 -- flow scroller inner width (24 px padding each side)
+	if NEWUI then -- master switch: card row with title, explanation and the On/Off switch
+		local master = fr(pg, 0, 0, 0, 60, "row", 0.82, ST.rCtrl, "edge", 1, 0.75)
+		master.Size, master.LayoutOrder = UDim2.new(1, 0, 0, 60), nx()
+		txt(master, "Start these when rOSAD runs", 11.5, "text2", 16, 10, CW - 160, 18, { Font = FONT_B })
+		txt(master, "Runs the list below at launch, in order.", 8.5, "dim", 16, 31, CW - 160, 14)
+		local ctrl = new("Frame", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -14, 0.5, 0), Size = UDim2.fromOffset(102, 23), BackgroundTransparency = 1 }, master)
+		seg(ctrl, 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "onExec", function() end, cfg.autostart)
+	else
+		seg(frow(pg, "Start these when rOSAD runs", 102), 0, { 0, 55 }, 47, { { "On", true }, { "Off", false } }, "onExec", function() end, cfg.autostart)
+	end
 	local list = new("Frame", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = nx() }, pg)
-	new("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, list)
+	new("UIListLayout", { Padding = UDim.new(0, NEWUI and 6 or 4), SortOrder = Enum.SortOrder.LayoutOrder }, list)
 	local KIND = { builtin = "Built-in", github = "GitHub", ["local"] = "Local file", url = "Link", cmd = "Command" }
 	-- quick commands: { button text, command line }. "arvc on" and not "arvc", because a bare toggle would switch it OFF when it is already on.
 	local QUICK = { { "Anti ear rape", "antiearrape" }, { "Auto rejoin on VC ban", "arvc on" }, { "Anti fling", "antifling" }, { "Anti sit", "antisit" },
@@ -12773,109 +12535,172 @@ ui.lazy("Autostart", function() -- built on first open, not at execute
 			if it.kind == kind and it.ref == ref then return true end
 		end
 	end
-	local function label(str) txt(list, str, 11, "sub", 0, 0, 400, 20, { LayoutOrder = nx() }) end
+	local function label(str) -- section heading
+		ui.tick()
+		if NEWUI then
+			local h = new("Frame", { Size = UDim2.new(1, 0, 0, 24), BackgroundTransparency = 1, LayoutOrder = nx() }, list)
+			fr(h, 0, 6, 3, 12, "accent", 0, 2)
+			txt(h, str, 11, "text2", 11, 0, CW - 20, 24, { Font = FONT_B })
+			return h
+		end
+		txt(list, str, 11, "sub", 0, 0, 400, 20, { LayoutOrder = nx() })
+	end
 	local function card(h)
-		local r = fr(list, 0, 0, 0, h, "row", 0.9, 8, "edge", 1, 0.55) -- the same rounded row the other lists use
+		local r = fr(list, 0, 0, 0, h, "row", NEWUI and 0.82 or 0.9, NEWUI and ST.rCtrl or 8, "edge", 1, NEWUI and 0.72 or 0.55) -- the same rounded row the other lists use
 		r.Size, r.LayoutOrder = UDim2.new(1, 0, 0, h), nx()
 		return r
+	end
+	local cbox
+	local function addCmd()
+		local line = ((cbox.Text:gsub("^%s*;", "")):match("^%s*(.-)%s*$"))
+		local first = line:match("^(%S+)")
+		local canon = first and ctx.Aliases[first:lower()]
+		if not canon then return ctx.notify("Unknown command: " .. tostring(first or "")) end
+		if canon == "arjvc" and line == first then line = line .. " on" end
+		if has("cmd", line) then return ctx.notify("Already in the list") end
+		add({ name = ";" .. line, kind = "cmd", ref = line })
 	end
 
 	render = function()
 		clear(list)
 		local items = cfg.autostart.items
 		label("Your autostart list (" .. #items .. ")")
-		if #items == 0 then txt(list, "Nothing yet. Add a command or a script below.", 10, "dim", 0, 0, 400, 20, { LayoutOrder = nx() }) end
+		if #items == 0 then
+			if NEWUI then -- empty state: designed card with a hint for the next step
+				local e = card(64)
+				fr(e, 16, 20, 3, 24, "accent", 0.35, 2)
+				txt(e, "Nothing yet. Add a command or a script below.", 10.5, "text2", 30, 14, CW - 44, 16, { Font = FONT_B })
+				txt(e, "Quick commands, a command line and scripts from the lists below all start with rOSAD.", 8.5, "dim", 30, 34, CW - 44, 14, { TextTruncate = Enum.TextTruncate.AtEnd })
+			else
+				txt(list, "Nothing yet. Add a command or a script below.", 10, "dim", 0, 0, 400, 20, { LayoutOrder = nx() })
+			end
+		end
 		for idx, it in ipairs(items) do
-			local r = card(48)
-			txt(r, it.name, 11, "text2", 12, 6, 270, 18, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
-			txt(r, (KIND[it.kind] or it.kind) .. ((it.kind == "url" or it.kind == "cmd") and (": " .. it.ref) or ""), 8, "sub", 12, 27, 270, 14, { TextTruncate = Enum.TextTruncate.AtEnd })
-			local rb = btn(r, it.respawn and "After reset: On" or "After reset: Off", L.IW - 244, 12, 100, 23, "ctrlOff", BTN_OFF, function(b)
-				it.respawn = not it.respawn
-				save()
-				b.Text = it.respawn and "After reset: On" or "After reset: Off"
-				setFill(b, it.respawn and "ctrlOn" or "ctrlOff", it.respawn and BTN_ON or BTN_OFF)
-			end)
-			if it.respawn then setFill(rb, "ctrlOn", BTN_ON) end
-			btn(r, "Remove", L.IW - 136, 12, 76, 23, "danger", nil, function()
-				ui.confirm("Remove this autostart entry?", "\"" .. tostring(it.name) .. "\" will not start with rOSAD any more.", function()
-					local i = table.find(cfg.autostart.items, it) -- by identity: the list may have been redrawn while the popup was open
-					if i then table.remove(cfg.autostart.items, i) end
-					save(); render()
-				end, "Remove")
-			end)
+			local r = card(NEWUI and 54 or 48)
+			if NEWUI then
+				fr(r, 0, 10, 3, 34, "accent", 0, 2)
+				txt(r, it.name, 11, "text2", 16, 8, CW - 256, 18, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
+				txt(r, (KIND[it.kind] or it.kind) .. ((it.kind == "url" or it.kind == "cmd") and (": " .. it.ref) or ""), 8.5, "sub", 16, 29, CW - 256, 14, { TextTruncate = Enum.TextTruncate.AtEnd })
+				local rb = btn(r, it.respawn and "After reset: On" or "After reset: Off", CW - 12 - 76 - 8 - 112, 15, 112, 24, "ctrlOff", BTN_OFF, function(b)
+					it.respawn = not it.respawn
+					save()
+					b.Text = it.respawn and "After reset: On" or "After reset: Off"
+					setFill(b, it.respawn and "ctrlOn" or "ctrlOff", it.respawn and BTN_ON or BTN_OFF)
+				end)
+				if it.respawn then setFill(rb, "ctrlOn", BTN_ON) end
+				btn(r, "Remove", CW - 12 - 76, 15, 76, 24, "danger", nil, function()
+					ui.confirm("Remove this autostart entry?", "\"" .. tostring(it.name) .. "\" will not start with rOSAD any more.", function()
+						local i = table.find(cfg.autostart.items, it) -- by identity: the list may have been redrawn while the popup was open
+						if i then table.remove(cfg.autostart.items, i) end
+						save(); render()
+					end, "Remove")
+				end)
+			else
+				txt(r, it.name, 11, "text2", 12, 6, 270, 18, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
+				txt(r, (KIND[it.kind] or it.kind) .. ((it.kind == "url" or it.kind == "cmd") and (": " .. it.ref) or ""), 8, "sub", 12, 27, 270, 14, { TextTruncate = Enum.TextTruncate.AtEnd })
+				local rb = btn(r, it.respawn and "After reset: On" or "After reset: Off", L.IW - 244, 12, 100, 23, "ctrlOff", BTN_OFF, function(b)
+					it.respawn = not it.respawn
+					save()
+					b.Text = it.respawn and "After reset: On" or "After reset: Off"
+					setFill(b, it.respawn and "ctrlOn" or "ctrlOff", it.respawn and BTN_ON or BTN_OFF)
+				end)
+				if it.respawn then setFill(rb, "ctrlOn", BTN_ON) end
+				btn(r, "Remove", L.IW - 136, 12, 76, 23, "danger", nil, function()
+					ui.confirm("Remove this autostart entry?", "\"" .. tostring(it.name) .. "\" will not start with rOSAD any more.", function()
+						local i = table.find(cfg.autostart.items, it)
+						if i then table.remove(cfg.autostart.items, i) end
+						save(); render()
+					end, "Remove")
+				end)
+			end
 		end
 
 		label("Add a command")
-		local chips = new("Frame", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = nx() }, list)
-		new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Wraps = true, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, chips)
-		for _, q in ipairs(QUICK) do
-			if not has("cmd", q[2]) then
+		local avail = {}
+		for _, q in ipairs(QUICK) do if not has("cmd", q[2]) then avail[#avail + 1] = q end end
+		if #avail == 0 then
+			txt(list, "Every quick command is already in the list.", 9, "dim", 0, 0, 400, 20, { LayoutOrder = nx() })
+		elseif NEWUI then
+			local qcard = card(0)
+			qcard.AutomaticSize = Enum.AutomaticSize.Y
+			new("UIPadding", { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12), PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 12) }, qcard)
+			local chips = new("Frame", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1 }, qcard)
+			new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Wraps = true, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, chips)
+			for i, q in ipairs(avail) do
+				btn(chips, q[1], 0, 0, #q[1] * 6.6 + 22, 27, "btnFill", BTN_OFF, function() add({ name = q[1], kind = "cmd", ref = q[2] }) end).LayoutOrder = i
+			end
+		else
+			local chips = new("Frame", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = nx() }, list)
+			new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Wraps = true, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, chips)
+			for _, q in ipairs(avail) do
 				btn(chips, q[1], 0, 0, #q[1] * 7 + 22, 23, "btnFill", BTN_OFF, function() add({ name = q[1], kind = "cmd", ref = q[2] }) end).LayoutOrder = nx()
 			end
 		end
-		local crow = new("Frame", { Size = UDim2.new(1, 0, 0, 23), BackgroundTransparency = 1, LayoutOrder = nx() }, list)
-		local cbox = input(crow, "any command, e.g. speed 30", 0, 0, 0, 23, 9, "ctrlOff", BTN_OFF)
-		ui.cmdFill(cbox)
-		cbox.Parent.Size = UDim2.new(1, -112, 0, 23)
-		local cb = btn(crow, "Add command", 0, 0, 104, 23, "primary", nil, function()
-			local line = ((cbox.Text:gsub("^%s*;", "")):match("^%s*(.-)%s*$"))
-			local first = line:match("^(%S+)")
-			local canon = first and ctx.Aliases[first:lower()]
-			if not canon then return ctx.notify("Unknown command: " .. tostring(first or "")) end
-			if canon == "arjvc" and line == first then line = line .. " on" end
-			if has("cmd", line) then return ctx.notify("Already in the list") end
-			add({ name = ";" .. line, kind = "cmd", ref = line })
-		end)
-		cb.AnchorPoint = Vector2.new(1, 0); cb.Position = UDim2.new(1, 0, 0, 0)
+		do
+			local crow = NEWUI and card(46) or new("Frame", { Size = UDim2.new(1, 0, 0, 23), BackgroundTransparency = 1, LayoutOrder = nx() }, list)
+			if NEWUI then
+				cbox = input(crow, "any command, e.g. speed 30", 12, 10, CW - 24 - 8 - 108, 26, 9, "ctrlOff", BTN_OFF)
+				ui.cmdFill(cbox)
+				btn(crow, "Add command", CW - 12 - 104, 10, 104, 26, "primary", nil, addCmd)
+			else
+				cbox = input(crow, "any command, e.g. speed 30", 0, 0, 0, 23, 9, "ctrlOff", BTN_OFF)
+				ui.cmdFill(cbox)
+				cbox.Parent.Size = UDim2.new(1, -112, 0, 23)
+				local cb = btn(crow, "Add command", 0, 0, 104, 23, "primary", nil, addCmd)
+				cb.AnchorPoint = Vector2.new(1, 0); cb.Position = UDim2.new(1, 0, 0, 0)
+			end
+		end
 
 		label("Add a script")
 		local shown = 0
+		local function scriptRow(name, addKind, onAdd)
+			shown = shown + 1
+			if NEWUI then
+				local r = card(42)
+				txt(r, name, 10.5, "text2", 16, 12, CW - 130, 18, { TextTruncate = Enum.TextTruncate.AtEnd })
+				btn(r, "Add", CW - 12 - 84, 9, 84, 24, "btnFill", BTN_OFF, onAdd)
+			else
+				local r = card(34)
+				txt(r, name, 10, "text2", 12, 8, 380, 18, { TextTruncate = Enum.TextTruncate.AtEnd })
+				btn(r, "Add", L.IW - 138, 5, 82, 23, "btnFill", BTN_OFF, onAdd)
+			end
+		end
 		for _, b in ipairs(BUILTIN) do
 			local filled = (b.src:gsub("%-%-[^\n]*", "")):match("%S")
-			if filled and not has("builtin", b.name) then
-				shown = shown + 1
-				local r = card(34)
-				txt(r, b.name, 10, "text2", 12, 8, 380, 18, { TextTruncate = Enum.TextTruncate.AtEnd })
-				btn(r, "Add", L.IW - 138, 5, 82, 23, "btnFill", BTN_OFF, function() add({ name = b.name, kind = "builtin", ref = b.name }) end)
-			end
+			if filled and not has("builtin", b.name) then scriptRow(b.name, "builtin", function() add({ name = b.name, kind = "builtin", ref = b.name }) end) end
 		end
 		if HAS_FS and HAS_LOAD then
 			local ok, files = pcall(listfiles, DIR .. "/scripts")
 			for _, f in ipairs(ok and files or {}) do
 				local n = f:match("([^/\\]+)$")
 				if n and (n:sub(-4) == ".lua" or n:sub(-4) == ".txt") and not has("local", f) then
-					shown = shown + 1
-					local r = card(34)
-					txt(r, n .. "  (local file)", 10, "text2", 12, 8, 380, 18, { TextTruncate = Enum.TextTruncate.AtEnd })
-					btn(r, "Add", L.IW - 138, 5, 82, 23, "btnFill", BTN_OFF, function() add({ name = n, kind = "local", ref = f }) end)
+					scriptRow(n .. "  (local file)", "local", function() add({ name = n, kind = "local", ref = f }) end)
 				end
 			end
 		end
 		for _, g in ipairs(GITHUB) do
-			if not has("github", g.name) then
-				shown = shown + 1
-				local r = card(34)
-				txt(r, g.name .. "  (GitHub)", 10, "text2", 12, 8, 380, 18, { TextTruncate = Enum.TextTruncate.AtEnd })
-				btn(r, "Add", L.IW - 138, 5, 82, 23, "btnFill", BTN_OFF, function() add({ name = g.name, kind = "github", ref = g.name }) end)
-			end
+			if not has("github", g.name) then scriptRow(g.name .. "  (GitHub)", "github", function() add({ name = g.name, kind = "github", ref = g.name }) end) end
 		end
 		if shown == 0 then txt(list, "Everything available is already added.", 10, "dim", 0, 0, 400, 20, { LayoutOrder = nx() }) end
 
 		label("Or add by link")
-		local row = new("Frame", { Size = UDim2.new(1, 0, 0, 23), BackgroundTransparency = 1, LayoutOrder = nx() }, list)
-		local link = input(row, "https://raw.githubusercontent.com/...", 0, 0, 0, 23, 9, "ctrlOff", BTN_OFF)
-		ui.listFill(link, function()
-			local out = {}
-			for _, g in ipairs(GITHUB) do out[#out + 1] = { text = g.url, hint = g.name } end
-			return out
-		end, true)
-		link.Parent.Size = UDim2.new(1, -90, 0, 23)
-		local ab = btn(row, "Add link", 0, 0, 82, 23, "primary", nil, function()
-			local u = link.Text:match("^%s*(.-)%s*$")
-			if not u:match("^https?://") then return ctx.notify("That doesn't look like a link") end
-			add({ name = u:match("([^/]+)$") or u, kind = "url", ref = u })
-		end)
-		ab.AnchorPoint = Vector2.new(1, 0); ab.Position = UDim2.new(1, 0, 0, 0)
+		do
+			local row = NEWUI and card(46) or new("Frame", { Size = UDim2.new(1, 0, 0, 23), BackgroundTransparency = 1, LayoutOrder = nx() }, list)
+			local lx, ly, lw, lh, bx, by, bw, bh = NEWUI and 12 or 0, NEWUI and 10 or 0, NEWUI and (CW - 24 - 8 - 92) or 0, NEWUI and 26 or 23, NEWUI and (CW - 12 - 88) or 0, NEWUI and 10 or 0, NEWUI and 88 or 82, NEWUI and 26 or 23
+			local link = input(row, "https://raw.githubusercontent.com/...", lx, ly, lw, lh, 9, "ctrlOff", BTN_OFF)
+			ui.listFill(link, function()
+				local out = {}
+				for _, g in ipairs(GITHUB) do out[#out + 1] = { text = g.url, hint = g.name } end
+				return out
+			end, true)
+			if not NEWUI then link.Parent.Size = UDim2.new(1, -90, 0, 23) end
+			local ab = btn(row, "Add link", bx, by, bw, bh, "primary", nil, function()
+				local u = link.Text:match("^%s*(.-)%s*$")
+				if not u:match("^https?://") then return ctx.notify("That doesn't look like a link") end
+				add({ name = u:match("([^/]+)$") or u, kind = "url", ref = u })
+			end)
+			if not NEWUI then ab.AnchorPoint = Vector2.new(1, 0); ab.Position = UDim2.new(1, 0, 0, 0) end
+		end
 	end
 	onShow["Autostart"] = render
 	onHide["Autostart"] = function() clear(list) end
@@ -12925,46 +12750,48 @@ if type(CF.pos) ~= "table" then CF.pos = {} end
 		-- the position is kept as a fraction of the screen and saved (cfg.util.pos), like the profile and the logs window
 local function clampPos(fx, fy) -- the whole window stays on screen, at the scale it is drawn at
 			local v, k = workspace.CurrentCamera.ViewportSize, fit()
-			local hx, hy = math.min(0.5, w * k / 2 / v.X), math.min(0.5, h * k / 2 / v.Y)
-			return math.clamp(fx, hx, 1 - hx), math.clamp(fy, hy, 1 - hy)
+local hx, hy = math.min(0.5, w * k / 2 / v.X), math.min(0.5, h * k / 2 / v.Y)
+			local top = math.min((h * k / 2 + (NEWUI and 56 or 40)) / v.Y, 1 - hy) -- the top stays free for the dynamic island
+			return math.clamp(fx, hx, 1 - hx), math.clamp(fy, top, 1 - hy)
 		end
 		local vp, sp = workspace.CurrentCamera.ViewportSize, CF.pos[key]
 		local saved = type(sp) == "table"
-		local px, py = clampPos(saved and tonumber(sp.x) or 0.5 + ox / vp.X, saved and tonumber(sp.y) or 0.5 + oy / vp.Y)
-		local win = new("CanvasGroup", { Name = "Util_" .. key, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(w, h),
-			Position = UDim2.fromScale(px, py), BackgroundTransparency = 0.03, GroupTransparency = 1, BorderSizePixel = 0, Active = true, ClipsDescendants = true, Visible = false }, gui)
-		paint(win, "BackgroundColor3", "panel")
-		new("UICorner", { CornerRadius = UDim.new(0, ST.rPane) }, win)
-		paint(new("UIStroke", { Thickness = 1, Transparency = 0.3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, win), "Color", "accent")
+		local px, py = clampPos(saved and tonumber(sp.x) or 0.5 + ox * fit() / vp.X, saved and tonumber(sp.y) or 0.5 + oy * fit() / vp.Y) -- first-time offsets grow with the UI scale, so the two windows never start on top of each other
+		-- fade = a full screen fade group, win = the window in it, the same shape as the panel, the profile and the logs: a window that is itself a CanvasGroup cuts off its own glow
+		local fade = new("CanvasGroup", { Name = "Util_" .. key, Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, GroupTransparency = 1, Visible = false }, gui)
+		local win = new("Frame", { Name = "Window", AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(w, h), Position = UDim2.fromScale(px, py), BorderSizePixel = 0, Active = true }, fade)
+		S.sink(win)
+		S.chrome(win, 1, 0.4)
+		if NEWUI then fr(win, 14, 0, w - 28, 2, "accent", 0.7) end
 		local scale = new("UIScale", { Scale = fit() }, win)
-		local spot = S.spot(win, w, h, ST.rPane, 1, win, function() return win.Visible end)
+		local spot = S.spot(win, w, h, ST.rPane, 1, win, function() return fade.Visible end)
 		spot.Position = UDim2.fromOffset(0, 0)
 		local head = new("Frame", { Size = UDim2.new(1, 0, 0, 38), BackgroundTransparency = 1, Active = true }, win)
 		icon(head)
 		txt(head, title, 11, "text", 34, 10, w - 118, 20, { Font = FONT_B })
 		fr(win, 0, 38, w, 1, "edge", 0.75)
 		local body = new("Frame", { Position = UDim2.fromOffset(0, 39), Size = UDim2.fromOffset(w, h - 39), BackgroundTransparency = 1, ClipsDescendants = true, Active = true }, win)
-		local wm = env.KLWM.reg(gui, win, win) -- a click raises it above the panel, the profile, the logs and other scripts' windows
+		local wm = env.KLWM.reg(gui, fade, win) -- a click raises it above the panel, the profile, the logs and other scripts' windows
 		local function reclamp()
 			local nx, ny = clampPos(win.Position.X.Scale, win.Position.Y.Scale)
 			win.Position = UDim2.fromScale(nx, ny)
 		end
-		local api = { win = win, body = body, h = h }
+		local api = { win = fade, frame = win, body = body, h = h }
 		function api.show()
-			if win.Visible and win.GroupTransparency < 0.5 then return env.KLWM.raise(wm) end
-win.Visible = true
+			if fade.Visible and fade.GroupTransparency < 0.5 then return env.KLWM.raise(wm) end
+			fade.Visible = true
 			reclamp()
 			env.KLWM.raise(wm)
 			scale.Scale = fit() * 0.96
-			tw(win, { GroupTransparency = 0 }, 0.16)
+			tw(fade, { GroupTransparency = 0 }, 0.16)
 			tw(scale, { Scale = fit() }, 0.16)
 			ui.syncMouse()
 		end
 		function api.close()
-			tw(win, { GroupTransparency = 1 }, 0.1)
+			tw(fade, { GroupTransparency = 1 }, 0.1)
 			tw(scale, { Scale = fit() * 0.97 }, 0.1)
 			task.delay((cfg.anim == 0 and 0 or dur(0.1)) + 0.04, function()
-				if win.Visible and win.GroupTransparency > 0.99 then win.Visible = false; ui.syncMouse() end
+				if fade.Visible and fade.GroupTransparency > 0.99 then fade.Visible = false; ui.syncMouse() end
 			end)
 		end
 		function api.rescale() scale.Scale = fit(); reclamp() end
@@ -13073,23 +12900,44 @@ local function wdayOf(y, m, d) return (dayNum(y, m, d) + 4) % 7 + 1 end
 		m = math.floor(m + 0.5)
 		return ("UTC%s%02d:%02d"):format(m >= 0 and "+" or "-", math.floor(math.abs(m) / 60), math.abs(m) % 60)
 	end
-local function zoneText(z, utc)
+local function zoneText(z, utc, o) -- o = { h24, secs } when a caller has its own time format (the island does); the clock window uses its settings
+		o = o or CF
 		local off = zoneOff(z, utc)
 		local d = os.date("!*t", utc + off * 60)
 		local h, ap = d.hour, ""
-		if not CF.h24 then
+		if not o.h24 then
 			ap = h >= 12 and " PM" or " AM"
 			h = h % 12
 			if h == 0 then h = 12 end
 		end
 		local ds = CF.fmt == 2 and ("%02d/%02d"):format(d.month, d.day) or ("%02d/%02d"):format(d.day, d.month)
-		return ((CF.secs and "%02d:%02d:%02d" or "%02d:%02d"):format(h, d.min, d.sec)) .. ap, off, ds
+		return ((o.secs and "%02d:%02d:%02d" or "%02d:%02d"):format(h, d.min, d.sec)) .. ap, off, ds
 	end
 
 	-- ---------- TIME TOOLS ----------
 	local tmr = { state = "idle", total = 0, left = 0, endAt = 0, name = "" }
 	local sw = { run = false, base = 0, at = 0, prev = 0, laps = {} }
 	local clk = {}
+	-- country (and state / province) of every city in ZONES, by name: "Country" or "Country|State". shortcut: a city missing here just shows no country
+	-- (kept on clk, not in new locals: buildTime is close to Luau's 60 upvalue limit)
+	clk.INFO = {
+		["Pago Pago"] = "Am. Samoa", ["Honolulu"] = "USA|HI", ["Anchorage"] = "USA|AK", ["Los Angeles"] = "USA|CA", ["Vancouver"] = "Canada|BC", ["Denver"] = "USA|CO",
+		["Mexico City"] = "Mexico", ["Chicago"] = "USA|IL", ["New York"] = "USA|NY", ["Toronto"] = "Canada|ON", ["Halifax"] = "Canada|NS", ["St. John's"] = "Canada|NL",
+		["Caracas"] = "Venezuela", ["La Paz"] = "Bolivia", ["Santiago"] = "Chile", ["Buenos Aires"] = "Argentina", ["Montevideo"] = "Uruguay", ["São Paulo"] = "Brazil|SP",
+		["Rio de Janeiro"] = "Brazil|RJ", ["Nuuk"] = "Greenland", ["Reykjavík"] = "Iceland", ["London"] = "UK", ["Dublin"] = "Ireland", ["Lisbon"] = "Portugal",
+		["Casablanca"] = "Morocco", ["Accra"] = "Ghana", ["Lagos"] = "Nigeria", ["Algiers"] = "Algeria", ["Tunis"] = "Tunisia", ["Cairo"] = "Egypt",
+		["Johannesburg"] = "South Africa", ["Nairobi"] = "Kenya", ["Athens"] = "Greece", ["Helsinki"] = "Finland", ["Kyiv"] = "Ukraine", ["Bucharest"] = "Romania",
+		["Istanbul"] = "Turkey", ["Moscow"] = "Russia", ["Riyadh"] = "Saudi Arabia", ["Tehran"] = "Iran", ["Dubai"] = "UAE", ["Karachi"] = "Pakistan", ["Mumbai"] = "India",
+		["Delhi"] = "India", ["Kathmandu"] = "Nepal", ["Dhaka"] = "Bangladesh", ["Yangon"] = "Myanmar", ["Bangkok"] = "Thailand", ["Jakarta"] = "Indonesia",
+		["Singapore"] = "Singapore", ["Kuala Lumpur"] = "Malaysia", ["Manila"] = "Philippines", ["Hong Kong"] = "Hong Kong", ["Beijing"] = "China", ["Shanghai"] = "China",
+		["Taipei"] = "Taiwan", ["Perth"] = "Australia|WA", ["Tokyo"] = "Japan", ["Seoul"] = "South Korea", ["Brisbane"] = "Australia|QLD", ["Adelaide"] = "Australia|SA",
+		["Sydney"] = "Australia|NSW", ["Melbourne"] = "Australia|VIC", ["Auckland"] = "New Zealand", ["Suva"] = "Fiji", ["Papeete"] = "Fr. Polynesia",
+	}
+	function clk.info(z) -- country, "City, State"
+		local c, s = (clk.INFO[z[1]] or ""):match("^([^|]*)|?(.*)$")
+		return c, z[1] .. (s ~= "" and ", " .. s or "")
+	end
+	function clk.offText(z, now) return offStr(zoneOff(z, now)) end
 	local tabBtn, pageOf, selTab = {}, {}, nil
 	local tmrUI, tmrTick, drawLaps, swUI, swText, clkTick, islandTick
 	tmrUI = function() end -- a timer started from the command bar keeps working before its window exists
@@ -13105,13 +12953,13 @@ local function zoneText(z, utc)
 	end
 
 	local function buildTime()
-		TT = mkWin("time", "Time Tools", 392, 470, -215, -20, function(head)
+		TT = mkWin("time", "Time Tools", 392, NEWUI and 486 or 470, -215, -20, function(head)
 			fr(head, 12, 10, 14, 14, "accent", 0.15, 7)
 			fr(head, 18, 14, 1, 5, "onAccent", 0)
 			fr(head, 19, 18, 4, 1, "onAccent", 0)
 		end)
 		local body = TT.body
-		local content = new("Frame", { Position = UDim2.fromOffset(0, 42), Size = UDim2.fromOffset(392, 389), BackgroundTransparency = 1, ClipsDescendants = true }, body)
+		local content = new("Frame", { Position = UDim2.fromOffset(0, 42), Size = UDim2.fromOffset(392, NEWUI and 404 or 389), BackgroundTransparency = 1, ClipsDescendants = true }, body)
 		selTab = function(n)
 			for t, p in pairs(pageOf) do
 				if t == n then
@@ -13125,19 +12973,22 @@ local function zoneText(z, utc)
 			for t, b in pairs(tabBtn) do setFill(b, t == n and "ctrlOn" or "ctrlOff", t == n and BTN_ON or BTN_OFF) end
 			if n == "Stopwatch" then drawLaps() end
 		end
-		for i, n in ipairs({ "Clock", "Timer", "Stopwatch" }) do
-			tabBtn[n] = btn(body, n, 10 + (i - 1) * 126, 8, 120, 26, "ctrlOff", BTN_OFF, function() selTab(n) end)
+		if NEWUI then S.surf(body, "strip", 8, 6, 376, 32) end
+for i, n in ipairs({ "Clock", "Timer", "Stopwatch", "Island" }) do
+			tabBtn[n] = btn(body, n, NEWUI and (12 + (i - 1) * 93) or (11 + (i - 1) * 94), NEWUI and 10 or 8, 88, NEWUI and 24 or 26, "ctrlOff", BTN_OFF, function() selTab(n) end)
 			pageOf[n] = new("CanvasGroup", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, GroupTransparency = 1, Visible = false }, content)
 		end
+		if NEWUI then fr(body, 12, 42, 368, 1, "edge", 0.6) end
 
 		-- ===== CLOCK =====
 		-- One band for the clock (digital or face), then the world list. A drawer is a card over a scrim that covers the
 		-- page body, so a click can never reach through it to the clock or the world rows.
 		do
 			local pg = pageOf.Clock
-			clk.big = txt(pg, "--:--:--", 30, "text", 0, 84, 392, 44, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Center })
-			clk.sub = txt(pg, "", 9, "sub", 8, 132, 376, 32, { TextXAlignment = Enum.TextXAlignment.Center, TextWrapped = true })
-			local face = new("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 24), Size = UDim2.fromOffset(150, 150), BackgroundTransparency = 0.8, Visible = false }, pg)
+			if NEWUI then S.surf(pg, "card", 10, 34, 372, 184) end
+			clk.big = txt(pg, "--:--:--", 30, "text", 0, 80, 392, 44, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Center })
+			clk.sub = txt(pg, "", 9, "sub", 8, 128, 376, 32, { TextXAlignment = Enum.TextXAlignment.Center, TextWrapped = true })
+			local face = new("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 36), Size = UDim2.fromOffset(150, 150), BackgroundTransparency = 0.8, Visible = false }, pg)
 			paint(face, "BackgroundColor3", "row")
 			new("UICorner", { CornerRadius = UDim.new(1, 0) }, face)
 			paint(new("UIStroke", { Thickness = 1, Transparency = 0.35, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, face), "Color", "edge")
@@ -13159,36 +13010,76 @@ local function zoneText(z, utc)
 			clk.face = face
 
 			-- world clocks: the cities live in cfg.util.zones, and clkTick reads them every tick
-			txt(pg, "World clocks", 8, "hint", 10, 214, 240, 14)
-			local zlist = scroller(pg, 8, 230, 376, 154)
-			new("UIListLayout", { Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, zlist)
+			-- column header: the x of each label is the x of its cell below (rows start 8 px in)
+			if NEWUI then
+				fr(pg, 12, 224, 3, 11, "accent", 0, 2)
+				txt(pg, "WORLD CLOCKS", 8, "text2", 20, 222, 200, 14, { Font = FONT_B })
+			end
+			for _, h in ipairs({ { "COUNTRY", 30 }, { "CITY / STATE", 94 }, { "TIME", 196 }, { "TIME ZONE", 278 } }) do txt(pg, h[1], 8, "hint", h[2], NEWUI and 240 or 223, 90, 12, { Font = FONT_B }) end
+			fr(pg, 10, NEWUI and 254 or 237, 368, 1, "edge", 0.55)
+			local zlist = scroller(pg, NEWUI and 10 or 8, NEWUI and 260 or 241, 376, NEWUI and 138 or 136)
+			new("UIListLayout", { Padding = UDim.new(0, 3), SortOrder = Enum.SortOrder.LayoutOrder }, zlist)
 			clk.zrows = {}
+			local drawPick -- the Zones picker's redraw, set below, so a removal here updates it too
 			local function drawZones()
 				clear(zlist)
-				clk.zrows = {}
+				clk.zrows, clk.pend = {}, nil
 				if #CF.zones == 0 then
-					local e = new("Frame", { Size = UDim2.new(1, 0, 0, 36), BackgroundTransparency = 1, LayoutOrder = 1 }, zlist)
-					txt(e, "No world clocks yet. Press Zones, then pick a city. Right-click a row to remove it.", 9, "hint", 4, 4, 340, 30, { TextWrapped = true })
+					if NEWUI then
+						local e = fr(zlist, 0, 0, 366, 64, "row", 0.62, ST.rCtrl, "edge", 1, 0.8)
+						e.LayoutOrder = 1
+						txt(e, "No world clocks yet", 10, "text2", 0, 14, 366, 16, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Center })
+						txt(e, "Press Zones, then pick a city.", 9, "hint", 0, 34, 366, 14, { TextXAlignment = Enum.TextXAlignment.Center })
+					else
+						local e = new("Frame", { Size = UDim2.new(1, -8, 0, 52), BackgroundTransparency = 1, LayoutOrder = 1 }, zlist)
+						txt(e, "No world clocks yet", 10, "sub", 0, 8, 366, 16, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Center })
+						txt(e, "Press Zones, then pick a city.", 9, "hint", 0, 26, 366, 14, { TextXAlignment = Enum.TextXAlignment.Center })
+					end
 					return
 				end
 				for i, idx in ipairs(CF.zones) do
 					local z = ZONES[idx]
 					if z then
-						local r = new("TextButton", { Size = UDim2.new(1, 0, 0, 32), BackgroundTransparency = 0.88, BorderSizePixel = 0,
-							AutoButtonColor = false, Text = "", LayoutOrder = i }, zlist)
-						paint(r, "BackgroundColor3", "row")
-						new("UICorner", { CornerRadius = UDim.new(0, 6) }, r)
-						txt(r, z[1], 9, "text", 10, 3, 164, 16, { TextTruncate = Enum.TextTruncate.AtEnd })
-						local ti = txt(r, "--:--", 11, "accentText", 180, 0, 118, 20, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Right })
-						local of = txt(r, "", 8, "hint", 180, 18, 118, 13, { TextXAlignment = Enum.TextXAlignment.Right })
-						local dt = txt(r, "", 8, "hint", 10, 18, 164, 13)
-						clk.zrows[#clk.zrows + 1] = { z = z, t = ti, o = of, d = dt }
-						S.hover(r, function(on) tw(r, { BackgroundTransparency = on and 0.76 or 0.88 }, 0.1) end)
-						r.MouseButton2Click:Connect(function()
+						local country, city = clk.info(z)
+						local r = fr(zlist, 0, 0, 366, 30, "row", 0.88, NEWUI and ST.rCtrl or 8, "edge", 1, 0.8)
+						r.LayoutOrder, r.ClipsDescendants = i, true
+						local dot = fr(r, 10, 12, 6, 6, "accent", 0, 3) -- lit by day (06-18 there), dim by night
+						txt(r, country, 9, "sub", 22, 8, 62, 16, { TextTruncate = Enum.TextTruncate.AtEnd })
+						txt(r, city, 10, "text", 86, 7, 98, 16, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
+						local ti = txt(r, "--:--", 11, "accentText", 188, NEWUI and 6 or 8, 80, 18, { Font = FONT_B })
+						local dt = txt(r, "", 8, "hint", 188, 18, 80, 11)
+						local of = txt(r, "", 8, "hint", 270, 10, 62, 13)
+						clk.zrows[#clk.zrows + 1] = { z = z, t = ti, o = of, d = dt, n = dot }
+						-- remove: the x opens a confirm strip that slides over this row (Cancel / Remove); it closes itself after 6 s
+						local ov = new("Frame", { Position = UDim2.fromOffset(40, 0), Size = UDim2.fromOffset(366, 30), BorderSizePixel = 0, Visible = false, ZIndex = 6 }, r)
+						paint(ov, "BackgroundColor3", "panel")
+						new("UICorner", { CornerRadius = UDim.new(0, 8) }, ov)
+						paint(new("UIStroke", { Thickness = 1, Transparency = 0.45, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, ov), "Color", "danger")
+						txt(ov, "Remove " .. z[1] .. "?", 10, "text", 12, 7, 176, 16, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
+						local function close()
+							if clk.pend == close then clk.pend = nil end
+							tw(ov, { Position = UDim2.fromOffset(40, 0) }, 0.12)
+							task.delay(0.15, function() if ov.Parent and clk.pend ~= close then ov.Visible = false end end)
+						end
+						btn(ov, "Cancel", 196, 3, 78, 24, "btnFill", BTN_OFF, close)
+						btn(ov, "Remove", 280, 3, 80, 24, "danger", nil, function()
 							local j = table.find(CF.zones, idx)
 							if j then table.remove(CF.zones, j) end
 							save()
 							drawZones()
+							if drawPick then drawPick() end
+						end)
+						local x = btn(r, "×", 336, 3, 24, 24, "ghost", nil, function()
+							if clk.pend then clk.pend() end
+							ov.Position, ov.Visible = UDim2.fromOffset(40, 0), true
+							tw(ov, { Position = UDim2.fromOffset(0, 0) }, 0.14)
+							clk.pend = close
+							task.delay(6, function() if clk.pend == close then close() end end)
+						end, 14)
+						x.TextTransparency = 0.45
+						S.hover(r, function(on)
+							tw(r, { BackgroundTransparency = S.opx(on and 0.76 or 0.88) }, 0.1)
+							tw(x, { TextTransparency = on and 0 or 0.45 }, 0.1)
 						end)
 					end
 				end
@@ -13196,12 +13087,12 @@ local function zoneText(z, utc)
 			drawZones()
 
 			local function sheet()
-				local f = fr(pg, 8, 28, 376, 360, "bar", 0.05, 8, "accent", 1, 0.55)
+				local f = fr(pg, 8, 36, 376, NEWUI and 352 or 340, "bar", 0.05, NEWUI and ST.rPane or 8, "accent", 1, 0.55)
 				f.Visible, f.ZIndex, f.Active = false, 31, true
 				return f
 			end
 			local st, zpn = sheet(), sheet()
-			local scrim = new("TextButton", { Position = UDim2.fromOffset(0, 28), Size = UDim2.fromOffset(392, 361), BackgroundColor3 = Color3.new(0, 0, 0),
+			local scrim = new("TextButton", { Position = UDim2.fromOffset(0, 34), Size = UDim2.fromOffset(392, NEWUI and 370 or 355), BackgroundColor3 = Color3.new(0, 0, 0),
 				BackgroundTransparency = 0.55, BorderSizePixel = 0, Text = "", AutoButtonColor = false, Active = true, Visible = false, ZIndex = 30 }, pg)
 			local setB, zonB
 			local function panel(which)
@@ -13210,8 +13101,8 @@ local function zoneText(z, utc)
 				setFill(setB, st.Visible and "ctrlOn" or "btnFill", st.Visible and BTN_ON or BTN_OFF)
 				setFill(zonB, zpn.Visible and "ctrlOn" or "btnFill", zpn.Visible and BTN_ON or BTN_OFF)
 			end
-			zonB = btn(pg, "Zones", 196, 0, 88, 24, "btnFill", BTN_OFF, function() panel(zpn.Visible and nil or "zone") end)
-			setB = btn(pg, "Settings", 292, 0, 92, 24, "btnFill", BTN_OFF, function() panel(st.Visible and nil or "set") end)
+			zonB = btn(pg, "Zones", 196, 6, 88, 24, "btnFill", BTN_OFF, function() panel(zpn.Visible and nil or "zone") end)
+			setB = btn(pg, "Settings", 292, 6, 92, 24, "btnFill", BTN_OFF, function() panel(st.Visible and nil or "set") end)
 			scrim.MouseButton1Click:Connect(function() panel(nil) end)
 			local function refreshClock()
 				if clkTick then clkTick() end
@@ -13220,7 +13111,7 @@ local function zoneText(z, utc)
 			-- the Settings sheet: one switch per part of the clock, spaced 28 px, in a scroller so no row can overflow
 			txt(st, "Clock settings", 10, "text", 12, 8, 200, 18, { Font = FONT_B })
 			btn(st, "×", 344, 6, 24, 22, "ghost", nil, function() panel(nil) end, 12)
-			local ssc = scroller(st, 10, 34, 352, 316)
+			local ssc = scroller(st, 10, 34, 352, NEWUI and 310 or 298)
 			local CROWS = {
 				{ "24-hour clock", "h24" }, { "Show seconds", "secs" }, { "Show date", "dateOn" }, { "Show weekday", "weekOn" },
 				{ "Show UTC time", "utcOn" }, { "World rows: offset", "wOff" }, { "World rows: date", "wDate" },
@@ -13236,28 +13127,45 @@ local function zoneText(z, utc)
 			-- the Zones sheet: a search box above every city in the table, a tick marks the cities already on the clock
 			txt(zpn, "World clocks", 10, "text", 12, 8, 200, 18, { Font = FONT_B })
 			btn(zpn, "×", 344, 6, 24, 22, "ghost", nil, function() panel(nil) end, 12)
-			local zsearch = input(zpn, "search a city…", 12, 34, 228, 24, 10)
-			local zs = scroller(zpn, 8, 66, 348, 282)
-			new("UIGridLayout", { CellSize = UDim2.fromOffset(112, 24), CellPadding = UDim2.fromOffset(4, 4), SortOrder = Enum.SortOrder.LayoutOrder }, zs)
-			local function drawZoneList()
-				for _, c in ipairs(zs:GetChildren()) do if c:IsA("GuiObject") then c:Destroy() end end
-				local q = (zsearch.Text or ""):lower()
-				local n = 0
+			local zsearch = input(zpn, "search city, state or country…", 12, 34, 228, 24, 10)
+			local zs = scroller(zpn, 8, 66, 348, NEWUI and 278 or 266)
+			new("UIListLayout", { Padding = UDim.new(0, 3), SortOrder = Enum.SortOrder.LayoutOrder }, zs)
+			local function drawZoneList() -- one row per city: country, city / state, UTC offset now, and an Add / Added chip; an added row asks before it removes
+				clear(zs)
+				local q, n, now = (zsearch.Text or ""):lower(), 0, os.time()
 				for idx, z in ipairs(ZONES) do
-					if q == "" or z[1]:lower():find(q, 1, true) then
+					local country, city = clk.info(z)
+					if q == "" or (city .. " " .. country):lower():find(q, 1, true) then
 						n = n + 1
 						local on = table.find(CF.zones, idx) ~= nil
-						local b = btn(zs, (on and "✓ " or "") .. z[1], 0, 0, 112, 24, on and "ctrlOn" or "ctrlOff", on and BTN_ON or BTN_OFF, function()
-							local i = table.find(CF.zones, idx)
-							if i then table.remove(CF.zones, i) else CF.zones[#CF.zones + 1] = idx end
-							save()
-							drawZoneList()
-							drawZones()
-						end, 9)
-						b.LayoutOrder = n
+						local b = new("TextButton", { Size = UDim2.fromOffset(340, 26), BackgroundTransparency = S.opx(0.88), BorderSizePixel = 0, AutoButtonColor = false, Text = "", LayoutOrder = n }, zs)
+						paint(b, "BackgroundColor3", "row")
+						new("UICorner", { CornerRadius = UDim.new(0, 8) }, b)
+						txt(b, country, 9, "sub", 10, 5, 74, 16, { TextTruncate = Enum.TextTruncate.AtEnd })
+						txt(b, city, 10, on and "accentText" or "text", 88, 4, 112, 18, { TextTruncate = Enum.TextTruncate.AtEnd })
+						txt(b, clk.offText(z, now), 8, "hint", 204, 7, 66, 13)
+						local pill = fr(b, 276, 4, 56, 18, on and "accent" or "text", on and 0.78 or 0.88, 9)
+						txt(pill, on and "✓ Added" or "+ Add", 8, on and "accentText" or "sub", 0, 3, 56, 12, { TextXAlignment = Enum.TextXAlignment.Center })
+						S.hover(b, function(v)
+							tw(b, { BackgroundTransparency = S.opx(v and 0.78 or 0.88) }, 0.1)
+							tw(pill, { BackgroundTransparency = S.opx(on and (v and 0.65 or 0.78) or (v and 0.7 or 0.88)) }, 0.1)
+						end)
+						b.MouseButton1Click:Connect(function()
+							if on then
+								ui.confirm("Remove " .. z[1] .. "?", "It leaves your world clocks. You can add it again from this list.", function()
+									local j = table.find(CF.zones, idx)
+									if j then table.remove(CF.zones, j) end
+									save(); drawZoneList(); drawZones()
+								end, "Remove")
+							else
+								CF.zones[#CF.zones + 1] = idx
+								save(); drawZoneList(); drawZones()
+							end
+						end)
 					end
 				end
 			end
+			drawPick = drawZoneList
 			zsearch:GetPropertyChangedSignal("Text"):Connect(drawZoneList)
 			drawZoneList()
 		end
@@ -13266,13 +13174,17 @@ local function zoneText(z, utc)
 		do
 			local pg = pageOf.Timer
 			local W2 = 392
+			if NEWUI then
+				S.surf(pg, "card", 10, 4, 372, 84)
+				S.surf(pg, "card", 10, 94, 372, 302)
+			end
 			local big = txt(pg, "00:00", 30, "text", 0, 8, W2, 34, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Center })
 			local stl = txt(pg, "Ready", 9, "sub", 0, 44, W2, 16, { TextXAlignment = Enum.TextXAlignment.Center })
-			local track = fr(pg, 16, 66, W2 - 32, 4, "edge", 0.6, 2)
-			local fill = fr(track, 0, 0, W2 - 32, 4, "accent", 0, 2)
+			local track = fr(pg, NEWUI and 26 or 16, 66, W2 - (NEWUI and 52 or 32), 4, "edge", 0.6, 2)
+			local fill = fr(track, 0, 0, W2 - (NEWUI and 52 or 32), 4, "accent", 0, 2)
 			fill.Size = UDim2.new(0, 0, 1, 0)
-			local setup = new("Frame", { Position = UDim2.fromOffset(0, 80), Size = UDim2.fromOffset(W2, 259), BackgroundTransparency = 1 }, pg)
-			local run = new("Frame", { Position = UDim2.fromOffset(0, 80), Size = UDim2.fromOffset(W2, 259), BackgroundTransparency = 1, Visible = false }, pg)
+			local setup = new("Frame", { Position = UDim2.fromOffset(0, NEWUI and 108 or 80), Size = UDim2.fromOffset(W2, 259), BackgroundTransparency = 1 }, pg)
+			local run = new("Frame", { Position = UDim2.fromOffset(0, NEWUI and 108 or 80), Size = UDim2.fromOffset(W2, 259), BackgroundTransparency = 1, Visible = false }, pg)
 			local val = {}
 			local function bump(i, d)
 				val[i].Text = tostring(math.clamp(math.floor(tonumber(val[i].Text) or 0) + d, 0, 9999))
@@ -13428,6 +13340,10 @@ local function zoneText(z, utc)
 					end
 				end
 				big.Text = fmtLeft(left)
+				if NEWUI then
+					local live = tmr.state == "running"
+					big.TextColor3, fill.BackgroundColor3 = live and ST.timer or col("text"), live and ST.timer or col("accent")
+				end
 				fill.Size = UDim2.new(tmr.total > 0 and math.clamp(left / tmr.total, 0, 1) or 0, 0, 1, 0)
 				stl.Text = (tmr.state == "running" and "Running" or tmr.state == "paused" and "Paused" or tmr.state == "done" and "Finished" or "Ready") .. (tmr.name ~= "" and ("  ·  " .. tmr.name) or "")
 			end
@@ -13437,8 +13353,12 @@ local function zoneText(z, utc)
 		do
 			local pg = pageOf.Stopwatch
 			local W2 = 392
-			local big = txt(pg, "00:00:00.00", 30, "text", 0, 8, W2, 34, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Center })
-			local lsc = scroller(pg, 12, 86, W2 - 24, 292)
+			if NEWUI then
+				S.surf(pg, "card", 10, 4, 372, 84)
+				S.surf(pg, "card", 10, 94, 372, 302)
+			end
+			local big = txt(pg, "00:00:00.00", 30, "text", 0, NEWUI and 6 or 8, W2, 40, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Center })
+			local lsc = scroller(pg, NEWUI and 16 or 12, NEWUI and 102 or 86, W2 - (NEWUI and 32 or 24), 286)
 			new("UIListLayout", { Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, lsc)
 			local mainB, lapB, resetB
 			swText = fmtSw
@@ -13475,7 +13395,7 @@ local function zoneText(z, utc)
 				for i, L in ipairs(sw.laps) do
 					local r = new("Frame", { Size = UDim2.new(1, 0, 0, 22), BackgroundTransparency = 0.82, BorderSizePixel = 0, LayoutOrder = i }, lsc)
 					paint(r, "BackgroundColor3", "row")
-					new("UICorner", { CornerRadius = UDim.new(0, 6) }, r)
+					new("UICorner", { CornerRadius = UDim.new(0, NEWUI and ST.rCtrl or 6) }, r)
 					local bold = L == best or L == worst
 					txt(r, "Lap " .. L.n, 9, bold and "text" or "sub", 8, 3, 56, 16)
 					txt(r, fmtSw(L.split), 9, L == best and "accentText" or L == worst and "danger" or "text", 70, 3, 96, 16, { Font = bold and FONT_B or FONT })
@@ -13490,6 +13410,58 @@ local function zoneText(z, utc)
 			drawLaps()
 			swUI()
 			sw.big = big
+		end
+
+		-- ===== ISLAND =====
+		-- What the dynamic island shows and how. Every value is cfg.mod.isl*: each key has a default that is filled in only when it is missing,
+		-- and nothing in the script ever clears or resets them, so the choices survive a reload and an update
+		do
+			local pg, M = pageOf.Island, cfg.mod
+			txt(pg, "Changes show on the island at once.", 8, "hint", 12, 4, 368, 14)
+			local sc = scroller(pg, 8, 22, 376, NEWUI and 378 or 354)
+			local function refresh() if ui.islandRefresh then ui.islandRefresh() end end
+			local function fpsRefresh() refresh(); if ui.hudRefresh then ui.hudRefresh() end end -- the on-screen FPS hides itself while the island carries it
+			local OO = { { "On", true }, { "Off", false } }
+			local y = 4
+			local function head(t)
+				if NEWUI then
+					fr(sc, 2, y + 6, 3, 11, "accent", 0, 2)
+					txt(sc, t, 8, "text2", 11, y + 4, 200, 14, { Font = FONT_B })
+					local dv = fr(sc, 0, y + 22, 400, 1, "edge", 0.6)
+					dv.Size = UDim2.new(1, 0, 0, 1)
+				else
+					txt(sc, t, 8, "hint", 6, y + 4, 200, 14, { Font = FONT_B })
+				end
+				y = y + (NEWUI and 30 or 24)
+			end
+			local function row(label, key, opts, after)
+				txt(sc, label, 9, "sub", 6, y + 5, 160, 18)
+				if opts == OO then seg(sc, y, { 190, 190 }, 160, opts, key, after or refresh, M)
+				elseif opts.notch then seg(sc, y, { 170, 300 }, 50, opts, key, after or refresh, M)
+				else seg(sc, y, opts.xs, opts.w, opts, key, after or refresh, M) end
+				y = y + 28
+			end
+			head("SHOW")
+			row("Show the island", "islOn", OO)
+			row("Clock", "islClock", OO)
+			row("Weekday", "islWeek", OO)
+			row("Date", "islDate", OO)
+			row("UTC time", "islUtc", OO)
+			row("World clocks", "islZone", OO)
+			row("How many cities", "islZoneN", { { "1", 1 }, { "2", 2 }, { "3", 3 }, notch = true })
+			row("Timer (when running)", "islTimer", OO)
+			row("Stopwatch (when running)", "islSw", OO)
+			row("FPS / ping", "islFps", OO, fpsRefresh)
+			head("LOOK")
+			row("24-hour clock", "isl24", OO)
+			row("Seconds", "islSecs", OO)
+			row("Time in bold", "islBold", OO)
+			row("Weekday name", "islWeekLong", { { "Short", false }, { "Long", true }, xs = { 210, 282 }, w = 68 })
+			row("Date format", "islDateFmt", { { "D/M", 1 }, { "M/D", 2 }, xs = { 210, 282 }, w = 68 })
+			if not NEWUI then row("Separator", "islSep", { { "·", "·" }, { "|", "|" }, { "•", "•" }, { "—", "—" }, xs = { 178, 222, 266, 310 }, w = 40 }) end -- the segmented island draws divider lines instead
+			row("Text size", "islSize", { { "S", 9 }, { "M", 10 }, { "L", 12 }, { "XL", 14 }, notch = true })
+			row("Background", "islAlpha", { { "Solid", 0.04 }, { "Soft", 0.12 }, { "Glass", 0.4 }, { "None", 1 }, notch = true })
+			new("Frame", { Position = UDim2.fromOffset(0, y + 4), Size = UDim2.fromOffset(1, 1), BackgroundTransparency = 1 }, sc) -- keeps the last row clear of the bottom edge
 		end
 
 		selTab("Clock")
@@ -13753,7 +13725,7 @@ local pre, num = expr:match("^(.-)(%d*%.?%d+)$")
 		-- with Shift held the keyboard sends the digit's key, so ( ) x % ^ ! + have to be read from it
 		local SHIFTED = { [Enum.KeyCode.Nine] = "(", [Enum.KeyCode.Zero] = ")", [Enum.KeyCode.Eight] = "×", [Enum.KeyCode.Five] = "%", [Enum.KeyCode.Six] = "x^y", [Enum.KeyCode.One] = "n!", [Enum.KeyCode.Equals] = "+" }
 		ctx.connect("utilCalcKeys", S.UserInputService.InputBegan, function(i, typing)
-			if typing or not CV.win.Visible or not S.mouseIn(CV.win) then return end
+			if typing or not CV.win.Visible or not S.mouseIn(CV.frame) then return end
 			if S.UserInputService:GetFocusedTextBox() then return end
 local UIS = S.UserInputService
 			local shift = UIS:IsKeyDown(Enum.KeyCode.LeftShift) or UIS:IsKeyDown(Enum.KeyCode.RightShift)
@@ -13794,42 +13766,257 @@ local UIS = S.UserInputService
 	ui.actClick.timer = function() U.openTime("Timer") end
 	ui.actClick.stopwatch = function() U.openTime("Stopwatch") end
 
-	-- dynamic island: one pill at the top centre. It shows the clock (and, if Preferences says so, the frame rate).
-	-- The timer and the stopwatch stay in Active effects, so the island never shows two clocks at once.
-	local isl, islShown
+	-- dynamic island: one pill at the top centre. What it shows and how is chosen in Time Tools > Island (and Preferences). Each value is cfg.mod.isl*,
+	-- which has a default for every key (filled in only when missing) and is never cleared, so the choices stay across reloads and updates.
+	-- The timer and the stopwatch can be switched on in it; they always stay in Active effects too.
+	local isl, islShown, islBg
+	local ISO = {} -- the island's own time format for its city clocks
+	local function bgOf() return math.clamp(tonumber(cfg.mod.islAlpha) or 0.12, 0, 1) end
 	local function islShow(v)
 		if islShown == v then return end
 		islShown = v
 		if v then
 			isl.Visible = true
-			tw(isl, { BackgroundTransparency = 0.12, TextTransparency = 0 }, 0.16)
+			tw(isl, { BackgroundTransparency = bgOf(), TextTransparency = 0 }, 0.16)
 		else
 			tw(isl, { BackgroundTransparency = 1, TextTransparency = 1 }, 0.1)
 			task.delay(0.25, function() if isl and not islShown then isl.Visible = false end end)
 		end
 	end
+	-- SEGMENTED ISLAND (New UI): icon | main time | date + day | UTC | city, with divider lines. A running timer (green) or stopwatch (red) takes the main place.
+	-- islSegs() = what to show, as plain data. The pill is rebuilt only when its shape changes (a segment, a text length, the size); every other tick only sets label texts.
+	-- Too wide for the screen: segments leave from the right until it fits, down to the compact pill (icon + main time).
+	local I = { H = 42, MARGIN = 170 } -- MARGIN: px kept free on each side for Roblox's own topbar buttons
+	local function clockText(h, m, s, h24, secs) -- "10:24", "PM"
+		local ap = ""
+		if not h24 then ap, h = h >= 12 and "PM" or "AM", (h + 11) % 12 + 1 end
+		return (secs and "%02d:%02d:%02d" or "%02d:%02d"):format(h, m, s), ap
+	end
+	local function islTool() -- which tool owns the main place: a running one first, then a paused one; the second result is the other active tool
+		local M = cfg.mod
+		local t = M.islTimer and ui.utilOn("timer") and tmr.state or nil
+		local s = M.islSw and ui.utilOn("stopwatch") and (sw.run and "running" or "paused") or nil
+		if t and (t == "running" or s ~= "running") then return "timer", s and "stopwatch", t end
+		if s then return "stopwatch", t and "timer", s end
+	end
+	local function islSegs(now)
+		local M, out, d = cfg.mod, {}, os.date("*t", now)
+		local tool, other, st = islTool()
+		if tool then
+			out[1] = { main = true, icon = tool == "timer" and "clock" or "stopwatch", text = ui.utilLine(tool), tag = (tool == "timer" and "Timer" or "Stopwatch") .. (st == "paused" and " paused" or ""),
+				tint = tool == "timer" and ST.timer or ST.stopw, lit = tool == "timer", live = st == "running", frac = tool == "timer" and tmr.total > 0 and math.clamp(tmrLeft() / tmr.total, 0, 1) or nil }
+		elseif M.islClock then
+			local t, ap = clockText(d.hour, d.min, d.sec, M.isl24, M.islSecs)
+			out[1] = { main = true, icon = "clock", text = t, ap = ap }
+		end
+		if other then out[#out + 1] = { icon = other == "timer" and "clock" or "stopwatch", top = other == "timer" and "Timer" or "Stopwatch", text = ui.utilLine(other) } end
+		if M.islDate or M.islWeek then
+			local day = os.date(M.islWeekLong and "%A" or "%a", now)
+			local date = M.islDateFmt == 2 and os.date("%b ", now) .. d.day .. ", " .. d.year or d.day .. os.date(" %b ", now) .. d.year
+			out[#out + 1] = { icon = "calendar", text = M.islDate and date or day, sub = M.islDate and M.islWeek and day or nil }
+		end
+		if M.islUtc then
+			local u = os.date("!*t", now)
+			local t, ap = clockText(u.hour, u.min, u.sec, M.isl24, false)
+			out[#out + 1] = { icon = "globe", top = "UTC", text = t .. (ap ~= "" and " " .. ap or "") }
+		end
+		if M.islZone then
+			ISO.h24, ISO.secs = M.isl24, false
+			local n = 0
+			for i = 1, math.clamp(tonumber(M.islZoneN) or 1, 1, 3) do
+				local z = ZONES[CF.zones[i] or 0] -- read from the saved list, so it shows before the clock window was ever opened
+				if z then n = n + 1; out[#out + 1] = { icon = "pin", top = z[1], text = (zoneText(z, now, ISO)) } end
+			end
+			if n == 0 then out[#out + 1] = { icon = "pin", top = "Time zone", text = "Pick a city" } end -- a click opens Time Tools, where Zones adds one
+		end
+		if M.islFps and ui.fpsTxt and ui.fpsTxt ~= "" then out[#out + 1] = { icon = "bars", top = "FPS / ping", text = ui.fpsTxt } end
+		return out
+	end
+	local function shape(x, y, w, h, r, p, key, line) -- icon part: a fill, or only an outline when line is its thickness
+		local f = new("Frame", { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BorderSizePixel = 0, BackgroundTransparency = line and 1 or 0, Interactable = false }, p)
+		if r then new("UICorner", { CornerRadius = UDim.new(0, r) }, f) end
+		if line then paint(new("UIStroke", { Thickness = line, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, f), "Color", key) else paint(f, "BackgroundColor3", key) end
+		return f
+	end
+	local function islIcon(kind, p, x, y, s, key) -- drawn from frames: no image asset to load or lose
+		local b = new("Frame", { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(s, s), BackgroundTransparency = 1, Interactable = false }, p)
+		local c, t = s / 2, s >= 18 and 1.5 or 1.2
+		if kind == "clock" or kind == "stopwatch" then
+			local d = kind == "clock" and s - 3 or s - 5
+			local cy = s - 1.5 - d / 2
+			shape(c - d / 2, cy - d / 2, d, d, d, b, key, t)
+			shape(c - t / 2, cy - d * 0.3, t, d * 0.3 + t / 2, nil, b, key)
+			shape(c - t / 2, cy - t / 2, d * 0.26, t, nil, b, key)
+			if kind == "stopwatch" then shape(c - 2.5, 0, 5, 1.5, nil, b, key) end
+		elseif kind == "calendar" then
+			shape(1.5, 3, s - 3, s - 4.5, 2, b, key, t)
+			shape(1.5, s * 0.4, s - 3, t, nil, b, key)
+			shape(s * 0.3, 0, t, 3, nil, b, key); shape(s * 0.7 - t, 0, t, 3, nil, b, key)
+			for i = 0, 2 do for j = 0, 1 do shape(s * 0.27 + i * s * 0.19, s * 0.55 + j * s * 0.19, 1.5, 1.5, nil, b, key) end end
+		elseif kind == "globe" then
+			local d = s - 3
+			shape(1.5, 1.5, d, d, d, b, key, t)
+			shape(c - d * 0.21, 1.5, d * 0.42, d, d, b, key, 1)
+			shape(1.5, c - 0.5, d, 1, nil, b, key)
+		elseif kind == "pin" then
+			local d = s * 0.6
+			shape(c - d / 2, 1.5, d, d, d, b, key, t)
+			shape(c - 1.5, d / 2, 3, 3, 2, b, key)
+			for _, q in ipairs({ -1, 1 }) do -- the tip: two lines that meet under the ring
+				local l = shape(c + q * s * 0.14, s * 0.74, t, s * 0.52, nil, b, key)
+				l.AnchorPoint, l.Rotation = Vector2.new(0.5, 0.5), q * 31
+			end
+		else
+			for i = 1, 3 do shape(s * 0.12 + (i - 1) * s * 0.3, s - 2 - i * s * 0.25, s * 0.17, i * s * 0.25, nil, b, key) end
+		end
+	end
+	local function wide(str, size, font) -- digits measured as one width, so a ticking clock never resizes the pill
+		return math.ceil(S.TextService:GetTextSize((str:gsub("%d", "0")), size, font, Vector2.new(2000, 100)).X) + 3
+	end
+	local function islBuild(segs, sig) -- draws the segments, returns the width
+		clear(I.row)
+		I.lab, I.sig = {}, sig
+		local x, H, bold = 0, I.H, cfg.mod.islBold ~= false and FONT_B or FONT
+		local function lab(str, size, font, key, lx, y, w, h)
+			local l = new("TextLabel", { BackgroundTransparency = 1, BorderSizePixel = 0, Text = str, TextSize = size, Font = font, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(lx, y), Size = UDim2.fromOffset(w, h), Interactable = false }, I.row)
+			if typeof(key) == "Color3" then l.TextColor3 = key else paint(l, "TextColor3", key) end -- a state colour is not a theme key: painting it would turn it white on the next theme change
+			return l
+		end
+		local function divider()
+			local v = shape(x, 10, 1, H - 20, nil, I.row, "edge")
+			new("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0), NumberSequenceKeypoint.new(1, 1) }) }, v)
+			x = x + 1
+		end
+		for i, s in ipairs(segs) do
+			if i > 1 then divider() end
+			if s.main then
+				islIcon(s.icon, I.row, x + 16, H / 2 - 10, 20, "text")
+				x = x + 48
+				divider()
+				x = x + 16
+				local w = wide(s.text, 22, bold)
+				I.lab[i] = lab(s.text, 22, bold, s.lit and s.tint or "text", x, 0, w, H)
+				x = x + w
+				if (s.ap or "") ~= "" then
+					local aw = wide(s.ap, 12, FONT)
+					lab(s.ap, 12, FONT, "sub", x + 4, 4, aw, H)
+					x = x + 4 + aw
+				end
+				if s.tag then
+					local tw_ = wide(s.tag, 11, FONT_B) + 16
+					local p = new("Frame", { Position = UDim2.fromOffset(x + 10, H / 2 - 9), Size = UDim2.fromOffset(tw_, 18), BackgroundColor3 = s.tint, BackgroundTransparency = 0.88, BorderSizePixel = 0, Interactable = false }, I.row)
+					new("UICorner", { CornerRadius = UDim.new(1, 0) }, p)
+					new("UIStroke", { Thickness = 1, Color = s.tint, Transparency = 0.3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, p)
+					local l = lab(s.tag, 11, FONT_B, s.tint, x + 10, H / 2 - 9, tw_, 18)
+					l.TextXAlignment = Enum.TextXAlignment.Center
+					x = x + 10 + tw_
+				end
+				x = x + 16
+			else
+				islIcon(s.icon, I.row, x + 14, H / 2 - 8, 16, "sub")
+				x = x + 40
+				local w = wide(s.text, 14, FONT_B)
+				local a = s.top or s.sub
+				if a then w = math.max(w, wide(a, 11, FONT)) end
+				if s.top then lab(s.top, 11, FONT, "sub", x, 6, w, 13) elseif s.sub then lab(s.sub, 11, FONT, "sub", x, 23, w, 13) end
+				I.lab[i] = lab(s.text, 14, FONT_B, "text", x, not a and 0 or s.top and 19 or 6, w, a and 17 or H)
+				x = x + w + 14
+			end
+		end
+		return x
+	end
+	local function islMake()
+		local b = new("TextButton", { Name = "UtilIsland", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, -70), Size = UDim2.fromOffset(200, I.H), BackgroundTransparency = bgOf(),
+			BorderSizePixel = 0, AutoButtonColor = false, Text = "", Visible = false, ZIndex = 46 }, gui)
+		paint(b, "BackgroundColor3", "panel")
+		new("UICorner", { CornerRadius = UDim.new(1, 0) }, b)
+		S.glass(b)
+		I.line = new("UIStroke", { Thickness = 1, Transparency = 0.15, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
+		paint(I.line, "Color", "edge")
+		I.halo = S.halo(b, I.H / 2)
+		I.row = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Interactable = false }, b)
+		-- time left of the timer, along the flat part of the bottom edge
+		I.track = new("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, I.H / 2, 1, 0), Size = UDim2.new(1, -I.H, 0, 2), BackgroundTransparency = 1, Visible = false, Interactable = false }, b)
+		I.fill = new("Frame", { Size = UDim2.fromScale(0, 1), BorderSizePixel = 0, Interactable = false }, I.track)
+		I.scale = new("UIScale", {}, b)
+		local function press(v) tw(I.scale, { Scale = I.k * v }, 0.06) end
+		b.MouseButton1Down:Connect(function() press(0.97) end)
+		b.MouseButton1Up:Connect(function() press(1) end)
+		b.MouseLeave:Connect(function() press(1) end)
+		S.hover(b, function(on) local a = bgOf(); tw(b, { BackgroundTransparency = on and math.max(0, a - 0.08) or a }, 0.1) end)
+		b.MouseButton1Click:Connect(function() local t = islTool(); U.openTime(t == "timer" and "Timer" or t == "stopwatch" and "Stopwatch" or "Clock") end)
+		I.b = b
+	end
+	local function islVisible(v) -- slides in from the top edge and back
+		if I.shown == v then return end
+		I.shown = v
+		if v then I.b.Visible = true end
+		tw(I.b, { Position = UDim2.new(0.5, 0, 0, v and 8 or -70) }, 0.3)
+		if not v then task.delay(dur(0.3) + 0.05, function() if not I.shown then I.b.Visible = false end end) end
+	end
+	local function islNew(now)
+		local segs = cfg.mod.islOn ~= false and islSegs(now) or {}
+		if #segs == 0 then if I.b then islVisible(false) end return end
+		if not I.b then islMake() end
+		local k = math.clamp((tonumber(cfg.mod.islSize) or 10) / 10, 0.8, 1.6)
+		if I.k ~= k then I.k = k; I.scale.Scale = k end
+		local vx = workspace.CurrentCamera.ViewportSize.X
+		local p = { k, vx, tostring(cfg.mod.islBold) }
+		for _, s in ipairs(segs) do p[#p + 1] = s.icon .. (s.text:gsub("%d", "0")) .. (s.top or s.sub or "") .. (s.tag or "") .. (s.ap or "") end
+		local sig = table.concat(p, "|")
+		if sig ~= I.sig then
+			local w = islBuild(segs, sig)
+			while #segs > 1 and w * k > vx - 2 * I.MARGIN do table.remove(segs); w = islBuild(segs, sig) end
+			local size = UDim2.fromOffset(w, I.H)
+			if I.shown then tw(I.b, { Size = size }, 0.16) else I.b.Size = size end
+		end
+		for i, l in pairs(I.lab) do if l.Text ~= segs[i].text then l.Text = segs[i].text end end
+		local m = segs[1]
+		local tint, bg = m.tint, bgOf()
+		local look = tostring(tint) .. tostring(m.live) .. bg
+		if I.look ~= look then -- state change: idle / timer / stopwatch, running / paused
+			I.look = look
+			if tint then I.fill.BackgroundColor3 = tint end
+			I.line.Enabled = bg < 1
+			I.halo.color, I.halo.glow, I.halo.on = tint, m.live == true, bg < 1 -- idle and paused: only the shadow
+			I.halo.sync()
+			tw(I.b, { BackgroundTransparency = bg }, 0.1)
+		end
+		I.track.Visible = m.frac ~= nil
+		if m.frac then I.fill.Size = UDim2.fromScale(m.frac, 1) end
+		islVisible(true)
+	end
 	islandTick = function()
-		if cfg.mod.islOn == false then if isl and islShown then islShow(false) end return end
+		local M = cfg.mod
+		if NEWUI then return islNew(os.time()) end
+		if M.islOn == false then if isl and islShown then islShow(false) end return end
+		local now = os.time()
 		local parts = {}
-		if cfg.mod.islClock ~= false then
-			local now = os.time()
+		if M.islClock ~= false then
 			local d = os.date("*t", now)
 			local h, ap = d.hour, ""
-			if not CF.h24 then
+			if not M.isl24 then
 				ap = h >= 12 and " PM" or " AM"
 				h = h % 12
 				if h == 0 then h = 12 end
 			end
-			local t = ("%02d:%02d"):format(h, d.min)
-			if CF.secs then t = t .. (":%02d"):format(d.sec) end
-			parts[#parts + 1] = "<b>" .. t .. ap .. "</b>"
-			if CF.dateOn then parts[#parts + 1] = os.date(CF.fmt == 2 and "%m/%d/%Y" or "%d/%m/%Y", now) end
-			if CF.utcOn then parts[#parts + 1] = "UTC " .. os.date("!%H:%M", now) end
-local z = ZONES[CF.zones[1] or 0] -- read from the saved list, so it shows before the clock window was ever opened
-			if z then parts[#parts + 1] = z[1] .. " " .. zoneText(z, now) end
+			local t = (M.islSecs and "%02d:%02d:%02d" or "%02d:%02d"):format(h, d.min, d.sec) .. ap
+			parts[#parts + 1] = M.islBold ~= false and ("<b>" .. t .. "</b>") or t
 		end
-		if cfg.mod.islFps and ui.fpsTxt and ui.fpsTxt ~= "" then parts[#parts + 1] = ui.fpsTxt end
-		local s = #parts > 0 and table.concat(parts, "   ·   ") or ""
+		if M.islWeek then parts[#parts + 1] = os.date(M.islWeekLong and "%A" or "%a", now) end
+		if M.islDate then parts[#parts + 1] = os.date(M.islDateFmt == 2 and "%m/%d/%Y" or "%d/%m/%Y", now) end
+		if M.islUtc then parts[#parts + 1] = "UTC " .. os.date("!%H:%M", now) end
+		if M.islZone then
+			ISO.h24, ISO.secs = M.isl24, M.islSecs
+			for i = 1, math.clamp(tonumber(M.islZoneN) or 1, 1, 3) do
+				local z = ZONES[CF.zones[i] or 0] -- read from the saved list, so it shows before the clock window was ever opened
+				if z then parts[#parts + 1] = z[1] .. " " .. zoneText(z, now, ISO) end
+			end
+		end
+		if M.islTimer and ui.utilOn("timer") then parts[#parts + 1] = "Timer " .. fmtLeft(tmrLeft()) end
+		if M.islSw and ui.utilOn("stopwatch") then parts[#parts + 1] = "Stopwatch " .. fmtSw(swNow()) end
+		if M.islFps and ui.fpsTxt and ui.fpsTxt ~= "" then parts[#parts + 1] = ui.fpsTxt end
+		local s = #parts > 0 and table.concat(parts, "   " .. tostring(M.islSep or "·") .. "   ") or ""
 		if s == "" then if isl and islShown then islShow(false) end return end
 		if not isl then
 			isl = new("TextButton", { Name = "UtilIsland", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 6),
@@ -13838,9 +14025,17 @@ local z = ZONES[CF.zones[1] or 0] -- read from the saved list, so it shows befor
 				TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 46 }, gui)
 			paint(isl, "BackgroundColor3", "bar"); paint(isl, "TextColor3", "text")
 			new("UICorner", { CornerRadius = UDim.new(1, 0) }, isl)
+
 			new("UIPadding", { PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) }, isl)
-			S.hover(isl, function(on) tw(isl, { BackgroundTransparency = on and 0.04 or 0.12 }, 0.1) end)
+			S.hover(isl, function(on) local b = bgOf(); tw(isl, { BackgroundTransparency = on and math.max(0, b - 0.08) or b }, 0.1) end)
 			isl.MouseButton1Click:Connect(function() U.openTime("Clock") end)
+		end
+		local sz = fs(tonumber(M.islSize) or 10)
+		if isl.TextSize ~= sz then isl.TextSize = sz end
+		local bg = bgOf()
+		if islBg ~= bg then
+			islBg = bg
+			if islShown then tw(isl, { BackgroundTransparency = bg }, 0.1) end
 		end
 		if isl.Text ~= s then isl.Text = s end
 		if not islShown then islShow(true) end
@@ -13899,7 +14094,10 @@ local z = ZONES[CF.zones[1] or 0] -- read from the saved list, so it shows befor
 			if clkTick then clkTick() end
 		end
 		if tmrTick then tmrTick() end
-		if TT and TT.win.Visible and sw.big then sw.big.Text = fmtSw(swNow()) end
+		if TT and TT.win.Visible and sw.big then
+			sw.big.Text = fmtSw(swNow())
+			if NEWUI then sw.big.TextColor3 = sw.run and ST.stopw or col("text") end
+		end
 		if islandTick then islandTick() end
 	end
 	startLoop() -- one loop from load: a timer must end even when nothing is on screen
@@ -13923,7 +14121,7 @@ local z = ZONES[CF.zones[1] or 0] -- read from the saved list, so it shows befor
 		if ok and type(zn) == "string" and zn ~= "" and zn ~= "UTC" then p[#p + 1] = zn end -- no name is better than a wrong one
 		clk.face.Visible = CF.analog
 		clk.big.Visible = not CF.analog
-		clk.sub.Position = UDim2.fromOffset(8, CF.analog and 178 or 132)
+		clk.sub.Position = UDim2.fromOffset(8, CF.analog and 188 or 128)
 		clk.sub.Text = table.concat(p, "   ·   ")
 		-- every added city: its own offset and daylight rule, worked out from UTC and the device offset
 		if clk.zrows and #clk.zrows > 0 then
@@ -13932,6 +14130,10 @@ for _, row in ipairs(clk.zrows) do
 				row.t.Text = tx
 				row.o.Text = CF.wOff and offStr(off) or ""
 				row.d.Text = CF.wDate and ds or ""
+				local hr = os.date("!*t", now + off * 60).hour
+				local day = hr >= 6 and hr < 18
+				if row.day ~= day then row.day = day; row.n.BackgroundTransparency = day and 0 or 0.75 end -- night = dim dot
+				if row.dd ~= CF.wDate then row.dd = CF.wDate; row.t.Position = UDim2.fromOffset(188, CF.wDate and 3 or 8) end -- the date takes the second line
 			end
 		end
 		local function place(hand, ang, len)
@@ -13955,16 +14157,35 @@ ui.lazy("Utilities", function()
 	local pg = flow("Utilities")
 	fhdr(pg, "Utilities")
 	local W = L.IW - 48
-	local function launch(title, sub, open)
-		local c = fr(pg, 0, 0, W, 64, "row", 0.9, 8, "edge", 1, 0.55)
-		c.Size, c.LayoutOrder = UDim2.new(1, 0, 0, 64), nx()
-		txt(c, title, 12, "text", 16, 12, W - 130, 20, { Font = FONT_B })
-		txt(c, sub, 9, "sub", 16, 34, W - 130, 18, { TextTruncate = Enum.TextTruncate.AtEnd })
-		btn(c, "Open", W - 100, 18, 84, 28, "primary", nil, open)
+	local HELP = ";timer 5m, ;timer 1h30m30, ;stopwatch, ;clock and ;calc open these from the command bar. Both windows float over the game and over this panel, keep their own position and minimise state, and need no relay and no login: the clock reads your device time and the calculator only does arithmetic. A running timer or stopwatch also shows in Active effects and in the pill at the top of the screen."
+	if NEWUI then
+		local row = new("Frame", { Size = UDim2.new(1, 0, 0, 124), BackgroundTransparency = 1, LayoutOrder = nx() }, pg)
+		local TW = math.floor((W - 12) / 2)
+		local function tile(title, sub, open, i)
+			local c = fr(row, (i - 1) * (TW + 12), 0, TW, 124, "row", 0.82, ST.rPane, "edge", 1, 0.75)
+			fr(c, 16, 16, 36, 36, "accent", 0.82, ST.rCtrl)
+			txt(c, i == 1 and "◷" or "=", 15, "accentText", 16, 23, 36, 22, { TextXAlignment = Enum.TextXAlignment.Center, Font = FONT_B })
+			txt(c, title, 13, "text", 16, 62, TW - 32, 20, { Font = FONT_B })
+			txt(c, sub, 9, "sub", 16, 84, TW - 32, 30, { TextWrapped = true, TextTruncate = Enum.TextTruncate.AtEnd })
+			btn(c, "Open", TW - 86, 12, 70, 26, "primary", nil, open, 9)
+		end
+		tile("Time Tools", "Clock, countdown timer and stopwatch in one window.", function() local ok, e = pcall(ui.util.openTime); if not ok then ctx.notify("Time Tools: " .. tostring(e)) end end, 1)
+		tile("Calculator", "Standard and scientific calculator with memory and history.", function() local ok, e = pcall(ui.util.openCalc); if not ok then ctx.notify("Calculator: " .. tostring(e)) end end, 2)
+		local note = fr(pg, 0, 0, W, 76, "ctrlOff", 0.55, ST.rCtrl, "edge", 1, 0.8)
+		note.Size, note.LayoutOrder = UDim2.new(1, 0, 0, 76), nx()
+		txt(note, HELP, 9, "sub", 14, 10, W - 28, 56, { TextWrapped = true })
+	else
+		local function launch(title, sub, open)
+			local c = fr(pg, 0, 0, W, 64, "row", 0.9, 8, "edge", 1, 0.55)
+			c.Size, c.LayoutOrder = UDim2.new(1, 0, 0, 64), nx()
+			txt(c, title, 12, "text", 16, 12, W - 130, 20, { Font = FONT_B })
+			txt(c, sub, 9, "sub", 16, 34, W - 130, 18, { TextTruncate = Enum.TextTruncate.AtEnd })
+			btn(c, "Open", W - 100, 18, 84, 28, "primary", nil, open)
+		end
+		launch("Time Tools", "Clock, countdown timer and stopwatch in one window.", function() local ok, e = pcall(ui.util.openTime); if not ok then ctx.notify("Time Tools: " .. tostring(e)) end end)
+		launch("Calculator", "Standard and scientific calculator with memory and history.", function() local ok, e = pcall(ui.util.openCalc); if not ok then ctx.notify("Calculator: " .. tostring(e)) end end)
+		txt(pg, HELP, 9, "sub", 0, 0, W, 84, { TextWrapped = true, LayoutOrder = nx() })
 	end
-	launch("Time Tools", "Clock, countdown timer and stopwatch in one window.", function() local ok, e = pcall(ui.util.openTime); if not ok then ctx.notify("Time Tools: " .. tostring(e)) end end)
-	launch("Calculator", "Standard and scientific calculator with memory and history.", function() local ok, e = pcall(ui.util.openCalc); if not ok then ctx.notify("Calculator: " .. tostring(e)) end end)
-	txt(pg, ";timer 5m, ;timer 1h30m30, ;stopwatch, ;clock and ;calc open these from the command bar. Both windows float over the game and over this panel, keep their own position and minimise state, and need no relay and no login: the clock reads your device time and the calculator only does arithmetic. A running timer or stopwatch also shows in Active effects and in the pill at the top of the screen.", 9, "sub", 0, 0, W, 84, { TextWrapped = true, LayoutOrder = nx() })
 end)
 -- [/PG_UTIL]
 
@@ -13973,10 +14194,12 @@ ui.lazy("Keybinds", function() -- built on first open, not at execute
 	local pg = flow("Keybinds")
 	-- two tiles side by side: caption + keycap (click the keycap, then press the new key)
 	local function keyTile(row, x, cap, key)
-		local t = fr(row, x, 0, math.floor((L.IW - 56) / 2), 54, "row", 0.9, 5, "edge", 1, 0.6)
-		txt(t, cap, 9, "dim", 12, 8, 200, 12, { Font = FONT_B })
-		txt(t, "click, then press a key", 9, "hint", 130, 28, 106, 14)
-		return btn(t, "", 12, 24, 110, 23, "ctrlOff", BTN_OFF, function(b)
+		local TW = math.floor((L.IW - 56) / 2)
+		local t = fr(row, x, 0, TW, NEWUI and 64 or 54, "row", NEWUI and 0.82 or 0.9, NEWUI and ST.rCtrl or 5, "edge", 1, NEWUI and 0.75 or 0.6)
+		if NEWUI then fr(t, 14, 14, 3, 12, "accent", 0, 2) end
+		txt(t, cap, 9, "dim", NEWUI and 24 or 12, NEWUI and 12 or 8, 200, 12, { Font = FONT_B })
+		txt(t, "click, then press a key", 9, "hint", NEWUI and 14 or 130, NEWUI and 38 or 28, NEWUI and (TW - 140) or 106, 14)
+		return btn(t, "", NEWUI and (TW - 122) or 12, NEWUI and 27 or 24, NEWUI and 108 or 110, NEWUI and 26 or 23, "ctrlOff", BTN_OFF, function(b)
 			if S.capBtn and S.capBtn ~= b and S.capBtn.Parent then setFill(S.capBtn, "ctrlOff", BTN_OFF) end -- arming one keycap disarms the other
 			S.capBtn = b
 			b.Text = "press a key..."
@@ -13989,7 +14212,7 @@ ui.lazy("Keybinds", function() -- built on first open, not at execute
 		end, 10)
 	end
 	fhdr(pg, "Hotkeys")
-	local hot = new("Frame", { Size = UDim2.new(1, 0, 0, 54), BackgroundTransparency = 1, LayoutOrder = nx() }, pg)
+	local hot = new("Frame", { Size = UDim2.new(1, 0, 0, NEWUI and 64 or 54), BackgroundTransparency = 1, LayoutOrder = nx() }, pg)
 	local barBtn, panelBtn = keyTile(hot, 0, "COMMAND BAR", "barKey"), keyTile(hot, math.floor((L.IW - 56) / 2) + 8, "PANEL", "panelKey")
 	-- experience (universe) ID -> game name, cached in cfg.exp. cb(name) or cb(nil, networkFailed)
 	local function expName(id, cb)
@@ -14013,10 +14236,10 @@ ui.lazy("Keybinds", function() -- built on first open, not at execute
 
 	-- card = one box per bind; line = a 23px row inside it; rbtn = a button pinned to the row's right edge
 	local function card(parent)
-		local c = fr(parent, 0, 0, 0, 0, "row", 0.9, 5, "edge", 1, 0.7)
+		local c = fr(parent, 0, 0, 0, 0, "row", NEWUI and 0.82 or 0.9, NEWUI and ST.rCtrl or 5, "edge", 1, NEWUI and 0.75 or 0.7)
 		c.Size, c.AutomaticSize, c.LayoutOrder = UDim2.new(1, 0, 0, 0), Enum.AutomaticSize.Y, nx()
 		new("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, c)
-		new("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 7), PaddingBottom = UDim.new(0, 7) }, c)
+		new("UIPadding", { PaddingLeft = UDim.new(0, NEWUI and 12 or 10), PaddingRight = UDim.new(0, NEWUI and 10 or 8), PaddingTop = UDim.new(0, NEWUI and 9 or 7), PaddingBottom = UDim.new(0, NEWUI and 9 or 7) }, c)
 		return c
 	end
 	local function line(parent)
@@ -14047,6 +14270,12 @@ ui.lazy("Keybinds", function() -- built on first open, not at execute
 		if cfg.kbActive ~= "none" and cfg.kbActive ~= "default" and not t then cfg.kbActive = "default" end
 		-- tab strip: No Keybinds | Default | custom tabs | +
 		local strip = new("Frame", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = nx() }, area)
+		if NEWUI then
+			paint(strip, "BackgroundColor3", "ctrlOff"); strip.BackgroundTransparency = 0.55
+			new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, strip)
+			paint(new("UIStroke", { Thickness = 1, Transparency = 0.3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, strip), "Color", "edge")
+			new("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) }, strip)
+		end
 		new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Wraps = true, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, strip)
 		local function tabBtn(id, name)
 			local on = cfg.kbActive == id
@@ -14226,8 +14455,10 @@ ui.lazy("Module Cfg", function() -- built on first open, not at execute
 		if cur then cur.objs[#cur.objs + 1] = g.Parent; cur.key = cur.key .. " " .. str:lower() end
 		return g
 	end
-	local srow = new("Frame", { Size = UDim2.new(1, 0, 0, 28), BackgroundTransparency = 1, LayoutOrder = nx() }, pg)
-	local sb = input(srow, "Search settings…", 0, 0, 0, 28, 11)
+	local SROW_H = NEWUI and 38 or 28
+	local srow = NEWUI and fr(pg, 0, 0, 0, SROW_H, "ctrlOff", 0.55, ST.rCtrl, "edge", 1, 0.8) or new("Frame", { Size = UDim2.new(1, 0, 0, 28), BackgroundTransparency = 1, LayoutOrder = nx() }, pg)
+	if NEWUI then srow.Size, srow.LayoutOrder = UDim2.new(1, 0, 0, SROW_H), nx() end
+	local sb = input(srow, "Search settings…", NEWUI and 6 or 0, NEWUI and 5 or 0, 0, 28, 11)
 	ui.autofill(sb, function(t)
 		local last, seen, pool = t:match("(%S*)$"), {}, {}
 		if last == "" then return pool end
@@ -14235,7 +14466,7 @@ ui.lazy("Module Cfg", function() -- built on first open, not at execute
 		table.sort(pool)
 		return ui.rank(last, pool)
 	end, { apply = function(t, pick) return (t:gsub("%S*$", pick)) end })
-	sb.Parent.Size = UDim2.new(1, 0, 0, 28)
+	sb.Parent.Size = NEWUI and UDim2.new(1, -12, 0, 28) or UDim2.new(1, 0, 0, 28)
 	sb:GetPropertyChangedSignal("Text"):Connect(function()
 		local words = {}
 		for w in sb.Text:lower():gmatch("%S+") do words[#words + 1] = w end
@@ -14355,12 +14586,15 @@ ui.lazy("Module Cfg", function() -- built on first open, not at execute
 	fhdr(pg, "Dynamic island (top of the screen)")
 	togRow("Show the dynamic island", "islOn")
 	togRow("Clock in the island", "islClock")
-	togRow("Seconds in the island", "secs")
-	togRow("24-hour clock in the island", "h24")
-	togRow("Date in the island", "dateOn")
-	togRow("UTC in the island", "utcOn")
-	togRow("City / zone in the island", "wOff")
-	togRow("FPS / ping in the island", "islFps")
+togRow("Weekday in the island", "islWeek")
+togRow("Date in the island", "islDate")
+togRow("UTC in the island", "islUtc")
+togRow("World clock in the island", "islZone")
+togRow("Seconds in the island", "islSecs")
+togRow("24-hour clock in the island", "isl24")
+togRow("Timer in the island (while running)", "islTimer")
+togRow("Stopwatch in the island (while running)", "islSw")
+togRow("FPS / ping in the island", "islFps")
 	if ui.layoutHud and state.active.showfps then ui.layoutHud() end
 end)
 -- [/PG_MODCFG]
@@ -14371,16 +14605,20 @@ ui.lazy("Preferences", function() -- built the first time the tab opens, a few r
 	-- one flat row of tabs across the page width, one container per tab: the tabs you are not looking at stay hidden, so they cost no layout work
 	local W, body, btns, mark = L.IW - 48, {}, {}, {}
 	local TABS = { "General", "Look and feel", "Performance", "Logs", "System" }
-	local strip = new("Frame", { Size = UDim2.new(1, 0, 0, 34), BackgroundTransparency = 1, LayoutOrder = nx() }, pg)
-	fr(strip, 0, 32, W, 1, "edge", 0.5) -- hairline under the row, the same divider the pages use
+	local strip = NEWUI and fr(pg, 0, 0, 0, 38, "ctrlOff", 0.55, ST.rCtrl, "edge", 1, 0.8) or new("Frame", { Size = UDim2.new(1, 0, 0, 34), BackgroundTransparency = 1, LayoutOrder = nx() }, pg)
+	if NEWUI then strip.Size, strip.LayoutOrder = UDim2.new(1, 0, 0, 38), nx() else fr(strip, 0, 32, W, 1, "edge", 0.5) end -- hairline under the row (Legacy)
 	local function preftab(n, quiet)
 		if ui.prefCur and ui.prefCur ~= n and ui.prefHide[ui.prefCur] then pcall(ui.prefHide[ui.prefCur]) end -- leaving a tab closes what it opened (the colour picker)
 		ui.prefCur = n
 		for k, c in pairs(body) do c.Visible = (k == n) end
-		for k, b in pairs(btns) do -- plain labels: the tab you are on turns accent and its underline fades in, no filled button
+		for k, b in pairs(btns) do -- New UI: the selected tab is a tinted pill with accent text; Legacy: plain labels with an underline
 			local on = k == n
 			paint(b, "TextColor3", on and "accentText" or "sub")
-			tw(b, { TextTransparency = on and 0 or 0.3 }, 0.14)
+			tw(b, { TextTransparency = on and 0 or (NEWUI and 0.1 or 0.3) }, 0.14)
+			if NEWUI then
+				paint(b, "BackgroundColor3", "accent")
+				tw(b, { BackgroundTransparency = on and 0.84 or 1 }, 0.14)
+			end
 			tw(mark[k], { BackgroundTransparency = on and 0 or 1 }, 0.18)
 		end
 		cfg.prefTab = n
@@ -14390,9 +14628,10 @@ ui.lazy("Preferences", function() -- built the first time the tab opens, a few r
 	local cw = math.floor(W / #TABS) -- equal cells fill the row, so the labels read as one line of tabs
 	for i, n in ipairs(TABS) do
 		local x = (i - 1) * cw
-		mark[n] = fr(strip, x + 20, 31, cw - 40, 2, "accent", 1, 1) -- only the tab you are on fills, and only with this underline
-		local b = new("TextButton", { Position = UDim2.fromOffset(x, 0), Size = UDim2.fromOffset(cw, 32), AutoButtonColor = false, BorderSizePixel = 0,
+		mark[n] = fr(strip, x + 20, NEWUI and 32 or 31, cw - 40, 2, "accent", 1, 1) -- only the tab you are on fills, and only with this underline
+		local b = new("TextButton", { Position = UDim2.fromOffset(NEWUI and (x + 4) or x, NEWUI and 4 or 0), Size = UDim2.fromOffset(NEWUI and (cw - 8) or cw, NEWUI and 27 or 32), AutoButtonColor = false, BorderSizePixel = 0,
 			BackgroundTransparency = 1, Text = n, Font = FONT, TextSize = fs(10.5), TextXAlignment = Enum.TextXAlignment.Center }, strip)
+		if NEWUI then new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, b) end
 		paint(b, "TextColor3", "sub")
 		b.MouseEnter:Connect(function() if ui.prefCur ~= n then paint(b, "TextColor3", "text") end end)
 		b.MouseLeave:Connect(function() if ui.prefCur ~= n then paint(b, "TextColor3", "sub") end end)
@@ -14566,17 +14805,17 @@ end
 function ui.apply()
 	ui.syncShift()
 	S.accent = parseHex(cfg.accent) or S.accent
-	S.accentText = legible(S.accent, THEMES[cfg.theme].panel)
+	S.accentText = legible(S.accent, panelBg())
 	applyTheme()
 	ui.rescale()
-	ui.panel.BackgroundTransparency = 1 - cfg.opacity
-	-- everything in the panel follows UI Opacity relative to its 80 % design (tiles, cards, buttons, fields, washes)
+	-- everything in the windows follows UI Opacity relative to its 80 % design (tiles, cards, buttons, fields, washes)
 	S.opK = math.clamp(tonumber(cfg.opacity) or 0.8, 0.2, 1) / 0.8
-	local scope = ui.panel:GetDescendants()
-	if ui.profWin then -- the profile window follows UI Opacity too
-		ui.profWin.BackgroundTransparency = 1 - cfg.opacity
-		for _, o in ipairs(ui.profWin:GetDescendants()) do scope[#scope + 1] = o end
+	local scope = {}
+	for _, w in ipairs(S.wins) do -- every window made by S.chrome: the panel, the profile, the logs, Time Tools and the calculator
+		w.BackgroundTransparency = 1 - cfg.opacity
+		for _, o in ipairs(w:GetDescendants()) do scope[#scope + 1] = o end
 	end
+	if ui.logsTitle then ui.logsTitle.Text = '<font color="' .. hex(S.accent) .. '">&gt;</font>LOGS' end
 	if ui.prof and ui.prof.retitle then ui.prof.retitle() end
 	for _, o in ipairs(scope) do
 		local r = o:GetAttribute("raw")
@@ -14595,7 +14834,8 @@ function ui.apply()
 	if S.barOpen then ui.search() end
 	-- rich-text colors are baked in when a list is built, so rebuild the visible tab after a theme / accent change
 	if S.panelOpen and onShow[ui.tab] then onShow[ui.tab]() end
-	ctx.bus.fire("look", { theme = cfg.theme, accent = S.accent, accentText = S.accentText, opacity = cfg.opacity, glow = cfg.glow, scale = cfg.scale, anim = cfg.anim })
+	ctx.bus.fire("look", { theme = cfg.theme, accent = S.accent, accentText = S.accentText, opacity = cfg.opacity, glow = cfg.glow, scale = cfg.scale, anim = cfg.anim, uiMode = cfg.uiMode })
+	S.haloSync() -- after the bus: a companion module has repainted its own border by now
 end
 
 conn(S.UserInputService.InputBegan, function(input)
@@ -14693,7 +14933,7 @@ function ui.unload()
 	pcall(ctx.voidStop)
 	pcall(ctx.SRV.cancelJoin, true) -- gives Roblox's prompt gui back if a join was still retrying
 	pcall(backupCfg) -- the session's last settings, before the window goes
-	pcall(function() ui.borderTween:Cancel() end)
+
 	pcall(function() ui.glowTween:Cancel() end) -- endless tween: kept running after the gui was destroyed
 	pcall(function() ui.orbitTween:Cancel() end)
 	pcall(function() ui.busyTween:Cancel() end)

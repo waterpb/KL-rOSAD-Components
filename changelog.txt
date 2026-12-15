@@ -1,0 +1,320 @@
+KL rOSAD - project changelog
+============================
+Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
+The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
+keep this file and that value in step.
+
+1.3.1 - 2026-12-15 (one window style, segmented dynamic island, modules from GitHub)
+--------------------------------------------------
+- Every window (panel, profile, Logs, Time Tools, Calculator) now uses one surface style: same fill, border,
+  lit left edge and UI Opacity. Time Tools and Calculator used to ignore UI Opacity and stay solid, and
+  Logs only followed a theme change after it was opened again.
+- Windows have a real glow outside their border, accent plus shadow. Glow Opacity sets its strength and 0
+  turns the accent off. It replaces the light that ran around the panel border.
+- The dynamic island is a row of segments with icons: clock, date, UTC, your first world city. A running
+  timer turns it green with a progress line, a running stopwatch turns it red, and paused is dimmed.
+  Segments drop from the right when the screen is narrow. A click opens the matching Time Tools tab.
+  Its segments are switched on once by this update; every one can be turned off in Time Tools > Island.
+- Fixed the stray dot on the island: it was a decoration pushed out of place by the island's padding.
+- Home: sidebar labels line up on the right, the banner page dots no longer cover the avatar value, and the
+  tip card has room for its text.
+- ;grass loads Mic Up Grass from GitHub like the other modules. The copy built into the script was older
+  than the module file (no New UI colours, no window stacking).
+- Kelsec, Avatar Discovery, Mic Up Grass, VC Bypass and Tetris take the glow and lit edge from rOSAD while it
+  runs. Kelsec also follows UI Opacity. Without rOSAD they look as before, with the retuned dark colours.
+- VC Bypass 1.1: opens again (a missing colour stopped it while the window was being built), the mic button
+  shows its icon (the old image is gone from the Roblox client), status text lines up with its dot.
+- Legacy UI keeps its own look, including the text island.
+
+1.3 - 2026-12-14 (Utilities: drawers, clock settings, layout)
+--------------------------------------------------
+- History and the two clock sheets are now a card over a dimmed backdrop that covers the page body: every
+  click lands on the drawer, and nothing under it (a key, a world row, the analog face) can be pressed by
+  accident. A click on the backdrop or the x closes the drawer.
+- The Clock tab is laid out in bands: the Zones and Settings buttons on their own line, then the clock
+  (digital readout or analog face), then World clocks. They used to overlap the big time; the window is
+  470 px tall so the world list holds four rows instead of three.
+- Clock settings, one switch each: 24-hour clock, show seconds, show date, show weekday, show UTC time,
+  world rows: offset, world rows: date, analog face, second hand, plus the D/M or M/D date format.
+  Every switch redraws the clock and the island at once. World rows show the city, its time, and under it
+  the offset and the date.
+- The Zones search list fits the taller sheet (three cities per row) and the sheet scrolls.
+
+1.3 - 2026-12-14 (Utilities: world clocks, island clock, motion)
+--------------------------------------------------
+- Calculator history works: the drawer sits above the keypad and takes the click itself, a row lights up on
+  hover, and a click puts its result back in the expression while the sum that made it stays on the top line.
+  Every new result fades in, so it reads as new.
+- The Clock tab has world clocks. Press Zones, search a city, click it to add it: the row under the clock
+  shows that city's time and UTC offset, right click removes it. 65 cities cover every continent, each with
+  its standard offset and its own daylight rule (US / Canada, Europe, Australia, New Zealand, Israel, Egypt,
+  Chile) worked out for the current year, so the offsets stay right without a table of dates.
+- The dynamic island now shows the clock, and no longer the timer or the stopwatch: those two stay in Active
+  effects. Where the toggles are: Preferences > Look and feel > "Clock in the dynamic island", and Module Cfg >
+  Dynamic island (show the island / clock / FPS and ping).
+- Motion, in the same rOSAD style: both windows fade and scale in and out instead of popping, the Time Tools
+  pages fade when you change tab, the island fades away when it has nothing to show, and the rOSAD cursor
+  light follows the mouse inside both windows, the same light the panel and the command bar already use.
+
+1.3 - 2026-12-14 (Utilities: commands, active effects, dynamic island)
+--------------------------------------------------
+- The calculator opens with its keys again: its two display labels asked for an "AtStart" text truncation
+  mode that Roblox does not have, so the build threw before one key was made and left an empty window.
+  The keypad is now centred, so the right hand column is not clipped.
+- New commands, all of them in the command list with a description and search tags: ;timer <time>,
+  ;stoptimer, ;sw / ;stopwatch, ;stopstopwatch, ;clock and ;calc / ;calculator. ;timer 500 counts 500
+  seconds, ;timer 5m counts 5 minutes, ;timer 5m30 and ;timer 1h30m30 mix hours, minutes and seconds.
+- A running timer or stopwatch now has a line in Active effects with its live value ("Timer 00:05:16",
+  "Stopwatch 00:54.23"). Click the line to open its window, right click it to stop it. The line stays
+  true with active notices off.
+- New dynamic island: a small pill at the top centre with the timer, the stopwatch and, if you turn it on
+  in Preferences, FPS and ping. Click it to open the clock that is on. Preferences > Look and feel >
+  "FPS / ping in the dynamic island" then moves them out of the corner pill. Module Cfg has the island
+  switch.
+- The timer keeps counting with its window closed: it still finishes, sounds and notifies, and the island
+  and the effects line follow it.
+- ;showpos is lined up: one fixed width per column and every number after a label starts on the same
+  column, so a changing digit no longer moves the line.
+
+1.3 - 2026-12-10 (Preferences: tabs, lazy loading)
+--------------------------------------------------
+- Time Tools opens again: its build put a field on a function and errored before a single control was
+  made, so the Open button did nothing. The tab pages are a plain table now, and a card that still
+  fails shows the error in a toast instead of staying silent.
+- A jump now cancels ;orbit and ;cfly, the same way it cancels the attach commands: both anchor your
+  body, so a jump only stalled you.
+- Attach welding is always applied: it is on by default in "both" mode, and when the executor has no
+  sethiddenproperty the real weld is made instead of the replicated offset.
+- Preferences has tabs now: General, Look and feel, Performance, Logs and System, as one
+  flat row of labels across the page. The tab you are on is accent coloured and underlined, the others
+  are plain. It opens on the tab you used last, and a tab you are not looking at is hidden, so it does
+  no layout work.
+- The sidebar tabs are centred vertically in the column: the list is measured as it is built, then moved
+  down so the free space above and below is equal.
+- Look and feel is no longer a sidebar page: it is a tab inside Preferences. Module Cfg stays a page of
+  its own in the sidebar, right above Preferences, and ;config opens it directly.
+- New Preferences > Performance > Lazy loading, on by default. Off builds every panel page at start
+  instead of the first time you open it.
+- Load scripts: the search box spans the page, and each script is a rounded card with a hairline, 8 px
+  apart, so the list no longer reads as one grey block. The list sits 9 px in from the left and 12 px
+  plus the scrollbar from the right, the same inset Players and Servers use, so no card runs under the
+  scrollbar and the cards line up with the search box.
+- Commands gets the same treatment: one card per command, the same inset, and a search box as wide as
+  the page. Autostart cards are rounded with a hairline like the rest, and their buttons keep a 12 px
+  gap to the card edge.
+- Rows on the flow pages (Module Cfg, Preferences, Autostart, Keybinds) measure their label against the
+  row, not the page, so a long label can no longer run under the control on its right.
+- ;float is rebuilt: one invisible anchored base that always stays under your feet, wherever you are. It
+  is a solid floor, not a mover, so it never flings you and never fights the humanoid. A drop up to
+  "Float: step ignored" is still a step, a deeper drop holds your level, E / Q move the base, and a
+  teleport starts again from your feet. mousetp and ;noclip skip it because it lives in your character.
+  Module Cfg > "Float: show the base under your feet (debug)" makes it visible.
+- New ;antimanip, on by default: while ;fly, ;vfly, ;cfly or ;float is on, the game cannot teleport you,
+  spin you or throw you. A jump over 60 studs or a turn over 150 degrees in one frame is put back, and
+  your speed is capped. It does nothing while you walk or jump. The toggle is Module Cfg > Defense.
+- New ;iyesp and ;uniyesp: Infinite Yield's ESP, a highlight plus a tag with the name, health, distance
+  and the tool in hand. It keeps its own tags, so ;esp and ;iyesp can run together.
+- New ;orbit <player> [speed] [distance] and ;unorbit, from Infinite Yield.
+- Right click a line in the active effects list: a small confirm turns that one effect off.
+- Utilities is now two floating windows instead of one page: Time Tools (Clock / Timer / Stopwatch tabs) and
+  Calculator. Each window has its own header (drag, minimize, close) and keeps its position, minimize state and
+  state when closed and reopened, so a running timer or stopwatch is never reset. The sidebar page only holds the
+  two launch buttons.
+- Clock tab: digital and analog face, 12 / 24 hour, seconds, date, weekday and UTC, in a settings panel. It reads
+  the device time, so it needs no relay and no account. The old zone picker is gone; local time plus UTC is left.
+- Timer tab: hour / minute / second pickers with hold-to-repeat and typed values, editable presets (right-click a
+  preset to delete it), quick-add while running, pause / resume / reset / restart / cancel, repeat and a completion
+  sound. The countdown runs on a deadline, not on task.wait(1).
+- Stopwatch tab: laps with split, total and the difference to the previous lap, fastest and slowest marked.
+- Calculator window: 5 x 6 keypad with memory, brackets, percent, square root, square, reciprocal, factorial,
+  powers, sin / cos / tan, log / ln, pi and e, a degree / radian switch, a history drawer and keyboard input while
+  the pointer is over the window. Expressions are read by a small parser, never loadstring.
+
+1.3 - 2026-12-10 (offense: fling takes a target)
+--------------------------------------------------
+- ;fling with no name is the touch fling again, without the spot put back every step: that put back was
+  what stopped the throw. Your root takes the huge downward and random sideways speed for one physics step
+  and the old speed comes back, so you can still walk.
+- ;fling <player> puts your root on that player's live spot every step (the System Broken target fling), so the
+  touch is theirs. ;unfling stops it and takes you back to the spot you started from.
+
+1.3 - 2026-12-10 (teleport: live spot for ;goto and ;view)
+----------------------------------------------------------
+- New ctx.livePos: a player's spot is read from workspace each time it is needed - their root, any body part
+  that is in the workspace, the model that carries them, then the last spot seen while they were in range.
+  A body that is not streamed in no longer blocks a teleport.
+- The last seen record is now kept every frame instead of once a second, so the fallback spot is current.
+- ;goto reads that spot and sets your CFrame straight onto it, keeping the way you face; if the game's own
+  teleport check puts you back within 0.3 s, it is set once more.
+- ;view reads the same spot each pass, so the camera follows a player whose body is not rendered.
+
+1.3 - 2026-12-10 (offense: fling, drag, stand, push, explode from the System Broken fling script)
+---------------------------------------------------------------
+- ;fling flings anyone who touches you: your root gets a huge downward and random sideways speed for one physics step,
+  then the last speed and spot come back, so you stay in place. ;unfling stops it and ;stopall turns it off.
+- ;drag <player> holds a player's right hand and is carried along; ;stand <player> stands beside them and moves with them.
+  Both go through the attach loop, so a jump lets go.
+- ;push <player|all> fires the game's own Push tool at the target, the way that script does it. A game without a Push
+  tool says so.
+- ;explode ragdolls you and spins you for three seconds.
+
+1.3 - 2026-12-10 (movement: vehicle fly, CFrame fly, swim and the rest of Infinite Yield's set)
+---------------------------------------------------------------
+- ;vfly / ;vehiclefly flies while you sit in a vehicle: the movers go on your root but your humanoid keeps standing,
+  so the seat's weld carries the vehicle with you. ;unvfly (or ;unfly) stops it.
+- ;cfly is now Infinite Yield's cframefly: your head is anchored and moved through the camera. There is no BodyMover
+  and no velocity, so anti cheats that watch speed or forces see nothing, and a phone thumbstick works. ;uncfly puts
+  the head back.
+- New: ;flyspeed, ;vflyspeed and ;cflyspeed set a speed and save it; ;qefly on / off turns the Q and E keys off for
+  ;fly and ;vfly; ;togglefly and ;togglevfly switch a mode both ways.
+- New: ;vnoclip / ;vclip turns the collision of the vehicle you sit in off and on; ;flyjump holds space to lift you;
+  ;swim turns gravity off and floats you like water, ;unswim puts both back.
+
+1.3 - 2026-12-09 (logs: auto save per session, old files deleted)
+---------------------------------------------------------------
+- The logs save themselves to KLOSAD/logs/auto every few seconds, all five tabs in one text file. The window
+  does not need to be open.
+- One file per server session: the name holds the session start, the place and the JobId. Leaving, rejoining or
+  teleporting starts a new file. Re-executing rOSAD does not: the logger is still there, so the same file goes on.
+- Old files are deleted after the age set in Preferences > Logs: 1 day, 3 days, 1 week or 2 weeks (1 week by
+  default). Only files in KLOSAD/logs/auto are touched; Save to File copies are kept.
+- The check runs when the logger starts and once an hour after that.
+
+1.3 - 2026-12-09 (search bar: dark layer on each window)
+--------------------------------------------------------
+- While the ; bar is open, each rOSAD window dims itself: the panel, the logs window and the profile. The game
+  and the other scripts' UI stay bright.
+- Each window's layer catches clicks, so that window cannot be used until the bar closes. The ; bar sits above
+  them and stays clear.
+
+1.3 - 2026-12-09 (avatars: animation toggle)
+----------------------------------------------
+- Avatar Discovery: the header refresh button is now an "Anim" toggle. It pauses the 3D preview on the
+  current frame, and the next click plays the animations again. A model shown while paused starts paused.
+  The list still refreshes by itself and on ;avatars refresh.
+
+1.3 - 2026-12-09 (logs: whisper a player)
+-----------------------------------------
+- A "To: Everyone" drop-down sits at the right of the message box on the Chat tab (the other tabs hide it):
+  pick a player and the Chat tab shows only that conversation - their whispers, their chat, and the whispers you
+  send - with the filter still on top.
+- The entry box then reads "whisper to <name>". Enter sends the chat's own /whisper command, so Roblox still
+  filters the text and its privacy settings still apply. Your line is listed at once as [YOU] to <name>, and
+  the chat's echo of it is skipped, so it never shows twice.
+- A player whose settings refuse a whisper is greyed and marked "no whisper" in that list
+  (TextChatService CanUsersDirectChatAsync, then CanUsersChatAsync). Where the client may not ask, the row
+  stays enabled.
+- ;selftest now checks the whisper view.
+
+1.3 - 2026-12-09 (attach: left / right distance)
+------------------------------------------------
+- ;lefta / ;righta sit 3 studs beside the target by default (was 6); the distance argument still wins.
+- Module Cfg > Follow, backpack, baby: "Left attach: distance" and "Right attach: distance".
+- The hug / shoulders attaches and ;pose / ;unpose are gone from this version.
+
+1.3 - 2026-12-08 (attach: no lean)
+----------------------------------
+With "Attach: follow the target's root part" on, attaching no longer tilts you forward: the offset from
+  their root is still measured once, but their animated lean is dropped, so only their spot and their
+  turn come with it.
+
+1.3 - 2026-12-08 (logs: faster, up to 10 000 lines)
+-------------------------------------------------
+- Preferences > Logs > Lines shown per tab is 1000 / 2500 / 5000 / 10000 now, and the logger keeps up to
+  10 000 lines per tab (an old saved 200 or 500 snaps to 1000, so the row never shows nothing selected).
+- A new line no longer makes the list copy itself: the oldest line leaving is one shift of the whole list
+  instead of thousands of single steps, which is what made a busy chat stutter near the cap.
+- Each line's coloured text and plain text are built once (the filter, Copy and Save reuse them), and the
+  filter no longer re-lowercases every line on each keystroke.
+- Only the tab you are looking at draws lines. A closed window, or a tab you are not on, costs nothing per
+  new chat line: it is marked stale and refilled from the logger the moment you look at it.
+- A single line is cut at 2000 characters, so one dumped table can no longer cost more to draw than the
+  rest of the tab.
+1.3 - 2026-12-08 (settings backups)
+----------------------------------
+- Settings are backed up on their own now: KLOSAD/settings.json is copied into KLOSAD/backups when rOSAD loads
+  (that copy is how the last session ended, even after a hard close) and when the panel unloads.
+- Preferences > Settings backups: 1 day / 3 days (default) / 1 week / None. A copy older than that is deleted
+  the next time a backup is written; None deletes the ones there and stops new ones. Files are named
+  settings-<epoch>.json, so the newest backup is the biggest number.
+
+-------------------------------
+- New ;lefta / ;righta <player> [distance]: attach at a player's left or right side as a clone, 6 studs away by
+  default, through the same attach loop and ;attachweld mode as backpack / backa. While attached your character
+  copies their animation: their playing tracks are replayed by AnimationId, so idle, walk, jump and emotes match
+  as you ride along. Jump or ;unattach detaches and hands your own Animate script back.
+- With no player name, a number is read as the distance and the closest other player is the target (`;lefta 8`).
+- While a clone is attached the humanoid's own auto-rotate is switched off (the way `;spin` does it) and
+  turned back on by detach, so the root keeps the target's rotation instead of being turned back to your
+  own facing every step; before this only the position followed.
+- Clients on this PC now sync poses through the relay: each posts its own root CFrame about 20 times a second and
+  writes the other clients' poses onto their characters every rendered frame, so on your other client your
+  clone sits exactly on its target instead of an interpolation interval behind (new `/alt/pose` route in
+  region-relay.py). It stays silent with one client or no relay, and a client drops back to exactly what the
+  server sends as soon as the relay stops answering.
+
+1.3 - 2026-12-07 (server browser + console)
+-------------------------------------------
+- Server browser (Servers tab): new "Full: on/off" switch asks Roblox's public server list to include full servers
+  (excludeFullGames=false) instead of hiding them. Roblox may still leave some out; that is their list, not ours.
+- Full servers can be queued: their row button becomes "Queue" ("Queued" to drop it) and one loop re-reads the list
+  every 15 s, joining the first queued server that has a free slot. The status line shows the queue count. The
+  loop stops after ~15 minutes, while a join is already running, or when the queue is emptied.
+- The logs window is now the Console: title reads CONSOLE and the window is named Console (`;logs` still opens it).
+- New console hotkey, default Ctrl+` (`Ctrl+Backquote`), rebindable to any combination or a bare key in
+  Keybinds > CONSOLE. It is bound through ContextActionService at high priority, so a bare ` opens the console
+  instead of Roblox's backpack button.
+- Console lines can be selected across several lines: click a row, then Shift + click another and every line
+  between them is tinted; Copy or Ctrl+C takes that range. With one or no line marked both still take the whole
+  filtered tab, and Ctrl+C inside a line's own text box still copies just its own selection.
+
+1.3 - 2026-12-07 (teleport + float)
+-----------------------------------
+- ;goto now goes through one teleport core (ctx.tpTo), written the way Dex's Teleport To works: a part, a
+  model's PrimaryPart, or the first part inside whatever it is pointed at, plus the same clearance offset.
+  The player landing is unchanged (their spot, 3 studs up, keeping the way you face), but every teleport is
+  now resolved by the same rule.
+- ;mtp and the Dex mouse tools (;fireclick, ;fireprompt, ;firetouch, ;copypath) look straight through
+  ;float's invisible pad instead of stopping on it, so they no longer aim at a spot you cannot see.
+- ;float pad widened from 2 x 0.2 x 1.5 to 8 x 0.2 x 8: drifting while floating no longer walks you off
+  its edge and leaves you in the air.
+- ;fireprompt read an undefined `par` when looking for a ProximityPrompt on the part's parent (the parent
+  branch never ran, and would have errored if it had); it now uses the part's real parent.
+
+1.3 - 2026-12-07
+----------------
+File naming pass (no code changes):
+- Main script renamed KL_rOSAD_1_2.lua -> KL_rOSAD_1_3.lua. The file carried
+  `local VERSION = "1.3"` and the project folder is AP 1.3, but the name still said
+  1_2. patch rosad.bat and sync-grass.py now point at the new name.
+- Download suffixes dropped from the tool modules: Mic_Up_Grass(2).lua ->
+  Mic_Up_Grass.lua, Tetris_v2(1).lua -> Tetris_v2.lua, Avatar_Discovery(2).lua ->
+  Avatar_Discovery.lua. patch Tetris.bat now points at Tetris_v2.lua. The older
+  Avatar_Discovery.lua (2026-11-27 build) was moved to backups/ rather than
+  overwritten by the newer one.
+- The stale v1.2 snapshot left in the KL_rOSAD_1_2/ folder moved to
+  backups/KL_rOSAD_1_2_v1.2.lua (its header holds the full v1.2 list) and the empty
+  folder was removed, so nothing is left under the old script's name.
+
+Maintenance / consistency pass (no gameplay or UI changes):
+- Restored the script header block in the main script ("KL rOSAD v1.3 | open-source
+  admin/dev panel | client-side only"). It had been lost when the script moved to 1.3,
+  which broke the script's own identity checks: ;update refuses a download without
+  "KL rOSAD v" and "local BUILTIN", and ;keeposad's isSelf() also requires
+  "open-source admin/dev panel". Both now recognise the current file again.
+- Re-synced the NAV INDEX line ranges after the header insert (apply_patch.py --nav).
+- sync-grass.py: fixed MAIN to the current script name (was KL_rOSAD_1.2.lua) and made
+  it find the Mic Up Grass module by name, so the tool runs with the file on disk.
+- patch rosad.bat / patch Tetris.bat: default targets match the real file names. The old
+  defaults ("KL rOSAD 1.2.lua", "Tetris v2.lua") no longer existed, so the helpers only
+  worked when a file was dragged onto them.
+- watch.bat now names the main script. apply_patch.py's auto-detect needs exactly one
+  NAV INDEX script in the folder and there are three, so the watcher always exited with
+  "name it" before it could watch for patches.
+- Added changelog.txt.
+
+History
+-------
+- 1.2 (2026-11-08): the full v1.2 list is in the header of
+  backups/KL_rOSAD_1_2_v1.2.lua.
+- 1.1 and earlier: see the header of Packaged/KL_rOSAD_1_0_10.lua and backups/.
