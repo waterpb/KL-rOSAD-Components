@@ -1,17 +1,17 @@
 --!nocheck
 -- NAV INDEX (tags are truth; line ranges auto-synced by apply_patch.py)
--- [BOOT] re-run guard, services, executor shims, keep (bypass state that survives a re-run), connection bookkeeping, V2 mic button on top of Roblox's own | env, keep, conn(), softService, realMic(), followMic() | deps: none | L29-132
--- [PORTS] rOSAD link: listen()/send(), env.KLOSAD.ctx.bus | listen, send, K_ctx | deps: BOOT | L134-146
--- [LOOK] style tokens, rOSAD palette, accent, opacity, animation speed, repaint | ST, new(), THEMES, col(), paint(), opx(), tw(), applyLook() | deps: PORTS | L148-269
--- [KIT] rOSAD widgets: fr, txt, button, toast | fr(), txt(), mkBtn(), toast() | deps: LOOK | L271-353
--- [GUI_ROOT] gui container + old UI cleanup | guiRoot, attach() | deps: BOOT | L355-415
--- [WM] shared window stacking: getgenv().KLWM, a click raises this window above other KL windows | W.reg(), W.raise() | deps: none | L422-464
--- [PANEL] window, title bar, drag, content, placement | panel, execBtn, micBtn, chips, place() | deps: KIT, GUI_ROOT | L417-580
--- [STATE] mode/executed/muted + status text, push() | mode, executed, muted, setExec(), push() | deps: PANEL | L582-637
--- [MIC_HUD] V1 mic hud | ensureMicHud(), syncHud() | deps: STATE | L639-679
--- [BYPASS_ONE] V1 bypass | waitMicUnmuted(), runBypassV1() | deps: STATE | L681-736
--- [BYPASS_TWO] V2 bypass | runBypassV2() | deps: STATE | L738-873
--- [WIRING] buttons, ports commands, show/hide, kill, ENTRY | doCmd(), setOpen(), Kill(), onMute() | deps: all | L875-1013
+-- [BOOT] re-run guard, services, executor shims, keep (bypass state that survives a re-run), connection bookkeeping, V2 mic button on top of Roblox's own | env, keep, conn(), softService, realMic(), followMic() | deps: none | L29-134
+-- [PORTS] rOSAD link: listen()/send(), env.KLOSAD.ctx.bus | listen, send, K_ctx | deps: BOOT | L136-148
+-- [LOOK] style tokens, rOSAD palette, accent, opacity, animation speed, repaint | ST, new(), THEMES, col(), paint(), opx(), tw(), applyLook() | deps: PORTS | L150-271
+-- [KIT] rOSAD widgets: fr, txt, button, toast | fr(), txt(), mkBtn(), toast() | deps: LOOK | L273-355
+-- [GUI_ROOT] gui container + old UI cleanup | guiRoot, attach() | deps: BOOT | L357-417
+-- [WM] shared window stacking: getgenv().KLWM, a click raises this window above other KL windows | W.reg(), W.raise() | deps: none | L424-466
+-- [PANEL] window, title bar, drag, content, placement | panel, execBtn, micBtn, chips, place() | deps: KIT, GUI_ROOT | L419-582
+-- [STATE] mode/executed/muted + status text, push() | mode, executed, muted, setExec(), push() | deps: PANEL | L584-639
+-- [MIC_HUD] V1 mic hud | ensureMicHud(), syncHud() | deps: STATE | L641-681
+-- [BYPASS_ONE] V1 bypass | waitMicUnmuted(), runBypassV1() | deps: STATE | L683-738
+-- [BYPASS_TWO] V2 bypass | runBypassV2() | deps: STATE | L740-875
+-- [WIRING] buttons, ports commands, show/hide, kill, ENTRY | doCmd(), setOpen(), Kill(), onMute() | deps: all | L877-1015
 --=====================================================================
 --  VC Bypasser (KL rOSAD component)
 --  Same bypass core as before (Bypass V1 / Bypass V2 + mic mute handling).
@@ -27,12 +27,13 @@
 --=====================================================================
 
 -- [BOOT]
-local VERSION = "1.3"
+local VERSION = "1.3.1"
 local env = (getgenv and getgenv()) or _G
 -- the V2 mic button and V1 mic hud outlive this copy, so the state they depend on lives here: a re-run adopts it instead of redoing the bypass
 local keep = env.KLOSAD_VCB_KEEP
 if not keep then keep = {}; env.KLOSAD_VCB_KEEP = keep end
 local MUTED_ICON = "rbxasset://textures/ui/VoiceChat/MicLight/Muted.png"
+local MIC_SIZE = 30 -- the drawn mic fills 24 of the picture's 36 px; at 30 it is 20 px tall, like the other top bar icons
 
 -- The V2 mic button lies exactly on Roblox's own mic and follows it, because the top bar moves (menu open or closed, screen size, other icons).
 -- No fixed offset: the top bar is above the gui inset, so its AbsolutePosition.Y is negative. A "Y >= 0" check used to throw that away and the button stayed on a guessed spot
@@ -85,10 +86,11 @@ local function followMic() -- safe to call again: a re-run takes over a button t
 		local at = btn.AbsolutePosition
 		hit.Position = UDim2.fromOffset(at.X - zero.X, at.Y - zero.Y)
 		hit.Size = UDim2.fromOffset(btn.AbsoluteSize.X, btn.AbsoluteSize.Y)
+		local mid = pic and pic.AbsolutePosition + pic.AbsoluteSize / 2 - at or btn.AbsoluteSize / 2
+		icon.Position, icon.Size = UDim2.fromOffset(mid.X - MIC_SIZE / 2, mid.Y - MIC_SIZE / 2), UDim2.fromOffset(MIC_SIZE, MIC_SIZE)
 		if not pic then return end
 		pic.ImageTransparency = 1 -- Roblox draws it again when the voice state changes
-		local d = pic.AbsolutePosition - at
-		icon.Position, icon.Size = UDim2.fromOffset(d.X, d.Y), UDim2.fromOffset(pic.AbsoluteSize.X, pic.AbsoluteSize.Y)
+
 		icon.ImageColor3, icon.ScaleType = pic.ImageColor3, pic.ScaleType
 		if icon.Image ~= MUTED_ICON and pic.Image:find("Unmuted", 1, true) then icon.Image = pic.Image end -- the voice level lights of the real one
 	end)
@@ -827,7 +829,7 @@ local function runBypassV2()
 			-- 106, 17, 35: only until followMic() finds the real mic
 			local hitArea = new("TextButton", { Name = "MicHitArea", Size = UDim2.fromOffset(35, 35), Position = UDim2.fromOffset(106, 17),
 				BackgroundTransparency = 1, Text = "", Active = true, ZIndex = 10000 }, controller)
-			local customIcon = new("ImageLabel", { Name = "MicIcon", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Image = MUTED_ICON, ScaleType = Enum.ScaleType.Fit, ZIndex = 10001 }, hitArea)
+			local customIcon = new("ImageLabel", { Name = "MicIcon", Size = UDim2.fromOffset(MIC_SIZE, MIC_SIZE), BackgroundTransparency = 1, Image = MUTED_ICON, ScaleType = Enum.ScaleType.Fit, ZIndex = 10001 }, hitArea)
 
 			local paused = false
 			pcall(function() paused = voiceInternal:IsPublishPaused() end)
