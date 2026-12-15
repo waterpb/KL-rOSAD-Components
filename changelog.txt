@@ -4,6 +4,20 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.5.0 - 2026-12-15 (new shadow, glow, hover and animations; follow walks in the air)
+--------------------------------------------------
+- ;follow: while you glide up or stay up in the air, your own walk and idle animations play instead of the falling one.
+- Windows: the shadow fades out in a long, soft logarithmic curve over 44 px. It used to stop dead at 20 px.
+- Windows: the glow is its own thin layer on the lit side, 16 px, over the shadow. They no longer mix into a muddy band.
+- Animations: one system. Things that move arrive fast and settle softly, fades are plain, and whatever closes leaves quicker
+  than it came. Windows rise into place, menus and sheets drop out of their button, pages come in from the side you moved
+  towards, and the red pill in the sidebar travels to the tab you pick. "none" still turns all of it off.
+- Something that is closing no longer takes clicks.
+- Hover: settings rows, switches, Home cards, Utilities cards, Autostart rows, avatars, suggestion and autofill rows and the
+  server chip now respond. Text fields only glow while you type in them, and cards light up more quietly.
+- Avatar Discovery and Mic Up Grass: buttons and rows fade on hover instead of snapping.
+- Fixed: Cancel and Delete in the "Are you sure?" popup gave an error with animations on, so it stayed open and did nothing.
+
 1.4.2 - 2026-12-15 (follow glides faster and faster)
 --------------------------------------------------
 - ;follow: the glide up starts at walking speed and gets 60 studs per second faster every second, until you are at their height.

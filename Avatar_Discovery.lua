@@ -3,16 +3,16 @@
 -- [THEME] rOSAD palette, paint registry, small helpers | col(), paint(), applyTheme(), fs(), thumb() | deps: BOOT | L48-143
 -- [PURE] name classify, filter match, skin brightness | classifyNames(), filterMatch(), bodyLum() | deps: THEME | L144-242
 -- [CACHE] avatar cache, lazy catalog names, per-player analyze | reclassify(), pump(), analyze(), watchPlayer() | deps: PURE | L243-437
--- [UI] window and widget builders | frame(), label(), button(), input(), scroller(), slider() | deps: THEME | L438-672
--- [HEADER] title bar, close/drag, preview animation toggle | deps: UI | L673-711
--- [FILTERS] filter chips and player list panel | paintChip() | deps: UI | L712-819
--- [RIGHT] 3D preview, details, actions, worn items panels | deps: UI | L820-1023
--- [LIST] apply filters, render player rows | schedule(), tagLine(), renderList() | deps: CACHE, FILTERS | L1024-1103
--- [DETAILS] preview model, details, worn items | buildPreview(), showDetails(), renderItems() | deps: RIGHT, CACHE | L1104-1269
--- [ACTIONS] view/listen/hide/ESP and rOSAD commands | refreshActions(), espToggle(), M.action(), selectPlayer(), M.refreshAll() | deps: DETAILS | L1270-1455
--- [LIFE] search box wiring, rOSAD hooks, open/close/toggle/Unload | M.open(), M.close(), M.toggle(), M.Unload() | deps: all | L1456-1567
--- [SELFTEST] assert self-check of pure logic | M.selftest() | deps: PURE | L1568-1605
--- [ENTRY] run selftest, open window | deps: all | L1606-1611
+-- [UI] window and widget builders | frame(), label(), button(), input(), scroller(), slider() | deps: THEME | L438-675
+-- [HEADER] title bar, close/drag, preview animation toggle | deps: UI | L676-714
+-- [FILTERS] filter chips and player list panel | paintChip() | deps: UI | L715-822
+-- [RIGHT] 3D preview, details, actions, worn items panels | deps: UI | L823-1026
+-- [LIST] apply filters, render player rows | schedule(), tagLine(), renderList() | deps: CACHE, FILTERS | L1027-1106
+-- [DETAILS] preview model, details, worn items | buildPreview(), showDetails(), renderItems() | deps: RIGHT, CACHE | L1107-1272
+-- [ACTIONS] view/listen/hide/ESP and rOSAD commands | refreshActions(), espToggle(), M.action(), selectPlayer(), M.refreshAll() | deps: DETAILS | L1273-1458
+-- [LIFE] search box wiring, rOSAD hooks, open/close/toggle/Unload | M.open(), M.close(), M.toggle(), M.Unload() | deps: all | L1459-1570
+-- [SELFTEST] assert self-check of pure logic | M.selftest() | deps: PURE | L1571-1608
+-- [ENTRY] run selftest, open window | deps: all | L1609-1614
 -- [BOOT]
 -- ===== AVATAR DISCOVERY 1.1 ==================================================
 -- Player discovery for KL rOSAD: filter players by worn items (Headless, Korblox,
@@ -532,7 +532,10 @@ local function setKind(b, kind)
     end
     b:SetAttribute("adKind", kind or "off")
 end
-
+local function ease(o, props) -- hover and press, in rOSAD's own timing while it runs
+    if K and K.S and K.S.tw then return K.S.tw(o, props, 0.1) end
+    for k, v in pairs(props) do o[k] = v end
+end
 local function button(parent, str, x, y, w, h, kind, cb, pt)
     local b = Instance.new("TextButton")
     b.Text = str
@@ -549,12 +552,12 @@ local function button(parent, str, x, y, w, h, kind, cb, pt)
     s.Thickness = 1
     s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
     setKind(b, kind)
-    local function trTween(v) b.BackgroundTransparency = v end
+    local function trTween(v) ease(b, { BackgroundTransparency = v }) end
     b.MouseEnter:Connect(function() if b.Active then trTween(math.max((b:GetAttribute("adTr") or b.BackgroundTransparency) - .12, 0)) end end)
     b.MouseLeave:Connect(function() trTween(b:GetAttribute("adTr") or b.BackgroundTransparency) end)
-    b.MouseButton1Down:Connect(function() if b.Active then sc.Scale = .97 end end)
-    b.MouseButton1Up:Connect(function() sc.Scale = 1 end)
-    b.MouseLeave:Connect(function() sc.Scale = 1 end)
+    b.MouseButton1Down:Connect(function() if b.Active then ease(sc, { Scale = .97 }) end end)
+    b.MouseButton1Up:Connect(function() ease(sc, { Scale = 1 }) end)
+    b.MouseLeave:Connect(function() ease(sc, { Scale = 1 }) end)
     b:GetPropertyChangedSignal("Active"):Connect(function()
         b.TextTransparency = b.Active and 0 or .5
     end)
@@ -1088,8 +1091,8 @@ function renderList()
         label(r, p.DisplayName .. (p == lp and "  (you)" or ""), 9.5, "text2", 48, 5, LEFT_W - 80, 15, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
         label(r, "@" .. p.Name, 8, "sub", 48, 20, LEFT_W - 80, 12, { TextTruncate = Enum.TextTruncate.AtEnd })
         label(r, tagLine(e), 7.5, (e and e.tags and (e.tags.headless or e.tags.korblox or e.tags.crown or e.tags.opal or e.tags.female)) and "accentText" or "hint", 48, 33, LEFT_W - 90, 11, { Font = FONT_B, TextTruncate = Enum.TextTruncate.AtEnd })
-        r.MouseEnter:Connect(function() r.BackgroundTransparency = .68 end)
-        r.MouseLeave:Connect(function() r.BackgroundTransparency = .78 end)
+        r.MouseEnter:Connect(function() ease(r, { BackgroundTransparency = .68 }) end)
+        r.MouseLeave:Connect(function() ease(r, { BackgroundTransparency = .78 }) end)
         r.MouseButton1Click:Connect(function() rowClicked(p) end)
     end
     if #list == 0 then

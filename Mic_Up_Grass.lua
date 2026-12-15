@@ -426,8 +426,9 @@ local function button(str, x, y, w, h, kind, cb, pt)
 	local s = Instance.new("UIStroke", b)
 	s.Thickness = 1; s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	setKind(b, kind)
-	b.MouseEnter:Connect(function() b.BackgroundTransparency = math.max((b:GetAttribute("tr") or 0) - .12, 0) end)
-	b.MouseLeave:Connect(function() b.BackgroundTransparency = b:GetAttribute("tr") or 0 end)
+	local function fade(v) if K and K.S and K.S.tw then K.S.tw(b, { BackgroundTransparency = v }, 0.1) else b.BackgroundTransparency = v end end -- in rOSAD's own timing while it runs
+	b.MouseEnter:Connect(function() fade(math.max((b:GetAttribute("tr") or 0) - .12, 0)) end)
+	b.MouseLeave:Connect(function() fade(b:GetAttribute("tr") or 0) end)
 	b.MouseButton1Click:Connect(function() cb(b) end)
 	return b
 end

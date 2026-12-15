@@ -4,32 +4,32 @@
 -- [LOGCORE] persistent logger in env.KLOSAD_LOG, survives unload / relaunch, backfills chat + console | LG.add(), LG.sub(), LG.tabs | deps: BOOT | L105-283
 -- [DATA] builtin slots, GitHub links, welcome/home/tip text | BUILTIN, GITHUB, WELCOME, TIPS | deps: BOOT | L285-414
 -- [STATE] service cache, settings load/save, Module Cfg defaults | S, cfg, save(), MODDEF | deps: BOOT | L416-556
--- [THEME] colors, repaint registry, tween, text helpers | THEMES, col(), paint(), tw(), dur(), split(), score() | deps: STATE | L558-748
--- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L750-1523
--- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1525-2440
--- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2442-7743
--- [UI_SHARED] gui root, widget builders, window style (S.halo glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7745-8994
--- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L8996-9578
--- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9580-9728
--- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9731-10158
--- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10160-10476
--- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10478-11045
--- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11046-11449
--- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11451-12435
+-- [THEME] colors, repaint registry, motion (tw = every tween, S.pop = open / close, S.slide = page change), text helpers | THEMES, col(), paint(), tw(), dur(), S.pop(), S.slide(), split(), score() | deps: STATE | L558-786
+-- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L788-1561
+-- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1563-2478
+-- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2480-7797
+-- [UI_SHARED] gui root, widget builders, window style (S.halo shadow + glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7799-9070
+-- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9072-9654
+-- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9656-9807
+-- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9810-10240
+-- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10242-10561
+-- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10563-11132
+-- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11133-11535
+-- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11537-12519
 
--- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12438-12537
--- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12539-12600
--- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12602-12653
--- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12655-12769
--- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12772-12956
--- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L12958-14422
--- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14424-14462
--- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14464-14712
--- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14714-14877
--- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14879-15062
--- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15064-15298
+-- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12522-12621
+-- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12623-12684
+-- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12686-12740
+-- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12742-12857
+-- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12860-13045
+-- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L13047-14499
+-- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14501-14540
+-- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14542-14790
+-- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14792-14955
+-- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14957-15143
+-- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15145-15379
 -- [BOOT]
-local VERSION = "1.4.2"
+local VERSION = "1.5.0"
 local DIR = "KLOSAD"
 local env = (getgenv and getgenv()) or _G
 local PROF = { t0 = os.clock(), last = os.clock(), n = {} } -- load timing: run work per stage, printed once at the end (compile time is NOT in here: it happens before line 1)
@@ -682,26 +682,64 @@ function S.glass(f)
 	return g
 end
 -- animation speed setting: 0.5x / 1x / 2x / none (0)
--- every duration is doubled so effects are easier to notice; the 1.0x setting is what 0.5x used to be
--- motion tokens: every tween (and every wait that matches a tween) lands on one of four durations: press / hover / open / slow. Nothing animates at a one-off speed
-local MOTION = { 0.06, 0.1, 0.16, 0.3 }
+-- MOTION. Speed: every tween (and every wait that matches one) lands on one of four lengths: { what the code asks for, real seconds at 1.0x } = press, hover, opening, travelling
+local MOTION = { { 0.06, 0.1 }, { 0.1, 0.17 }, { 0.16, 0.28 }, { 0.3, 0.5 } }
 local function dur(t)
 	if cfg.anim == 0 then return 0 end
-	local want, best, bd = t or 0.15, MOTION[1], math.huge
+	local want, best, bd = t or 0.15, 0, math.huge
 	for _, v in ipairs(MOTION) do
-		local d = math.abs(v - want)
-		if d < bd then best, bd = v, d end
+		local d = math.abs(v[1] - want)
+		if d < bd then best, bd = v[2], d end
 	end
-	return best * 2 / cfg.anim
+	return best / cfg.anim
 end
-local function tw(inst, props, t, style)
+-- Curve: picked by what changes, so the same kind of change feels the same everywhere. Feedback (press, hover) = Quad Out, short and plain. Something moving, growing or resizing = Quint Out: most of the way
+-- at once, then a long soft stop. Fades and colours = Sine Out. "exit" = Quad In: it leaves by speeding up. Linear only for lines that show time running out
+local function tw(inst, props, t, how)
 	if cfg.anim == 0 then
 		for k, v in pairs(props) do inst[k] = v end
 		return
 	end
-	-- ONE curve for the whole UI: a quarter sine (Sine Out). Fast start, soft landing, never overshoots, and every fade / slide / hover / press uses it.
-	-- Only Linear is honoured, for progress lines that show time running out (they have to be linear to be readable)
-	S.TweenService:Create(inst, TweenInfo.new(dur(t), style == Enum.EasingStyle.Linear and style or Enum.EasingStyle.Sine, Enum.EasingDirection.Out), props):Play()
+	local E, d = Enum.EasingStyle, dur(t)
+	local style = how == E.Linear and how or (how == "exit" or (t or 0.15) <= 0.12) and E.Quad or (props.Position or props.Size or props.Scale) and E.Quint or E.Sine
+	S.TweenService:Create(inst, TweenInfo.new(d, style, how == "exit" and Enum.EasingDirection.In or Enum.EasingDirection.Out), props):Play()
+end
+S.tw = tw
+-- THE way things open and close (windows, menus, sheets, drawers, the bar). f comes from (dx, dy) px away while it fades in, and goes a little way back, twice as fast, when it leaves.
+-- It takes no clicks from the moment it starts to leave. f = a CanvasGroup (fades as one) or a plain scrim. after() runs once it is really hidden
+S.pops = setmetatable({}, { __mode = "k" }) -- f -> { home, rest, on, at, n }
+function S.pop(f, on, dx, dy, after)
+	local key = f:IsA("CanvasGroup") and "GroupTransparency" or "BackgroundTransparency"
+	local p = S.pops[f] or { rest = key == "GroupTransparency" and 0 or f[key], home = f.Position, at = 0, n = 0 }
+	S.pops[f] = p
+	if not on and (not f.Visible or p.on == false) then p.on = false return end
+	p.on, p.n, f.Interactable = on, p.n + 1, on
+	local n = p.n
+	if on then
+		if not f.Visible then
+			p.home = f.Position
+			f[key], f.Position = 1, p.home + UDim2.fromOffset(dx, dy)
+		end
+		p.at, f.Visible = os.clock(), true
+		tw(f, { [key] = p.rest }, 0.16)
+		tw(f, { Position = p.home }, 0.3)
+		return
+	end
+	if os.clock() - p.at > dur(0.3) then p.home = f.Position end -- moved by its owner since it opened
+	tw(f, { [key] = 1, Position = p.home + UDim2.fromOffset(dx * 0.5, dy * 0.5) }, 0.1, "exit")
+	local function done()
+		if p.n ~= n then return end -- opened again meanwhile
+		f.Visible, f.Position = false, p.home
+		if after then after() end
+	end
+	if cfg.anim == 0 then done() else task.delay(dur(0.1) + 0.02, done) end
+end
+function S.popped(f) return f.Visible and (not S.pops[f] or S.pops[f].on ~= false) end -- open, and not on its way out
+-- a page or tab taking the place of another one: it comes in from the side you moved towards
+function S.slide(p, dx, dy)
+	p.GroupTransparency, p.Position = 1, UDim2.fromOffset(dx, dy)
+	tw(p, { GroupTransparency = 0 }, 0.16)
+	tw(p, { Position = UDim2.new() }, 0.3)
 end
 
 local function keyFromString(s)
@@ -2931,7 +2969,22 @@ def({ "follow" }, "<player> [radius]", "Follow a player and stay within a radius
 	local p = ctx.findPlayer(q)
 	if not p then return end
 	if tonumber(rad) then state.lastRadius = tonumber(rad) end
-	local radius, tpAt, ramp = state.lastRadius or mod.followRadius, 0, false
+	local radius, tpAt, ramp, step = state.lastRadius or mod.followRadius, 0, false, nil
+	-- an invisible step under your feet while you glide: you stand on it, so your own walk and idle animations play instead of the falling one
+	local function stepUnder(r, h)
+		if not (step and step.Parent == r.Parent) then
+			if step then step:Destroy() end
+			local p, mine = Instance.new("Part"), state.conns.follow
+			p.Name, p.Anchored, p.Transparency, p.Size = "_followStep", true, 1, Vector3.new(8, 0.2, 8)
+			p.Parent = r.Parent -- in the character: the floor and wall rays of this loop skip it
+			step = p
+			task.spawn(function() -- gone with the glide, with ;unfollow and with any other way the loop ends
+				while p.Parent and ramp and state.conns.follow == mine do RS.Heartbeat:Wait() end
+				p:Destroy()
+			end)
+		end
+		step.CFrame = CFrame.new(r.Position - Vector3.new(0, (h.RigType == Enum.HumanoidRigType.R6 and 3 or h.HipHeight + r.Size.Y / 2) + 0.1, 0))
+	end
 	ctx.connect("follow", RS.Heartbeat, function(dt)
 		local r, h, pos = ctx.root(), ctx.hum(), ctx.livePos(p)
 		if not (r and h and pos) then return end
@@ -2972,11 +3025,12 @@ def({ "follow" }, "<player> [radius]", "Follow a player and stay within a radius
 				local dy = math.clamp(delta.Y, low, ramp * dt)
 				r.CFrame = r.CFrame + Vector3.new(0, dy, 0)
 				r.AssemblyLinearVelocity = r.AssemblyLinearVelocity * Vector3.new(1, 0, 1)
+				stepUnder(r, h)
 			end
 		end
 		if flat.Magnitude > radius then
 			h:MoveTo(pos - flat.Unit * math.max(radius - 1, 0))
-			if workspace:Raycast(r.Position - Vector3.new(0, 1.5, 0), flat.Unit * 3, params) then h.Jump = true end
+			if not ramp and workspace:Raycast(r.Position - Vector3.new(0, 1.5, 0), flat.Unit * 3, params) then h.Jump = true end
 		end
 	end)
 end)
@@ -7785,7 +7839,7 @@ local ST = NEWUI and {
 	hoverTint = 0.55,
 	press = 0.97,
 	fill = { hover = 0.2, press = 0.34 },
-	glow = { idle = 1, hover = 0.8, press = 0.62, onIdle = 0.5, onHover = 0.34, onPress = 0.26, cardHover = 0.84 },
+	glow = { idle = 1, hover = 0.8, press = 0.62, onIdle = 0.5, onHover = 0.34, onPress = 0.26, cardHover = 0.93 },
 	slider = { halo = 0.78, haloHeld = 0.55, aura = 0.8, auraHeld = 0.55, swell = 1.06, lift = 1.12 },
 } or ST_LEGACY
 S.NEWUI, S.ST = NEWUI, ST
@@ -7796,39 +7850,54 @@ ST.surf = {
 	well = { "glass", 0.75, ST.rPane, 0.7 }, -- darkened page area that cards sit on
 	strip = { "ctrlOff", 0.55, ST.rCtrl, 0.75 }, -- toolbar / tab bar behind buttons
 }
--- EXTERIOR GLOW + LIT EDGE around a window. The glow is rings of UIStroke (a stroke draws outside its frame, so the translucent window itself is never tinted): a neutral black
--- shadow (Look and feel > Shadow Opacity) plus the accent, strongest on one side, which travels around the window (S.haloSpin). Strength follows Look and feel > Glow Opacity. Dark only; the edge shows in both themes, nothing shows in Legacy UI.
+-- WINDOW LIGHTING: two separate layers of UIStroke rings (a stroke draws outside its frame, so the translucent window itself is never tinted).
+-- 1. Shadow (Look and feel > Shadow Opacity): black, wide and faint, logarithmic falloff (quick at the window, then a long tail), lighter at the top than at the bottom.
+-- 2. Glow (Look and feel > Glow Opacity): the accent, close to the edge and gone within a few px, only around the lit corner, which travels around the window (S.haloSpin).
+-- They used to share the same 20 px at similar strength, and accent under black reads as mud. Now the glow is drawn over the shadow and is gone after 16 px, where only the long faint tail is left.
+-- Dark only; the lit edge shows in both themes, nothing shows in Legacy UI.
 -- Companion modules call this too (KLOSAD.S.halo). line = the window's own border stroke, if it should turn neutral while the lit edge is there.
 -- A clipping frame would cut its own children, so its halo is a sibling that follows it. H.color = another colour than the accent, H.glow = false leaves only the shadow,
 -- H.on = false hides all of it; call H.sync() after a change. H.still = true keeps the light in one place
 S.halos = {}
 S.col = col -- companion modules read the palette from here
+-- strengths for rings of growing thickness, so that what they add up to at a distance d (0..1 of the reach) is peak * fall(d). Returns thickness and transparency per ring
+function S.rings(count, reach, bend, peak, fall)
+	local t, tr, outer = {}, {}, 0
+	for i = 1, count do t[i] = reach * (i / count) ^ bend end
+	for i = count, 1, -1 do
+		local a = peak * fall(((t[i - 1] or 0) + t[i]) / 2 / reach)
+		tr[i] = (1 - a) / (1 - outer)
+		outer = a
+	end
+	return t, tr
+end
+local function fallShadow(d) return 1 - math.log(1 + 9 * d) / math.log(10) end
+local function fallGlow(d) return (1 - d) ^ 2 end
 function S.halo(f, radius, line)
 	local out = f.ClipsDescendants or f:IsA("CanvasGroup")
 	local root = new("Frame", { Name = "Halo", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 0, Interactable = false }, out and f.Parent or f)
 	local H = { f = f, root = root, on = true, glow = true }
-	local N, shade, lit, spin = 6, {}, {}, {}
-	local function ring(thick, color, keys)
+	local shade, lit, spin = {}, {}, {}
+	local function ring(thick, color, rot, keys)
 		local r = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, Interactable = false }, root)
 		new("UICorner", { CornerRadius = UDim.new(0, radius) }, r)
 		local s = new("UIStroke", { Thickness = thick, Color = color, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, r)
-		if keys then
-			for i, k in ipairs(keys) do keys[i] = NumberSequenceKeypoint.new(k[1], k[2]) end
-			spin[#spin + 1] = new("UIGradient", { Rotation = 15, Transparency = NumberSequence.new(keys) }, s)
-		end
+		for i, k in ipairs(keys) do keys[i] = NumberSequenceKeypoint.new(k[1], k[2]) end
+		local g = new("UIGradient", { Rotation = rot, Transparency = NumberSequence.new(keys) }, s)
+		if rot ~= 90 then spin[#spin + 1] = g end
 		return s
 	end
-	local M = 10 -- shadow rings: thin steps, or the falloff shows as bands
-	for i = 1, M do shade[i] = ring(i * 2, Color3.new(0, 0, 0)) end
-	for i = 1, N do lit[i] = ring(i * 3, S.accent, { { 0, 0 }, { 0.45, 0.8 }, { 1, 1 } }) end
-	local edge = ring(1, S.accent, { { 0, 0.25 }, { 0.25, 0.6 }, { 0.6, 1 }, { 1, 1 } })
+	local M, N, reach, GLOW = 16, 7, 44, 16 -- rings and reach (px) of the shadow and of the glow
+	for i, t in ipairs((S.rings(M, reach, 1.5, 0, fallShadow))) do shade[i] = ring(t, Color3.new(0, 0, 0), 90, { { 0, 0.3 + 0.6 * (i * 0.618 % 1) }, { 1, 0.1 * (i * 0.38 % 1) } }) end -- each ring its own slope: equal ones all round to the next 8 bit step at the same height, which shows as a line
+	for i, t in ipairs((S.rings(N, GLOW, 1, 0, fallGlow))) do lit[i] = ring(t, S.accent, 15, { { 0, 0 }, { 0.3, 0.6 }, { 0.55, 1 }, { 1, 1 } }) end
+	local edge = ring(1, S.accent, 15, { { 0, 0.25 }, { 0.25, 0.6 }, { 0.6, 1 }, { 1, 1 } })
 	function H.sync()
 		local new, dark = cfg.uiMode ~= "legacy", cfg.theme == "Dark"
 		root.Visible = H.on and new and (not out or f.Visible)
-		local peak = 0.16 * math.clamp((tonumber(cfg.glow) or 75) / 75, 0, 1.3)
-		local drop = 0.64 * math.clamp((tonumber(cfg.shadow) or 50) / 100, 0, 1)
-		for _, s in ipairs(shade) do s.Transparency = dark and (1 - drop) ^ (1 / M) or 1 end
-		for _, s in ipairs(lit) do s.Color, s.Transparency = H.color or S.accent, dark and H.glow and (1 - peak) ^ (1 / N) or 1 end
+		local _, st = S.rings(M, reach, 1.5, dark and 0.44 * math.clamp((tonumber(cfg.shadow) or 50) / 100, 0, 1) or 0, fallShadow)
+		local _, gt = S.rings(N, GLOW, 1, dark and H.glow and 0.5 * math.clamp((tonumber(cfg.glow) or 75) / 100, 0, 1) or 0, fallGlow)
+		for i, s in ipairs(shade) do s.Transparency = st[i] end
+		for i, s in ipairs(lit) do s.Color, s.Transparency = H.color or S.accent, gt[i] end
 		edge.Color, edge.Transparency = H.color or S.accent, H.glow and 0 or 1
 		if line then line.Color, line.Thickness, line.Transparency = col(new and "edge" or "accent"), new and 1 or 1.5, new and 0.15 or 0.1 end
 	end
@@ -7880,8 +7949,8 @@ function S.surf(parent, kind, x, y, w, h)
 	return S.fr(parent, x, y, w, h, k[1], k[2], k[3], "edge", 1, k[4])
 end
 -- frame at design-pixel position; fillKey nil = no fill
-local function fr(parent, x, y, w, h, fillKey, tr, r, strokeKey, st, str)
-	local f = new("Frame", { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BorderSizePixel = 0,
+local function fr(parent, x, y, w, h, fillKey, tr, r, strokeKey, st, str, class) -- class: "CanvasGroup" for what S.pop opens
+	local f = new(class or "Frame", { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BorderSizePixel = 0,
 		BackgroundTransparency = fillKey and tr or 1 }, parent)
 	if fillKey then paint(f, "BackgroundColor3", fillKey) end
 	if S.opScope and fillKey and fillKey ~= "accent" and w >= 14 and h >= 14 then f:SetAttribute("raw", tr); f.BackgroundTransparency = S.opx(tr) end
@@ -8041,12 +8110,12 @@ local function input(parent, ph, x, y, w, h, pt, fillKey, tr, props)
 	local o = new("TextBox", mix({ BackgroundTransparency = 1, BorderSizePixel = 0, Text = "", PlaceholderText = ph, ClearTextOnFocus = false, Font = FONT,
 		TextSize = fs(pt or 11), TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(10, 0), Size = UDim2.new(1, -20, 1, 0) }, props), f)
 	paint(o, "TextColor3", "text"); paint(o, "PlaceholderColor3", "hint")
-	-- the edge turns accent only while the mouse is over the box or it has focus
+
 	local focused, hv = false, { f = false, o = false }
 	local function edge()
 		local hot = hv.f or hv.o
-		tw(stroke, { Color = focused and S.accent or hot and col("edge"):Lerp(col("text"), ST.hoverTint) or col("edge"), Thickness = focused and not NEWUI and 2 or 1, Transparency = (focused or hot) and 0 or ST.ctrlEdge }, 0.1)
-		tw(glow, { BackgroundTransparency = focused and (NEWUI and ST.glow.hover or ST.glow.onIdle) or hot and ST.glow.hover or ST.glow.idle }, 0.1)
+		tw(stroke, { Color = focused and S.accent or hot and col("edge"):Lerp(col("text"), ST.hoverTint) or col("edge"), Thickness = focused and not NEWUI and 2 or 1, Transparency = focused and 0 or hot and 0.4 or ST.ctrlEdge }, 0.1) -- hover only lifts the edge (like a button), the accent and its glow mean "you are typing here"
+		tw(glow, { BackgroundTransparency = focused and (NEWUI and ST.glow.hover or ST.glow.onIdle) or ST.glow.idle }, 0.1)
 	end
 	o.Focused:Connect(function() focused = true; edge() end)
 	o.FocusLost:Connect(function() focused = false; edge() end)
@@ -8235,7 +8304,10 @@ function S.switch(parent, x, y, tbl, key, after)
 	end
 	look()
 	S.swLook[hit] = look
-	S.hover(hit, function(v) tw(ks, { Scale = v and 1.08 or 1 }, 0.1) end)
+	S.hover(hit, function(v) -- off: the track lights up too; on: it is full accent already
+		tw(ks, { Scale = v and 1.08 or 1 }, 0.1)
+		if tbl[key] ~= true then tw(hit, { BackgroundTransparency = v and 0.1 or 0.35 }, 0.1) end
+	end)
 	hit.MouseButton1Click:Connect(function()
 		tbl[key] = not (tbl[key] == true); save()
 		look(true)
@@ -8304,9 +8376,9 @@ do
 		end
 		task.delay(secs or 3, function()
 			if id == my then
-				tw(t, { BackgroundTransparency = 1, TextTransparency = 1 }, 0.2)
-				tw(prog, { BackgroundTransparency = 1 }, 0.2)
-				task.delay(dur(0.2) + 0.05, function() if id == my then t.Visible = false end end)
+				tw(t, { BackgroundTransparency = 1, TextTransparency = 1, Position = UDim2.new(0.5, 0, 1, -60) }, 0.16, "exit") -- sinks back where it came from
+				tw(prog, { BackgroundTransparency = 1 }, 0.16, "exit")
+				task.delay(dur(0.16) + 0.05, function() if id == my then t.Visible = false end end)
 			end
 		end)
 	end
@@ -8322,8 +8394,10 @@ do
 		pcall(function() c.conn:Disconnect() end)
 		if cfg.anim ~= 0 and c.card and c.card.Parent then
 			c.dim.Active = false
-			tw(c.card, { GroupTransparency = 1 }, 0.1)
-			tw(c.dim, { BackgroundTransparency = 1 }, 0.1)
+			c.dim.Interactable = false
+			tw(c.card, { GroupTransparency = 1 }, 0.1, "exit")
+			tw(c.scale, { Scale = 0.97 }, 0.1, "exit")
+			tw(c.dim, { BackgroundTransparency = 1 }, 0.1, "exit")
 			task.delay(dur(0.1), function() pcall(function() c.holder:Destroy() end) end)
 		else
 			pcall(function() c.holder:Destroy() end)
@@ -8332,7 +8406,8 @@ do
 	function ui.confirm(title, text, onYes, yesLabel)
 		close()
 		local dim = new("TextButton", { Name = "KLConfirm", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
-			BackgroundTransparency = 0.45, BorderSizePixel = 0, Text = "", AutoButtonColor = false, ZIndex = 900 }, gui)
+			BackgroundTransparency = 1, BorderSizePixel = 0, Text = "", AutoButtonColor = false, ZIndex = 900 }, gui)
+		tw(dim, { BackgroundTransparency = 0.45 }, 0.16)
 		local card = new("CanvasGroup", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(368, 172),
 			BackgroundTransparency = 0.02, BorderSizePixel = 0, ZIndex = 901, Active = true, GroupTransparency = 1 }, dim)
 		local cs = new("UIScale", { Scale = cfg.anim == 0 and 1 or 0.96 }, card)
@@ -8347,7 +8422,7 @@ do
 		btn(card, "Cancel", 128, 128, 104, 26, "btnFill", BTN_OFF, close)
 		btn(card, yesLabel or "Delete", 240, 128, 110, 26, "danger", nil, function() close(); if onYes then onYes() end end)
 		dim.MouseButton1Click:Connect(close) -- the card sits on top of it, so this is only the click outside
-		cur = { holder = dim, card = card, conn = S.UserInputService.InputBegan:Connect(function(i) if i.KeyCode == Enum.KeyCode.Escape then close() end end) }
+		cur = { holder = dim, dim = dim, card = card, scale = cs, conn = S.UserInputService.InputBegan:Connect(function(i) if i.KeyCode == Enum.KeyCode.Escape then close() end end) }
 	end
 end
 
@@ -8684,12 +8759,13 @@ do
 			show(1)
 			p.Visible = true
 			p.BackgroundTransparency, p.TextTransparency = 1, 1
-			tw(p, { BackgroundTransparency = 0.1, TextTransparency = 0 }, 0.25); tw(stroke, { Transparency = 0 }, 0.25)
+			p.Position = UDim2.new(0.5, 0, 0.08, -14)
+			tw(p, { BackgroundTransparency = 0.1, TextTransparency = 0 }, 0.25); tw(p, { Position = UDim2.fromScale(0.5, 0.08) }, 0.3); tw(stroke, { Transparency = 0 }, 0.25)
 			if not hold(5) then return end
 			show(2)
 			if not hold(5) then return end
-			tw(p, { BackgroundTransparency = 1, TextTransparency = 1 }, 0.25); tw(stroke, { Transparency = 1 }, 0.25)
-			task.wait(dur(0.25) + 0.05)
+			tw(p, { BackgroundTransparency = 1, TextTransparency = 1, Position = UDim2.new(0.5, 0, 0.08, -8) }, 0.16, "exit"); tw(stroke, { Transparency = 1 }, 0.16, "exit")
+			task.wait(dur(0.16) + 0.05)
 			if my == seq then p.Visible = false end
 		end)
 	end
@@ -9134,7 +9210,8 @@ local tip = new("TextLabel", { Name = "Tip", Visible = false, ZIndex = 20, Size 
 	TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top }, bar)
 paint(tip, "BackgroundColor3", "bar"); paint(tip, "TextColor3", "text")
 new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, tip)
-paint(new("UIStroke", { Thickness = 1, Transparency = 0.4, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, tip), "Color", NEWUI and "edge" or "accent")
+local tipSt = new("UIStroke", { Thickness = 1, Transparency = 0.4, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, tip)
+paint(tipSt, "Color", NEWUI and "edge" or "accent")
 new("UIPadding", { PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 9), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) }, tip)
 local tipId = 0
 local function hideTip() tipId = tipId + 1; tip.Visible = false end
@@ -9154,7 +9231,9 @@ local function showTip(it)
 		tip.AnchorPoint = Vector2.new(0, bottom and 1 or 0)
 		tip.Position = UDim2.fromOffset(math.clamp(rel.X, 647 / 2 - w / 2, 647 / 2 + w / 2 - 360), bottom and -listF.AbsoluteSize.Y / s - 6 or 53 + listF.AbsoluteSize.Y / s + 6) -- outside the list: it used to cover the next rows
 		tip.Text = it.rich
-		tip.Visible = true
+		tip.BackgroundTransparency, tip.TextTransparency, tipSt.Transparency, tip.Visible = 1, 1, 1, true
+		tw(tip, { BackgroundTransparency = 0.05, TextTransparency = 0 }, 0.1)
+		tw(tipSt, { Transparency = 0.4 }, 0.1)
 	end)
 end
 conn(S.UserInputService.InputChanged, function(i)
@@ -9187,8 +9266,10 @@ end)
 	local function sugHighlight(still) -- still = hover: no scrolling, so rows don't slide under the mouse
 		for i, it in ipairs(S.sugItems or {}) do
 			local on = i == S.sugSel
-			paint(it.lbl, "BackgroundColor3", "text") -- the highlighted row is a neutral wash, not the accent
-			it.lbl.BackgroundTransparency = on and 0.85 or 1
+			if it.lit ~= on then -- only the two rows that change
+				it.lit = on
+				tw(it.lbl, { BackgroundTransparency = on and 0.85 or 1 }, 0.06) -- a neutral wash, not the accent
+			end
 			if on and not still then -- keep the selected row inside its scroll window
 				local sf, y = it.sf or it.lbl.Parent, it.rowY or (it.lbl.LayoutOrder - 1) * ROW
 				local view = sf.Size.Y.Offset
@@ -9232,7 +9313,7 @@ end)
 					Font = FONT, TextSize = fs(14), RichText = true, Text = it.rich, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd }, hosts[col])
 				paint(b, "TextColor3", "text"); paint(b, "BackgroundColor3", "text")
 				inset(b)
-				it.lbl, it.sf, it.rowY, it.col, it.row = b, sf, (nrow - 1) * ROW, col, nrow
+				it.lbl, it.sf, it.rowY, it.col, it.row, it.lit = b, sf, (nrow - 1) * ROW, col, nrow, false
 				b.MouseButton1Click:Connect(function() ui.pickSug(it) end)
 				b.MouseEnter:Connect(function()
 					for i, o in ipairs(S.sugItems or {}) do
@@ -9511,11 +9592,9 @@ end
 		S.sugMode, S.sugSel = "both", 1
 		ui.layoutBar()
 		box.Text = prefill or ""
-		barFade.Visible = true
+
 		env.KLWM.raise(ui.wmGui)
-		barFade.Position = UDim2.fromOffset(0, cfg.pos == "Top" and -16 or 16)
-		tw(barFade, { GroupTransparency = 0 }, 0.16)
-		tw(barFade, { Position = UDim2.new() }, 0.3) -- slides in from the edge it hangs from
+		S.pop(barFade, true, 0, cfg.pos == "Top" and -16 or 16) -- from the edge it hangs from
 		local s = ui.curScale()
 		ui.barScale.Scale = s
 		tw(ui.blur, { Size = 18 * cfg.blur }, 0.2)
@@ -9534,10 +9613,7 @@ end
 		S.barOpen, S.sugOn = false, false
 		for _, f in ipairs(S.glowFields) do f.stop() end
 		box:ReleaseFocus()
-		tw(barFade, { GroupTransparency = 1 }, 0.1)
-		task.delay(dur(0.1), function() -- hide (and clear the text) once faded, unless reopened meanwhile
-			if not S.barOpen then barFade.Visible = false; box.Text = "" end
-		end)
+		S.pop(barFade, false, 0, cfg.pos == "Top" and -16 or 16, function() box.Text = "" end)
 		ui.dimSync()
 		tw(ui.blur, { Size = 0 }, 0.2)
 		ui.syncMouse()
@@ -9597,14 +9673,15 @@ function ui.rank(q, pool)
 	return a
 end
 do
-	local host = new("Frame", { Name = "Autofill", Visible = false, AutomaticSize = Enum.AutomaticSize.Y, Size = UDim2.fromOffset(200, 0), BackgroundTransparency = 0.03,
+	local host = new("CanvasGroup", { Name = "Autofill", Visible = false, GroupTransparency = 1, AutomaticSize = Enum.AutomaticSize.Y, Size = UDim2.fromOffset(200, 0), BackgroundTransparency = 0.03,
 		BorderSizePixel = 0, ZIndex = 800, Active = true }, gui)
 	paint(host, "BackgroundColor3", "panel")
 	new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, host)
 	paint(new("UIStroke", { Thickness = 1, Transparency = 0.25, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, host), "Color", "edge")
 	new("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder }, host)
 	local cur -- the state of the box whose list is showing
-	local function hide() host.Visible = false; cur = nil end
+	local drop = -6 -- it unrolls away from its box: down when it opens under it, up when above
+	local function hide() S.pop(host, false, 0, drop); cur = nil end
 	local function scaleOf(o) -- the UIScale of the window the box sits in
 		local k, p = 1, o
 		while p and p ~= gui do
@@ -9614,7 +9691,7 @@ do
 		end
 		return k
 	end
-	local function mark(st) for i, r in ipairs(st.rows) do r.BackgroundTransparency = i == st.sel and 0.75 or 1 end end
+	local function mark(st) for i, r in ipairs(st.rows) do tw(r, { BackgroundTransparency = i == st.sel and 0.75 or 1 }, 0.06) end end
 	function ui.autofill(box, list, opt)
 		opt = opt or {}
 		local st = { box = box, items = {}, rows = {}, sel = 0, max = opt.max or 6 }
@@ -9671,8 +9748,10 @@ do
 			host.Size = UDim2.fromOffset(math.max(az.X, 180 * k), 0)
 			local below = not opt.up and gui.AbsoluteSize.Y - (ap.Y + az.Y) >= #out * RH + 8 -- no room under the box (or opt.up): the list opens above it
 			host.AnchorPoint = Vector2.new(0, below and 0 or 1)
-			host.Position = UDim2.fromOffset(ap.X, below and ap.Y + az.Y + 3 or ap.Y - 3)
-			host.Visible = true
+			local at = UDim2.fromOffset(ap.X, below and ap.Y + az.Y + 3 or ap.Y - 3)
+			drop = below and -6 or 6
+			if S.popped(host) then host.Position = at; S.pops[host].home = at else host.Visible = false; host.Position = at end -- typing on only refreshes the rows, it does not open again
+			S.pop(host, true, 0, drop)
 		end
 		box:GetPropertyChangedSignal("Text"):Connect(function() if not st.setting then st.refresh() end end)
 		box.Focused:Connect(function() if st.quiet then st.quiet = false else st.refresh() end end)
@@ -10014,13 +10093,7 @@ do
 		ui.nTick = (ui.nTick or 0) + 1
 		if ui.nTick % 6 == 0 then task.wait() end
 	end
-	-- page motion: the whole page fades in (0.16 token) while it slides up 18 px (0.3 token), both on the one Sine Out curve
-	function ui.pageIn(p)
-		if cfg.anim == 0 then p.GroupTransparency, p.Position = 0, UDim2.new(); return end
-		p.GroupTransparency, p.Position = 1, UDim2.fromOffset(0, 18)
-		tw(p, { GroupTransparency = 0 }, 0.16)
-		tw(p, { Position = UDim2.new() }, 0.3)
-	end
+	function ui.pageIn(p) S.slide(p, 0, (ui.pageDir or 1) * 14) end -- pages follow the sidebar: a tab further down comes in from below, one further up from above
 	function ui.showPage(name, animate)
 		local p, mk = pages[name], lazy[name]
 		if pending[name] then return end
@@ -10064,10 +10137,19 @@ do
 	for _, g in ipairs(GL) do txt(panel, g[1], 7, "hint", NEWUI and 10 or 6, g[2], L.SIDE - 32, 14, { Font = FONT_B, TextXAlignment = Enum.TextXAlignment.Right }) end
 
 
-	 -- one dark column behind every tab
+	-- the selected tab: one accent pill with a bar that travels to the tab you pick. Under the tabs, so their text stays on top
+	ui.tabPill = fr(panel, NEWUI and 8 or 6, TABS[1][2], NEWUI and (L.SIDE - 16) or (L.SIDE - 12), TH, "accent", 0.82, ST.rCtrl)
+	ui.tabPill.Interactable = false
+	do
+		local g = fr(ui.tabPill, 0, 0, 0, 0, "accent", 0, ST.rCtrl)
+		g.Size = UDim2.fromScale(1, 1)
+		new("UIGradient", { Transparency = NumberSequence.new(1, 0.75) }, g)
+		S.deco(g)
+		fr(ui.tabPill, NEWUI and 2 or 6, NEWUI and 9 or 8, 3, NEWUI and 14 or 16, "accent", 0, 2)
+	end
 	for _, t in ipairs(TABS) do
 		local name = t[1]
-		-- every tab owns a glow (strongest on the text side, fading to the left) and an accent bar that fade in when it is selected
+		-- hover: the same look at hover strength (glow strongest on the text side, and a faint bar)
 		local fx = { glow = fr(panel, NEWUI and 8 or 6, t[2], NEWUI and (L.SIDE - 16) or (L.SIDE - 12), TH, nil) }
 		paint(fx.glow, "BackgroundColor3", "accent")
 		fx.glow.BackgroundTransparency = 1
@@ -10085,7 +10167,7 @@ do
 		tabs[name] = b
 		fx.bar = fr(panel, NEWUI and 10 or 12, t[2] + (NEWUI and 9 or 8), 3, NEWUI and 14 or 16, "accent", 1, 2)
 
-		S.hover(b, function(v) -- hover previews the selected look, with the same glow strength every control uses
+		S.hover(b, function(v)
 			if ui.tab ~= name then
 				tw(fx.glow, { BackgroundTransparency = v and ST.glow.hover or 1 }, 0.1)
 				tw(fx.bar, { BackgroundTransparency = v and 0.7 or 1 }, 0.1)
@@ -10095,8 +10177,7 @@ do
 		pages[name] = new("CanvasGroup", { Name = name, Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, Visible = false }, inner) -- a CanvasGroup so the whole page fades as one
 	end
 
-	-- the selected tab gets an accent tint, accent text and a bar that slides to it
-	
+
 	function ui.selectTab(name)
 		local first, prev = ui.tab == nil, ui.tab
 		ui.tab = name
@@ -10105,13 +10186,19 @@ do
 		if ui.busySync then ui.busySync() end
 		for n, b in pairs(tabs) do
 			local on = n == name
-			paint(b, "BackgroundColor3", on and "accent" or "tabOff")
-			paint(b, "TextColor3", on and "accentText" or "text")
-			tw(b, { BackgroundTransparency = on and 0.82 or 1 }, 0.12)
-			tw(ui.tabFx[n].glow, { BackgroundTransparency = on and 0 or 1 }, 0.22)
-			tw(ui.tabFx[n].bar, { BackgroundTransparency = on and 0 or 1 }, 0.22)
+			if on or n == prev then
+				local c = b.TextColor3
+				paint(b, "TextColor3", on and "accentText" or "text")
+				local to = b.TextColor3
+				b.TextColor3 = c
+				tw(b, { TextColor3 = to }, 0.16)
+				tw(ui.tabFx[n].glow, { BackgroundTransparency = 1 }, 0.1)
+				tw(ui.tabFx[n].bar, { BackgroundTransparency = 1 }, 0.1)
+			end
 		end
-		
+		local at = tabs[name] and tabs[name].Position or ui.tabPill.Position
+		ui.pageDir = at.Y.Offset < ui.tabPill.Position.Y.Offset and -1 or 1
+		if first then ui.tabPill.Position = at else tw(ui.tabPill, { Position = at }, 0.3) end
 		ui.showPage(name, first or prev ~= name)
 	end
 
@@ -10138,19 +10225,14 @@ do
 		ui.ambient()
 		if open then
 			ui.panelScale.Scale = ui.curScale(panel) -- no scale pop: text re-rasterises at every scale step and snaps into size; the slide below + fade is smooth
-			ui.placePanel(22, false)
-			panelFade.Visible = true
+			ui.placePanel(0)
 			env.KLWM.raise(ui.wmPanel)
-			tw(panelFade, { GroupTransparency = 0 }, 0.16)
-			ui.placePanel(0, true) -- slides up into place while it fades in
+			S.pop(panelFade, true, 0, 18) -- every window opens like this: rises into place while it fades in
 
 			ui.dimSync()
 			if onShow[ui.tab] then onShow[ui.tab]() end
-		else -- shrinks away first, then hides (unless it was opened again meanwhile)
-
-			tw(panelFade, { GroupTransparency = 1 }, 0.12)
-			ui.placePanel(12, true)
-			task.delay(dur(0.12), function() if not S.panelOpen then panelFade.Visible = false end end)
+		else
+			S.pop(panelFade, false, 0, 18)
 		end
 		ui.syncMouse()
 	end
@@ -10219,8 +10301,7 @@ do
 			BorderSizePixel = 0, AutoButtonColor = false, Text = "●  " .. jid:sub(1, 8), TextSize = fs(8.5), Font = FONT_B, TextColor3 = Color3.new(1, 1, 1), ZIndex = 6 }, hero)
 		new("UICorner", { CornerRadius = UDim.new(1, 0) }, chip)
 		new("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, chip)
-		chip.MouseEnter:Connect(function() tw(chip, { BackgroundTransparency = 0.3 }, 0.1) end)
-		chip.MouseLeave:Connect(function() tw(chip, { BackgroundTransparency = 0.5 }, 0.12) end)
+		S.hover(chip, function(v) tw(chip, { BackgroundTransparency = v and 0.25 or 0.5 }, 0.1) end)
 		chip.MouseButton1Click:Connect(function()
 			if setclipboard and game.JobId ~= "" then pcall(setclipboard, game.JobId); ui.toast("Server ID copied", 1.5) end
 		end)
@@ -10307,6 +10388,7 @@ do
 	for i, name in ipairs({ "Players", "Region", "Latency", "Uptime" }) do
 		local x, y = RX + ((i - 1) % 2) * (TW + TG), TY + math.floor((i - 1) / 2) * (62 + TG)
 		local t = fr(h, x, y, TW, 62, NEWUI and "ctrlOff" or "row", NEWUI and 0.55 or 0.6, NEWUI and ST.rCtrl or 12, "edge", 1, NEWUI and 0.8 or 0.6)
+		S.lit(t)
 		rise[#rise + 1] = { t, x, y }
 		txt(t, name:upper(), 7.5, NEWUI and "dim" or "sub", 14, 10, TW - 40, 12, { Font = FONT_B })
 		vals[name] = txt(t, "-", NEWUI and 14 or 13, "text", 14, NEWUI and 26 or 24, TW - 28, 22, { Font = FONT_B, TextYAlignment = Enum.TextYAlignment.Center, TextScaled = name == "Region" })
@@ -10327,6 +10409,7 @@ do
 	local msg0 = HOME_MSGS[math.random(#HOME_MSGS)]
 	local PCH = pchFor(msg0)
 	local pc = fr(h, 18, 16, PWD, PCH, "row", NEWUI and 0.55 or 0.6, ST.rPane, "edge", 1, NEWUI and 0.75 or 0.6)
+	S.lit(pc)
 	rise[#rise + 1] = { pc, 18, 16 }
 	local av = new("ImageLabel", { Position = UDim2.fromOffset(16, 16), Size = UDim2.fromOffset(62, 62), BorderSizePixel = 0, BackgroundTransparency = 0.9, Image = thumb("AvatarHeadShot", lp.UserId, 150) }, pc)
 	paint(av, "BackgroundColor3", "row")
@@ -10341,6 +10424,7 @@ do
 	local CH = L.IH - BY - 18
 	local bc = fr(h, BX0, BY, BWD, CH, "row", NEWUI and 0.55 or 0.6, ST.rPane, "edge", 1, NEWUI and 0.75 or 0.6)
 	local bcRise = { bc, BX0, BY }
+	S.lit(bc)
 	rise[#rise + 1] = bcRise
 	if cfg.bio ~= "" then cfg.bios[tostring(lp.UserId)] = cfg.bios[tostring(lp.UserId)] or cfg.bio; cfg.bio = ""; save() end -- old single bio -> this account
 	if NEWUI then
@@ -10362,6 +10446,7 @@ do
 	local tipCard = NEWUI and fr(h, BX0, 0, BWD, 60, "row", 0.55, ST.rPane, "edge", 1, 0.75) or nil
 	local tipRise = { tipCard, BX0, 0 }
 	if tipCard then
+		S.lit(tipCard)
 		rise[#rise + 1] = tipRise
 		bio.BackgroundTransparency = 1 -- the card itself is the field: no box inside the box
 	end
@@ -10527,12 +10612,12 @@ do
 		end
 	end
 	local sortMenu
-	local sortBtn = btn(pg, "Sort: " .. tostring(cfg.plSort), NEWUI and (L.IW - L.PAD - 116) or 246, NEWUI and 12 or 10, NEWUI and 116 or 104, 32, nil, nil, function() sortMenu.Visible = not sortMenu.Visible end)
-	sortMenu = fr(pg, NEWUI and (L.IW - L.PAD - 116) or 246, NEWUI and 48 or 44, NEWUI and 116 or 104, #SORTS * 28 + 4, "ctrlOff", 0, NEWUI and ST.rCtrl or 5, "edge", 1, 0.3)
+	local sortBtn = btn(pg, "Sort: " .. tostring(cfg.plSort), NEWUI and (L.IW - L.PAD - 116) or 246, NEWUI and 12 or 10, NEWUI and 116 or 104, 32, nil, nil, function() S.pop(sortMenu, not S.popped(sortMenu), 0, -8) end)
+	sortMenu = fr(pg, NEWUI and (L.IW - L.PAD - 116) or 246, NEWUI and 48 or 44, NEWUI and 116 or 104, #SORTS * 28 + 4, "ctrlOff", 0, NEWUI and ST.rCtrl or 5, "edge", 1, 0.3, "CanvasGroup")
 	sortMenu.ZIndex, sortMenu.Visible = 20, false
 	for i, v in ipairs(SORTS) do
 		btn(sortMenu, v, 2, 2 + (i - 1) * 28, NEWUI and 112 or 100, 26, nil, nil, function()
-			cfg.plSort, sortMenu.Visible = v, false
+			cfg.plSort = v; S.pop(sortMenu, false, 0, -8)
 			sortBtn.Text = "Sort: " .. v
 			save(); render()
 		end)
@@ -10680,6 +10765,8 @@ do
 		paint(a, "BackgroundColor3", "row")
 		new("UICorner", { CornerRadius = UDim.new(1, 0) }, a)
 		local function open() ui.openProfile(p) end
+		local as = new("UIScale", {}, a)
+		S.hover(a, function(v) tw(as, { Scale = v and 1.06 or 1 }, 0.1) end)
 		a.MouseButton1Click:Connect(open) -- the avatar (or one click on the name) opens the profile
 		local ring = new("UIStroke", { Thickness = 1.5, Transparency = 0.55, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, a)
 		paint(ring, "Color", "accent")
@@ -11018,16 +11105,16 @@ do
 	box:GetPropertyChangedSignal("Text"):Connect(function() render() end)
 	local SORTS = { "Ping", "Players", "Region", "Age" } -- Age = time since the region was scanned
 	local sortBtn
-	menu = fr(pg, NEWUI and (L.PAD + RB + 104) or 9, NEWUI and L.HY + 34 or 74, NEWUI and 108 or 120, #SORTS * 28 + 4, "ctrlOff", 0, NEWUI and ST.rCtrl or 5, "edge", 1, 0.3)
+	menu = fr(pg, NEWUI and (L.PAD + RB + 104) or 9, NEWUI and L.HY + 34 or 74, NEWUI and 108 or 120, #SORTS * 28 + 4, "ctrlOff", 0, NEWUI and ST.rCtrl or 5, "edge", 1, 0.3, "CanvasGroup")
 	menu.ZIndex, menu.Visible = 20, false
 	for i, v in ipairs(SORTS) do
 		btn(menu, v, 2, 2 + (i - 1) * 28, NEWUI and 104 or 116, 26, nil, nil, function()
-			cfg.srvSort, menu.Visible = v, false
+			cfg.srvSort = v; S.pop(menu, false, 0, -8)
 			sortBtn.Text = "Sort: " .. v .. (NEWUI and "" or "  v")
 			save(); render()
 		end)
 	end
-	sortBtn = btn(pg, "Sort: " .. tostring(cfg.srvSort) .. (NEWUI and "" or "  v"), NEWUI and (L.PAD + RB + 104) or 9, NEWUI and L.HY or 46, NEWUI and 108 or 120, NEWUI and 30 or 26, nil, nil, function() menu.Visible = not menu.Visible end)
+	sortBtn = btn(pg, "Sort: " .. tostring(cfg.srvSort) .. (NEWUI and "" or "  v"), NEWUI and (L.PAD + RB + 104) or 9, NEWUI and L.HY or 46, NEWUI and 108 or 120, NEWUI and 30 or 26, nil, nil, function() S.pop(menu, not S.popped(menu), 0, -8) end)
 	btn(pg, cfg.srvDesc and "Descending" or "Ascending", NEWUI and (L.IW - L.PAD - 96) or 135, NEWUI and L.HY or 46, NEWUI and 96 or 100, NEWUI and 30 or 26, nil, nil, function(b)
 		cfg.srvDesc = not cfg.srvDesc
 		b.Text = cfg.srvDesc and "Descending" or "Ascending"
@@ -11135,9 +11222,8 @@ do
 		ui.profScale.Scale = ui.curScale(ui.profScale.Parent)
 		S.profOpen = true
 		env.KLWM.raise(ui.wmProf)
-		P.place(18, false)
-		tw(win, { GroupTransparency = 0 }, 0.16)
-		P.place(0, true)
+		P.place(0)
+		S.pop(win, true, 0, 18)
 
 		ui.syncMouse()
 	end
@@ -11318,6 +11404,8 @@ do
 				local dn = (f.DisplayName and f.DisplayName ~= "") and f.DisplayName or f.Username
 				txt(t, tostring(dn), 8, hereF and "accentText" or "text2", 0, 54, 66, 13, { TextXAlignment = Enum.TextXAlignment.Center, TextTruncate = Enum.TextTruncate.AtEnd, Interactable = false })
 				txt(t, hereF and "here" or (f.IsOnline and "online" or ""), 7, "hint", 0, 67, 66, 11, { TextXAlignment = Enum.TextXAlignment.Center, Interactable = false })
+				local as = new("UIScale", {}, av)
+				S.hover(t, function(v) tw(as, { Scale = v and 1.08 or 1 }, 0.1) end)
 				t.MouseButton1Click:Connect(function()
 					local pl = S.Players:GetPlayerByUserId(f.Id)
 					if pl then return ui.openProfile(pl) end
@@ -11422,7 +11510,6 @@ do
 		local switching = P.open
 		P.gen, P.p, P.open = P.gen + 1, p, true
 		build(p, P.gen)
-		win.Visible = true
 		if switching then
 			body.GroupTransparency = 1
 			tw(body, { GroupTransparency = 0 }, 0.16)
@@ -11434,9 +11521,8 @@ do
 	function ui.closeProfile(instant)
 		if not P.open then return end
 		P.open, P.gen = false, P.gen + 1; P.hideHook()
-		if instant or cfg.anim == 0 then win.Visible, win.GroupTransparency = false, 1; return end
-		tw(win, { GroupTransparency = 1 }, 0.16)
-		task.delay(dur(0.16) + 0.02, function() if not P.open then win.Visible = false end end) -- reopened meanwhile = stays
+		if instant then win.Visible = false return end
+		S.pop(win, false, 0, 18)
 	end
 	-- leaving Players closes the profile at once; clicking Players again while it is open goes back to the list
 	local select0 = ui.selectTab
@@ -12185,8 +12271,8 @@ local pmFill, pmRows, pmPeople, psearch, pmDraw, pmFirst = nil, {}, {}, nil, nil
 				new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, comp)
 				paint(new("UIStroke", { Thickness = 1, Transparency = 0.8, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, comp), "Color", "edge")
 			end
-			pmb = btn(comp or frame, "To: Everyone", 0, 9, 118, 26, "btnFill", nil, function() if pmlist.Visible then pmlist.Visible = false else pmFill(); pmlist.Visible = true; psearch:CaptureFocus() end end, 9)
-			pmlist = new("Frame", { Name = "WhisperList", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -12, 1, -46), Size = UDim2.fromOffset(250, 240), BorderSizePixel = 0, Visible = false, Active = true, ZIndex = 30 }, frame)
+			pmb = btn(comp or frame, "To: Everyone", 0, 9, 118, 26, "btnFill", nil, function() if S.popped(pmlist) then S.pop(pmlist, false, 0, 8) else pmFill(); S.pop(pmlist, true, 0, 8); psearch:CaptureFocus() end end, 9)
+			pmlist = new("CanvasGroup", { Name = "WhisperList", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -12, 1, -46), Size = UDim2.fromOffset(250, 240), BorderSizePixel = 0, Visible = false, Active = true, ZIndex = 30 }, frame)
 			paint(pmlist, "BackgroundColor3", "panel")
 			new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, pmlist)
 			paint(new("UIStroke", { Thickness = 1, Transparency = 0.2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, pmlist), "Color", NEWUI and "edge" or "accent")
@@ -12199,10 +12285,10 @@ local pmFill, pmRows, pmPeople, psearch, pmDraw, pmFirst = nil, {}, {}, nil, nil
 			psearch:GetPropertyChangedSignal("Text"):Connect(function() if pmDraw then pmDraw() end end)
 			psearch.FocusLost:Connect(function(enter, i)
 				if enter and pmFirst and psearch.Text ~= "" then L.setPm(pmFirst)
-				elseif i and i.KeyCode == Enum.KeyCode.Escape then pmlist.Visible = false end
+				elseif i and i.KeyCode == Enum.KeyCode.Escape then S.pop(pmlist, false, 0, 8) end
 			end)
 			inner.InputBegan:Connect(function(i) -- a click on a log line closes the list (hover must not: the list sits over this area)
-				if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then pmlist.Visible = false end
+				if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then S.pop(pmlist, false, 0, 8) end
 			end)
 			-- (pmRows, pmPeople, psearch, pmDraw and pmFirst are declared with pmFill above)
 			-- nil = this client may not ask (a server-only call in some places), so the row is left enabled
@@ -12272,7 +12358,7 @@ local pmFill, pmRows, pmPeople, psearch, pmDraw, pmFirst = nil, {}, {}, nil, nil
 			function L.setPm(name) -- nil = back to the normal chat
 L.pm = name
 				if name then remember("Whisper", name) end
-				pmlist.Visible = false
+				S.pop(pmlist, false, 0, 8)
 				for _, p in pairs(panes) do p.stale = true end
 				layout()
 				L.select("Chat")
@@ -12356,12 +12442,11 @@ L.pm = name
 			L.wm = env.KLWM.reg(gui, win, frame) -- clicking the window raises it above the panel / profile (and other scripts' windows)
 			L.win = win
 		end
-		win.Visible = true
+		S.pop(win, true, 0, 18)
 		L.visible, S.logsOpen = true, true
 		ui.logsScale.Scale = ui.curScale(ui.logsScale.Parent)
 		L.select(name or L.tab)
 		env.KLWM.raise(L.wm)
-		tw(win, { GroupTransparency = 0 }, 0.16)
 		ui.syncMouse()
 	end
 	function L.close()
@@ -12369,8 +12454,7 @@ L.pm = name
 		if pmlist then pmlist.Visible = false end
 		if ui.afHide then ui.afHide() end
 		if not win then return end
-		tw(win, { GroupTransparency = 1 }, 0.12)
-		task.delay(dur(0.12) + 0.02, function() if win and not L.visible then win.Visible = false end end)
+		S.pop(win, false, 0, 18)
 		ui.syncMouse()
 	end
 	L.textOf, L.saveTab = plainText, saveTab
@@ -12640,6 +12724,9 @@ local function frow(sc, str, w)
 		local first = not g:FindFirstChild("Row")
 		local r = new("Frame", { Name = "Row", Size = UDim2.new(1, 0, 0, 38), BackgroundTransparency = 1, LayoutOrder = nx() }, g)
 		if not first then fr(r, 14, 0, 0, 1, "edge", 0.8).Size = UDim2.new(1, -28, 0, 1) end
+		paint(r, "BackgroundColor3", "text")
+		new("UICorner", { CornerRadius = UDim.new(0, ST.rPane) }, r)
+		S.hover(r, function(v) tw(r, { BackgroundTransparency = v and 0.955 or 1 }, 0.1) end) -- a whisper of a wash: shows which label the control on the right belongs to
 		local t = txt(r, str, 10.5, "text2", 14, 0, 0, 38, { TextTruncate = Enum.TextTruncate.AtEnd, TextYAlignment = Enum.TextYAlignment.Center })
 		t.Size = UDim2.new(1, -(36 + w), 1, 0)
 		return new("Frame", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -14, 0.5, 0), Size = UDim2.fromOffset(w, 23), BackgroundTransparency = 1 }, r)
@@ -12695,10 +12782,10 @@ ui.prefTab["Look and feel"] = function(c)
 	end
 	swatch.InputBegan:Connect(function(i)
 		if i.UserInputType ~= Enum.UserInputType.MouseButton1 and i.UserInputType ~= Enum.UserInputType.Touch then return end
-		if picker then picker.frame.Visible = not picker.frame.Visible; if picker.frame.Visible then picker.load() end; return end
+		if picker then local v = not S.popped(picker.frame); if v then picker.load() end; S.pop(picker.frame, v, 0, -8) return end
 		local H, Sa, Li = 0, 1, 0.5
-		local f = fr(pg, -96, 30, 242, 124, "panel", 0, 10, "edge", 1, 0.3) -- right edges line up
-		f.ZIndex = 50
+		local f = fr(pg, -96, 30, 242, 124, "panel", 0, 10, "edge", 1, 0.3, "CanvasGroup") -- right edges line up
+		f.ZIndex, f.Visible = 50, false
 		S.sink(f) -- clicks inside the picker never reach the controls under it (Active alone let them through)
 		picker = { frame = f }
 		local tracks, last = {}, 0
@@ -12746,11 +12833,12 @@ ui.prefTab["Look and feel"] = function(c)
 		end
 		function picker.load() H, Sa, Li = toHsl(parseHex(cfg.accent) or S.accent); paintTracks() end
 		picker.load()
+		S.pop(f, true, 0, -8)
 		-- a click outside the picker (and not on the swatch) closes it
 		conn(S.UserInputService.InputBegan, function(i2)
 			if i2.UserInputType ~= Enum.UserInputType.MouseButton1 or not f.Visible then return end
 			-- the shared hit test: GetMouseLocation counts the topbar inset, AbsolutePosition does not
-			if not S.mouseIn(f) and not S.mouseIn(swatch) then f.Visible = false end
+			if not S.mouseIn(f) and not S.mouseIn(swatch) then S.pop(f, false, 0, -8) end
 		end)
 	end)
 	ui.prefHide["Look and feel"] = function() if picker then picker.frame.Visible = false end end
@@ -12804,6 +12892,7 @@ ui.lazy("Autostart", function() -- built on first open, not at execute
 	local function card(h)
 		local r = fr(list, 0, 0, 0, h, "row", NEWUI and 0.82 or 0.9, NEWUI and ST.rCtrl or 8, "edge", 1, NEWUI and 0.72 or 0.55) -- the same rounded row the other lists use
 		r.Size, r.LayoutOrder = UDim2.new(1, 0, 0, h), nx()
+		S.lit(r)
 		return r
 	end
 	local cbox
@@ -13035,21 +13124,15 @@ local hx, hy = math.min(0.5, w * k / 2 / v.X), math.min(0.5, h * k / 2 / v.Y)
 		end
 		local api = { win = fade, frame = win, body = body, h = h }
 		function api.show()
-			if fade.Visible and fade.GroupTransparency < 0.5 then return env.KLWM.raise(wm) end
-			fade.Visible = true
+			if S.popped(fade) then return env.KLWM.raise(wm) end
+			scale.Scale = fit()
 			reclamp()
 			env.KLWM.raise(wm)
-			scale.Scale = fit() * 0.96
-			tw(fade, { GroupTransparency = 0 }, 0.16)
-			tw(scale, { Scale = fit() }, 0.16)
+			S.pop(fade, true, 0, 18)
 			ui.syncMouse()
 		end
 		function api.close()
-			tw(fade, { GroupTransparency = 1 }, 0.1)
-			tw(scale, { Scale = fit() * 0.97 }, 0.1)
-			task.delay((cfg.anim == 0 and 0 or dur(0.1)) + 0.04, function()
-				if fade.Visible and fade.GroupTransparency > 0.99 then fade.Visible = false; ui.syncMouse() end
-			end)
+			S.pop(fade, false, 0, 18, ui.syncMouse)
 		end
 		function api.rescale() scale.Scale = fit(); reclamp() end
 		btn(head, "×", w - 40, 8, 28, 22, "ghost", nil, function() api.close() end, 12)
@@ -13214,15 +13297,10 @@ local function zoneText(z, utc, o) -- o = { h24, secs } when a caller has its ow
 		local body = TT.body
 		local content = new("Frame", { Position = UDim2.fromOffset(0, NEWUI and 50 or 42), Size = UDim2.fromOffset(392, NEWUI and 388 or 389), BackgroundTransparency = 1, ClipsDescendants = true }, body)
 		selTab = function(n)
-			for t, p in pairs(pageOf) do
-				if t == n then
-					p.Visible = true
-					p.GroupTransparency = 1
-					tw(p, { GroupTransparency = 0 }, 0.16)
-				elseif p.Visible then
-					p.Visible = false
-				end
-			end
+			local was = 0 -- x of the tab you leave: the page comes in from the side you moved towards
+			for t, p in pairs(pageOf) do if p.Visible then was = tabBtn[t].Position.X.Offset; p.Visible = t == n end end
+			local dx = tabBtn[n].Position.X.Offset - was
+			if not pageOf[n].Visible or pageOf[n].GroupTransparency == 1 then pageOf[n].Visible = true; S.slide(pageOf[n], was == 0 and 0 or dx < 0 and -14 or 14, 0) end
 			for t, b in pairs(tabBtn) do setFill(b, t == n and "ctrlOn" or NEWUI and "tab" or "ctrlOff", not NEWUI and (t == n and BTN_ON or BTN_OFF) or nil) end
 			if n == "Stopwatch" then drawLaps() end
 		end
@@ -13339,7 +13417,7 @@ for i, n in ipairs({ "Clock", "Timer", "Stopwatch", "Island" }) do
 			drawZones()
 
 			local function sheet()
-				local f = fr(pg, 8, NEWUI and 0 or 36, 376, NEWUI and 386 or 340, "bar", 0.05, NEWUI and ST.rPane or 8, NEWUI and "edge" or "accent", 1, NEWUI and 0.3 or 0.55)
+				local f = fr(pg, 8, NEWUI and 0 or 36, 376, NEWUI and 386 or 340, "bar", 0.05, NEWUI and ST.rPane or 8, NEWUI and "edge" or "accent", 1, NEWUI and 0.3 or 0.55, "CanvasGroup")
 				f.Visible, f.ZIndex, f.Active = false, 31, true
 				return f
 			end
@@ -13348,13 +13426,13 @@ for i, n in ipairs({ "Clock", "Timer", "Stopwatch", "Island" }) do
 				BackgroundTransparency = 0.55, BorderSizePixel = 0, Text = "", AutoButtonColor = false, Active = true, Visible = false, ZIndex = 30 }, pg)
 			local setB, zonB
 			local function panel(which)
-				st.Visible, zpn.Visible = which == "set", which == "zone"
-				scrim.Visible = st.Visible or zpn.Visible
-				setFill(setB, st.Visible and "ctrlOn" or "btnFill", st.Visible and BTN_ON or BTN_OFF)
-				setFill(zonB, zpn.Visible and "ctrlOn" or "btnFill", zpn.Visible and BTN_ON or BTN_OFF)
+				local s, z = which == "set", which == "zone"
+				S.pop(st, s, 0, 14); S.pop(zpn, z, 0, 14); S.pop(scrim, s or z, 0, 0)
+				setFill(setB, s and "ctrlOn" or "btnFill", s and BTN_ON or BTN_OFF)
+				setFill(zonB, z and "ctrlOn" or "btnFill", z and BTN_ON or BTN_OFF)
 			end
-			zonB = btn(pg, "Zones", NEWUI and 298 or 196, NEWUI and 196 or 6, NEWUI and 84 or 88, NEWUI and 26 or 24, "btnFill", BTN_OFF, function() panel(zpn.Visible and nil or "zone") end)
-			setB = btn(pg, "Settings", NEWUI and 300 or 292, NEWUI and 10 or 6, NEWUI and 72 or 92, NEWUI and 26 or 24, "btnFill", BTN_OFF, function() panel(st.Visible and nil or "set") end)
+			zonB = btn(pg, "Zones", NEWUI and 298 or 196, NEWUI and 196 or 6, NEWUI and 84 or 88, NEWUI and 26 or 24, "btnFill", BTN_OFF, function() panel(not S.popped(zpn) and "zone" or nil) end)
+			setB = btn(pg, "Settings", NEWUI and 300 or 292, NEWUI and 10 or 6, NEWUI and 72 or 92, NEWUI and 26 or 24, "btnFill", BTN_OFF, function() panel(not S.popped(st) and "set" or nil) end)
 			scrim.MouseButton1Click:Connect(function() panel(nil) end)
 			local function refreshClock()
 				if clkTick then clkTick() end
@@ -13826,7 +13904,7 @@ local function term() -- * and / bind tighter than + and -
 		local sciB = btn(body, "Scientific", NEWUI and 127 or 182, ty, NEWUI and 106 or 82, th, OFF, TR, function() CV.setSci(true) end)
 		local hisB = btn(body, "History", NEWUI and 238 or 268, ty, NEWUI and 106 or 78, th, OFF, TR, function() end) -- the drawer assigns hisOpen below
 		local KY = NEWUI and 130 or 102 -- top of the keys
-		local sci = new("Frame", { Position = UDim2.fromOffset(0, KY), Size = UDim2.fromOffset(W2, NEWUI and 80 or 86), BackgroundTransparency = 1, Visible = false }, body)
+		local sci = new("CanvasGroup", { Position = UDim2.fromOffset(0, KY), Size = UDim2.fromOffset(W2, NEWUI and 80 or 86), BackgroundTransparency = 1, Visible = false }, body)
 		local pad = new("Frame", { Position = UDim2.fromOffset(0, KY), Size = UDim2.fromOffset(W2, NEWUI and 324 or 258), BackgroundTransparency = 1 }, body)
 		local function draw()
 			exprL.Text = expr
@@ -13834,9 +13912,8 @@ local function term() -- * and / bind tighter than + and -
 		end
 		function CV.setSci(v)
 			sciOn = v
-			sci.Visible = v
-			pad.Position = UDim2.fromOffset(0, v and KY + sci.Size.Y.Offset or KY)
-			if NEWUI then pad.Size = UDim2.fromOffset(W2, v and 244 or 324) end -- the keys always fill the window
+			S.pop(sci, v, 0, -10)
+			tw(pad, { Position = UDim2.fromOffset(0, v and KY + sci.Size.Y.Offset or KY), Size = NEWUI and UDim2.fromOffset(W2, v and 244 or 324) or pad.Size }, 0.3) -- the keys make room, and always fill the window
 			setFill(stdB, v and OFF or "ctrlOn", v and TR or TRN)
 			setFill(sciB, v and "ctrlOn" or OFF, v and TRN or TR)
 		end
@@ -13939,11 +14016,11 @@ local pre, num = expr:match("^(.-)(%d*%.?%d+)$")
 		-- history drawer: a card over a scrim that covers the whole body, so no key below it can take a click
 		local scrim = new("TextButton", { Position = UDim2.fromOffset(0, KY - 6), Size = UDim2.fromOffset(W2, 471 - KY), BackgroundColor3 = Color3.new(0, 0, 0),
 			BackgroundTransparency = 0.55, BorderSizePixel = 0, Text = "", AutoButtonColor = false, Active = true, Visible = false, ZIndex = 30 }, body)
-		local hisPanel = fr(body, 8, KY - 6, W2 - 16, NEWUI and 328 or 356, "bar", 0.05, NEWUI and ST.rPane or 8, NEWUI and "edge" or "accent", 1, NEWUI and 0.3 or 0.55)
+		local hisPanel = fr(body, 8, KY - 6, W2 - 16, NEWUI and 328 or 356, "bar", 0.05, NEWUI and ST.rPane or 8, NEWUI and "edge" or "accent", 1, NEWUI and 0.3 or 0.55, "CanvasGroup")
 		hisPanel.Visible, hisPanel.ZIndex, hisPanel.Active = false, 31, true
 		local function hisOpen(v)
-			if v == nil then v = not hisPanel.Visible end
-			hisPanel.Visible, scrim.Visible = v, v
+			if v == nil then v = not S.popped(hisPanel) end
+			S.pop(hisPanel, v, 0, 14); S.pop(scrim, v, 0, 0)
 			setFill(hisB, v and "ctrlOn" or OFF, v and TRN or TR)
 		end
 		scrim.MouseButton1Click:Connect(function() hisOpen(false) end)
@@ -14435,6 +14512,7 @@ ui.lazy("Utilities", function()
 		local TW = math.floor((W - 12) / 2)
 		local function tile(title, sub, open, i)
 			local c = fr(row, (i - 1) * (TW + 12), 0, TW, 124, "row", 0.6, ST.rPane, "edge", 1, 0.8)
+			S.lit(c)
 			local ic = new("Frame", { Position = UDim2.fromOffset(6, 7), Size = UDim2.fromOffset(34, 34), BackgroundTransparency = 1 }, c)
 			ui.util.icons[i](ic) -- the same mark the window itself carries
 			txt(c, title, 13, "text", 42, 13, TW - 60, 22, { Font = FONT_B })
@@ -14882,11 +14960,14 @@ ui.lazy("Preferences", function() -- built the first time the tab opens, a few r
 	-- one flat row of tabs across the page width, one container per tab: the tabs you are not looking at stay hidden, so they cost no layout work
 	local W, body, btns, mark = L.FW, {}, {}, {}
 	local TABS = { "General", "Look and feel", "Performance", "Logs", "System" }
+	local wrap = NEWUI and new("CanvasGroup", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0 }, pages["Preferences"]) or nil -- everything under the tabs, so it can change as one while the tabs stay
+	if wrap then pg.Parent = wrap end
 	local strip = NEWUI and fr(pages["Preferences"], L.PAD, L.HY, L.CW, 36, "tabOff", 0.5, ST.rCtrl, "edge", 1, 0.8) or new("Frame", { Size = UDim2.new(1, 0, 0, 34), BackgroundTransparency = 1, LayoutOrder = nx() }, pg)
 	if not NEWUI then fr(strip, 0, 32, W, 1, "edge", 0.5) end -- hairline under the row
 	local function preftab(n, quiet)
 		if not quiet then pg.CanvasPosition = Vector2.zero end -- a tab opens at its top, not where the last one was scrolled to
 		if ui.prefCur and ui.prefCur ~= n and ui.prefHide[ui.prefCur] then pcall(ui.prefHide[ui.prefCur]) end -- leaving a tab closes what it opened (the colour picker)
+		if wrap and not quiet and ui.prefCur ~= n then S.slide(wrap, (table.find(TABS, n) or 1) < (table.find(TABS, ui.prefCur) or 1) and -14 or 14, 0) end
 		ui.prefCur = n
 		for k, c in pairs(body) do c.Visible = (k == n) end
 		for k, b in pairs(btns) do -- New UI: the selected tab is a tinted pill with accent text; Legacy: plain labels with an underline
