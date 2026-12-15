@@ -4,6 +4,12 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.4.0 - 2026-12-15 (follow teleports and uses coordinates)
+--------------------------------------------------
+- ;follow: when the player gets 200 studs away, you teleport to 90 studs from them and walk on from there. It picks a place
+  with a floor, on your side of them if it can, and does not go after someone who is over the void.
+- ;follow goes by the player's coordinates, so it no longer stops when their body is not loaded.
+
 1.3.9 - 2026-12-15 (VC Bypass mic a little bigger)
 --------------------------------------------------
 - VC Bypass 1.3.2: the drawn mic is 22 px tall. It was 20.

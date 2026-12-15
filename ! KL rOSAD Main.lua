@@ -7,29 +7,29 @@
 -- [THEME] colors, repaint registry, tween, text helpers | THEMES, col(), paint(), tw(), dur(), split(), score() | deps: STATE | L558-748
 -- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L750-1523
 -- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1525-2440
--- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2442-7708
--- [UI_SHARED] gui root, widget builders, window style (S.halo glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7710-8959
--- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L8961-9543
--- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9545-9693
--- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9696-10123
--- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10125-10441
--- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10443-11010
--- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11011-11414
--- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11416-12400
+-- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2442-7728
+-- [UI_SHARED] gui root, widget builders, window style (S.halo glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7730-8979
+-- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L8981-9563
+-- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9565-9713
+-- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9716-10143
+-- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10145-10461
+-- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10463-11030
+-- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11031-11434
+-- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11436-12420
 
--- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12403-12502
--- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12504-12565
--- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12567-12618
--- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12620-12734
--- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12737-12921
--- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L12923-14387
--- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14389-14427
--- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14429-14677
--- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14679-14842
--- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14844-15027
--- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15029-15263
+-- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12423-12522
+-- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12524-12585
+-- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12587-12638
+-- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12640-12754
+-- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12757-12941
+-- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L12943-14407
+-- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14409-14447
+-- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14449-14697
+-- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14699-14862
+-- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14864-15047
+-- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15049-15283
 -- [BOOT]
-local VERSION = "1.3.9"
+local VERSION = "1.4.0"
 local DIR = "KLOSAD"
 local env = (getgenv and getgenv()) or _G
 local PROF = { t0 = os.clock(), last = os.clock(), n = {} } -- load timing: run work per stage, printed once at the end (compile time is NOT in here: it happens before line 1)
@@ -1365,7 +1365,7 @@ local META = {
 	["goto"] = { "<player>", "Teleport to a player" }, tpto = { "<x> <y> <z>", "Teleport to coordinates" },
 	userinfo = { "<player>", "Show name, ID and account age" }, copyid = { "<player>", "Copy a player's user ID" },
 	profile = { "<player>", "Copy a player's profile link" }, players = { "", "Open the Players tab" },
-	follow = { "<player>", "Walk after a player" }, unfollow = { "", "Stop following" },
+	follow = { "<player>", "Walk after a player, teleport closer when they get 200 studs away" }, unfollow = { "", "Stop following" },
 	drag = { "<player>", "Hold a player's right hand and be dragged along" }, stand = { "<player>", "Stand beside a player and move with them" },
 	fling = { "[player]", "Fling anyone who touches you, or the player you name" }, unfling = { "", "Stop the fling and go back to your spot" },
 	push = { "<player | all>", "Push players with the game's own Push tool" }, explode = { "", "Ragdoll and spin for three seconds" },
@@ -2925,22 +2925,42 @@ def({ "hheight", "hipheight" }, "[number]", "Change your hip height", "height gr
 	if ctx.hum() then ctx.hum().HipHeight = tonumber(n) or state.defaults.hip end
 end)
 
-def({ "follow" }, "<player> [radius]", "Follow a player and stay within a radius (jumps over obstacles)", "walk chase", function(q, rad)
+-- Goes by the target's coordinates (ctx.livePos), so it keeps going when their body is not loaded. 200 studs away or more: teleport to 90 studs from them
+def({ "follow" }, "<player> [radius]", "Follow a player and stay within a radius (jumps over obstacles). If they get 200 studs away you teleport to 90 studs from them", "walk chase teleport", function(q, rad)
 	local p = ctx.findPlayer(q)
 	if not p then return end
 	if tonumber(rad) then state.lastRadius = tonumber(rad) end
-	local radius = state.lastRadius or mod.followRadius
+	local radius, tpAt = state.lastRadius or mod.followRadius, 0
 	ctx.connect("follow", RS.Heartbeat, function()
-		local r, h = ctx.root(), ctx.hum()
-		local tr = p.Character and p.Character:FindFirstChild("HumanoidRootPart")
-		if not (r and h and tr) then return end
-		local delta = tr.Position - r.Position
+		local r, h, pos = ctx.root(), ctx.hum(), ctx.livePos(p)
+		if not (r and h and pos) then return end
+		local delta = pos - r.Position
 		local flat = Vector3.new(delta.X, 0, delta.Z)
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.FilterDescendantsInstances = { ctx.char(), p.Character }
+		if delta.Magnitude >= math.max(200, radius) and os.clock() - tpAt > 1 then -- at most once a second, in case the game puts you back
+			params.RespectCanCollide = true
+			local side = (flat.Magnitude > 1 and -flat.Unit or Vector3.xAxis) * 90
+			local spot
+			for i = 0, 7 do -- your side of them first, then around them: the first place with a floor near their height
+				local at = pos + CFrame.Angles(0, i * math.pi / 4, 0) * side
+				local hit = workspace:Raycast(at + Vector3.new(0, 50, 0), Vector3.new(0, -150, 0), params)
+				if hit then spot = hit.Position + Vector3.new(0, h.HipHeight + 3, 0); break end
+			end
+			-- no floor: they fly high, or the map there is not loaded yet. Go to their height, but never after someone who is over the void
+			local loaded = p.Character and p.Character:FindFirstChild("HumanoidRootPart")
+			if not spot and (not loaded or workspace:Raycast(pos, Vector3.new(0, -10000, 0), params)) then spot = pos + side end
+			if spot then
+				tpAt = os.clock()
+				ctx.markMove()
+				r.CFrame = CFrame.new(spot) * r.CFrame.Rotation
+				r.AssemblyLinearVelocity = Vector3.zero
+				return
+			end
+		end
 		if flat.Magnitude > radius then
-			h:MoveTo(tr.Position - flat.Unit * math.max(radius - 1, 0))
-			local params = RaycastParams.new()
-			params.FilterType = Enum.RaycastFilterType.Exclude
-			params.FilterDescendantsInstances = { ctx.char(), p.Character }
+			h:MoveTo(pos - flat.Unit * math.max(radius - 1, 0))
 			if workspace:Raycast(r.Position - Vector3.new(0, 1.5, 0), flat.Unit * 3, params) then h.Jump = true end
 		end
 	end)
