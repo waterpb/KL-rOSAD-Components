@@ -30,7 +30,7 @@ local function notify(msg)
 end
 if not MICUP[game.PlaceId] then return notify("Grass only works in Mic Up") end
 
-local M = { version = "1.1", visible = false, dead = false }
+local M = { version = "1.2", visible = false, dead = false }
 env.KLGrass = M
 
 local function rgb(r, g, b) return Color3.fromRGB(r, g, b) end
@@ -266,7 +266,7 @@ local PAL_OLD = { -- Legacy UI (classic)
 	Light = { panel = rgb(242, 242, 242), edge = rgb(158, 155, 155), ctrlOff = rgb(250, 250, 250), btnFill = rgb(214, 213, 213), text = rgb(13, 13, 13),
 		sub = rgb(84, 81, 81), hint = rgb(107, 103, 103), danger = rgb(206, 38, 30) },
 }
-local newUI = true
+local newUI = not (K and K.cfg and K.cfg.uiMode == "legacy")
 local R_CTRL, R_PANE = 10, 14
 local themeName = (K and K.cfg and K.cfg.theme == "Light") and "Light" or "Dark"
 local ACCENT = (K and K.S and K.S.accent) or rgb(255, 35, 86)
@@ -279,6 +279,7 @@ local function accented()
 end
 accented()
 local function col(key)
+	if key == "line" then key = newUI and "edge" or "accent" end -- window outline
 	if key == "accent" then return ACCENT end
 	if key == "accentText" then return ACCENT_LABEL end
 	if key == "onAccent" then return ACCENT_TEXT end
@@ -288,7 +289,7 @@ local function col(key)
 	local T = newUI and PAL or PAL_OLD
 	return (T[themeName] or T.Dark)[key] or rgb(255, 255, 255)
 end
-local themed = setmetatable({}, { __mode = "k" })
+local themed = {} -- not weak: the garbage collector drops Instance keys that still exist, and those labels then kept the old theme
 local function paint(o, prop, key)
 	local t = themed[o]
 	if not t then t = {}; themed[o] = t end
@@ -362,7 +363,7 @@ local okG, holder = pcall(function() return (gethui and gethui()) or game:GetSer
 if not okG then holder = lp:WaitForChild("PlayerGui") end
 if not pcall(function() gui.Parent = holder end) then gui.Parent = lp:WaitForChild("PlayerGui") end
 
-local W, H, HD = 340, 456, 44
+local W, H, HD = 340, newUI and 498 or 456, 44
 local win = Instance.new("Frame")
 win.AnchorPoint = Vector2.new(.5, .5)
 win.Position = UDim2.fromScale(.5, .5)
@@ -370,18 +371,23 @@ win.Size = UDim2.fromOffset(W, H)
 win.BorderSizePixel = 0
 win.Active = true
 win.Visible = false
-win.BackgroundTransparency = 1 - ((K and K.cfg and K.cfg.opacity) or 0.88)
+local function winTr(o) return K and K.S and K.S.winTr and K.S.winTr() or 1 - (tonumber(o) or 0.88) end -- the same window fill as every rOSAD window
+win.BackgroundTransparency = winTr(K and K.cfg and K.cfg.opacity)
 win.Parent = gui
-WM.reg(gui, nil, win)
+local wmH = WM.reg(gui, nil, win)
 paint(win, "BackgroundColor3", "panel")
 Instance.new("UICorner", win).CornerRadius = UDim.new(0, R_PANE)
 do local g = Instance.new("UIGradient", win); g.Name = "GlassTint"; g.Rotation = 90; g.Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.new(.8, .8, .88)) end
 local winStroke = Instance.new("UIStroke", win)
 winStroke.Thickness = 1.5; winStroke.Transparency = .1; winStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-paint(winStroke, "Color", "accent")
+paint(winStroke, "Color", "line")
 if K and K.S and K.S.halo then K.S.halo(win, R_PANE, winStroke) end -- rOSAD draws the glow and the lit edge, and keeps them in step
 local winScale = Instance.new("UIScale", win)
-winScale.Scale = (K and K.cfg and K.cfg.scale) or 1
+local function fitScale(s) -- rOSAD's UI Scaling, shrunk when the window would not fit the screen
+	local v = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1920, 1080)
+	winScale.Scale = math.min(tonumber(s) or 1, (v.X - 20) / W, (v.Y - 20) / H)
+end
+fitScale(K and K.cfg and K.cfg.scale)
 
 local function label(str, pt, key, x, y, w, h, props)
 	local o = Instance.new("TextLabel")
@@ -477,13 +483,11 @@ hline.Position = UDim2.fromOffset(14, HD - 1); hline.Size = UDim2.fromOffset(W -
 paint(hline, "BackgroundColor3", "accent")
 local hg = Instance.new("UIGradient", hline)
 hg.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(.5, 0), NumberSequenceKeypoint.new(1, 1) })
-if newUI then
-	hg.Enabled = false; hline.BackgroundTransparency = 1
-	local hr = Instance.new("Frame", win); hr.Position = UDim2.fromOffset(14, HD - 1); hr.Size = UDim2.fromOffset(W - 28, 1); hr.BorderSizePixel = 0; hr.BackgroundTransparency = .45; paint(hr, "BackgroundColor3", "edge")
-	local ha = Instance.new("Frame", win); ha.Position = UDim2.fromOffset(22, HD - 2); ha.Size = UDim2.fromOffset(56, 2); ha.BorderSizePixel = 0; paint(ha, "BackgroundColor3", "accent")
-	Instance.new("UICorner", ha).CornerRadius = UDim.new(0, 2)
+if newUI then -- one quiet hairline, like every rOSAD window
+	hg.Enabled = false; hline.BackgroundTransparency = .75
+	paint(hline, "BackgroundColor3", "edge")
 end
-label(K and ("RoSaD linked  ·  v" .. tostring(K.version or "?")) or "standalone  ·  rOSAD not detected", 8, "hint", 112, 18, 200, 14, { Font = FONT_CODE, TextSize = 11 })
+label(K and ("rOSAD linked  ·  v" .. tostring(K.version or "?")) or "standalone  ·  rOSAD not detected", 8, "hint", 112, 18, 200, 14, { Font = FONT_CODE, TextSize = 11 })
 button("×", W - 46, 8, 34, 28, "ghost", function() M.close() end, 13)
 do -- drag by the header
 	local drag, d0, p0 = false, nil, nil
@@ -505,6 +509,21 @@ end
 
 local function toggle(x, y, w, text, key)
 	local b = button("", x, y, w, 30, "off", function() cfg[key] = not cfg[key]; M.sync(); schedule() end, 10)
+	if newUI then -- a label and a switch, like every On / Off setting in rOSAD; the whole row takes the click
+		setKind(b, "ghost")
+		b.Text, b.TextXAlignment = text, Enum.TextXAlignment.Left
+		local sw = Instance.new("Frame", b)
+		sw.AnchorPoint = Vector2.new(1, .5); sw.Position = UDim2.new(1, 0, .5, 0); sw.Size = UDim2.fromOffset(38, 20); sw.BorderSizePixel = 0
+		local kn = Instance.new("Frame", sw)
+		kn.AnchorPoint = Vector2.new(0, .5); kn.Size = UDim2.fromOffset(16, 16); kn.BackgroundColor3 = rgb(255, 255, 255); kn.BorderSizePixel = 0
+		Instance.new("UICorner", sw).CornerRadius = UDim.new(1, 0)
+		Instance.new("UICorner", kn).CornerRadius = UDim.new(1, 0)
+		U.tog[#U.tog + 1] = { key = key, set = function(on)
+			paint(sw, "BackgroundColor3", on and "accent" or "edge")
+			kn.Position = on and UDim2.new(1, -18, .5, 0) or UDim2.new(0, 2, .5, 0)
+		end }
+		return
+	end
 	U.tog[#U.tog + 1] = { b = b, key = key, text = text }
 end
 local function row(y, text, min, max, step, key, fmt, base)
@@ -517,25 +536,26 @@ if newUI then -- New UI: each group of controls sits on its own rounded card
 	local function card(y, hh)
 		local c = Instance.new("Frame", win)
 		c.Position = UDim2.fromOffset(10, y); c.Size = UDim2.fromOffset(W - 20, hh); c.BorderSizePixel = 0
-		c.BackgroundColor3 = rgb(10, 10, 13); c.BackgroundTransparency = .45; c.ZIndex = 0
+		c.BackgroundTransparency = .6; c.ZIndex = 0; paint(c, "BackgroundColor3", "ctrlOff")
 		Instance.new("UICorner", c).CornerRadius = UDim.new(0, R_PANE)
-		local s = Instance.new("UIStroke", c); s.Thickness = 1; s.Transparency = .4; paint(s, "Color", "edge")
+		local s = Instance.new("UIStroke", c); s.Thickness = 1; s.Transparency = .8; paint(s, "Color", "edge")
 	end
-	card(48, 44); card(88, 202); card(276, 66); card(342, 80)
+	card(52, 46); card(106, 196); card(310, 66); card(384, 84)
 end
 
-toggle(18, 56, W - 36, "Grass", "on")
-row(98, "Size", 10, 100, 5, "size", function(v) return v .. "%" end)
-row(144, "Height offset", -3, 2, .05, "offset", function(v) return string.format("%+.2f studs", v - OFF0) end, OFF0)
-row(190, "Build margin", -3, 2, .1, "margin", function(v) return string.format("%+.1f studs", v) end)
-row(236, "Blade length", .2, 3, .1, "blade", function(v) return string.format("%.1f", v) end)
+local Y = newUI and { 60, 116, 162, 208, 254, 318, 340, 338, 393, 429, 477 } or { 56, 98, 144, 190, 236, 284, 306, 304, 350, 386, 426 } -- New UI: 8 px between the cards
+toggle(18, Y[1], W - 36, "Grass", "on")
+row(Y[2], "Size", 10, 100, 5, "size", function(v) return v .. "%" end)
+row(Y[3], "Height offset", -3, 2, .05, "offset", function(v) return string.format("%+.2f studs", v - OFF0) end, OFF0)
+row(Y[4], "Build margin", -3, 2, .1, "margin", function(v) return string.format("%+.1f studs", v) end)
+row(Y[5], "Blade length", .2, 3, .1, "blade", function(v) return string.format("%.1f", v) end)
 
-label("Colour", 9, "sub", 18, 284, 150, 16)
+label("Colour", 9, "sub", 18, Y[6], 150, 16)
 local SWATCH = { "#73E775", "#4CAF50", "#2E7D32", "#A5D63A", "#C9B458", "#3FA8A0", "#E88FB4" }
 for i, h in ipairs(SWATCH) do
 	local s = Instance.new("TextButton")
 	s.Text = ""; s.AutoButtonColor = false; s.BorderSizePixel = 0; s.BackgroundColor3 = parseHex(h)
-	s.Position = UDim2.fromOffset(18 + (i - 1) * 30, 306); s.Size = UDim2.fromOffset(24, 24)
+	s.Position = UDim2.fromOffset(18 + (i - 1) * 30, Y[7]); s.Size = UDim2.fromOffset(24, 24)
 	s.Parent = win
 	Instance.new("UICorner", s).CornerRadius = UDim.new(0, 6)
 	local st = Instance.new("UIStroke", s); st.Thickness = 1; st.Transparency = .6; paint(st, "Color", "edge")
@@ -543,9 +563,9 @@ for i, h in ipairs(SWATCH) do
 end
 local hexBox = Instance.new("TextBox")
 hexBox.ClearTextOnFocus = false; hexBox.Font = FONT_CODE; hexBox.TextSize = fs(10); hexBox.BorderSizePixel = 0; hexBox.BackgroundTransparency = .25
-hexBox.Position = UDim2.fromOffset(W - 18 - 82, 304); hexBox.Size = UDim2.fromOffset(82, 28); hexBox.Parent = win
+hexBox.Position = UDim2.fromOffset(W - 18 - 82, Y[8]); hexBox.Size = UDim2.fromOffset(82, 28); hexBox.Parent = win
 Instance.new("UICorner", hexBox).CornerRadius = UDim.new(0, R_CTRL)
-paint(hexBox, "BackgroundColor3", "ctrlOff"); paint(hexBox, "TextColor3", "text"); paint(hexBox, "PlaceholderColor3", "hint")
+paint(hexBox, "BackgroundColor3", newUI and "btnFill" or "ctrlOff"); paint(hexBox, "TextColor3", "text"); paint(hexBox, "PlaceholderColor3", "hint")
 U.hex = hexBox
 conn(hexBox.FocusLost, function()
 	local c = parseHex(hexBox.Text)
@@ -553,14 +573,15 @@ conn(hexBox.FocusLost, function()
 	M.sync()
 end)
 
-toggle(18, 350, 146, "Blades", "blades")
-toggle(W - 18 - 146, 350, 146, "Avoid builds", "avoid")
-toggle(18, 386, 146, "Baseplate", "base")
-toggle(W - 18 - 146, 386, 146, "Extra rooms", "rooms")
-U.status = label("", 8, "hint", 18, 426, W - 36, 14, { Font = FONT_CODE, TextSize = 11 })
+toggle(18, Y[9], newUI and 134 or 146, "Blades", "blades")
+toggle(W - 18 - 146, Y[9], 146, "Avoid builds", "avoid")
+toggle(18, Y[10], newUI and 134 or 146, "Baseplate", "base")
+toggle(W - 18 - 146, Y[10], 146, "Extra rooms", "rooms")
+U.status = label("", 8, "hint", 18, Y[11], W - 36, 14, { Font = FONT_CODE, TextSize = 11 })
 
 function M.sync()
 	for _, t in ipairs(U.tog) do
+		if t.set then t.set(cfg[t.key]) continue end
 		t.b.Text = t.text .. (cfg[t.key] and ": on" or ": off")
 		setKind(t.b, cfg[t.key] and "on" or "off")
 	end
@@ -593,7 +614,7 @@ function M.cmd(a)
 	M.sync(); schedule()
 end
 
-function M.open() if not M.dead then M.visible = true; win.Visible = true; M.sync() end end
+function M.open() if not M.dead then M.visible = true; win.Visible = true; WM.raise(wmH); M.sync() end end
 function M.close() M.visible = false; win.Visible = false end
 
 local unsubLook, unsubUnload
@@ -604,8 +625,8 @@ if K and K.ctx and K.ctx.bus then
 		themeName = s.theme == "Light" and "Light" or "Dark"
 		if typeof(s.accent) == "Color3" then ACCENT = s.accent end
 		accented()
-		win.BackgroundTransparency = 1 - (tonumber(s.opacity) or .88)
-		winScale.Scale = tonumber(s.scale) or winScale.Scale
+		win.BackgroundTransparency = winTr(s.opacity)
+		fitScale(s.scale)
 		applyTheme()
 	end, true)
 	unsubUnload = K.ctx.bus.on("unload", function() M.Unload() end)

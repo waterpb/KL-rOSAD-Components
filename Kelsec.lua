@@ -1,26 +1,26 @@
 -- NAV INDEX (tags are truth; line ranges auto-synced by apply_patch.py). Markers use "--" (Lua), not "//".
 -- [BOOT] scale, services, single-instance guard, bind/px/new/tween | S, bind(), px(), new(), tween() | deps: none | L28-83
--- [THEME] colors, fonts, panel/inner/outline tokens | WHITE, ACCENT, PANEL, INNER, OUTLINE, F_* | deps: BOOT | L85-128
--- [SETTINGS] settings file load/save | settings, save(), box, fullText | deps: BOOT | L132-167
--- [GUIROOT] ScreenGui root, screenSize, zTop, overFrame | gui, screenSize(), front(), overFrame() | deps: SETTINGS | L169-190
--- [PANELS] panel frame, pop/fade, drag | newPanel(), setTL(), popOpen(), fadeClose(), makeDrag() | deps: GUIROOT | L192-303
--- [WIDGETS] box2, label, icon, inner, window buttons, scrollbar | box2(), label(), inner(), xButton(), minButton(), scrollbar() | deps: PANELS | L305-454
--- [HIGHLIGHT] Lua syntax highlighter | highlight() | deps: none | L456-520
--- [LOGSTATE] log queue, unread dot | emit(), updateDot(), stamp() | deps: WIDGETS | L522-553
--- [KEEP] keep executor after teleport, auto re-join, server hop | queueSelf(), findServer() | deps: LOGSTATE, SETTINGS | L555-620
--- [EXEC_PANEL] executor panel, title morph, header, window buttons | ex, titleMorph(), minBtn, closeBtn | deps: PANELS, WIDGETS | L622-691
--- [WINMODEL] script model: head lines + window + tail lines, unit tested | newDoc(), lineStart(), cut() | deps: none | L693-803
--- [EDITOR] windowed + culled code editor, whole-script selection (Ctrl+A, drag, shift+click, Ctrl+Home/End) | box, doc, sf, setWindow(), renderSlice(), onEdited(), syncNative() | deps: EXEC_PANEL, HIGHLIGHT, WINMODEL | L805-1245
--- [EXEC_BTNS] bottom row buttons settings / logs / run | gearBtn, logsBtn, runBtn, dot | deps: EXEC_PANEL | L1247-1280
--- [TABS] script tabs, Chrome style: shrinking equal tabs, drag to reorder, x / middle-click close, double-click rename, + after the last tab, scrolls when crowded | sync(), layout(), addTab(), closeTab(), ex.loadText | deps: EDITOR, EXEC_BTNS | L1282-1738
--- [LOGS] logs panel, log list, LogService hook | logsP, pushLine() | deps: WIDGETS, LOGSTATE | L1740-1831
--- [SETTINGS_UI] settings panel with its toggles | setP | deps: WIDGETS, SETTINGS | L1833-1877
--- [PLACE] open / place panels | place(), toggleLogs(), toggleSettings() | deps: LOGS, SETTINGS_UI | L1879-1904
--- [RUN] run the script | run() | deps: EDITOR | L1906-1924
--- [WINDOW] minimize / restore / close, header drag | minimize(), restore(), closeExecutor(), api | deps: all | L1926-2050
--- [ENTRY] startup | popOpen(ex) | deps: all | L2052-2056
+-- [THEME] colors, fonts, panel/inner/outline tokens | WHITE, ACCENT, PANEL, INNER, OUTLINE, F_* | deps: BOOT | L85-140
+-- [SETTINGS] settings file load/save | settings, save(), box, fullText | deps: BOOT | L144-179
+-- [GUIROOT] ScreenGui root, screenSize, zTop, overFrame | gui, screenSize(), front(), overFrame() | deps: SETTINGS | L181-209
+-- [PANELS] panel frame, pop/fade, drag | newPanel(), setTL(), popOpen(), fadeClose(), makeDrag() | deps: GUIROOT | L211-322
+-- [WIDGETS] box2, label, icon, inner, window buttons, scrollbar | box2(), label(), inner(), xButton(), minButton(), scrollbar() | deps: PANELS | L324-490
+-- [HIGHLIGHT] Lua syntax highlighter | highlight() | deps: none | L492-556
+-- [LOGSTATE] log queue, unread dot | emit(), updateDot(), stamp() | deps: WIDGETS | L558-589
+-- [KEEP] keep executor after teleport, auto re-join, server hop | queueSelf(), findServer() | deps: LOGSTATE, SETTINGS | L591-656
+-- [EXEC_PANEL] executor panel, title morph, header, window buttons | ex, titleMorph(), minBtn, closeBtn | deps: PANELS, WIDGETS | L658-714
+-- [WINMODEL] script model: head lines + window + tail lines, unit tested | newDoc(), lineStart(), cut() | deps: none | L716-826
+-- [EDITOR] windowed + culled code editor, whole-script selection (Ctrl+A, drag, shift+click, Ctrl+Home/End) | box, doc, sf, setWindow(), renderSlice(), onEdited(), syncNative() | deps: EXEC_PANEL, HIGHLIGHT, WINMODEL | L828-1268
+-- [EXEC_BTNS] bottom row buttons settings / logs / run | gearBtn, logsBtn, runBtn, dot | deps: EXEC_PANEL | L1270-1303
+-- [TABS] script tabs, Chrome style: shrinking equal tabs, drag to reorder, x / middle-click close, double-click rename, + after the last tab, scrolls when crowded | sync(), layout(), addTab(), closeTab(), ex.loadText | deps: EDITOR, EXEC_BTNS | L1305-1756
+-- [LOGS] logs panel, log list, LogService hook | logsP, pushLine() | deps: WIDGETS, LOGSTATE | L1758-1850
+-- [SETTINGS_UI] settings panel with its toggles | setP | deps: WIDGETS, SETTINGS | L1852-1907
+-- [PLACE] open / place panels | place(), toggleLogs(), toggleSettings() | deps: LOGS, SETTINGS_UI | L1909-1934
+-- [RUN] run the script | run() | deps: EDITOR | L1936-1954
+-- [WINDOW] minimize / restore / close, header drag | minimize(), restore(), closeExecutor(), api | deps: all | L1956-2082
+-- [ENTRY] startup | popOpen(ex) | deps: all | L2084-2088
 
---// >kelsec v1.2.0 : LocalScript executor (1.1: script tabs, follows rOSAD's accent; 1.2: Chrome-style tabs)
+--// >kelsec v1.3.0 : LocalScript executor (1.1: script tabs, follows rOSAD's accent; 1.2: Chrome-style tabs; 1.3: rOSAD window style, Light theme, window stacking)
 --// All sizes are the deck's 1080p pixels (1 slide inch = 144 px).
 --// Save this file as "kelsec.lua" in your executor's workspace folder if you want
 --// "Keep executor between sessions" to work (it re-loads that file after a teleport).
@@ -32,7 +32,7 @@ local S = 1
 do
 	local cam = workspace.CurrentCamera
 	local vp = cam and cam.ViewportSize
-	if vp and vp.Y > 100 then S = math.clamp(vp.Y / 1080, 0.8, 2) end
+	if vp and vp.Y > 100 then S = math.min(math.clamp(vp.Y / 1080, 0.8, 2), math.max((vp.X - 16) / 648, 0.5)) end -- and never wider than the screen
 end
 
 
@@ -85,6 +85,7 @@ end
 -- [THEME]
 -- rOSAD dark glass design: near-black surfaces, thin edges, red/pink accent (follows rOSAD's accent through the look bus)
 local WHITE = Color3.new(1, 1, 1)
+local INK = WHITE -- text on the window itself; dark in the Light theme
 local ACCENT = Color3.fromRGB(255, 35, 86)
 local CYAN = Color3.fromRGB(0x4F, 0xE3, 0xF0) -- logs: what the executor itself says
 local GREEN = Color3.fromRGB(0x15, 0xD9, 0x7C) -- logs: game output
@@ -107,12 +108,19 @@ local THEME_OLD = {
 	CTRL_OFF = Color3.fromRGB(24, 24, 28), BTN_ON = 0.75, BTN_OFF = 0.15, SCROLL = Color3.fromRGB(150, 150, 160), SEL = Color3.fromRGB(60, 60, 90),
 	R_CTRL = 4, R_PANE = 6, GLASS = false,
 }
+-- Light keeps the code and the logs on a dark surface, so the syntax and log colours stay readable
+local THEME_LIGHT = table.clone(THEME_NEW)
+for k, v in pairs({ PANEL = Color3.fromRGB(247, 247, 249), INNER = Color3.fromRGB(236, 235, 239), OUTLINE = Color3.fromRGB(151, 148, 160), EDGE = Color3.fromRGB(151, 148, 160),
+	BTN_FILL = Color3.fromRGB(222, 221, 228), CTRL_OFF = Color3.fromRGB(252, 252, 254), INK = Color3.fromRGB(13, 13, 13), CODE = Color3.fromRGB(24, 24, 30) }) do THEME_LIGHT[k] = v end
+local function modeOf(uiMode, theme) return uiMode == "legacy" and "legacy" or theme == "Light" and "light" or "new" end
+local THEMES = { new = THEME_NEW, legacy = THEME_OLD, light = THEME_LIGHT }
 local kuMode = "new"
 do
 	local ok, K = pcall(function() return genv.KLOSAD end)
-	if ok and K and K.cfg and K.cfg.uiMode == "legacy" then kuMode = "legacy" end
+	if ok and K and K.cfg then kuMode = modeOf(K.cfg.uiMode, K.cfg.theme) end
 end
-local PAL = kuMode == "legacy" and THEME_OLD or THEME_NEW
+local PAL = THEMES[kuMode]
+INK = PAL.INK or WHITE
 local PANEL, PANEL_T = PAL.PANEL, PAL.PANEL_T
 local INNER, INNER_T = PAL.INNER, PAL.INNER_T
 local OUTLINE = PAL.OUTLINE
@@ -125,6 +133,10 @@ local R_CTRL, R_PANE = PAL.R_CTRL, PAL.R_PANE
 if kuMode == "legacy" then ACCENT = PAL.ACCENT end
 local repaint = {}
 local function repaintAdd(fn) repaint[#repaint + 1] = fn; return fn end
+local function ink() -- text on the accent: dark on a light accent, white on a dark one
+	local l = 0.2126 * ACCENT.R + 0.7152 * ACCENT.G + 0.0722 * ACCENT.B
+	return l > 0.45 and Color3.fromRGB(16, 16, 18) or WHITE
+end
 -- [/THEME]
 
 
@@ -181,7 +193,14 @@ local function screenSize()
 end
 
 local zTop = 1
-local function front(p) zTop += 1 p.root.ZIndex = zTop end
+local function front(p)
+	local W = genv.KLWM -- rOSAD's shared window stacking: without it a rOSAD window opened next to Kelsec stayed behind it
+	if W then
+		p.wm = p.wm or W.reg(gui, p.root)
+		return W.raise(p.wm)
+	end
+	zTop += 1 p.root.ZIndex = zTop
+end
 
 local function overFrame(f)
 	local m, p, s = UIS:GetMouseLocation(), f.AbsolutePosition, f.AbsoluteSize
@@ -313,46 +332,63 @@ local function box2(parent, x, y, w, h, props)
 end
 
 local function label(parent, text, x, y, w, h, font, size, color, align)
-	return new("TextLabel", {
+	local l = new("TextLabel", {
 		Text = text, Position = UDim2.fromOffset(px(x), px(y)), Size = UDim2.fromOffset(px(w), px(h)),
-		BackgroundTransparency = 1, Font = font, TextSize = tpx(size), TextColor3 = color or WHITE,
+		BackgroundTransparency = 1, Font = font, TextSize = tpx(size), TextColor3 = color or INK,
 		TextXAlignment = align or Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Center, ZIndex = 5,
 	}, parent)
+	if not color then repaintAdd(function() l.TextColor3 = INK end) end
+	return l
 end
 
 local function fs(pt) return math.floor(pt * 4 / 3 * 1.08 + 0.5) end -- rOSAD point sizes -> design px
 
+-- ">name" window title, the ">" in the accent like every rOSAD window (New UI)
+local function titleLabel(parent, name)
+	local l = label(parent, name, 14, 11, 160, 18, F_CODE, 16)
+	l.RichText = true
+	repaintAdd(function() l.Text = PAL.GLASS and ('<font color="#%s">&gt;</font>%s'):format(ACCENT:ToHex(), name) or name end)()
+end
+
 -- recessed rounded area used for the editor, log list and settings list
-local function inner(parent, x, y, w, h)
+local function inner(parent, x, y, w, h, code) -- code = holds script or log text
 	local f = box2(parent, x, y, w, h, { BackgroundColor3 = INNER, BackgroundTransparency = INNER_T, ClipsDescendants = true })
 	local c = new("UICorner", { CornerRadius = UDim.new(0, px(12)) }, f)
 	repaintAdd(function()
-		f.BackgroundColor3 = INNER
-		f.BackgroundTransparency = INNER_T
+		f.BackgroundColor3 = code and PAL.CODE or INNER
+		f.BackgroundTransparency = code and PAL.CODE and 0.04 or INNER_T
 		c.CornerRadius = UDim.new(0, px(R_CTRL + 2))
-	end)
+	end)()
 	return f
 end
 
 -- rOSAD dark glass button: shared corner token, 1px edge; hover lifts the fill and tints the edge toward the accent
 local function btn(parent, str, x, y, w, h, fill, tr, cb, pt)
 	local b = new("TextButton", {
-		Text = str, Font = F_UI, TextSize = tpx(fs(pt or 10.5)), TextColor3 = WHITE, AutoButtonColor = false, BorderSizePixel = 0,
+		Text = str, Font = F_UI, TextSize = tpx(fs(pt or 10.5)), TextColor3 = INK, AutoButtonColor = false, BorderSizePixel = 0,
 		BackgroundColor3 = fill or BTN_FILL, BackgroundTransparency = tr or BTN_OFF,
 		Position = UDim2.fromOffset(px(x), px(y)), Size = UDim2.fromOffset(px(w), px(h)), ZIndex = 10,
 	}, parent)
 	b:SetAttribute("base", b.BackgroundTransparency)
 	if not fill then b:SetAttribute("autoFill", true) end
-	local bc = new("UICorner", { CornerRadius = UDim.new(0, R_CTRL) }, b)
-	local stroke = new("UIStroke", { Color = EDGE, Thickness = 1, Transparency = 0.25, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
-	repaintAdd(function()
-		bc.CornerRadius = UDim.new(0, R_CTRL)
-		stroke.Color = EDGE
+	local bc = new("UICorner", { CornerRadius = UDim.new(0, px(R_CTRL)) }, b)
+	local function edgeT() return PAL.GLASS and (b:GetAttribute("ctrlFill") and 1 or 0.75) or 0.25 end
+	local stroke = new("UIStroke", { Color = EDGE, Thickness = 1, Transparency = edgeT(), ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
+	local function look()
+		bc.CornerRadius = UDim.new(0, px(R_CTRL))
+		stroke.Color, stroke.Transparency = EDGE, edgeT()
+		b.TextColor3 = (b:GetAttribute("autoFill") or b:GetAttribute("ctrlFill")) and INK or WHITE
 		if b:GetAttribute("autoFill") then b.BackgroundColor3 = BTN_FILL
-		elseif b:GetAttribute("ctrlFill") then b.BackgroundColor3 = CTRL_OFF end
-	end)
-	local function shade(d, t) tween(b, t, { BackgroundTransparency = math.max(b:GetAttribute("base") - d, 0) }) end
-	local function edge(on) tween(stroke, 0.12, { Color = on and EDGE:Lerp(ACCENT, 0.6) or EDGE, Transparency = on and 0 or 0.25 }) end
+		elseif b:GetAttribute("ctrlFill") then -- window buttons: plain glyphs in the New UI until you point at them
+			b.BackgroundColor3 = PAL.GLASS and BTN_FILL or CTRL_OFF
+			b.BackgroundTransparency = PAL.GLASS and 1 or BTN_OFF
+			b:SetAttribute("base", PAL.GLASS and 1.1 or BTN_OFF)
+		end
+	end
+	repaintAdd(look)
+	b:GetAttributeChangedSignal("ctrlFill"):Connect(look)
+	local function shade(d, t) tween(b, t, { BackgroundTransparency = math.clamp(b:GetAttribute("base") - d * (PAL.GLASS and b:GetAttribute("ctrlFill") and 3 or 1), 0, 1) }) end
+	local function edge(on) tween(stroke, 0.12, { Color = on and EDGE:Lerp(ACCENT, 0.6) or EDGE, Transparency = on and (PAL.GLASS and 0.4 or 0) or edgeT() }) end
 	b.MouseEnter:Connect(function() shade(0.15, 0.1); edge(true) end)
 	b.MouseLeave:Connect(function() shade(0, 0.12); edge(false) end)
 	b.MouseButton1Down:Connect(function() shade(0.3, 0.05) end)
@@ -647,7 +683,7 @@ local holder = new("Frame", { Name = "Title", BackgroundTransparency = 1, Size =
 local chars = {}
 for i, ch in ipairs({ ">", "k", "e", "l", "s", "e", "c" }) do
 	chars[i] = new("TextLabel", {
-		Text = ch, Font = F_CODE, TextSize = fsE, TextColor3 = i == 1 and ACCENT or WHITE, BackgroundTransparency = 1,
+		Text = ch, Font = F_CODE, TextSize = fsE, TextColor3 = i == 1 and ACCENT or INK, BackgroundTransparency = 1,
 		TextXAlignment = Enum.TextXAlignment.Center, TextYAlignment = Enum.TextYAlignment.Center,
 		Size = UDim2.fromOffset(cwE, lhE), Position = UDim2.fromOffset((i - 1) * cwE, 0),
 	}, holder)
@@ -665,24 +701,11 @@ local function titleMorph(toMin)
 	end
 end
 
-local brandPill = box2(content, 8, 6, 142, 28, { BackgroundColor3 = BTN_FILL, BackgroundTransparency = 0.5, ZIndex = 1 })
-local brandCorner = new("UICorner", { CornerRadius = UDim.new(0, R_CTRL) }, brandPill)
-local brandStroke = new("UIStroke", { Color = EDGE, Thickness = 1, Transparency = 0.45, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, brandPill)
-brandPill.Visible = PAL.GLASS
+repaintAdd(function() for i = 2, #chars do chars[i].TextColor3 = INK end end)
 local rule = box2(content, 12, 40, 624, 1, { BackgroundColor3 = EDGE, BackgroundTransparency = 0.6 })
-local ruleAccent = box2(content, 12, 39, 54, 2, { BackgroundColor3 = ACCENT, BackgroundTransparency = 0 })
-ruleAccent.Visible = PAL.GLASS
-repaintAdd(function()
-	brandPill.Visible = PAL.GLASS
-	brandPill.BackgroundColor3 = BTN_FILL
-	brandCorner.CornerRadius = UDim.new(0, R_CTRL)
-	brandStroke.Color = EDGE
-	rule.BackgroundColor3 = EDGE
-	ruleAccent.BackgroundColor3 = ACCENT
-	ruleAccent.Visible = PAL.GLASS
-end)
-local verLbl = label(content, "v1.2.0", 14 + 7 * cwE / S + 5, 17, 60, 15, F_CODE, 11, Color3.fromRGB(128, 128, 128))
-repaintAdd(function() verLbl.TextColor3 = PAL.GLASS and Color3.fromRGB(158, 156, 168) or Color3.fromRGB(128, 128, 128) end)
+repaintAdd(function() rule.BackgroundColor3 = EDGE end)
+local verLbl = label(content, "v1.3.0", 14 + 7 * cwE / S + 6, 13, 60, 15, F_CODE, 11, Color3.fromRGB(128, 128, 128))
+repaintAdd(function() verLbl.TextColor3 = PAL.INK and Color3.fromRGB(107, 103, 103) or PAL.GLASS and Color3.fromRGB(158, 156, 168) or Color3.fromRGB(128, 128, 128) end)()
 local header = box2(content, 0, 0, 560, 40, { BackgroundTransparency = 1 })
 
 -- window controls
@@ -804,7 +827,7 @@ end
 
 -- [EDITOR]
 do local function buildEditor() -- its own function = its own 200-local budget, so the editor's ~70 locals don't count against the main chunk
-local ebox = inner(content, 12, 76, 624, 228) -- under the 34px tab strip
+local ebox = inner(content, 12, 76, 624, 228, true) -- under the 34px tab strip
 local fsC = tpx(15) -- editor text (was 13)
 -- the line-number gutter is as wide as 4 digits of the editor font, so it still fits at the bigger text and scale
 local GUT = math.ceil(TextService:GetTextSize("0000", fsC, F_MONO, V2(100000, 100000)).X) + px(10)
@@ -1273,9 +1296,9 @@ btnRepaint = function()
 		runBtn.Position, runBtn.Size = UDim2.fromOffset(px(564), px(314)), UDim2.fromOffset(px(72), px(26))
 		dot.Position = UDim2.fromOffset(px(49), px(-3))
 	end
-	runBtn.BackgroundColor3 = ACCENT
+	runBtn.BackgroundColor3, runBtn.TextColor3 = ACCENT, ink()
 end
-repaintAdd(btnRepaint)
+repaintAdd(btnRepaint)()
 repaintAdd(function() chars[1].TextColor3 = ACCENT end)
 -- [/EXEC_BTNS]
 
@@ -1298,10 +1321,7 @@ do
 	local armed, clickT, clickAt, menu, catch, press
 	local tabW, total = px(MAXW), 0
 
-	local function ink() -- text on the accent: dark on a light accent, white on a dark one
-		local l = 0.2126 * ACCENT.R + 0.7152 * ACCENT.G + 0.0722 * ACCENT.B
-		return l > 0.45 and Color3.fromRGB(16, 16, 18) or WHITE
-	end
+
 	local function fadeColor() return PANEL:Lerp(INNER, 0.5) end -- what the bar looks like, so the faded ends blend in
 
 	local bar = inner(content, 12, BAR_Y, 624, 28)
@@ -1320,7 +1340,7 @@ do
 		new("UIGradient", { Rotation = left and 0 or 180, Transparency = NumberSequence.new({
 			NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.5, 0.15), NumberSequenceKeypoint.new(1, 1) }) }, f)
 		local b = new("TextButton", {
-			Text = left and "‹" or "›", Font = F_UI, TextSize = tpx(20), TextColor3 = WHITE, TextTransparency = 0.35, BackgroundTransparency = 1, AutoButtonColor = false,
+			Text = left and "‹" or "›", Font = F_UI, TextSize = tpx(20), TextColor3 = INK, TextTransparency = 0.35, BackgroundTransparency = 1, AutoButtonColor = false,
 			Size = UDim2.fromOffset(px(18), px(28)), Position = left and UDim2.new() or UDim2.new(1, -px(18), 0, 0), ZIndex = 13,
 		}, f)
 		b.MouseEnter:Connect(function() b.TextTransparency = 0 end)
@@ -1349,7 +1369,7 @@ do
 	local addCorner = addB:FindFirstChildOfClass("UICorner")
 	local function paintAdd()
 		addB.BackgroundColor3, addB.BackgroundTransparency, addStroke.Color = CTRL_OFF, BTN_OFF, EDGE
-		addH.BackgroundColor3, addV.BackgroundColor3 = WHITE, WHITE
+		addH.BackgroundColor3, addV.BackgroundColor3, chevL.TextColor3, chevR.TextColor3 = INK, INK, INK, INK
 		if addCorner then addCorner.CornerRadius = UDim.new(0, R_CTRL) end
 		addStroke.Transparency = 0.25
 	end
@@ -1384,9 +1404,7 @@ do
 		v.f = new("TextButton", { Text = "", AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 8 }, strip)
 		v.corner = new("UICorner", { CornerRadius = UDim.new(0, R_CTRL) }, v.f)
 		v.stroke = new("UIStroke", { Thickness = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, v.f)
-		v.mark = new("Frame", { AnchorPoint = V2(0.5, 1), Position = UDim2.new(0.5, 0, 1, -px(3)), Size = UDim2.fromOffset(px(18), px(2)),
-			BorderSizePixel = 0, Visible = false, ZIndex = 10 }, v.f)
-		new("UICorner", { CornerRadius = UDim.new(1, 0) }, v.mark)
+
 		v.label = new("TextLabel", {
 			Text = t.name, Font = F_UI, TextSize = TSIZE, BackgroundTransparency = 1, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd,
 			Position = UDim2.fromOffset(px(10), 0), Size = UDim2.new(1, -px(36), 1, 0), ZIndex = 9,
@@ -1460,16 +1478,16 @@ do
 		local new = PAL.GLASS
 		local on = t == list[settings.active]
 		local isArmed = armed == t
-		local fg = on and ink() or WHITE
+		local fg = on and not new and ink() or INK
 		v.base = on and (new and 0.8 or ON_T) or BTN_OFF
 		local fill = math.max(v.base - (v.hov > 0 and 0.15 or 0), 0) -- rOSAD hover: the fill gets lighter
 		v.f.BackgroundColor3 = on and ACCENT or CTRL_OFF
 		if soft then tween(v.f, 0.1, { BackgroundTransparency = fill }) else v.f.BackgroundTransparency = fill end
 		v.corner.CornerRadius = UDim.new(0, px(new and R_CTRL or 3))
 		v.stroke.Color, v.stroke.Transparency = EDGE, on and 0.2 or 0
-		v.mark.Visible, v.mark.BackgroundColor3 = new and on and not isArmed, fg
+
 		v.label.TextColor3 = fg
-		v.box.BackgroundColor3, v.boxStroke.Color = INNER, ACCENT
+		v.box.BackgroundColor3, v.box.TextColor3, v.boxStroke.Color = INNER, INK, ACCENT
 		v.x.BackgroundColor3 = isArmed and LOG_ERR or fg
 		v.x.BackgroundTransparency = isArmed and 0.1 or (v.overX and 0.85 or 1)
 		lines(v, isArmed and WHITE or fg, (on or isArmed or v.hov > 0) and 0 or 1)
@@ -1720,7 +1738,7 @@ do
 	task.defer(reveal)
 
 	-- listen to the theme: if any colour token changes anywhere in Kelsec (rOSAD's accent arrives through ACCENT), the tabs repaint next frame
-	local function palette() return { ACCENT, CTRL_ON, CTRL_OFF, EDGE, INNER, PANEL, OUTLINE, BTN_ON, BTN_OFF } end
+	local function palette() return { ACCENT, CTRL_ON, CTRL_OFF, EDGE, INNER, PANEL, OUTLINE, BTN_ON, BTN_OFF, INK } end
 	local seen, seenGlass = palette(), PAL.GLASS
 	bind(RunService.Heartbeat, function()
 		if seenGlass ~= PAL.GLASS then
@@ -1745,8 +1763,9 @@ do
 	local lh = box2(c, 0, 0, 305, 40, { BackgroundTransparency = 1 }) -- drag handle, ends before the copy button
 	local lbar = box2(c, 10, 13, 3, 14, { BackgroundColor3 = ACCENT, BackgroundTransparency = 0 })
 	local lrule = box2(c, 12, 40, 447, 1, { BackgroundColor3 = EDGE, BackgroundTransparency = 0.6 })
-	repaintAdd(function() lbar.BackgroundColor3 = ACCENT; lrule.BackgroundColor3 = EDGE end)
-	label(c, "logs", 14, 11, 100, 18, F_CODE, 16)
+	lbar.Visible = not PAL.GLASS
+	repaintAdd(function() lbar.BackgroundColor3, lbar.Visible = ACCENT, not PAL.GLASS; lrule.BackgroundColor3 = EDGE end)
+	titleLabel(c, "logs")
 	local clear = btn(c, "clear", 371, 9, 52, 22)
 	local copyAll = btn(c, "copy", 309, 9, 56, 22)
 	bind(copyAll.MouseButton1Click, function() -- every log line as plain text (single lines can also be selected and copied with Ctrl+C)
@@ -1764,7 +1783,7 @@ do
 	end)
 	local lclose = xButton(c, 445, 20)
 
-	local area = inner(c, 12, 40, 447, 505)
+	local area = inner(c, 12, 40, 447, 505, true)
 	logSF = new("ScrollingFrame", {
 		Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 0, CanvasSize = UDim2.new(),
 		AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollingDirection = Enum.ScrollingDirection.Y, ElasticBehavior = Enum.ElasticBehavior.Never,
@@ -1838,8 +1857,9 @@ do
 	local sh = box2(c, 0, 0, 311, 40, { BackgroundTransparency = 1 })
 	local sbar = box2(c, 10, 13, 3, 14, { BackgroundColor3 = ACCENT, BackgroundTransparency = 0 })
 	local srule = box2(c, 12, 40, 329, 1, { BackgroundColor3 = EDGE, BackgroundTransparency = 0.6 })
-	repaintAdd(function() sbar.BackgroundColor3 = ACCENT; srule.BackgroundColor3 = EDGE end)
-	label(c, "settings", 14, 11, 160, 18, F_CODE, 16)
+	sbar.Visible = not PAL.GLASS
+	repaintAdd(function() sbar.BackgroundColor3, sbar.Visible = ACCENT, not PAL.GLASS; srule.BackgroundColor3 = EDGE end)
+	titleLabel(c, "settings")
 	local sclose = xButton(c, 327, 20)
 	local panelInner = inner(c, 12, 40, 329, 136)
 
@@ -1853,9 +1873,18 @@ do
 		local key, y = rw[1], 6 + (idx - 1) * 32
 		label(panelInner, rw[2], 14, y, 215, 28, F_UI, fs(12))
 		local onB, offB = btn(panelInner, "On", 229, y + 3, 40, 22), btn(panelInner, "Off", 275, y + 3, 40, 22)
+		-- New UI: one switch instead of the On / Off pair, the same one rOSAD's settings use
+		local sw = new("TextButton", { Text = "", AutoButtonColor = false, BorderSizePixel = 0, Position = UDim2.fromOffset(px(275), px(y + 4)), Size = UDim2.fromOffset(px(40), px(20)), ZIndex = 10 }, panelInner)
+		local knob = new("Frame", { AnchorPoint = V2(0, 0.5), Size = UDim2.fromOffset(px(16), px(16)), BackgroundColor3 = WHITE, BorderSizePixel = 0, ZIndex = 11 }, sw)
+		new("UICorner", { CornerRadius = UDim.new(1, 0) }, sw)
+		new("UICorner", { CornerRadius = UDim.new(1, 0) }, knob)
 		local function show()
-			fill(onB, settings[key])
-			fill(offB, not settings[key])
+			local on, new = settings[key], PAL.GLASS
+			fill(onB, on)
+			fill(offB, not on)
+			sw.Visible, onB.Visible, offB.Visible = new, not new, not new
+			sw.BackgroundColor3 = on and ACCENT or EDGE
+			tween(knob, 0.12, { Position = on and UDim2.new(1, -px(18), 0.5, 0) or UDim2.new(0, px(2), 0.5, 0) })
 		end
 		local function choose(v)
 			settings[key] = v
@@ -1868,6 +1897,7 @@ do
 		end
 		show()
 		repaintAdd(show)
+		bind(sw.MouseButton1Click, function() choose(not settings[key]) end)
 		bind(onB.MouseButton1Click, function() choose(true) end)
 		bind(offB.MouseButton1Click, function() choose(false) end)
 	end
@@ -2005,14 +2035,16 @@ do
 		if bus then
 			lookOff = bus.on("look", function(s)
 				if not alive or type(s) ~= "table" then return end
-				local mode = s.uiMode == "legacy" and "legacy" or "new"
+				local mode, was = modeOf(s.uiMode, s.theme), kuMode
 				local changed, repainted = false, false
-				THEME_NEW.PANEL_T = 1 - (tonumber(s.opacity) or 0.92) -- UI Opacity, like every other rOSAD window
+				THEME_NEW.PANEL_T = K.S and K.S.winTr and K.S.winTr() or 1 - (tonumber(s.opacity) or 0.92) -- UI Opacity, like every other rOSAD window
+				THEME_LIGHT.PANEL_T = THEME_NEW.PANEL_T
 				if mode == kuMode and PAL.GLASS and PANEL_T ~= THEME_NEW.PANEL_T then PANEL_T, repainted = THEME_NEW.PANEL_T, true end
 				if mode ~= kuMode then
 					changed = true
 					kuMode = mode
-					PAL = mode == "legacy" and THEME_OLD or THEME_NEW
+					PAL = THEMES[mode]
+					INK = PAL.INK or WHITE
 					PANEL, PANEL_T, INNER, INNER_T = PAL.PANEL, PAL.PANEL_T, PAL.INNER, PAL.INNER_T
 					OUTLINE, EDGE, BTN_FILL = PAL.OUTLINE, PAL.EDGE, PAL.BTN_FILL
 					CTRL_ON, CTRL_OFF, BTN_ON, BTN_OFF = PAL.CTRL_ON, PAL.CTRL_OFF, PAL.BTN_ON, PAL.BTN_OFF
@@ -2029,7 +2061,7 @@ do
 					runBtn.BackgroundColor3 = ACCENT
 					for _, fn in ipairs(repaint) do pcall(fn) end
 				end
-				if changed then
+				if changed and (mode == "legacy") ~= (was == "legacy") then
 					emit((mode == "legacy" and "Legacy UI" or "New UI") .. " selected: run rOSAD again to apply it everywhere", LOG_WARN, true)
 				end
 			end, true)

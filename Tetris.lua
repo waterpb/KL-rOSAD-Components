@@ -3,15 +3,15 @@
 -- [GAME] pure rules, no Roblox APIs | newGame(): press/release/update/ghost/reset/waiting/goal/progress, lock, spinKind, kicked, minKeys/finesse, loadPuzzle (spin / finesse / perfect-clear practice), fnote, modes, perfect clear, Zen backfire garbage (sendBack/rise) + undo/redo history | deps: DATA | L266-850
 -- [SELFTEST] load-time logic asserts | selfTest() | deps: DATA, GAME | L852-952
 -- [STATE] services, cfg, keys, best (records), lb (local top 10 per mode), save/load, game instance | cfg, keys, LIM, best, lb, save(), addScore(), refreshNames(), tet | deps: GAME | L955-1070
--- [WINDOW] themes (colours + block look; Textured = blocks.png), window, playfield (gradient, starfield, flash), panels, B2B/combo chips + banners (cx), layout | THEMES, TEX, loadBlocks(), applyTheme(), blockLook(), look(), layout(), setMini() | deps: STATE | L1072-1436
--- [BUBBLE] minimized draggable logo | bubble | deps: WINDOW | L1438-1447
--- [DRAG] mouse release, drag, resize | reason(), dragger(), grip | deps: WINDOW | L1449-1516
--- [OPTIONS] options panel shell + Scores tab | settings, list, lbP, showLb(), setOptions(open, scores) | deps: WINDOW, STATE | L1518-1650
--- [INPUT] CAS key sink, focus, toggle, Zen Ctrl+Z / Ctrl+Y undo-redo, restart-hold timer | onKey(), bindSink(), setFocus(), toggle() | deps: OPTIONS | L1652-1721
--- [OPTROWS] collapsible options sections, rows, dropdowns, On/Off toggles, key capture | section(), hint(), row(), opt(), drop(), seg(), chips(), sub(), refreshGates(), numRows(), finishCapture() | deps: INPUT, STATE | L1723-2100
--- [FOCUS] click focus model | pointOf(), inside() | deps: INPUT | L2122-2143
--- [RENDER] paint cells, stats, records + leaderboard insert, overlay, B2B/combo popups, frame loop | render(), paint(), stat(), RenderStepped | deps: STATE, WINDOW | L2145-2312
--- [LIFE] cleanup and startup | cleanup(), layout(), restore() | deps: all | L2314-2330
+-- [WINDOW] themes (colours + block look; Textured = blocks.png), window, playfield (gradient, starfield, flash), panels, B2B/combo chips + banners (cx), layout | THEMES, TEX, loadBlocks(), applyTheme(), blockLook(), look(), layout(), setMini() | deps: STATE | L1072-1449
+-- [BUBBLE] minimized draggable logo | bubble | deps: WINDOW | L1451-1460
+-- [DRAG] mouse release, drag, resize | reason(), dragger(), grip | deps: WINDOW | L1462-1530
+-- [OPTIONS] options panel shell + Scores tab | settings, list, lbP, showLb(), setOptions(open, scores) | deps: WINDOW, STATE | L1532-1666
+-- [INPUT] CAS key sink, focus, toggle, Zen Ctrl+Z / Ctrl+Y undo-redo, restart-hold timer | onKey(), bindSink(), setFocus(), toggle() | deps: OPTIONS | L1668-1737
+-- [OPTROWS] collapsible options sections, rows, dropdowns, On/Off toggles, key capture | section(), hint(), row(), opt(), drop(), seg(), chips(), sub(), refreshGates(), numRows(), finishCapture() | deps: INPUT, STATE | L1739-2121
+-- [FOCUS] click focus model | pointOf(), inside() | deps: INPUT | L2143-2164
+-- [RENDER] paint cells, stats, records + leaderboard insert, overlay, B2B/combo popups, frame loop | render(), paint(), stat(), RenderStepped | deps: STATE, WINDOW | L2166-2340
+-- [LIFE] cleanup and startup | cleanup(), layout(), restore() | deps: all | L2342-2358
 
 --[[
     TETRIS for Roblox - one self-contained client LocalScript (no modules, no assets, no server code).
@@ -1070,18 +1070,24 @@ refreshNames()
 -- [/STATE]
 
 -- [WINDOW]
-local TITLE, MINW, MINH = 34, 440, 520
+local TITLE, MINW, MINH = 40, 440, 520
 local BG, TEXT, DIM, WHITE = Color3.fromRGB(10, 10, 13), Color3.fromRGB(238, 237, 242), Color3.fromRGB(120, 118, 134), Color3.new(1, 1, 1)
 local ACCENT = Color3.fromRGB(255, 35, 86) -- rOSAD red/pink accent (follows rOSAD's accent through the look bus)
 local env = (getgenv and getgenv()) or _G
-local newUI = true
+local newUI = not (env.KLOSAD and env.KLOSAD.cfg and env.KLOSAD.cfg.uiMode == "legacy")
 local TH_NEW = { bg = Color3.fromRGB(16, 16, 20), panel = Color3.fromRGB(16, 16, 20), text = Color3.fromRGB(238, 237, 242), dim = Color3.fromRGB(181, 176, 188),
     edge = Color3.fromRGB(81, 75, 89), ctrlOff = Color3.fromRGB(28, 27, 34), ctrl = Color3.fromRGB(37, 36, 43), row = Color3.fromRGB(28, 27, 34),
     section = Color3.fromRGB(28, 27, 36), tabOff = Color3.fromRGB(32, 31, 39) }
 local TH_OLD = { bg = Color3.fromRGB(10, 10, 13), panel = Color3.fromRGB(10, 10, 13), text = Color3.fromRGB(238, 237, 242), dim = Color3.fromRGB(120, 118, 134),
     edge = Color3.fromRGB(50, 56, 80), ctrlOff = Color3.fromRGB(50, 56, 80), ctrl = Color3.fromRGB(50, 56, 80), row = Color3.fromRGB(26, 25, 33),
     section = Color3.fromRGB(30, 34, 52), tabOff = Color3.fromRGB(32, 31, 39) }
-local function theme() return newUI and TH_NEW or TH_OLD end
+local function theme()
+    if not newUI then return TH_OLD end
+    local c = env.KLOSAD and env.KLOSAD.S and env.KLOSAD.S.col -- rOSAD's own palette while it runs (Dark and Light); TH_NEW is the standalone copy
+    if not c then return TH_NEW end
+    return {bg = c("panel"), panel = c("ctrlOff"), text = c("text"), dim = c("sub"), edge = c("edge"), ctrlOff = c("ctrlOff"), ctrl = c("btnFill"),
+        row = c("ctrlOff"), section = c("btnFill"), tabOff = c("tabOff")}
+end
 local redo = {} -- UI repaint callbacks, run on every look change
 local function skin(fn) redo[#redo + 1] = fn; return fn end
 local function hexc(c) return string.format("#%02X%02X%02X", math.floor(c.R * 255 + .5), math.floor(c.G * 255 + .5), math.floor(c.B * 255 + .5)) end
@@ -1166,47 +1172,47 @@ local function loadBlocks(file) -- fetch one sheet once, cache it, then repaint 
     end
 end
 
-local gui = mk("ScreenGui", {Name = "TetrisGui", ResetOnSpawn = false, DisplayOrder = 1000000000, IgnoreGuiInset = true,
-    ZIndexBehavior = Enum.ZIndexBehavior.Sibling}, Players.LocalPlayer:WaitForChild("PlayerGui"))
+local gui = mk("ScreenGui", {Name = "TetrisGui", ResetOnSpawn = false, DisplayOrder = env.KLWM and 60 or 1000000000, IgnoreGuiInset = true,
+    ZIndexBehavior = Enum.ZIndexBehavior.Sibling})
+-- the same holder as every rOSAD window: PlayerGui always draws under CoreGui, so a game started from rOSAD opened behind its panel
+if not pcall(function() gui.Parent = (gethui and gethui()) or game:GetService("CoreGui") end) then gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui") end
 local function view()
     local v = gui.AbsoluteSize
     return v.X > 0 and v or workspace.CurrentCamera.ViewportSize
 end
 local vp = workspace.CurrentCamera.ViewportSize
-local w0, h0 = math.min(560, vp.X - 24), math.min(640, vp.Y - 24)
+local top0 = GuiService:GetGuiInset().Y -- open below Roblox's top bar buttons
+local w0, h0 = math.min(560, vp.X - 24), math.min(640, vp.Y - top0 - 12)
 
 -- Window: transparent shell, more opaque playfield ----------------------------------------------------------
 local win = mk("Frame", {Name = "Window", Size = UDim2.fromOffset(w0, h0), Visible = false, Active = true, ClipsDescendants = true,
-    Position = UDim2.fromOffset(math.floor((vp.X - w0) / 2), math.floor((vp.Y - h0) / 2)),
+    Position = UDim2.fromOffset(math.floor((vp.X - w0) / 2), top0 + math.floor((vp.Y - top0 - h0) / 2)),
     BackgroundColor3 = BG, BackgroundTransparency = 0.4, BorderSizePixel = 0, ZIndex = 1}, gui)
+local wmH = env.KLWM and env.KLWM.reg(gui, nil, win) -- rOSAD's shared window stacking
 local winStroke = round(win, 14, true)
 local winCorner = win:FindFirstChildOfClass("UICorner")
 local winGrad = mk("UIGradient", {Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(20, 20, 26), Color3.fromRGB(8, 8, 11))}, win)
-local headerRule = mk("Frame", {Name = "HeaderRule", Size = UDim2.new(1, 0, 0, 1), Position = UDim2.fromOffset(0, TITLE - 1),
-    BackgroundColor3 = Color3.fromRGB(64, 62, 74), BackgroundTransparency = 0.5, BorderSizePixel = 0, ZIndex = 12}, win)
-local accentLine = mk("Frame", {Name = "Accent", Size = UDim2.fromOffset(64, 2), Position = UDim2.fromOffset(14, TITLE),
-    BackgroundColor3 = ACCENT, BackgroundTransparency = 0.1, BorderSizePixel = 0, ZIndex = 13}, win)
+local headerRule = mk("Frame", {Name = "HeaderRule", Size = UDim2.new(1, -28, 0, 1), Position = UDim2.fromOffset(14, TITLE - 1),
+    BackgroundColor3 = Color3.fromRGB(64, 62, 74), BackgroundTransparency = 0.75, BorderSizePixel = 0, ZIndex = 12}, win)
 local bar = mk("Frame", {Name = "TitleBar", Size = UDim2.new(1, 0, 0, TITLE), BackgroundColor3 = Color3.new(0, 0, 0),
     BackgroundTransparency = 0.55, BorderSizePixel = 0, Active = true, ZIndex = 10}, win)
 local barGrad = mk("UIGradient", {Color = ColorSequence.new(Color3.fromRGB(26, 25, 34), Color3.fromRGB(12, 12, 16))}, bar)
-local brandPill = mk("Frame", {Name = "BrandPill", Position = UDim2.fromOffset(8, 5), Size = UDim2.fromOffset(126, TITLE - 10), BackgroundColor3 = Color3.fromRGB(24, 24, 30),
-    BackgroundTransparency = 0.35, BorderSizePixel = 0, ZIndex = 10}, bar)
-local brandCorner = mk("UICorner", {CornerRadius = UDim.new(0, 8)}, brandPill)
-local brandStroke = mk("UIStroke", {Color = Color3.fromRGB(64, 62, 74), Thickness = 1, Transparency = 0.75, ApplyStrokeMode = Enum.ApplyStrokeMode.Border}, brandPill)
+
 local brandTitle = txt("TextLabel", {RichText = true, Text = '<font color="#FF2356">&gt;</font>TETRIS', Font = Enum.Font.GothamBold, TextSize = 15, TextXAlignment = LEFT,
     Position = UDim2.fromOffset(18, 0), Size = UDim2.new(1, -250, 1, 0), ZIndex = 11}, bar)
 skin(function()
     local th = theme()
+    local S = env.KLOSAD and env.KLOSAD.S
     win.BackgroundColor3 = th.bg
-    winStroke.Color = th.edge
+    win.BackgroundTransparency = not newUI and 0.4 or S and S.winTr and S.winTr() or 0.12 -- the same window fill as every rOSAD window
+    winGrad.Color = newUI and ColorSequence.new(WHITE, Color3.new(0.8, 0.8, 0.88)) or ColorSequence.new(Color3.fromRGB(20, 20, 26), Color3.fromRGB(8, 8, 11))
+    winStroke.Color, winStroke.Transparency = th.edge, newUI and 0.15 or 0.82
     winCorner.CornerRadius = UDim.new(0, newUI and 14 or 8)
-    headerRule.Visible, accentLine.Visible, brandPill.Visible = newUI, newUI, newUI
+    headerRule.Visible = newUI
     headerRule.BackgroundColor3 = th.edge
-    accentLine.BackgroundColor3 = ACCENT
+    bar.BackgroundTransparency = newUI and 1 or 0.55
     barGrad.Color = newUI and ColorSequence.new(Color3.fromRGB(22, 21, 30), Color3.fromRGB(10, 10, 14)) or ColorSequence.new(Color3.fromRGB(26, 25, 34), Color3.fromRGB(12, 12, 16))
-    brandPill.BackgroundColor3 = th.ctrlOff
-    brandCorner.CornerRadius = UDim.new(0, newUI and 8 or 6)
-    brandStroke.Color = th.edge
+    brandTitle.Font, brandTitle.TextSize, brandTitle.TextColor3 = newUI and Enum.Font.Code or Enum.Font.GothamBold, newUI and 20 or 15, th.text
     brandTitle.Text = '<font color="' .. hexc(ACCENT) .. '">&gt;</font>TETRIS'
 end)
 local function barBtn(text, x, w, cb, hot) -- hot = hover colour
@@ -1222,9 +1228,10 @@ local function barBtn(text, x, w, cb, hot) -- hot = hover colour
         b.TextColor3 = th.text
         corner.CornerRadius = UDim.new(0, newUI and 9 or 10)
         stroke.Color, stroke.Transparency = th.edge, newUI and 0.72 or 1
+        if newUI and w < 40 then baseTr, b.BackgroundTransparency, stroke.Transparency = 1, 1, 1 end -- minimize and close stay bare until hovered
         b:SetAttribute("fxTr", baseTr)
     end
-    on(b.MouseEnter, function() b.BackgroundColor3, b.BackgroundTransparency = hot or (newUI and ACCENT or Color3.fromRGB(72, 42, 56)), 0.08 end)
+    on(b.MouseEnter, function() b.BackgroundColor3, b.BackgroundTransparency = hot or (newUI and theme().ctrl or Color3.fromRGB(72, 42, 56)), 0.08 end)
     on(b.MouseLeave, function() b.BackgroundColor3, b.BackgroundTransparency = baseCol, baseTr end)
     on(b.Activated, cb)
     skin(paint); paint()
@@ -1232,8 +1239,8 @@ local function barBtn(text, x, w, cb, hot) -- hot = hover colour
 end
 local optBtn
 optBtn = barBtn("Options", 152, 76, function() setOptions(not optBtn.Text:find("Back")) end)
-barBtn("-", 68, 28, function() minimize() end)
-barBtn("x", 34, 28, function() cleanup() end, Color3.fromRGB(200, 64, 72))
+barBtn("–", 68, 28, function() minimize() end)
+barBtn("×", 34, 28, function() cleanup() end, Color3.fromRGB(200, 64, 72))
 
 local field = mk("Frame", {Name = "Playfield", BackgroundColor3 = Color3.fromRGB(7, 9, 15), BackgroundTransparency = 0.1,
     BorderSizePixel = 0, ClipsDescendants = true, ZIndex = 2}, win)
@@ -1329,7 +1336,7 @@ local function panel()
     skin(function()
         local th = theme()
         f.BackgroundColor3 = th.panel
-        f.BackgroundTransparency = 0.45
+        f.BackgroundTransparency = newUI and 0.6 or 0.45
         c.CornerRadius = UDim.new(0, newUI and 10 or 6)
         if s then s.Color, s.Transparency = th.edge, newUI and 0.78 or 0.82 end
     end)
@@ -1340,7 +1347,10 @@ local function title(parent, text, order)
     local row = mk("Frame", {BackgroundTransparency = 1, Size = UDim2.new(1, -8, 0, 16), LayoutOrder = order, ZIndex = 3}, parent)
     local mark = mk("Frame", {Size = UDim2.fromOffset(3, 11), Position = UDim2.fromOffset(0, 2), BackgroundColor3 = ACCENT, BorderSizePixel = 0, ZIndex = 3}, row)
     local lbl = txt("TextLabel", {Text = text, TextSize = 11, TextColor3 = DIM, TextXAlignment = LEFT, Position = UDim2.fromOffset(8, 0), Size = UDim2.new(1, -8, 1, 0), ZIndex = 3}, row)
-    skin(function() mark.BackgroundColor3 = ACCENT; lbl.TextColor3 = theme().dim end)
+    skin(function()
+        mark.BackgroundColor3, mark.Visible = ACCENT, not newUI
+        lbl.TextColor3, lbl.Position, lbl.Font = theme().dim, UDim2.fromOffset(newUI and 0 or 8, 0), newUI and Enum.Font.GothamBold or Enum.Font.GothamMedium
+    end)
 end
 local function mini(parent, order) -- small piece preview: 4 pooled blocks
     local f = mk("Frame", {BackgroundTransparency = 1, LayoutOrder = order, ZIndex = 3}, parent)
@@ -1375,12 +1385,14 @@ title(leftP, "HOLD", 1)
 local holdMini = mini(leftP, 2)
 local stats = txt("TextLabel", {Text = "", RichText = true, TextXAlignment = LEFT, TextYAlignment = Enum.TextYAlignment.Top,
     Size = UDim2.new(1, -8, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 5, ZIndex = 3}, leftP)
+cx.sv = txt("TextLabel", {Text = "", RichText = true, TextXAlignment = Enum.TextXAlignment.Right, TextYAlignment = Enum.TextYAlignment.Top, Size = UDim2.fromScale(1, 1), ZIndex = 3}, stats) -- New UI: the values, right-aligned beside their names
 local apmNote = txt("TextLabel", {Text = "*APM uses a local attack estimate (no opponents here).", TextSize = 10, TextColor3 = DIM, TextWrapped = true,
     TextXAlignment = LEFT, Size = UDim2.new(1, -8, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 6, ZIndex = 3}, leftP)
 local finTitle = txt("TextLabel", {Text = "LAST PIECE", TextSize = 12, TextColor3 = DIM, TextXAlignment = LEFT, Size = UDim2.new(1, -8, 0, 16), LayoutOrder = 7, ZIndex = 3}, rightP)
-skin(function() apmNote.TextColor3 = theme().dim; finTitle.TextColor3 = theme().dim end)
+
 local finBox = txt("TextLabel", {Text = "", RichText = true, TextWrapped = true, TextSize = 12, TextXAlignment = LEFT, TextYAlignment = Enum.TextYAlignment.Top,
     Size = UDim2.new(1, -8, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 8, ZIndex = 3}, rightP) -- finesse verdict + a better route
+skin(function() local t = theme().text; stats.TextColor3, cx.sv.TextColor3, finBox.TextColor3 = t, t, t; apmNote.TextColor3 = theme().dim; cx.dirty = nil; finTitle.TextColor3 = theme().dim end)
 title(rightP, "NEXT", 1)
 local nextMinis = {}
 for i = 1, 5 do nextMinis[i] = mini(rightP, i + 1) end
@@ -1407,7 +1419,8 @@ function layout() -- sizes scale with the window; cells use scale positions so o
     rightP.Position, rightP.Size = UDim2.fromOffset(x0 + pw + fw + 2 * gap, y0), UDim2.fromOffset(pw, fh)
     local q = math.floor((pw - 8) / 4) -- whole-pixel preview blocks, so touching blocks leave no hairline
     for _, m in ipairs(minis) do m.frame.Size = UDim2.fromOffset(q * 4, q * 2) end
-    stats.TextSize = math.clamp(math.floor(s * 0.55), 10, 20)
+    stats.TextSize = math.clamp(math.floor(s * 0.52), 10, 20)
+    cx.sv.TextSize = stats.TextSize
     msgLabel.TextSize = math.clamp(math.floor(s * 0.8), 12, 26)
     finBox.TextSize = math.clamp(math.floor(s * 0.45), 9, 15)
     overlay.TextSize = math.clamp(math.floor(s * 0.9), 14, 28)
@@ -1429,7 +1442,7 @@ function applyTheme(n) -- colours, board gradient and block look of one theme; t
     for i = 1, 8 do if s.top then TOPC[i] = Color3.fromRGB(s.top[i * 3 - 2], s.top[i * 3 - 1], s.top[i * 3]) end end
     fbg.Color = ColorSequence.new(Color3.fromRGB(b[1], b[2], b[3]), Color3.fromRGB(b[4], b[5], b[6]))
     fieldStroke.Color, fieldStroke.Transparency = COL[1], 0.55
-    accentLine.BackgroundColor3, accentLine.BackgroundTransparency = COL[1], 0.35
+
 end
 applyTheme(cfg.theme)
 
@@ -1501,6 +1514,7 @@ dragger(bubble, bubble, function() restore() end)
 local grip = mk("Frame", {Size = UDim2.fromOffset(20, 20), Position = UDim2.new(1, -20, 1, -20), Active = true, BackgroundColor3 = WHITE,
     BackgroundTransparency = 0.75, BorderSizePixel = 0, ZIndex = 30}, win)
 round(grip, 6)
+skin(function() grip.BackgroundColor3, grip.BackgroundTransparency = newUI and theme().edge or WHITE, newUI and 0.6 or 0.75 end)
 on(grip.InputBegan, function(i)
     if not isPress(i) then return end
     local p0, s0 = i.Position, Vector2.new(win.Size.X.Offset, win.Size.Y.Offset)
@@ -1520,6 +1534,7 @@ end)
 local focused, down, keyDown, map, capture = false, {}, {}, {}, nil
 local settings = mk("Frame", {Position = UDim2.fromOffset(0, TITLE), Size = UDim2.new(1, 0, 1, -TITLE), Visible = false, Active = true,
     BackgroundColor3 = BG, BackgroundTransparency = 0.05, BorderSizePixel = 0, ZIndex = 20}, win)
+round(settings, 14) -- its square corners stuck out of the rounded window
 local list = mk("ScrollingFrame", {Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 4,
     CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ZIndex = 21}, settings)
 mk("UIListLayout", {Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder}, list)
@@ -1571,7 +1586,8 @@ for i = 1, 10 do
 end
 local function paintLb()
     local th = theme()
-    lbBar.BackgroundColor3 = ACCENT
+    lbBar.BackgroundColor3, lbBar.Visible = ACCENT, not newUI
+    lbTitle.Position, lbSub.Position = UDim2.fromOffset(newUI and 16 or 22, 8), UDim2.fromOffset(newUI and 16 or 22, 30)
     lbTitle.TextColor3 = th.text
     lbSub.TextColor3 = th.dim
     for i = 1, 5 do lbHeadCells[i].TextColor3 = th.dim end
@@ -1582,7 +1598,7 @@ local function paintLb()
         else
             b.BackgroundColor3, b.BackgroundTransparency = sel and Color3.fromRGB(88, 34, 50) or Color3.fromRGB(32, 31, 39), 0.2
         end
-        b.TextColor3 = sel and WHITE or th.dim
+        b.TextColor3 = sel and (newUI and th.text or WHITE) or th.dim
         b:SetAttribute("fxTr", b.BackgroundTransparency)
     end
     local timed, me = lbMode == 2 or lbMode == 4, Players.LocalPlayer.UserId
@@ -1712,7 +1728,7 @@ function setFocus(active)
     end
     reason("focus", active)
 end
-function restore() win.Visible, bubble.Visible = true, false; setFocus(true) end
+function restore() win.Visible, bubble.Visible = true, false; if wmH then env.KLWM.raise(wmH) end setFocus(true) end
 function minimize() win.Visible, bubble.Visible = false, true; setFocus(false) end
 function toggle()
     if not win.Visible then restore() elseif not focused then setFocus(true) else minimize() end
@@ -1764,12 +1780,12 @@ local function section(name) -- accordion header: opening one closes the others;
         bc.CornerRadius = UDim.new(0, new and 10 or 6)
         bs.Color = new and th.edge or Color3.fromRGB(50, 56, 80)
         bs.Transparency = new and 0.75 or 0.55
-        pad.PaddingLeft = UDim.new(0, new and 20 or 8)
-        mark.Visible = new
+        pad.PaddingLeft = UDim.new(0, new and 12 or 8)
+        mark.Visible = false
         mark.BackgroundColor3 = ACCENT
         mark.Position = UDim2.fromOffset(10, (b.Size.Y.Offset - 14) / 2)
         chev.Visible = new
-        chev.Text, chev.TextColor3 = open and "▾" or "▸", th.dim
+        chev.Text, chev.TextColor3 = open and "–" or "+", th.dim
         local any = false
         for _, r in ipairs(sec.rows) do
             local g = not gates[r] or gates[r]()
@@ -1829,18 +1845,23 @@ local function row(name, class, text, extra) -- one setting row: label left, con
 end
 local function opt(name, key, gate) -- 0/1 setting shown as an On/Off button, green when on (gate = when the row shows)
     local b = row(name, "TextButton", "")
+    local sw = mk("Frame", {AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(1, 0.5), Size = UDim2.fromOffset(38, 20), BorderSizePixel = 0, ZIndex = 24}, b) -- New UI: a switch
+    local kn = mk("Frame", {AnchorPoint = Vector2.new(0, 0.5), Size = UDim2.fromOffset(16, 16), BackgroundColor3 = WHITE, BorderSizePixel = 0, ZIndex = 25}, sw)
+    round(sw, 10); round(kn, 8)
     local function paint()
         local on, th = cfg[key] == 1, theme()
         b.Text = on and "On" or "Off"
         if newUI then
-            b.BackgroundColor3 = on and ACCENT or th.ctrlOff
-            b.BackgroundTransparency = on and 0.78 or 0.25
-            b.TextColor3 = on and WHITE or th.dim
+            b.Text, b.BackgroundTransparency = "", 1
+            b:FindFirstChildOfClass("UIStroke").Enabled = false
+            sw.BackgroundColor3 = on and ACCENT or th.edge
+            kn.Position = on and UDim2.new(1, -18, 0.5, 0) or UDim2.new(0, 2, 0.5, 0)
         else
             b.BackgroundColor3 = on and Color3.fromRGB(46, 120, 84) or Color3.fromRGB(50, 56, 80)
             b.BackgroundTransparency = 0.2
             b.TextColor3 = TEXT
         end
+        sw.Visible = newUI
         b:SetAttribute("fxTr", b.BackgroundTransparency)
     end
     paint()
@@ -1874,7 +1895,7 @@ local function drop(name, key, items, lo, after) -- dropdown row, expands in pla
             if new then
                 o.BackgroundColor3 = sel and ACCENT or th.ctrlOff
                 o.BackgroundTransparency = sel and 0.78 or 0.25
-                o.TextColor3 = sel and WHITE or th.text
+                o.TextColor3 = th.text
             else
                 o.BackgroundColor3 = sel and Color3.fromRGB(88, 104, 160) or Color3.fromRGB(50, 56, 80)
                 o.BackgroundTransparency = 0.2
@@ -1938,8 +1959,8 @@ local function picker(name, key, items, lo, after, gate, independent) -- segment
             bstrokes[i].Color, bstrokes[i].Transparency = th.edge, 0.72
             if new then
                 b.BackgroundColor3 = sel and ACCENT or th.ctrlOff
-                b.BackgroundTransparency = sel and 0.8 or 0.25
-                b.TextColor3 = sel and WHITE or th.dim
+                b.BackgroundTransparency = sel and 0.75 or 0.25
+                b.TextColor3 = sel and th.text or th.dim
             else
                 b.BackgroundColor3 = sel and Color3.fromRGB(70, 100, 190) or Color3.fromRGB(40, 46, 70)
                 b.BackgroundTransparency = 0.1
@@ -1970,7 +1991,7 @@ local function chips(name, defs, after, gate) return picker(name, nil, defs, 1, 
 local function sub(o) -- indent a row under the control that owns it, with a thin accent bar
     mk("UIPadding", {PaddingLeft = UDim.new(0, 14)}, o)
     local bar = mk("Frame", {Size = UDim2.new(0, 3, 1, -6), Position = UDim2.fromOffset(-12, 3), BackgroundColor3 = ACCENT, BorderSizePixel = 0, ZIndex = 23}, o)
-    skin(function() bar.BackgroundColor3 = newUI and ACCENT or Color3.fromRGB(70, 100, 190) end)
+    skin(function() bar.BackgroundColor3 = newUI and theme().edge or Color3.fromRGB(70, 100, 190) end)
 end
 local function inPractice() return cfg.mode == 5 end
 local function inSpin() return cfg.mode == 5 and cfg.prac == 1 end
@@ -2160,7 +2181,12 @@ local LBL = '<font color="#8f98b3">%s</font>'
 local MODEN = {"MARATHON", "40 LINES", "BLITZ", "CHEESE", "PRACTICE", "ZEN"}
 local MODEC = {Color3.fromRGB(176, 76, 240), Color3.fromRGB(0, 229, 255), Color3.fromRGB(255, 213, 0), Color3.fromRGB(255, 152, 48), Color3.fromRGB(80, 224, 100), Color3.fromRGB(90, 200, 255)}
 local barV = 0 -- displayed progress, eased toward tet.progress()
-local function stat(n, v) return string.format(LBL, n) .. "  " .. tostring(v) end
+local statV = {} -- New UI: values of the stat rows, drawn in their own right-aligned column
+local function stat(n, v)
+    if not newUI then return string.format(LBL, n) .. "  " .. tostring(v) end
+    statV[#statV + 1] = tostring(v)
+    return string.format(LBL, n)
+end
 local function render(dt)
     local base, p = H - VIS, tet.cur
     for r = 1, VIS do
@@ -2266,8 +2292,10 @@ local function render(dt)
         elseif m == 3 then bl, bg = "TIME LEFT", clock(math.max(0, 120 - tet.time))
         elseif m == 4 then bl, bg = "GARBAGE LEFT", tostring(tet.garb)
         elseif m == 5 then bl, bg = cfg.prac == 2 and "PERFECT" or "SOLVED", tet.ok .. " / " .. tet.try end
+        LBL = '<font color="' .. (newUI and hexc(DIM) or "#8f98b3") .. '">%s</font>'
+        statV = {' \n \n<font size="18"> </font>'} -- the mode name and the big headline have no value beside them
         local r = {'<font color="#' .. MODEC[m]:ToHex() .. '"><b>' .. MODEN[m] .. "</b></font>",
-            string.format(LBL, bl) .. '\n<font size="18" color="#ffffff"><b>' .. bg .. "</b></font>", stat("TIME", clock(tet.time))}
+            string.format(LBL, bl) .. '\n<font size="18" color="' .. (newUI and hexc(TEXT) or "#ffffff") .. '"><b>' .. bg .. "</b></font>", stat("TIME", clock(tet.time))}
         if m ~= 1 and m ~= 6 then r[#r + 1] = stat("SCORE", fmt(tet.score)) end
         if m ~= 2 then r[#r + 1] = stat("LINES", tet.lines) end
         r[#r + 1] = stat("LEVEL", tet.level)
@@ -2279,9 +2307,9 @@ local function render(dt)
         if cfg.fin == 1 and m ~= 5 and tet.fp > 0 then
             r[#r + 1] = stat("FINESSE", string.format("%d  (%d%%)", tet.ff, math.floor((tet.fp - tet.fbad) / tet.fp * 100 + 0.5)))
         end
-        if m == 5 then r = {r[1], r[2], stat("STREAK", tet.streak), stat("ACC", tet.try > 0 and math.floor(tet.ok / tet.try * 100 + 0.5) .. "%" or "-"),
+        if m == 5 then statV = {statV[1]}; r = {r[1], r[2], stat("STREAK", tet.streak), stat("ACC", tet.try > 0 and math.floor(tet.ok / tet.try * 100 + 0.5) .. "%" or "-"),
             stat("DRILL", PRACN[cfg.prac] .. (cfg.prac == 3 and " L" .. cfg.plv or ""))} end
-        stats.Text = table.concat(r, "\n")
+        stats.Text, cx.sv.Text = table.concat(r, "\n"), newUI and table.concat(statV, "\n") or ""
     end
     if tet.state ~= "over" then
         overTxt = nil

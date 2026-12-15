@@ -4,6 +4,41 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.3.2 - 2026-12-15 (interface rework, VC Bypass repaired, every window checked)
+--------------------------------------------------
+VC Bypass
+- The window shows again. Correction: 1.3.1 said this was fixed and it was not. Two causes: the colour code at
+  the top of the file used two helpers that were only created further down, so building the window stopped with
+  an error and left an empty dark box; and when rOSAD started it, it opened behind the main panel.
+- New layout (VC Bypass 1.2): a status card, the V1 / V2 switch, a line saying what the picked version needs,
+  then Execute and the mic button. Legacy UI keeps its old layout. The two switch live.
+
+Main window
+- Every page starts with the same header: name, one line about the page, and its own controls on the right.
+- Settings, keybinds, autostart entries, module options and system info are rows grouped on cards, with the
+  control lined up on the right edge. Commands, scripts and utilities are compact rows.
+- Borders are thin and neutral, the accent marks only what is selected, on, or the main action. Text fields are
+  darker wells. One curve turns UI Opacity into window transparency, so every window matches at any setting.
+- Time Tools, Calculator, Logs and the profile window are laid out again on the same cards, tabs and rows.
+- UI Scaling never pushes a window off a small screen any more.
+
+Other windows
+- Kelsec 1.3, Avatar Discovery 1.1, Mic Up Grass 1.2 and Tetris use the same header, tabs, switches and cards.
+- Kelsec and Tetris follow Light mode. Kelsec keeps its code and log area dark so the syntax colours stay readable.
+- Kelsec and Tetris take part in rOSAD's window stacking: opening or clicking a window brings it to the front.
+  Tetris used to open behind the panel, and VC Bypass opened behind Kelsec.
+- Mic Up Grass: the four cards no longer overlap. Tetris: the window opens below Roblox's top bar buttons.
+
+Fixed
+- ;iyesp and ;fireprompt used a name that did not exist and stopped with an error.
+- Calculator: Del after a divide, multiply or minus sign left a broken character.
+- Home: the banner page dots had no size. Preferences: a tab kept the scroll position of the one before it.
+- Avatar Discovery: worn item pictures never loaded (a size Roblox refuses), the startup self-test failed every
+  time, and parts of the window kept the old colours after a theme change. Mic Up Grass had the last one too.
+- Mic Up Grass and Avatar Discovery started in New UI colours even with Legacy UI selected.
+- Kelsec in Legacy UI: the Run text was white on yellow.
+- Symbols the font does not have (calculator delete key, Tetris section arrows) are replaced.
+
 1.3.1 - 2026-12-15 (one window style, segmented dynamic island, modules from GitHub)
 --------------------------------------------------
 - Every window (panel, profile, Logs, Time Tools, Calculator) now uses one surface style: same fill, border,

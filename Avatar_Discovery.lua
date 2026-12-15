@@ -1,20 +1,20 @@
 -- NAV INDEX (tags are truth; line ranges auto-synced by apply_patch.py)
 -- [BOOT] header, env, services, M table, conn | env, M, K, conn() | deps: none | L16-47
--- [THEME] rOSAD palette, paint registry, small helpers | col(), paint(), applyTheme(), fs(), thumb() | deps: BOOT | L48-137
--- [PURE] name classify, filter match, skin brightness | classifyNames(), filterMatch(), bodyLum() | deps: THEME | L138-236
--- [CACHE] avatar cache, lazy catalog names, per-player analyze | reclassify(), pump(), analyze(), watchPlayer() | deps: PURE | L237-431
--- [UI] window and widget builders | frame(), label(), button(), input(), scroller(), slider() | deps: THEME | L432-664
--- [HEADER] title bar, close/drag, preview animation toggle | deps: UI | L665-705
--- [FILTERS] filter chips and player list panel | paintChip() | deps: UI | L706-814
--- [RIGHT] 3D preview, details, actions, worn items panels | deps: UI | L815-1016
--- [LIST] apply filters, render player rows | schedule(), tagLine(), renderList() | deps: CACHE, FILTERS | L1017-1096
--- [DETAILS] preview model, details, worn items | buildPreview(), showDetails(), renderItems() | deps: RIGHT, CACHE | L1097-1261
--- [ACTIONS] view/listen/hide/ESP and rOSAD commands | refreshActions(), espToggle(), M.action(), selectPlayer(), M.refreshAll() | deps: DETAILS | L1262-1447
--- [LIFE] search box wiring, rOSAD hooks, open/close/toggle/Unload | M.open(), M.close(), M.toggle(), M.Unload() | deps: all | L1448-1559
--- [SELFTEST] assert self-check of pure logic | M.selftest() | deps: PURE | L1560-1597
--- [ENTRY] run selftest, open window | deps: all | L1598-1603
+-- [THEME] rOSAD palette, paint registry, small helpers | col(), paint(), applyTheme(), fs(), thumb() | deps: BOOT | L48-143
+-- [PURE] name classify, filter match, skin brightness | classifyNames(), filterMatch(), bodyLum() | deps: THEME | L144-242
+-- [CACHE] avatar cache, lazy catalog names, per-player analyze | reclassify(), pump(), analyze(), watchPlayer() | deps: PURE | L243-437
+-- [UI] window and widget builders | frame(), label(), button(), input(), scroller(), slider() | deps: THEME | L438-672
+-- [HEADER] title bar, close/drag, preview animation toggle | deps: UI | L673-711
+-- [FILTERS] filter chips and player list panel | paintChip() | deps: UI | L712-819
+-- [RIGHT] 3D preview, details, actions, worn items panels | deps: UI | L820-1023
+-- [LIST] apply filters, render player rows | schedule(), tagLine(), renderList() | deps: CACHE, FILTERS | L1024-1103
+-- [DETAILS] preview model, details, worn items | buildPreview(), showDetails(), renderItems() | deps: RIGHT, CACHE | L1104-1269
+-- [ACTIONS] view/listen/hide/ESP and rOSAD commands | refreshActions(), espToggle(), M.action(), selectPlayer(), M.refreshAll() | deps: DETAILS | L1270-1455
+-- [LIFE] search box wiring, rOSAD hooks, open/close/toggle/Unload | M.open(), M.close(), M.toggle(), M.Unload() | deps: all | L1456-1567
+-- [SELFTEST] assert self-check of pure logic | M.selftest() | deps: PURE | L1568-1605
+-- [ENTRY] run selftest, open window | deps: all | L1606-1611
 -- [BOOT]
--- ===== AVATAR DISCOVERY 1.0 ==================================================
+-- ===== AVATAR DISCOVERY 1.1 ==================================================
 -- Player discovery for KL rOSAD: filter players by worn items (Headless, Korblox,
 -- 8-Bit Crown, Opal), female keywords and skin brightness, then preview the full
 -- 3D avatar and act on the player with rOSAD's own commands.
@@ -34,7 +34,7 @@ local GuiService = game:GetService("GuiService")
 local lp = Players.LocalPlayer
 local K = env.KLOSAD -- rOSAD 1.2+ handle (nil = standalone)
 
-local M = { version = "1.0", visible = false, dead = false }
+local M = { version = "1.1", visible = false, dead = false }
 env.AvatarDiscovery = M
 
 local cons = {}
@@ -50,21 +50,21 @@ end
 local function rgb(r, g, b) return Color3.fromRGB(r, g, b) end
 local PAL = { -- New UI (dark glass)
     Dark = { panel = rgb(16, 16, 20), inner = rgb(21, 21, 26), edge = rgb(81, 75, 89), row = rgb(28, 27, 34),
-        ctrlOff = rgb(28, 27, 34), btnFill = rgb(37, 36, 43), text = rgb(242, 240, 245), text2 = rgb(238, 237, 242),
+        ctrlOff = rgb(28, 27, 34), tabOff = rgb(11, 11, 15), btnFill = rgb(37, 36, 43), text = rgb(242, 240, 245), text2 = rgb(238, 237, 242),
         sub = rgb(181, 176, 188), hint = rgb(133, 128, 140), danger = rgb(255, 99, 88) },
     Light = { panel = rgb(247, 247, 249), inner = rgb(236, 235, 239), edge = rgb(151, 148, 160), row = rgb(206, 205, 213),
-        ctrlOff = rgb(252, 252, 254), btnFill = rgb(222, 221, 228), text = rgb(13, 13, 13), text2 = rgb(31, 31, 31),
+        ctrlOff = rgb(252, 252, 254), tabOff = rgb(255, 255, 255), btnFill = rgb(222, 221, 228), text = rgb(13, 13, 13), text2 = rgb(31, 31, 31),
         sub = rgb(84, 81, 81), hint = rgb(107, 103, 103), danger = rgb(206, 38, 30) },
 }
 local PAL_OLD = { -- Legacy UI (classic)
     Dark = { panel = rgb(8, 8, 10), inner = rgb(15, 15, 18), edge = rgb(72, 70, 80), row = rgb(32, 31, 37),
-        ctrlOff = rgb(30, 30, 35), btnFill = rgb(40, 40, 46), text = rgb(255, 255, 255), text2 = rgb(238, 237, 242),
+        ctrlOff = rgb(30, 30, 35), tabOff = rgb(30, 30, 35), btnFill = rgb(40, 40, 46), text = rgb(255, 255, 255), text2 = rgb(238, 237, 242),
         sub = rgb(158, 156, 168), hint = rgb(122, 122, 134), danger = rgb(255, 99, 88) },
     Light = { panel = rgb(242, 242, 242), inner = rgb(231, 230, 230), edge = rgb(158, 155, 155), row = rgb(191, 191, 191),
-        ctrlOff = rgb(250, 250, 250), btnFill = rgb(214, 213, 213), text = rgb(13, 13, 13), text2 = rgb(31, 31, 31),
+        ctrlOff = rgb(250, 250, 250), tabOff = rgb(250, 250, 250), btnFill = rgb(214, 213, 213), text = rgb(13, 13, 13), text2 = rgb(31, 31, 31),
         sub = rgb(84, 81, 81), hint = rgb(107, 103, 103), danger = rgb(206, 38, 30) },
 }
-local newUI = true
+local newUI = not (K and K.cfg and K.cfg.uiMode == "legacy")
 local R_CTRL, R_PANE = 10, 14
 local themeName = (K and K.cfg and K.cfg.theme == "Light") and "Light" or "Dark"
 local ACCENT = (K and K.S and K.S.accent) or rgb(255, 35, 86)
@@ -83,6 +83,8 @@ end
 accented()
 
 local function col(key)
+    if key == "scroll" then key = newUI and "hint" or "accent" end
+    if key == "line" then key = newUI and "edge" or "accent" end
     if key == "accent" then return ACCENT end
     if key == "accentText" then return ACCENT_LABEL end
     if key == "onAccent" then return ACCENT_TEXT end
@@ -94,7 +96,7 @@ local function col(key)
 end
 local function hex(c) return string.format("#%02X%02X%02X", math.floor(c.R * 255 + .5), math.floor(c.G * 255 + .5), math.floor(c.B * 255 + .5)) end
 
-local themed = setmetatable({}, { __mode = "k" })
+local themed = {} -- not weak: the garbage collector drops Instance keys that still exist, and those labels then kept the old theme
 local function paint(o, prop, key)
     local t = themed[o]
     if not t then t = {}; themed[o] = t end
@@ -112,7 +114,7 @@ end
 local applyMode -- set below once the right-side elements exist
 local function applyTheme()
     for o, t in pairs(themed) do
-        if o.Parent then for prop, key in pairs(t) do pcall(function() o[prop] = col(key) end) end end
+        if o.Parent then for prop, key in pairs(t) do pcall(function() o[prop] = col(key) end) end else themed[o] = nil end
     end
     for c, info in pairs(corners) do
         if c.Parent then
@@ -129,7 +131,11 @@ local FONT, FONT_B, FONT_CODE = Enum.Font.SourceSans, Enum.Font.SourceSansSemibo
 
 local function clear(g)
     for _, c in ipairs(g:GetChildren()) do
-        if c:IsA("GuiObject") then c:Destroy() end
+        if c:IsA("GuiObject") then
+            themed[c] = nil
+            for _, d in ipairs(c:GetDescendants()) do themed[d], corners[d] = nil, nil end
+            c:Destroy()
+        end
     end
 end
 local function thumb(kind, id, size) return ("rbxthumb://type=%s&id=%d&w=%d&h=%d"):format(kind, id, size, size) end
@@ -183,7 +189,7 @@ local function filterMatch(e, f)
     end
     if need == 0 and any > 0 and hit == 0 then return false end
     if f.female and not (e.tags and e.tags.female) then return false end
-    if f.keyword ~= "" then
+    if (f.keyword or "") ~= "" then -- a filter without a keyword crashed here (and with it the self-test, on every launch)
         local found = false
         for _, nm in ipairs(e.namesList or {}) do
             if nm:lower():find(f.keyword:lower(), 1, true) then found = true; break end
@@ -450,20 +456,22 @@ win.Size = UDim2.fromOffset(W, H)
 win.BorderSizePixel = 0
 win.Active = true
 win.BackgroundColor3 = col("panel")
-win.BackgroundTransparency = 1 - ((K and K.cfg and K.cfg.opacity) or 0.88)
+local function winTr(o) return K and K.S and K.S.winTr and K.S.winTr() or 1 - (tonumber(o) or 0.88) end -- the same window fill as every rOSAD window
+win.BackgroundTransparency = winTr(K and K.cfg and K.cfg.opacity)
 win.Parent = gui
+local wmH = env.KLWM and env.KLWM.reg(gui, nil, win) -- rOSAD's shared window stacking: a click or a reopen brings the window to the front
 local winCorner = Instance.new("UICorner", win); winCorner.CornerRadius = UDim.new(0, R_PANE)
 do local g = Instance.new("UIGradient", win); g.Name = "GlassTint"; g.Rotation = 90; g.Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.new(.8, .8, .88)) end
 local winStroke = Instance.new("UIStroke", win)
 winStroke.Thickness = 1.5; winStroke.Transparency = .1; winStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-paint(winStroke, "Color", "accent")
+paint(winStroke, "Color", "line")
 if K and K.S and K.S.halo then K.S.halo(win, R_PANE, winStroke) end -- rOSAD draws the glow and the lit edge, and keeps them in step
 local winScale = Instance.new("UIScale", win)
-winScale.Scale = (K and K.cfg and K.cfg.scale) or 1
-do
-    local cam = workspace.CurrentCamera
-    if cam then winScale.Scale = math.min(winScale.Scale, (cam.ViewportSize.X - 20) / W, (cam.ViewportSize.Y - 20) / H) end
+local function fitScale(s) -- rOSAD's UI Scaling, shrunk when the window would not fit the screen
+    local v = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1920, 1080)
+    winScale.Scale = math.min(tonumber(s) or 1, (v.X - 20) / W, (v.Y - 20) / H)
 end
+fitScale(K and K.cfg and K.cfg.scale)
 
 local function frame(parent, x, y, w, h, fill, tr, r, strokeKey, sth, stt)
     local f = Instance.new("Frame")
@@ -510,7 +518,7 @@ local VARIANT = {
 }
 
 local function setKind(b, kind)
-    local v = VARIANT[kind or "off"]
+    local v = kind == "on" and newUI and { fill = "accent", text = "accentText", tr = .75, edge = true } or VARIANT[kind or "off"] -- New UI tints what is on, like the panel
     paint(b, "BackgroundColor3", v.fill)
     paint(b, "TextColor3", v.text)
     b.BackgroundTransparency = v.tr
@@ -555,7 +563,7 @@ local function button(parent, str, x, y, w, h, kind, cb, pt)
 end
 
 local function input(parent, ph, x, y, w, h, pt)
-    local f = frame(parent, x, y, w, h, "ctrlOff", .25, R_CTRL, "edge", 1, .7)
+    local f = frame(parent, x, y, w, h, "tabOff", .4, R_CTRL, "edge", 1, .7)
     local t = Instance.new("TextBox")
     t.BackgroundTransparency = 1
     t.BorderSizePixel = 0
@@ -583,7 +591,7 @@ local function scroller(parent, x, y, w, h)
     s.AutomaticCanvasSize = Enum.AutomaticSize.None
     s.CanvasSize = UDim2.new()
     s.ElasticBehavior = Enum.ElasticBehavior.Never
-    paint(s, "ScrollBarImageColor3", "accent")
+    paint(s, "ScrollBarImageColor3", "scroll")
     s.Parent = parent
     return s
 end
@@ -666,16 +674,14 @@ end
 -- ===== header ===============================================================
 local animOff, animHeld -- the preview's animation switch, set up once the 3D viewport exists
 U = {}
-local hpill = frame(win, 8, 6, 224, 28, "ctrlOff", .55, R_CTRL, "edge", 1, .8)
-hpill.ZIndex = 0
+
 U.title = label(win, "", 14, "text", 22, 9, 190, 26, { Font = FONT_CODE, RichText = true, TextSize = 21 })
 U.title.Text = "<font color=\"" .. hex(ACCENT_LABEL) .. "\">&gt;</font>AVATARS"
 local hline = frame(win, 14, HD - 1, W - 28, 1, "accent", .8)
 local hlGrad = Instance.new("UIGradient", hline)
 hlGrad.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(.5, 0), NumberSequenceKeypoint.new(1, 1) })
-local hrule = frame(win, 14, HD - 1, W - 28, 1, "edge", .1)
-local hseg = frame(win, 22, HD - 2, 56, 2, "accent", 0, 2)
-U.sub = label(win, K and ("RoSaD linked  ·  v" .. tostring(K.version or "?")) or "standalone  ·  rOSAD not detected", 8, "hint", 170, 18, 320, 14, { Font = FONT_CODE, TextSize = 11 })
+local hrule = frame(win, 14, HD - 1, W - 28, 1, "edge", .75)
+U.sub = label(win, K and ("rOSAD linked  ·  v" .. tostring(K.version or "?")) or "standalone  ·  rOSAD not detected", 8, "hint", 170, 18, 320, 14, { Font = FONT_CODE, TextSize = 11 })
 U.anim = button(win, "Anim", W - 100, 8, 46, 28, "on", function() setAnim(not animOff) end, 12) -- highlight on = animations play, off = frozen on the current frame
 U.close = button(win, "×", W - 46, 8, 34, 28, "ghost", function() M.close() end, 13)
 
@@ -708,8 +714,7 @@ end
 local LEFT_W = 312
 local leftH = H - HD - 12
 local left = frame(win, 12, HD, LEFT_W, leftH, "inner", .35, newUI and R_PANE or 12, "edge", 1, .75)
-local sbCard = frame(left, 6, 6, LEFT_W - 12, 38, "ctrlOff", .5, R_CTRL, "edge", 1, .8)
-sbCard.ZIndex = 0
+
 
 U.search = input(left, "Search player…", 10, 10, 220, 30, 10)
 U.count = label(left, "", 8.5, "sub", 236, 10, 66, 30, { TextXAlignment = Enum.TextXAlignment.Right, TextYAlignment = Enum.TextYAlignment.Center })
@@ -720,7 +725,7 @@ local CHIP_AT = { headless = { 10, 50, 92 }, korblox = { 108, 50, 92 }, crown = 
 local STATE_NAME = { "off", "can have", "needs", "excluded" }
 local STATE_GLYPH = { "", " •", " ✓", " ×" }
 
-local tip = frame(win, 0, 0, 262, 108, "panel", .04, 8, "accent", 1, .35)
+local tip = frame(win, 0, 0, 262, 108, "panel", .04, 8, "line", 1, .35)
 tip.Visible, tip.ZIndex = false, 10
 local tipTitle = label(tip, "", 9, "text", 9, 6, 244, 14)
 local tipBody = label(tip, "Click cycles it · right click resets:\n• can have — at least one • chip must match\n✓ needs — every ✓ chip must be worn\n× excluded — must not be worn\nno mark — ignored", 8, "sub", 9, 22, 244, 80, { TextWrapped = true })
@@ -740,7 +745,7 @@ local function paintChip(b, state)
         paint(s, "Color", (state == 1 or state == 2) and "accent" or "edge")
     end
     local dot = b:FindFirstChild("adDot")
-    if dot then dot.Visible = state == 1 end
+    if dot then dot.Visible = state == 1 and not newUI end -- the text already carries the dot
 end
 
 local chips = {}
@@ -915,7 +920,7 @@ U.pvImg.Visible = false
 U.pvImg.Parent = pvWrap
 U.pvNote = label(pvWrap, "", 8, "hint", 6, 262, 184, 32, { TextXAlignment = Enum.TextXAlignment.Center, TextYAlignment = Enum.TextYAlignment.Bottom, TextWrapped = true })
 
-local dw = RW - 232
+local dw = RW - 240 -- the cards end on the same 12 px margin the preview starts on
 local dx = 220
 -- New UI: right panel is a stack of section cards (profile, player info, tags) under a captioned preview card; Legacy keeps the flat layout
 local rcards = {}
@@ -944,6 +949,7 @@ U.id = label(right, "", 8.5, "sub", dx, 88, dw, 14)
 U.team = label(right, "", 8.5, "sub", dx, 106, dw, 14)
 U.dist = label(right, "", 8.5, "sub", dx, 124, dw, 14)
 U.skinSw = frame(right, dx, 148, 12, 12, "row", 0, 3)
+U.skinSw.Visible = false -- nothing to show until a player is picked
 U.skinL = label(right, "", 8.5, "sub", dx + 18, 146, dw - 18, 14)
 U.tags = label(right, "", 8.5, "accentText", dx, 166, dw, 130, { TextWrapped = true })
 
@@ -981,10 +987,11 @@ itemsCap.Visible = false -- reserved caption for the New UI worn-items section (
 
 applyMode = function()
     -- header decorations + section cards follow the selected UI mode live
-    hpill.Visible, hrule.Visible, hseg.Visible, sbCard.Visible = newUI, newUI, newUI, newUI
+    hrule.Visible = newUI
     hline.Visible, hlGrad.Enabled = not newUI, not newUI
     -- preview card
     pvWrap.Position, pvWrap.Size = UDim2.fromOffset(12, newUI and 30 or 12), UDim2.fromOffset(196, newUI and 282 or 300)
+    vp.Size = UDim2.new(1, 0, 1, newUI and -34 or 0) -- the controls hint gets its own strip instead of covering the feet
     U.pvNote.Position = UDim2.fromOffset(6, newUI and 246 or 262)
     -- detail labels and cards
     for _, f in ipairs(rcards) do f.Visible = newUI end
@@ -1171,7 +1178,7 @@ function showDetails(p)
     if not p then
         U.dn.Text = "No player selected"
         U.un.Text = ""; U.meta.Text = ""; U.id.Text = ""; U.team.Text = ""; U.dist.Text = ""
-        U.skinL.Text = ""; U.skinSw.BackgroundColor3 = col("row")
+        U.skinL.Text = ""; U.skinSw.Visible = false
         U.tags.Text = ""
         buildPreview(nil)
         return
@@ -1186,10 +1193,10 @@ function showDetails(p)
     U.team.Text = "Team  " .. (p.Team and p.Team.Name or "None")
     U.dist.Text = "Distance  " .. playerDistance(p)
     if e and e.lum then
-        U.skinSw.BackgroundColor3 = Color3.new(e.lum, e.lum, e.lum)
+        U.skinSw.Visible = true; U.skinSw.BackgroundColor3 = Color3.new(e.lum, e.lum, e.lum)
         U.skinL.Text = ("Skin brightness %d%%"):format(math.floor(e.lum * 100 + .5)) .. (e.skinItem and "  (skin item)" or "")
     else
-        U.skinSw.BackgroundColor3 = col("row")
+        U.skinSw.Visible = false
         U.skinL.Text = "Skin brightness —"
     end
     local t = {}
@@ -1203,6 +1210,7 @@ function showDetails(p)
     else
         t[#t + 1] = e and (e.status or "Reading worn items…") or "Open the list to read avatars."
     end
+    paint(U.tags, "TextColor3", t[1] == "No tags detected." and "hint" or "accentText")
     U.tags.Text = table.concat(t, "\n\n")
 end
 
@@ -1243,7 +1251,7 @@ function renderItems(p)
         img.Position = UDim2.fromOffset(0, 2)
         img.Size = UDim2.fromOffset(20, 20)
         img.BackgroundTransparency = 1
-        img.Image = thumb("Asset", r.id, 110)
+        img.Image = thumb("Asset", r.id, 150)
         img.Parent = row
         local tag = KNOWN[r.id]
         if not tag and r.nm then
@@ -1485,9 +1493,8 @@ if K then
             if typeof(s.accent) == "Color3" then ACCENT = s.accent end
             accented()
             win.BackgroundColor3 = col("panel")
-            win.BackgroundTransparency = 1 - (tonumber(s.opacity) or .88)
-            winScale.Scale = tonumber(s.scale) or winScale.Scale
-            winStroke.Color = ACCENT
+            win.BackgroundTransparency = winTr(s.opacity)
+            fitScale(s.scale)
             applyTheme()
             renderList()
             if selected then showDetails(selected); renderItems(selected) end
@@ -1516,6 +1523,7 @@ function M.open()
     if M.dead then return end
     M.visible = true
     win.Visible = true
+    if wmH then env.KLWM.raise(wmH) end
     for _, p in ipairs(Players:GetPlayers()) do
         watchPlayer(p)
         analyze(p)

@@ -2,16 +2,16 @@
 -- NAV INDEX (tags are truth; line ranges auto-synced by apply_patch.py)
 -- [BOOT] re-run guard, services, executor shims, keep (bypass state that survives a re-run), connection bookkeeping | env, keep, conn(), softService | deps: none | L29-69
 -- [PORTS] rOSAD link: listen()/send(), env.KLOSAD.ctx.bus | listen, send, K_ctx | deps: BOOT | L71-83
--- [LOOK] rOSAD palette, accent, opacity, animation speed, repaint | THEMES, col(), paint(), opx(), tw(), applyLook() | deps: PORTS | L85-196
--- [KIT] rOSAD widgets: fr, txt, button, toast | fr(), txt(), mkBtn(), toast() | deps: LOOK | L198-289
--- [GUI_ROOT] gui container + old UI cleanup | guiRoot, attach() | deps: BOOT | L291-351
--- [WM] shared window stacking: getgenv().KLWM, a click raises this window above other KL windows | W.reg(), W.raise() | deps: none | L358-400
--- [PANEL] window, title bar, drag, content, placement | panel, execBtn, micBtn, chips, place() | deps: KIT, GUI_ROOT | L353-541
--- [STATE] mode/executed/muted + status text, push() | mode, executed, muted, setExec(), push() | deps: PANEL | L543-596
--- [MIC_HUD] V1 mic hud | ensureMicHud(), syncHud() | deps: STATE | L598-638
--- [BYPASS_ONE] V1 bypass | waitMicUnmuted(), runBypassV1() | deps: STATE | L640-696
--- [BYPASS_TWO] V2 bypass | runBypassV2() | deps: STATE | L698-856
--- [WIRING] buttons, ports commands, show/hide, kill, ENTRY | doCmd(), setOpen(), Kill(), onMute() | deps: all | L858-998
+-- [LOOK] style tokens, rOSAD palette, accent, opacity, animation speed, repaint | ST, new(), THEMES, col(), paint(), opx(), tw(), applyLook() | deps: PORTS | L85-206
+-- [KIT] rOSAD widgets: fr, txt, button, toast | fr(), txt(), mkBtn(), toast() | deps: LOOK | L208-290
+-- [GUI_ROOT] gui container + old UI cleanup | guiRoot, attach() | deps: BOOT | L292-352
+-- [WM] shared window stacking: getgenv().KLWM, a click raises this window above other KL windows | W.reg(), W.raise() | deps: none | L359-401
+-- [PANEL] window, title bar, drag, content, placement | panel, execBtn, micBtn, chips, place() | deps: KIT, GUI_ROOT | L354-517
+-- [STATE] mode/executed/muted + status text, push() | mode, executed, muted, setExec(), push() | deps: PANEL | L519-574
+-- [MIC_HUD] V1 mic hud | ensureMicHud(), syncHud() | deps: STATE | L576-616
+-- [BYPASS_ONE] V1 bypass | waitMicUnmuted(), runBypassV1() | deps: STATE | L618-674
+-- [BYPASS_TWO] V2 bypass | runBypassV2() | deps: STATE | L676-834
+-- [WIRING] buttons, ports commands, show/hide, kill, ENTRY | doCmd(), setOpen(), Kill(), onMute() | deps: all | L836-974
 --=====================================================================
 --  VC Bypasser (KL rOSAD component)
 --  Same bypass core as before (Bypass V1 / Bypass V2 + mic mute handling).
@@ -27,7 +27,7 @@
 --=====================================================================
 
 -- [BOOT]
-local VERSION = "1.1"
+local VERSION = "1.2"
 local env = (getgenv and getgenv()) or _G
 -- re-running while a copy is alive only brings its panel back. Nothing is rebuilt, so the bypass that is already running (mode, mic controller, mute state) is left alone
 local prev = env.KLOSAD_VCB
@@ -84,6 +84,16 @@ end
 
 -- [LOOK]
 local rgb = Color3.fromRGB
+-- new and ST come first: cornerOf and applyLook below use them, and a local declared further down is nil here (that crash left the window an empty black box)
+-- rCtrl: buttons / chips, rPane: windows and big tiles (same two corner sizes rOSAD uses)
+local ST = { rCtrl = 10, rPane = 14, ctrlEdge = 0.8, cardEdge = 0.66, hoverTint = 0.55, press = 0.97,
+	glow = { idle = 1, hover = 0.8, press = 0.62, onIdle = 0.5, onHover = 0.34, onPress = 0.26 } }
+local function new(class, props, parent)
+	local o = Instance.new(class)
+	for k, v in pairs(props or {}) do o[k] = v end
+	if parent then o.Parent = parent end
+	return o
+end
 -- the Dark / Light palettes of rOSAD (only the keys this panel uses): New UI (dark glass) and Legacy UI (classic)
 local THEMES = {
 	Dark = { panel = rgb(16, 16, 20), panelEdge = rgb(81, 75, 89), edge = rgb(81, 75, 89), ctrlOff = rgb(28, 27, 34), btnFill = rgb(37, 36, 43),
@@ -161,7 +171,7 @@ local function cornerOf(o, kind, r)
 	corners[c] = { kind = kind, r = r }
 	return c
 end
-local scaleObj, glowBar, glowTween -- set by PANEL
+local scaleObj -- set by PANEL
 local function applyLook(l)
 	if type(l) == "table" then
 		if THEMES[l.theme] then Look.theme = l.theme end
@@ -198,16 +208,7 @@ end
 -- [KIT]
 local function fs(pt) return math.floor(pt * 4 / 3 * 1.08 + 0.5) end
 local FONT, FONT_B = Enum.Font.SourceSans, Enum.Font.SourceSansSemibold
--- rCtrl: buttons / chips, rPane: windows and big tiles (same two corner sizes rOSAD uses)
-local ST = { rCtrl = 10, rPane = 14, ctrlEdge = 0.8, cardEdge = 0.66, hoverTint = 0.55, press = 0.97,
-	glow = { idle = 1, hover = 0.8, press = 0.62, onIdle = 0.5, onHover = 0.34, onPress = 0.26 } }
 
-local function new(class, props, parent)
-	local o = Instance.new(class)
-	for k, v in pairs(props or {}) do o[k] = v end
-	if parent then o.Parent = parent end
-	return o
-end
 -- frame at design-pixel position; fillKey nil = no fill
 local function fr(parent, x, y, w, h, fillKey, tr, r, strokeKey, st, str)
 	local f = new("Frame", { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BorderSizePixel = 0,
@@ -351,7 +352,7 @@ end
 -- [/GUI_ROOT]
 
 -- [PANEL]
-local W, H = 300, 190
+local W, H = 320, 232 -- New UI; layoutPanel() switches to 300 x 190 for Legacy UI
 local ICONS = { mic = "rbxasset://textures/ui/VoiceChat/MicLight/Unmuted0.png", micoff = "rbxasset://textures/ui/VoiceChat/MicLight/Muted.png" }
 local NOTES = { "Not supported on Xeno or Solara", "Second VCB" }
 
@@ -410,49 +411,18 @@ cornerOf(panel, "pane", ST.rPane)
 paint(new("UIStroke", { Thickness = 1, Transparency = 0.2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, panel), "Color", "panelEdge")
 if KL and KL.S and KL.S.halo then KL.S.halo(panel, ST.rPane) end -- rOSAD draws the glow and the lit edge, and keeps them in step
 scaleObj = new("UIScale", {}, panel)
-WM.reg(panelGui, nil, panel)
+local wmH = WM.reg(panelGui, nil, panel)
 relook.panel = function()
-	panel.BackgroundTransparency = 1 - Look.opacity
-	for _, d in ipairs(panel:GetChildren()) do
-		if d:GetAttribute("deco") then d.Visible = newUI and Look.theme == "Dark" end
-	end
+	panel.BackgroundTransparency = KL and KL.S and KL.S.winTr and KL.S.winTr() or 1 - Look.opacity -- the same window fill as every rOSAD window
 end
 
--- soft depth like rOSAD's panel: black fading out from the top, white fading in toward the bottom (dark mode only)
-local function wash(bottom, tr)
-	local f = new("Frame", { Size = UDim2.fromScale(1, 1), BorderSizePixel = 0, BackgroundColor3 = bottom and Color3.new(1, 1, 1) or Color3.new(0, 0, 0), Interactable = false, ZIndex = 150 }, panel)
-	f:SetAttribute("deco", true)
-	cornerOf(f, "pane", ST.rPane)
-	new("UIGradient", { Rotation = 90, Transparency = bottom and NumberSequence.new(1, tr) or NumberSequence.new(tr, 1) }, f)
-	return f
-end
-wash(false, 0.7)
-wash(true, 0.93)
-
--- the accent comet along the top edge (rOSAD's panel has the same one); stops with animations off or Glow Opacity 0
-glowBar = fr(panel, 14, 0, W - 28, 2, "accent", 0)
-glowBar.ZIndex = 152
-local gg = new("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0), NumberSequenceKeypoint.new(1, 1) }), Offset = Vector2.new(-1, 0) }, glowBar)
-glowTween = TweenService:Create(gg, TweenInfo.new(5, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1), { Offset = Vector2.new(1, 0) })
-local function syncGlowBar()
-	local on = newUI and Look.glow > 0 and Look.theme == "Dark"
-	glowBar.Visible = on
-	if on and Look.anim ~= 0 and panel.Visible then glowTween:Play() else glowTween:Pause() end
-end
-relook.glowBar = syncGlowBar
-
--- title bar: ">" in the accent, like ">KL rOSAD". New UI adds a brand pill, a header rule and an accent segment.
-local titleBar = new("Frame", { Name = "TitleBar", Size = UDim2.new(1, 0, 0, 36), BackgroundTransparency = 1, ZIndex = 151 }, panel)
-local tpill = fr(titleBar, 8, 5, 186, 26, "ctrlOff", 0.55, ST.rCtrl, "edge", 1, 0.8)
-tpill.ZIndex = 151
-local hrule = fr(titleBar, 10, 35, W - 20, 1, "edge", 0.6)
-hrule.ZIndex = 151
-local hseg = fr(titleBar, 18, 34, 44, 2, "accent", 0)
-hseg.ZIndex = 152
-local title = txt(titleBar, "", 11, "text", 16, 0, 180, 36, { RichText = true, TextYAlignment = Enum.TextYAlignment.Center, ZIndex = 152 })
+-- title bar: ">" in the accent, like ">KL rOSAD"
+local titleBar = new("Frame", { Name = "TitleBar", Size = UDim2.new(1, 0, 0, 44), BackgroundTransparency = 1, ZIndex = 151 }, panel)
+local hrule = fr(titleBar, 14, 43, W - 28, 1, "edge", 0.7)
+local title = txt(titleBar, "", 12, "text", 16, 0, 200, 44, { RichText = true, TextYAlignment = Enum.TextYAlignment.Center, ZIndex = 152 })
 title.Font = FONT_B
 relook.title = function() title.Text = '<font color="' .. hex(Look.accent) .. '">&gt;</font>VC Bypasser' end
-local closeBtn = mkBtn(titleBar, W - 34, 7, 22, 22, "", "ghost", nil, 11)
+local closeBtn = mkBtn(titleBar, W - 38, 10, 24, 24, "", "ghost", nil, 12)
 for _, rot in ipairs({ 45, -45 }) do -- a crisp X without font glyphs
 	local bar = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(10, 2), BorderSizePixel = 0, Rotation = rot, Interactable = false }, closeBtn.b)
 	paint(bar, "BackgroundColor3", "text")
@@ -483,47 +453,54 @@ do
 	end)
 end
 
--- content sits on rOSAD's darkening veil
-local inner = fr(panel, 10, 40, W - 20, H - 50, "glass", 0.75, ST.rPane, "edge", 1, ST.cardEdge)
+-- New UI, top to bottom: status card, version switch, what the picked version needs, Execute + mic. Legacy UI keeps its own order on the darkening veil
+local inner = fr(panel, 0, 44, W, H - 44, "glass", 0.75, ST.rPane, "edge", 1, ST.cardEdge)
 inner.ZIndex = 151
-local IW = W - 20
-local chipW = (IW - 24 - 8) / 2
--- section cards (New UI) are always created, so switching mode live can show/hide them safely
-local chipCard = fr(inner, 8, 8, IW - 16, 60, "ctrlOff", 0.5, ST.rCtrl, "edge", 1, 0.8)
-chipCard.ZIndex = 0
-local statusCard = fr(inner, 8, 110, IW - 16, 24, "ctrlOff", 0.55, ST.rCtrl, "edge", 1, 0.8)
-statusCard.ZIndex = 0
-local verCap = txt(inner, "BYPASS VERSION", 7.5, "hint", 14, 13, 120, 10, { Font = FONT_B })
-local chip1 = mkBtn(inner, 12, 12, chipW, 28, "Bypass V1", "ctrlOn", function() end)
-local chip2 = mkBtn(inner, 12 + chipW + 8, 12, chipW, 28, "Bypass V2", "ctrlOff", function() end)
-local execBtn = mkBtn(inner, 12, 50, IW - 24 - 42, 34, "Execute Bypass", "primary", function() end)
-local micBtn = mkBtn(inner, IW - 12 - 34, 50, 34, 34, "", "secondary", function() end, 17)
-local micIcon = new("ImageLabel", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(26, 26),
+local statusCard = fr(inner, 12, 10, W - 24, 54, "glass", 0.6, ST.rCtrl, "edge", 1, 0.8)
+local statusDot = fr(inner, 26, 25, 8, 8, "accent", 0, 4)
+local status = txt(inner, "Idle", 11, "sub", 42, 18, W - 130, 20, { Font = FONT_B, TextYAlignment = Enum.TextYAlignment.Center, TextTruncate = Enum.TextTruncate.AtEnd })
+local help = txt(inner, "", 8.5, "sub", 42, 39, W - 68, 16, { TextTruncate = Enum.TextTruncate.AtEnd })
+local micState = txt(inner, "Mic on", 8.5, "hint", W - 96, 18, 70, 20, { TextXAlignment = Enum.TextXAlignment.Right, TextYAlignment = Enum.TextYAlignment.Center })
+local chipCard = fr(inner, 12, 74, W - 24, 36, "glass", 0.6, ST.rCtrl, "edge", 1, 0.8)
+local chip1 = mkBtn(inner, 0, 0, 10, 28, "Bypass V1", "ctrlOn", function() end)
+local chip2 = mkBtn(inner, 0, 0, 10, 28, "Bypass V2", "ctrlOff", function() end)
+local note = txt(inner, NOTES[1], 8.5, "hint", 14, 116, W - 28, 16, { TextTruncate = Enum.TextTruncate.AtEnd })
+local execBtn = mkBtn(inner, 0, 0, 10, 34, "Execute Bypass", "primary", function() end)
+local micBtn = mkBtn(inner, 0, 0, 34, 34, "", "secondary", function() end)
+local micIcon = new("ImageLabel", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(24, 24),
 	BackgroundTransparency = 1, Image = ICONS.mic, ScaleType = Enum.ScaleType.Fit, Interactable = false }, micBtn.b)
 paint(micIcon, "ImageColor3", "text")
-local note = txt(inner, NOTES[1], 9, "sub", 14, 94, IW - 28, 16, { TextTruncate = Enum.TextTruncate.AtEnd })
-local statusDot = fr(inner, 14, 116, 6, 6, "accent", 0, 3)
-local status = txt(inner, "Idle", 9, "sub", 26, 111, IW - 40, 16, { TextYAlignment = Enum.TextYAlignment.Center, TextTruncate = Enum.TextTruncate.AtEnd })
 
-local function layoutPanel()
-	-- title bar decorations
-	tpill.Visible, hrule.Visible, hseg.Visible = newUI, newUI, newUI
-	-- version selector block
-	chipCard.Visible, statusCard.Visible, verCap.Visible = newUI, newUI, newUI
-	local cy = newUI and 24 or 12
-	chip1.b.Position, chip1.b.Size = UDim2.fromOffset(12, cy), UDim2.fromOffset(chipW, 26)
-	chip2.b.Position, chip2.b.Size = UDim2.fromOffset(12 + chipW + 8, cy), UDim2.fromOffset(chipW, 26)
-	note.Position = UDim2.fromOffset(newUI and 14 or 14, newUI and 52 or 94)
-	-- primary action row
-	local ey, eh = newUI and 74 or 50, newUI and 32 or 34
-	execBtn.b.Position, execBtn.b.Size = UDim2.fromOffset(12, ey), UDim2.fromOffset(IW - 24 - 42, eh)
-	micBtn.b.Position, micBtn.b.Size = UDim2.fromOffset(IW - 12 - 34, ey), UDim2.fromOffset(34, eh)
-	-- status line
-	statusDot.Position = UDim2.fromOffset(14, newUI and 119 or 116)
-	status.Position = UDim2.fromOffset(26, newUI and 114 or 111)
-	status.Size = UDim2.fromOffset(IW - 40, 16)
+
+local function at(o, x, y, w, h) o.Position, o.Size = UDim2.fromOffset(x, y), UDim2.fromOffset(w, h) end
+local function layoutPanel() -- both layouts use the same objects, so switching the mode live keeps every state
+	W, H = newUI and 320 or 300, newUI and 232 or 190
+	panel.Size = UDim2.fromOffset(W, H)
+	local head = newUI and 44 or 36
+	titleBar.Size = UDim2.new(1, 0, 0, head)
+	at(title, 16, 0, 200, head)
+	closeBtn.b.Position = UDim2.fromOffset(W - (newUI and 38 or 34), newUI and 10 or 6)
+	hrule.Visible, statusCard.Visible, chipCard.Visible, help.Visible, micState.Visible = newUI, newUI, newUI, newUI, newUI
+	inner.BackgroundTransparency = newUI and 1 or opx(0.75)
+	inner:FindFirstChildOfClass("UIStroke").Enabled = not newUI
+	if newUI then
+		at(inner, 0, 44, W, H - 44)
+		at(statusDot, 26, 24, 8, 8); at(status, 42, 18, W - 130, 20)
+		local cw = (W - 24 - 8 - 4) / 2
+		at(chip1.b, 16, 78, cw, 28); at(chip2.b, 20 + cw, 78, cw, 28)
+		at(note, 14, 115, W - 28, 16)
+		at(execBtn.b, 12, 140, W - 24 - 42, 34); at(micBtn.b, W - 46, 140, 34, 34)
+	else
+		at(inner, 10, 40, W - 20, H - 50)
+		local iw = W - 20
+		local cw = (iw - 32) / 2
+		at(chip1.b, 12, 12, cw, 28); at(chip2.b, 20 + cw, 12, cw, 28)
+		at(execBtn.b, 12, 50, iw - 66, 34); at(micBtn.b, iw - 46, 50, 34, 34)
+		at(note, 14, 94, iw - 28, 16)
+		at(statusDot, 14, 116, 6, 6); at(status, 26, 111, iw - 40, 16)
+	end
 end
-relook.layout = layoutPanel
+
 
 local function place()
 	local cam = workspace.CurrentCamera
@@ -536,8 +513,7 @@ local function place()
 		panel.Position = UDim2.new(0.5, 0, 0, topInset + (isMobile and 8 or 12))
 	end
 end
-relook.place = place
-relook.layoutPanel = layoutPanel
+relook.layout = function() layoutPanel(); place() end
 -- [/PANEL]
 
 -- [STATE]
@@ -549,8 +525,8 @@ local function push()
 	keep.mode, keep.executed, keep.muted = mode, executed, muted
 	send("vcb:state", { open = panel.Visible, version = version, mode = mode, executed = executed, muted = muted, busy = busy })
 end
-local function setStatus(text, accent)
-	status.Text = text
+local function setStatus(text, accent, more) -- more = the second line of the New UI status card: what to do now
+	status.Text, help.Text = text, more
 	paint(status, "TextColor3", accent and "accentText" or "sub")
 	paint(statusDot, "BackgroundColor3", accent and "accent" or "edge")
 end
@@ -560,17 +536,17 @@ local function setExec(state)
 		busy = true
 		execBtn.text("BYPASSING...")
 		execBtn.set("ctrlOff"); execBtn.enable(false)
-		setStatus("Working: follow the prompts", true)
+		setStatus("Working: follow the prompts", true, "Keep the mic unmuted and talk")
 	elseif state == "done" then
 		busy = false
 		execBtn.text("BYPASSED")
 		execBtn.set("ctrlOn"); execBtn.enable(true)
-		setStatus("Bypass " .. string.upper(mode or "?") .. " active", true)
+		setStatus("Bypass " .. string.upper(mode or "?") .. " active", true, "Rejoin to use the other version")
 	else
 		busy = false
 		execBtn.text("Execute Bypass")
 		execBtn.set("primary"); execBtn.enable(true)
-		setStatus("Idle", false)
+		setStatus("Idle", false, "Unmute, talk for 5 seconds, then execute")
 	end
 	push()
 end
@@ -578,6 +554,8 @@ local function applyMicVisual(isMuted)
 	micIcon.Image = isMuted and ICONS.micoff or ICONS.mic
 	paint(micIcon, "ImageColor3", isMuted and "danger" or "text")
 	micBtn.set(isMuted and "danger" or "secondary")
+	micState.Text = isMuted and "Mic muted" or "Mic on"
+	paint(micState, "TextColor3", isMuted and "danger" or "hint")
 end
 local function selectVersion(index)
 	version = index
@@ -922,10 +900,8 @@ function setOpen(open)
 	panel.Visible = open
 	showPill(not open)
 	if open then
+		WM.raise(wmH) -- started from rOSAD the window used to open behind the main panel (DisplayOrder 180 against 10000)
 		task.defer(place)
-		syncGlowBar()
-	else
-		glowTween:Pause()
 	end
 	push()
 end
@@ -936,7 +912,7 @@ local function Kill()
 	alive = false
 	for _, c in ipairs(conns) do pcall(function() c:Disconnect() end) end
 	for _, u in ipairs(unlisten) do pcall(u) end
-	pcall(function() glowTween:Cancel() end)
+
 	for _, g in ipairs(guis) do pcall(function() g:Destroy() end) end
 	if keep.onMute == onMute then keep.onMute = nil end
 	if env.KLOSAD_VCB and env.KLOSAD_VCB.Kill == Kill then env.KLOSAD_VCB = nil end
