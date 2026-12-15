@@ -2,25 +2,25 @@
 -- [BOOT] scale, services, single-instance guard, bind/px/new/tween | S, bind(), px(), new(), tween() | deps: none | L28-83
 -- [THEME] colors, fonts, panel/inner/outline tokens | WHITE, ACCENT, PANEL, INNER, OUTLINE, F_* | deps: BOOT | L85-140
 -- [SETTINGS] settings file load/save | settings, save(), box, fullText | deps: BOOT | L144-179
--- [GUIROOT] ScreenGui root, screenSize, zTop, overFrame | gui, screenSize(), front(), overFrame() | deps: SETTINGS | L181-209
--- [PANELS] panel frame, pop/fade, drag | newPanel(), setTL(), popOpen(), fadeClose(), makeDrag() | deps: GUIROOT | L211-322
--- [WIDGETS] box2, label, icon, inner, window buttons, scrollbar | box2(), label(), inner(), xButton(), minButton(), scrollbar() | deps: PANELS | L324-490
--- [HIGHLIGHT] Lua syntax highlighter | highlight() | deps: none | L492-556
--- [LOGSTATE] log queue, unread dot | emit(), updateDot(), stamp() | deps: WIDGETS | L558-589
--- [KEEP] keep executor after teleport, auto re-join, server hop | queueSelf(), findServer() | deps: LOGSTATE, SETTINGS | L591-656
--- [EXEC_PANEL] executor panel, title morph, header, window buttons | ex, titleMorph(), minBtn, closeBtn | deps: PANELS, WIDGETS | L658-714
--- [WINMODEL] script model: head lines + window + tail lines, unit tested | newDoc(), lineStart(), cut() | deps: none | L716-826
--- [EDITOR] windowed + culled code editor, whole-script selection (Ctrl+A, drag, shift+click, Ctrl+Home/End) | box, doc, sf, setWindow(), renderSlice(), onEdited(), syncNative() | deps: EXEC_PANEL, HIGHLIGHT, WINMODEL | L828-1268
--- [EXEC_BTNS] bottom row buttons settings / logs / run | gearBtn, logsBtn, runBtn, dot | deps: EXEC_PANEL | L1270-1303
--- [TABS] script tabs, Chrome style: shrinking equal tabs, drag to reorder, x / middle-click close, double-click rename, + after the last tab, scrolls when crowded | sync(), layout(), addTab(), closeTab(), ex.loadText | deps: EDITOR, EXEC_BTNS | L1305-1756
--- [LOGS] logs panel, log list, LogService hook | logsP, pushLine() | deps: WIDGETS, LOGSTATE | L1758-1850
--- [SETTINGS_UI] settings panel with its toggles | setP | deps: WIDGETS, SETTINGS | L1852-1907
--- [PLACE] open / place panels | place(), toggleLogs(), toggleSettings() | deps: LOGS, SETTINGS_UI | L1909-1934
--- [RUN] run the script | run() | deps: EDITOR | L1936-1954
--- [WINDOW] minimize / restore / close, header drag | minimize(), restore(), closeExecutor(), api | deps: all | L1956-2082
--- [ENTRY] startup | popOpen(ex) | deps: all | L2084-2088
+-- [GUIROOT] ScreenGui root, screenSize, zTop, overFrame | gui, screenSize(), front(), mousePos(), overFrame() | deps: SETTINGS | L181-212
+-- [PANELS] panel frame, pop/fade, drag | newPanel(), setTL(), popOpen(), fadeClose(), makeDrag() | deps: GUIROOT | L214-325
+-- [WIDGETS] box2, label, icon, inner, window buttons, scrollbar | box2(), label(), inner(), xButton(), minButton(), scrollbar() | deps: PANELS | L327-493
+-- [HIGHLIGHT] Lua syntax highlighter | highlight(src, state) | deps: none | L495-564
+-- [LOGSTATE] log queue, unread dot | emit(), updateDot(), stamp() | deps: WIDGETS | L566-597
+-- [KEEP] keep executor after teleport, auto re-join, server hop | queueSelf(), findServer() | deps: LOGSTATE, SETTINGS | L599-664
+-- [EXEC_PANEL] executor panel, title morph, header, window buttons | ex, titleMorph(), minBtn, closeBtn | deps: PANELS, WIDGETS | L666-722
+-- [WINMODEL] script model: array of lines, edits, undo / redo, long comment / string state | newDoc(), doc:replace(), doc:step(), doc:slice(), doc:state() | deps: none | L724-838
+-- [EDITOR] windowed + culled code editor, whole-script selection (Ctrl+A, drag, shift+click, Ctrl+Home/End) | box, doc, sf, setWindow(), renderSlice(), takeEdit(), syncNative() | deps: EXEC_PANEL, HIGHLIGHT, WINMODEL | L840-1296
+-- [EXEC_BTNS] bottom row buttons settings / logs / run | gearBtn, logsBtn, runBtn, dot | deps: EXEC_PANEL | L1298-1331
+-- [TABS] script tabs, Chrome style: shrinking equal tabs, drag to reorder, x / middle-click close, double-click rename, + after the last tab, scrolls when crowded | sync(), layout(), addTab(), closeTab(), ex.loadText | deps: EDITOR, EXEC_BTNS | L1333-1784
+-- [LOGS] logs panel, log list, LogService hook | logsP, pushLine() | deps: WIDGETS, LOGSTATE | L1786-1878
+-- [SETTINGS_UI] settings panel with its toggles | setP | deps: WIDGETS, SETTINGS | L1880-1935
+-- [PLACE] open / place panels | place(), toggleLogs(), toggleSettings() | deps: LOGS, SETTINGS_UI | L1937-1962
+-- [RUN] run the script | run() | deps: EDITOR | L1964-1982
+-- [WINDOW] minimize / restore / close, header drag | minimize(), restore(), closeExecutor(), api | deps: all | L1984-2110
+-- [ENTRY] startup | popOpen(ex) | deps: all | L2112-2116
 
---// >kelsec v1.3.1 : LocalScript executor (1.1: script tabs, follows rOSAD's accent; 1.2: Chrome-style tabs; 1.3: rOSAD window style, Light theme, window stacking)
+--// >kelsec v1.4 : LocalScript executor (1.1: script tabs, follows rOSAD's accent; 1.2: Chrome-style tabs; 1.3: rOSAD window style, Light theme, window stacking; 1.4: new editor core)
 --// All sizes are the deck's 1080p pixels (1 slide inch = 144 px).
 --// Save this file as "kelsec.lua" in your executor's workspace folder if you want
 --// "Keep executor between sessions" to work (it re-loads that file after a teleport).
@@ -170,7 +170,7 @@ end
 settings.code = nil
 settings.active = math.clamp(math.floor(tonumber(settings.active) or 1), 1, #settings.tabs)
 
-local box, doc, fullText -- editor TextBox; doc = the script model: lines above / below the TextBox window (assigned below)
+local box, doc, fullText -- editor TextBox; doc = the script model, an array of lines (assigned below)
 local function save()
 	if not writefile then return end
 	if fullText then settings.tabs[settings.active].code = fullText() end
@@ -202,8 +202,11 @@ local function front(p)
 	zTop += 1 p.root.ZIndex = zTop
 end
 
+local function mousePos() -- GetMouseLocation counts Roblox's top bar, AbsolutePosition does not: a drag selected five lines too low
+	return UIS:GetMouseLocation() - GuiService:GetGuiInset()
+end
 local function overFrame(f)
-	local m, p, s = UIS:GetMouseLocation(), f.AbsolutePosition, f.AbsoluteSize
+	local m, p, s = mousePos(), f.AbsolutePosition, f.AbsoluteSize
 	return m.X >= p.X and m.X <= p.X + s.X and m.Y >= p.Y and m.Y <= p.Y + s.Y
 end
 -- [/GUIROOT]
@@ -499,13 +502,18 @@ local BI = set({ "game", "workspace", "script", "self", "shared", "_G", "_VERSIO
 local H = { kw = "#5AA6E0", bi = "#4EC9B0", fn = "#DCDCAA", str = "#CE9178", num = "#B5CEA8", com = "#6A9955" }
 local ESC = { ["&"] = "&amp;", ["<"] = "&lt;", [">"] = "&gt;", ['"'] = "&quot;", ["'"] = "&apos;" }
 
-function highlight(src)
+function highlight(src, st) -- st = the long comment / string that is already open at the start (Doc:state)
 	local out, n, i = {}, #src, 1
 	local function put(col, s)
 		if s and s ~= "" then
 			s = s:gsub("[&<>\"']", ESC)
 			out[#out + 1] = col and ('<font color="' .. col .. '">' .. s .. "</font>") or s
 		end
+	end
+	if st then
+		local _, e = src:find(st:sub(2), 1, true)
+		put(st:sub(1, 1) == "c" and H.com or H.str, src:sub(1, e or n))
+		i = (e or n) + 1
 	end
 	while i <= n do
 		local c = src:sub(i, i)
@@ -704,7 +712,7 @@ end
 repaintAdd(function() for i = 2, #chars do chars[i].TextColor3 = INK end end)
 local rule = box2(content, 12, 40, 624, 1, { BackgroundColor3 = EDGE, BackgroundTransparency = 0.6 })
 repaintAdd(function() rule.BackgroundColor3 = EDGE end)
-local verLbl = label(content, "v1.3.1", 14 + 7 * cwE / S + 6, 13, 60, 15, F_CODE, 11, Color3.fromRGB(128, 128, 128))
+local verLbl = label(content, "v1.4", 14 + 7 * cwE / S + 6, 13, 60, 15, F_CODE, 11, Color3.fromRGB(128, 128, 128))
 repaintAdd(function() verLbl.TextColor3 = PAL.INK and Color3.fromRGB(107, 103, 103) or PAL.GLASS and Color3.fromRGB(158, 156, 168) or Color3.fromRGB(128, 128, 128) end)()
 local header = box2(content, 0, 0, 560, 40, { BackgroundTransparency = 1 })
 
@@ -714,287 +722,291 @@ local closeBtn = xButton(content, 622, 20)
 -- [/EXEC_PANEL]
 
 -- [WINMODEL]
--- pure script model of the windowed editor (no Roblox objects, so test_winmodel.lua can run it on its own).
--- The whole script = head lines + the window (what the TextBox holds) + tail lines. Moving the window only moves the lines
--- it passes over, so scrolling through a huge script never re-copies the script.
-local function lineStart(s, a) -- byte where line a starts; stops at the last line if the script has fewer
-	local pos, ln = 1, 1
-	while ln < a do
-		local p = s:find("\n", pos, true)
-		if not p then break end
-		pos, ln = p + 1, ln + 1
-	end
-	return pos, ln
-end
-
--- the n lines of s that start at line a: returns head, window, tail (head .. window .. tail == s) and the lines in head
-local function cut(s, a, n)
-	local from, la = lineStart(s, a)
-	local stop, q = nil, from
-	for _ = 1, math.max(n, 1) do
-		stop = s:find("\n", q, true)
-		if not stop then break end
-		q = stop + 1
-	end
-	return s:sub(1, from - 1), s:sub(from, (stop or #s + 1) - 1), stop and s:sub(stop) or "", la - 1
-end
+-- the script itself: an array of lines (no Roblox objects, so it runs on its own in a test). A place in the script is (line, byte column).
+-- The editor's TextBox only ever holds a few of these lines, so neither the size of the script nor Roblox's 200,000 character limit on
+-- TextBox.Text matters.
+local Doc = {}
+Doc.__index = Doc
 
 local function split(s)
 	local t, n = {}, 0
 	for line in (s .. "\n"):gmatch("(.-)\n") do
-		n = n + 1
+		n += 1
 		t[n] = line
 	end
 	return t
 end
+-- line ends and tabs the way the editor keeps them (4 spaces, so the monospace caret math stays exact)
+local function norm(s) return (s:gsub("\r\n?", "\n"):gsub("\t", "    ")) end
 
-local Doc = {}
-Doc.__index = Doc
--- H = head lines, T = tail lines in reverse (T[#T] is the first tail line), hLen / tLen = their bytes with one "\n" each
-local function newDoc() return setmetatable({ H = {}, T = {}, hLen = 0, tLen = 0 }, Doc) end
-
--- moves the window to the n lines that start at line a (clamped) and returns the new window text. win = the current window text
-function Doc:reframe(win, a, n)
-	local H, T, W = self.H, self.T, split(win)
-	local hN, wN, tN = #H, #W, #T
-	local total = hN + wN + tN
-	a = math.max(1, math.min(a, total))
-	local b = math.min(a + math.max(n, 1) - 1, total)
-	local function line(i) -- line i of the script as it is now
-		if i <= hN then return H[i] end
-		if i <= hN + wN then return W[i - hN] end
-		return T[tN - (i - hN - wN) + 1]
+-- the open long comment / string at the end of line s: "c" or "s" plus the bracket that closes it, false = none. st = the same for its start
+local function lexLine(s, st)
+	local i = 1
+	if st then
+		local _, e = s:find(st:sub(2), 1, true)
+		if not e then return st end
+		i = e + 1
+	elseif not (s:find("[[", 1, true) or s:find("[=", 1, true)) then
+		return false
 	end
-	local nw, grow, push = {}, {}, {}
-	for i = a, b do nw[#nw + 1] = line(i) end
-	for i = hN + 1, a - 1 do grow[#grow + 1] = line(i) end -- head grows: window lines (or tail lines) it passed over
-	for i = hN + wN, b + 1, -1 do push[#push + 1] = line(i) end -- tail grows: lines the window left behind
-	for i = hN, a, -1 do
-		self.hLen = self.hLen - #H[i] - 1
-		H[i] = nil
-	end
-	for _, l in ipairs(grow) do
-		H[#H + 1] = l
-		self.hLen = self.hLen + #l + 1
-	end
-	for _ = 1, b - hN - wN do -- tail shrinks: the window moved down over its first lines
-		local l = T[#T]
-		T[#T] = nil
-		self.tLen = self.tLen - #l - 1
-	end
-	for _, l in ipairs(push) do
-		T[#T + 1] = l
-		self.tLen = self.tLen + #l + 1
-	end
-	return table.concat(nw, "\n")
-end
-
--- whole script as a string
-function Doc:full(win)
-	local parts = {}
-	if #self.H > 0 then parts[1] = table.concat(self.H, "\n") .. "\n" end
-	parts[#parts + 1] = win
-	for i = #self.T, 1, -1 do parts[#parts + 1] = "\n" .. self.T[i] end
-	return table.concat(parts)
-end
-
--- replaces the script by text and returns the window of n lines from line a
-function Doc:load(text, a, n)
-	self.H, self.T, self.hLen, self.tLen = {}, {}, 0, 0
-	return self:reframe(text, a, n)
-end
-
--- line number that holds byte position abs of the whole script (#script + 1 = the end of the last line)
-function Doc:lineAt(win, abs)
-	if abs <= self.hLen then
-		local p = 0
-		for i = 1, #self.H do
-			p = p + #self.H[i] + 1
-			if abs <= p then return i end
+	while true do
+		local p = s:find("[\"'%-%[]", i)
+		if not p then return false end
+		local c = s:sub(p, p)
+		if c == '"' or c == "'" then
+			i = p + 1
+			while true do
+				local q = s:find("[\\" .. c .. "]", i)
+				if not q then return false end
+				i = q + 1
+				if s:sub(q, q) == c then break end
+				i += 1 -- the escaped character
+			end
+		else
+			local com = c == "-"
+			if com and s:sub(p + 1, p + 1) ~= "-" then
+				i = p + 1
+			else
+				local eq = s:match("^%[(=*)%[", com and p + 2 or p)
+				if not eq and com then return false end
+				i = p + 1
+				if eq then
+					local close = "]" .. eq .. "]"
+					local _, e = s:find(close, i, true)
+					if not e then return (com and "c" or "s") .. close end
+					i = e + 1
+				end
+			end
 		end
 	end
-	local rel = abs - self.hLen
-	local wl = select(2, win:gsub("\n", "")) + 1
-	if rel <= #win + 1 then return #self.H + select(2, win:sub(1, rel - 1):gsub("\n", "")) + 1 end
-	local p, line = self.hLen + #win, #self.H + wl
-	for i = #self.T, 1, -1 do
-		p, line = p + #self.T[i] + 1, line + 1
-		if abs <= p + 1 then return line end
+
+end
+
+local function newDoc(s) return setmetatable({ lines = split(norm(s)), st = { false }, valid = 1, undo = {}, redo = {} }, Doc) end
+function Doc:text() return table.concat(self.lines, "\n") end
+function Doc:state(i) -- the long comment / string that is open where line i starts. Worked out once per line, again from an edited line on
+	for k = self.valid, i - 1 do self.st[k + 1] = lexLine(self.lines[k], self.st[k]) end
+	self.valid = math.max(self.valid, i)
+	return self.st[i]
+end
+function Doc:slice(l1, c1, l2, c2) -- the text from (l1, c1) up to, not including, (l2, c2)
+	local L = self.lines
+	if l1 == l2 then return L[l1]:sub(c1, c2 - 1) end
+	local t = table.move(L, l1, l2, 1, table.create(l2 - l1 + 1))
+	t[1], t[#t] = t[1]:sub(c1), L[l2]:sub(1, c2 - 1)
+	return table.concat(t, "\n")
+end
+function Doc:splice(a, n, new) -- puts the lines of new in the place of the n lines from line a; returns those
+	local L = self.lines
+	local old, m, N = table.move(L, a, a + n - 1, 1, table.create(n)), #new, #L
+	if m == n then
+		table.move(new, 1, m, a, L)
+	else
+		local t = table.move(L, 1, a - 1, 1, table.create(N + m - n))
+		table.move(new, 1, m, a, t)
+		self.lines = table.move(L, a + n, N, a + m, t)
 	end
-	return line
+	self.valid = math.min(self.valid, a)
+	return old
+end
+-- replaces (l1, c1) .. (l2, c2) by text and returns where the new text ends. sel = the selection before it { al, ac, cl, cc }, for undo
+function Doc:replace(l1, c1, l2, c2, text, sel, now)
+	local L = self.lines
+	local new, tail = split(text), L[l2]:sub(c2)
+	new[1] = L[l1]:sub(1, c1 - 1) .. new[1]
+	local el, ec = l1 + #new - 1, #new[#new] + 1
+	new[#new] ..= tail
+	local old = self:splice(l1, l2 - l1 + 1, new)
+	local u = self.undo[#self.undo]
+	self.redo = {}
+	if u and u.a == l1 and #u.new == 1 and #new == 1 and #old == 1 and u.new[1] == old[1] and now - u.t < 1 then
+		u.new, u.to, u.t = new, { el, ec, el, ec }, now -- typing in one go is one undo step
+	else
+		table.insert(self.undo, { a = l1, old = old, new = new, from = sel, to = { el, ec, el, ec }, t = now })
+		if #self.undo > 300 then table.remove(self.undo, 1) end
+	end
+	return el, ec
+end
+function Doc:step(back) -- undo (back) / redo: returns the selection to show, nil = nothing to do
+	local u = table.remove(back and self.undo or self.redo)
+	if not u then return nil end
+	self:splice(u.a, back and #u.new or #u.old, back and u.old or u.new)
+	u.t = 0 -- typing after this starts its own step
+	table.insert(back and self.redo or self.undo, u)
+	return back and u.from or u.to
 end
 -- [/WINMODEL]
 
 -- [EDITOR]
-do local function buildEditor() -- its own function = its own 200-local budget, so the editor's ~70 locals don't count against the main chunk
+do local function buildEditor() -- its own function = its own 200-local budget, so the editor's locals don't count against the main chunk
 local ebox = inner(content, 12, 76, 624, 228, true) -- under the 34px tab strip
 local fsC = tpx(15) -- editor text (was 13)
--- the line-number gutter is as wide as 4 digits of the editor font, so it still fits at the bigger text and scale
-local GUT = math.ceil(TextService:GetTextSize("0000", fsC, F_MONO, V2(100000, 100000)).X) + px(10)
-local VW, VH = px(624) - GUT - 1, px(228) -- visible text area
-local gclip = new("Frame", { Size = UDim2.new(0, GUT, 1, 0), BackgroundTransparency = 1, ClipsDescendants = true }, ebox)
--- (fsC is defined with GUT above)
-local TX, TY = px(10), px(6) -- text origin inside the window frame
+local EW, VH = px(624), px(228) -- editor size
+local GUT, VW -- line number column / text area width: setGutter()
+local TX, TY = px(10), px(6) -- text origin inside the canvas
+local gclip = new("Frame", { BackgroundTransparency = 1, ClipsDescendants = true }, ebox)
 local gutter = new("TextLabel", {
-	Position = UDim2.fromOffset(0, TY), Size = UDim2.new(0, GUT - px(6), 0, 0), AutomaticSize = Enum.AutomaticSize.Y,
+	Position = UDim2.fromOffset(0, TY), Size = UDim2.new(1, -px(6), 0, 0), AutomaticSize = Enum.AutomaticSize.Y,
 	BackgroundTransparency = 1, Font = F_MONO, TextSize = fsC, TextColor3 = Color3.fromRGB(0x78, 0x78, 0x80),
 	TextXAlignment = Enum.TextXAlignment.Right, TextYAlignment = Enum.TextYAlignment.Top, Text = "1",
 }, gclip)
-new("Frame", { Position = UDim2.fromOffset(GUT, 0), Size = UDim2.new(0, 1, 1, 0), BackgroundColor3 = WHITE, BackgroundTransparency = 0.88, BorderSizePixel = 0 }, ebox)
+local gline = new("Frame", { Size = UDim2.new(0, 1, 1, 0), BackgroundColor3 = WHITE, BackgroundTransparency = 0.88, BorderSizePixel = 0 }, ebox)
 
--- HOW IT WORKS. The script lives in `doc` (head lines + window + tail lines). The TextBox only holds the window (~180 lines), so
--- a huge script never becomes one giant text object. The ScrollingFrame is as tall as the whole script, `win` sits at the window's
--- line, and only the lines in view are coloured / numbered / selected (culling). The selection and caret are kept as byte
--- positions in the WHOLE script (aA / cA), so a selection can span any number of windows; the TextBox's own selection only mirrors
--- the part inside the window. Edits that reach outside the window rebuild the script from those positions.
+-- HOW IT WORKS. The script lives in `doc` (an array of lines) and everything you see is drawn from it: colours, numbers, selection, caret,
+-- only for the lines in view. The TextBox is invisible and only takes the input. It holds a window of ~180 lines around the view or the
+-- caret; whatever the user does to that text is found by comparing it with what we put there, and goes into doc. The selection is kept as
+-- places in doc (aL, aC = anchor, cL, cC = caret), so it can span any number of windows.
 local sf = new("ScrollingFrame", {
-	Position = UDim2.fromOffset(GUT + 1, 0), Size = UDim2.new(1, -(GUT + 1), 1, 0), BackgroundTransparency = 1, BorderSizePixel = 0,
-	ScrollBarThickness = 0, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.None,
+	BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 0, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.None,
 	ScrollingDirection = Enum.ScrollingDirection.XY, ElasticBehavior = Enum.ElasticBehavior.Never,
 }, ebox)
-local win = new("Frame", { Name = "Window", Size = UDim2.new(), BackgroundTransparency = 1 }, sf)
+
 
 -- exact font metrics (measured over long strings so rounding can't drift on long lines / many lines)
 local ADV = TextService:GetTextSize(("A"):rep(200), fsC, F_MONO, V2(100000, 100000)).X / 200
 local PITCH = TextService:GetTextSize(("A\n"):rep(100) .. "A", fsC, F_MONO, V2(100000, 100000)).Y / 101
 local lineH = math.floor(PITCH + 0.5)
-local function textW(s) return (utf8.len(s) or #s) * ADV end
+
 local function rnd(n) return math.floor(n + 0.5) end
-local function count(s) return select(2, s:gsub("\n", "")) end
+
 
 -- lines kept above / below the view, window size that forces a re-cut (a paste), margin before the view reaches the window edge,
 -- lines drawn around the view
 local WIN_BUF, WIN_MAX, WIN_MARGIN, SLICE_BUF = 80, 400, 30, 8
 local ROWS = math.ceil(VH / PITCH) + 1 -- lines in view
--- the saved script may hold tabs / CRLF from an older version or a paste: normalise it like typing does
-local startText = settings.tabs[settings.active].code:gsub("\r\n?", "\n"):gsub("\t", "    ")
-doc = newDoc()
-local win0 = doc:load(startText, 1, ROWS + 2 * WIN_BUF)
-local hN, tN, wN, winY = #doc.H, #doc.T, count(win0) + 1, 0 -- lines above / below / inside the window, window top in the canvas
--- shortcut: the canvas width only ever grows (longest line seen so far), when to upgrade: keep a per-line length index
-local maxCols = 0
-for line in (startText .. "\n"):gmatch("(.-)\n") do
-	if #line > maxCols then maxCols = #line end
-end
+-- a longer line (an obfuscated script on one line) is shown shortened: drawing it whole freezes Roblox, and over 200,000 characters it can't be in a TextBox at all
+local LINE_MAX, TEXT_MAX = 8000, 190000
+local function disp(s) return #s <= LINE_MAX and s or ("%s  --[[ ... %d characters in this line, shortened here ]]"):format(s:sub(1, utf8.offset(s, 0, 201) - 1), #s) end
 
+doc = newDoc(settings.tabs[settings.active].code)
+fullText = function() return doc:text() end
 box = new("TextBox", {
-	Position = UDim2.fromOffset(TX, TY), Size = UDim2.fromOffset(VW - TX, VH - TY), AutomaticSize = Enum.AutomaticSize.XY,
-	BackgroundTransparency = 1, ClearTextOnFocus = false, MultiLine = true, TextWrapped = false, Font = F_MONO, TextSize = fsC,
-	TextColor3 = WHITE, TextTransparency = 1, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
-	Text = win0,
-}, win)
-fullText = function() return doc:full(box.Text) end
+	AutomaticSize = Enum.AutomaticSize.XY, BackgroundTransparency = 1, ClearTextOnFocus = false, MultiLine = true, TextWrapped = false,
+	Font = F_MONO, TextSize = fsC, TextColor3 = WHITE, TextTransparency = 1, TextXAlignment = Enum.TextXAlignment.Left,
+	TextYAlignment = Enum.TextYAlignment.Top, Text = "",
+}, sf)
 local hl = new("TextLabel", {
-	Position = box.Position, Size = UDim2.new(), AutomaticSize = Enum.AutomaticSize.XY, BackgroundTransparency = 1, RichText = true,
+	Size = UDim2.new(), AutomaticSize = Enum.AutomaticSize.XY, BackgroundTransparency = 1, RichText = true,
 	Font = F_MONO, TextSize = fsC, TextColor3 = Color3.fromRGB(0xD4, 0xD4, 0xD4), TextWrapped = false,
 	TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 3,
-}, win)
-local caret = new("Frame", { Name = "Caret", Size = UDim2.fromOffset(2, lineH), BackgroundColor3 = WHITE, BorderSizePixel = 0, Visible = false, ZIndex = 4 }, win)
+}, sf)
+local caret = new("Frame", { Name = "Caret", Size = UDim2.fromOffset(2, lineH), BackgroundColor3 = WHITE, BorderSizePixel = 0, Visible = false, ZIndex = 4 }, sf)
 
 local barHost = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 5 }, ebox)
 scrollbar(sf, true, barHost)
 scrollbar(sf, false, barHost)
 
 ---------------- state
-local aA, cA = 1, 1 -- selection anchor / caret: byte positions in the whole script
+local aL, aC, cL, cC = 1, 1, 1, 1 -- selection anchor / caret
+local winA, winN = 1, 0 -- first line / number of lines in the TextBox
+local shown = "" -- the text we last saw in the TextBox
 local mirC, mirS = -1, -1 -- TextBox cursor / selection as we last wrote or read them (tells us when the user changed them)
-local lastText = win0 -- window text we last saw
-local internal, hlPending = false, false -- internal: we are assigning box.Text ourselves
-local pressed, dragging, pressAt, dragT = false, false, V2(0, 0), 0
-local hold, dirty, follow = 0, false, false -- hold: frames we keep re-writing the selection after a command; dirty: redraw; follow: scroll to caret
-local undoSnap, redoSnap -- { whole script, anchor, caret } from before the last edit that reached outside the window
--- shortcut: undo of such an edit works until you type again (the TextBox undo can't see text outside its window), when to upgrade: own undo stack
-local c0, c1 = 0, -1 -- window lines currently drawn
-local lastMove, caretOn = os.clock(), false
-local setWindow, updateCaret, onEdited, syncNative
 
-local function toWin(a) return math.clamp(a - doc.hLen, 1, #box.Text + 1) end
--- writes the whole-script selection into the TextBox (the part that falls inside the window)
-local function mirror()
-	local lc, ls = toWin(cA), toWin(aA)
-	if aA == cA or lc == ls then ls = -1 end
+local pressed, dragging, pressAt, dragT = false, false, V2(0, 0), 0
+local hold, dirty, follow = 0, false, 0 -- hold: frames we keep re-writing the selection after a command; dirty: redraw; follow: frames we may still need to scroll to the caret
+local c0, c1 = 0, -1 -- lines currently drawn
+local maxCols, digits = 0, 0
+local lastMove, caretOn, queued = os.clock(), false, false
+local takeEdit
+
+local function ordered() -- the selection, first place first
+	if aL < cL or (aL == cL and aC <= cC) then return aL, aC, cL, cC end
+	return cL, cC, aL, aC
+end
+-- place in the script -> byte in the TextBox (its start / end when the place is outside the window), and back
+local function toBox(l, c)
+	if l < winA then return 1 end
+	if l >= winA + winN then return #shown + 1 end
+	local p = 1
+	for k = winA, l - 1 do p += #disp(doc.lines[k]) + 1 end
+	return p + math.min(c, #disp(doc.lines[l]) + 1) - 1
+end
+local function fromBox(p)
+	for k = winA, winA + winN - 1 do
+		local n = #disp(doc.lines[k])
+		if p <= n + 1 then return k, math.max(p, 1) end
+		p -= n + 1
+	end
+	local l = winA + winN - 1
+	return l, #disp(doc.lines[l]) + 1
+end
+local function mirror() -- writes the selection into the TextBox (the part that falls inside the window)
+	local lc, ls = toBox(cL, cC), toBox(aL, aC)
 	box.CursorPosition = lc
-	box.SelectionStart = ls
+	box.SelectionStart = lc == ls and -1 or ls
 	mirC, mirS = box.CursorPosition, box.SelectionStart
 end
 
----------------- drawing (culled: only the lines in view)
-local function visRange() -- first / last window line in view
-	local top = math.floor((sf.CanvasPosition.Y - winY - TY) / PITCH) + 1
-	return math.max(top, 1), math.min(top + ROWS, wN)
+---------------- drawing (only the lines in view)
+local function visRange() -- first / last line in view
+	local top = math.floor((sf.CanvasPosition.Y - TY) / PITCH) + 1
+	return math.clamp(top, 1, #doc.lines), math.clamp(top + ROWS, 1, #doc.lines)
 end
-
-local function placeGutter()
-	gutter.Position = UDim2.fromOffset(0, winY + TY + rnd((c0 - 1) * PITCH) - sf.CanvasPosition.Y)
-end
+local function placeGutter() gutter.Position = UDim2.fromOffset(0, TY + rnd((c0 - 1) * PITCH) - sf.CanvasPosition.Y) end
 
 local function renderSlice(force)
 	local vt, vb = visRange()
-	if not force and vt >= c0 and vb <= c1 and (c0 == 1 or vt - c0 >= 3) and (c1 == wN or c1 - vb >= 3) then return end
-	local txt = box.Text
-	c0, c1 = math.max(vt - SLICE_BUF, 1), math.min(vb + SLICE_BUF, wN)
-	c0 = math.min(c0, c1)
-	-- shortcut: a long [[ ]] string / comment is only coloured right when it starts inside the window, when to upgrade: carry the lexer state into the window
-	if txt:find("[[", 1, true) or txt:find("[=", 1, true) then c0, c1 = 1, wN end
-	local _, part = cut(txt, c0, c1 - c0 + 1)
-	hl.Text = highlight(part)
+	if not force and vt >= c0 and vb <= c1 and (c0 == 1 or vt - c0 >= 3) and (c1 == #doc.lines or c1 - vb >= 3) then return end
+	c0, c1 = math.max(vt - SLICE_BUF, 1), math.min(vb + SLICE_BUF, #doc.lines)
+	local t, nums = table.create(c1 - c0 + 1), table.create(c1 - c0 + 1)
+	for k = c0, c1 do t[k - c0 + 1], nums[k - c0 + 1] = disp(doc.lines[k]), k end
+	hl.Text = highlight(table.concat(t, "\n"), doc:state(c0))
 	hl.Position = UDim2.fromOffset(TX, TY + rnd((c0 - 1) * PITCH))
-	local t = table.create(c1 - c0 + 1)
-	for k = c0, c1 do t[k - c0 + 1] = hN + k end
-	gutter.Text = table.concat(t, "\n")
+	gutter.Text = table.concat(nums, "\n")
 	placeGutter()
 end
-
--- window frame, canvas size (whole script tall, longest line wide)
+-- number column as wide as the longest line number, canvas as big as the whole script
 -- shortcut: the canvas can't be taller than about 1M lines (engine float limit), when to upgrade: scale scrolling for bigger scripts
 local function layout()
-	winY = rnd(hN * PITCH)
-	win.Position = UDim2.fromOffset(0, winY)
-	for line in (box.Text .. "\n"):gmatch("(.-)\n") do
-		if #line > maxCols then maxCols = #line end
+	local d = math.max(4, #tostring(#doc.lines))
+	if d ~= digits then
+		digits = d
+		GUT = math.ceil(d * ADV) + px(10)
+		VW = EW - GUT - 1
+		gclip.Size, gline.Position = UDim2.new(0, GUT, 1, 0), UDim2.fromOffset(GUT, 0)
+		sf.Position, sf.Size = UDim2.fromOffset(GUT + 1, 0), UDim2.new(1, -(GUT + 1), 1, 0)
+		box.Size = UDim2.fromOffset(VW - TX, VH - TY)
 	end
-	sf.CanvasSize = UDim2.fromOffset(math.max(VW, TX + rnd(maxCols * ADV) + px(24)), 2 * TY + rnd((hN + wN + tN) * PITCH))
-	placeGutter()
+	box.Position = UDim2.fromOffset(TX, TY + rnd((winA - 1) * PITCH))
+	sf.CanvasSize = UDim2.fromOffset(math.max(VW, TX + rnd(maxCols * ADV) + px(24)), 2 * TY + rnd(#doc.lines * PITCH))
 end
+-- shortcut: between two big changes the canvas width only grows, when to upgrade: keep a per-line length index
+local function widest(a, b) for k = a, b do maxCols = math.max(maxCols, math.min(#doc.lines[k], LINE_MAX)) end end
 
-local function rehighlight()
-	hlPending = false
-	if not alive then return end
-	onEdited()
-	syncNative()
-	local txt = box.Text
-	wN = count(txt) + 1
-	if wN > WIN_MAX then -- a paste made the window huge: cut it again around the caret
-		return setWindow(doc:lineAt(txt, cA) - WIN_BUF, 2 * WIN_BUF + 1)
+-- puts n lines from line a into the TextBox (clamped) and redraws
+local function setWindow(a, n)
+	local N = #doc.lines
+	a = math.clamp(a, 1, N)
+	local b, t, bytes = math.min(a + n - 1, N), {}, 0
+	for k = a, b do
+		t[#t + 1] = disp(doc.lines[k])
+		bytes += #t[#t] + 1
+	end
+	if bytes > TEXT_MAX and n > ROWS then -- a wall of very long lines: only what is in view, or around the caret
+		local vt = visRange()
+		return setWindow(cL >= a and cL <= b and not (cL >= vt and cL <= vt + ROWS) and cL or vt, ROWS)
+	end
+	winA, winN = a, b - a + 1
+	local s = table.concat(t, "\n")
+	if box.Text ~= s then box.Text = s end
+	shown = box.Text
+	mirror()
+	if box:IsFocused() and not dragging then -- the TextBox only loses focus when neither the caret nor the selection touches the window
+		local l1, _, l2 = ordered()
+		if l2 < winA or l1 > b then box:ReleaseFocus() end
 	end
 	layout()
 	renderSlice(true)
 end
-
--- re-cuts the window to n lines from line a. The selection stays on the same text (it is kept in whole-script positions); the
--- TextBox only loses focus when neither the caret nor the selection touches the new window.
-setWindow = function(a, n)
-	onEdited()
-	syncNative()
-	local text = doc:reframe(box.Text, a, n)
-	lastText, internal = text, true
-	box.Text = text
-	internal = false
-	hN, tN = #doc.H, #doc.T
-	mirror()
-	if box:IsFocused() and not dragging then
-		local wS, wE = doc.hLen + 1, doc.hLen + #text + 1
-		local lo, hi = math.min(aA, cA), math.max(aA, cA)
-		if (cA < wS or cA > wE) and not (lo < hi and lo <= wE and hi > wS) then box:ReleaseFocus() end
-	end
-	rehighlight()
-end
+local function around(l) setWindow(l - WIN_BUF, ROWS + 2 * WIN_BUF) end
 
 -- scrolling: keep the view well inside the window, otherwise re-cut it around the view
 local function onScroll()
+	takeEdit()
+	dirty = true -- the selection is only drawn for the lines in view
 	local top = math.floor((sf.CanvasPosition.Y - TY) / PITCH) + 1
-	if (hN > 0 and top - WIN_MARGIN < hN + 1) or (tN > 0 and top + ROWS + WIN_MARGIN > hN + wN) then
-		setWindow(top - WIN_BUF, ROWS + 2 * WIN_BUF)
+	if (winA > 1 and top - WIN_MARGIN < winA) or (winA + winN <= #doc.lines and top + ROWS + WIN_MARGIN >= winA + winN) then
+		around(top)
 	else
 		renderSlice(false)
 		placeGutter()
@@ -1002,148 +1014,167 @@ local function onScroll()
 end
 bind(sf:GetPropertyChangedSignal("CanvasPosition"), onScroll)
 
--- selection highlight (drawn by us, behind the text), only for the lines in view
+
 local selPool = {}
-local function updateSelection()
+local function textW(l, c) local s = disp(doc.lines[l]):sub(1, c - 1) return rnd((utf8.len(s) or #s) * ADV) end
+local function updateSelection() -- drawn by us, behind the text
 	local used = 0
-	local lo, hi = math.min(aA, cA), math.max(aA, cA)
-	if (box:IsFocused() or dragging) and lo < hi then
-		local txt = box.Text
-		local s, e = lo - doc.hLen, hi - doc.hLen -- positions in the window (may lie outside it)
+	local l1, s1, l2, s2 = ordered()
+	if (box:IsFocused() or dragging) and (l1 ~= l2 or s1 ~= s2) then
 		local top, bot = visRange()
-		local idx, lineNo = lineStart(txt, top)
-		for line in (txt:sub(idx) .. "\n"):gmatch("(.-)\n") do
-			if lineNo > bot then break end
-			local le = idx + #line -- position of this line's newline
-			if e > idx and s <= le then
-				local x1 = textW(line:sub(1, math.max(s, idx) - idx))
-				local x2 = textW(line:sub(1, math.min(e, le) - idx))
-				if e > le then x2 += px(6) end -- newline is selected too
-				if x2 > x1 then
-					used += 1
-					local f = selPool[used]
-					if not f then
-						f = new("Frame", { BackgroundColor3 = SEL, BorderSizePixel = 0, ZIndex = 1 }, win)
-						selPool[used] = f
-					end
-					f.Position = UDim2.fromOffset(TX + rnd(x1), TY + rnd((lineNo - 1) * PITCH))
-					f.Size = UDim2.fromOffset(rnd(x2) - rnd(x1), lineH)
-					f.Visible = true
+		for l = math.max(l1, top), math.min(l2, bot) do
+			local x1 = l == l1 and textW(l, s1) or 0
+			local x2 = l == l2 and textW(l, s2) or textW(l, 1e6) + px(6) -- the line end is selected too
+			if x2 > x1 then
+				used += 1
+				local f = selPool[used]
+				if not f then
+					f = new("Frame", { BackgroundColor3 = SEL, BorderSizePixel = 0, ZIndex = 1 }, sf)
+					selPool[used] = f
 				end
+				f.Position = UDim2.fromOffset(TX + x1, TY + rnd((l - 1) * PITCH))
+				f.Size = UDim2.fromOffset(x2 - x1, lineH)
+				f.Visible = true
 			end
-			idx = le + 1
-			lineNo += 1
 		end
 	end
 	for k = used + 1, #selPool do selPool[k].Visible = false end
 end
 
--- caret: drawn by us (the real one is hidden with the text); scroll = also move the view to it
-updateCaret = function(scroll)
+-- caret: drawn by us (the real one is hidden with the text)
+local function updateCaret()
 	updateSelection()
-	local cp = cA - doc.hLen
-	if not box:IsFocused() or cp < 1 or cp > #box.Text + 1 then caretOn = false return end
-	caretOn = true
-	local before = box.Text:sub(1, cp - 1)
-	local colText = before:sub(before:match(".*\n()") or 1)
-	local cx, cy = TX + rnd(textW(colText)), TY + rnd(count(before) * PITCH)
-	caret.Position = UDim2.fromOffset(cx, cy)
+	caretOn = box:IsFocused()
+	if not caretOn then return end
+	caret.Position = UDim2.fromOffset(TX + textW(cL, cC), TY + rnd((cL - 1) * PITCH))
 	lastMove = os.clock()
-	if not scroll then return end
-	local gy, pos = winY + cy, sf.CanvasPosition -- gy = caret line in the canvas
-	if gy < pos.Y then pos = V2(pos.X, gy)
-	elseif gy + lineH > pos.Y + VH then pos = V2(pos.X, gy + lineH - VH) end
-	if cx < pos.X then pos = V2(math.max(0, cx - px(20)), pos.Y)
-	elseif cx + px(20) > pos.X + VW then pos = V2(cx + px(20) - VW, pos.Y) end
-	if pos ~= sf.CanvasPosition then sf.CanvasPosition = pos end
+end
+local function showCaret() -- scrolls to the caret. Roblox clamps a scroll to the canvas of the last frame, so after a paste it takes a frame or two
+	local cx, cy, pos = TX + textW(cL, cC), TY + rnd((cL - 1) * PITCH), sf.CanvasPosition
+	local x, y = pos.X, pos.Y
+	if cy < y then y = cy elseif cy + lineH > y + VH then y = cy + lineH - VH end
+	if cx < x then x = math.max(0, cx - px(20)) elseif cx + px(20) > x + VW then x = cx + px(20) - VW end
+	follow = (x == pos.X and y == pos.Y) and 0 or follow - 1
+	if follow > 0 then sf.CanvasPosition = V2(x, y) end
 end
 
----------------- reading the TextBox (typing, clicking, arrow keys) into the whole-script selection
-syncNative = function()
-	if dragging or hold > 0 or not box:IsFocused() then return false end
+---------------- the TextBox -> doc
+local function syncNative() -- clicking, arrow keys
+	if dragging or hold > 0 or not box:IsFocused() then return end
 	local cp, ss = box.CursorPosition, box.SelectionStart
-	if cp < 1 or (cp == mirC and ss == mirS) then return false end
-	cA = doc.hLen + cp
-	if ss == -1 then aA = cA elseif ss ~= mirS then aA = doc.hLen + ss end -- an untouched anchor stays where it was (it may be outside the window)
+	if cp < 1 or (cp == mirC and ss == mirS) then return end
+	cL, cC = fromBox(cp)
+	if ss == -1 then aL, aC = cL, cC elseif ss ~= mirS then aL, aC = fromBox(ss) end -- an untouched anchor stays where it was (it may be outside the window)
 	mirC, mirS = cp, ss
-	dirty, follow = true, true
-	return true
+	dirty, follow = true, 8
 end
-
--- replaces the script by text (window cut around caret) and puts the caret there
-local function reload(text, caret)
-	local line = count(text:sub(1, caret - 1)) + 1
-	local text0 = doc:load(text, line - WIN_BUF, ROWS + 2 * WIN_BUF)
-	lastText, internal = text0, true
-	box.Text = text0
-	internal = false
-	hN, tN = #doc.H, #doc.T
-	aA, cA, hold = caret, caret, 2
-	mirror()
-	rehighlight()
-	updateCaret(true)
+local function ctrlDown()
+	local K = Enum.KeyCode
+	return UIS:IsKeyDown(K.LeftControl) or UIS:IsKeyDown(K.RightControl) or UIS:IsKeyDown(K.LeftMeta) or UIS:IsKeyDown(K.RightMeta)
 end
-
--- the tab strip swaps the whole script through this
-ex.loadText = function(text)
-	reload((text:gsub("\r\n?", "\n"):gsub("\t", "    ")), 1)
-	undoSnap, redoSnap = nil, nil
-	sf.CanvasPosition = V2(0, 0)
+local function same(a, b) -- how many bytes two strings share at the start
+	local lo, hi = 0, math.min(#a, #b)
+	while lo < hi do
+		local m = (lo + hi + 1) // 2
+		if a:sub(1, m) == b:sub(1, m) then lo = m else hi = m - 1 end
+	end
+	return lo
 end
-
--- the user changed the window text (typed, pasted, cut, deleted)
-onEdited = function()
+local function sameEnd(a, b, max)
+	local lo, hi = 0, max
+	while lo < hi do
+		local m = (lo + hi + 1) // 2
+		if a:sub(-m) == b:sub(-m) then lo = m else hi = m - 1 end
+	end
+	return lo
+end
+local function real(l, c) -- a column of a shortened line -> the column in the real one, nil = somewhere inside it
+	local s = doc.lines[l]
+	if #s <= LINE_MAX or c == 1 then return c end
+	return c > #disp(s) and #s + 1 or nil
+end
+local function edited(l, was) -- after doc changed: the caret is set; re-cut the window when it no longer matches
+	local grew = #doc.lines - was
+	if grew > WIN_MAX or grew < -WIN_MAX then
+		maxCols = 0
+		widest(1, #doc.lines)
+	else
+		widest(math.min(l, cL), cL)
+	end
+	winN = math.clamp(winN + grew, 1, #doc.lines - math.min(winA, #doc.lines) + 1)
+	if l < winA or cL < winA or cL >= winA + winN or winN > WIN_MAX then around(cL) else setWindow(winA, winN) end
+	hold, dirty, follow = 0, true, 8
+end
+-- the user changed the TextBox text (typed, pasted, cut, deleted)
+takeEdit = function()
+	queued = false
 	local t = box.Text
-	if t == lastText then return end
-	local old = lastText
-	if t:find("\t", 1, true) then -- tabs -> 4 spaces so the monospace caret math stays exact
-		local cp = box.CursorPosition
-		local tabs = cp > 1 and select(2, t:sub(1, cp - 1):gsub("\t", "")) or 0
-		t = t:gsub("\t", "    ")
-		internal = true
-		box.Text = t
-		internal = false
-		if cp > 0 then box.CursorPosition = cp + tabs * 3 end
+	if t == shown or not alive then return end
+	local K = Enum.KeyCode
+	if ctrlDown() and (UIS:IsKeyDown(K.Z) or UIS:IsKeyDown(K.Y)) then return setWindow(winA, winN) end -- the TextBox's own undo only knows the window: ours does it
+	local old = shown
+	local l1, s1, l2, s2 = ordered()
+	local from, rest = toBox(l1, s1), #old - toBox(l2, s2) + 1 -- what the selection leaves before / after it in the window
+	local typed, native
+	if #t >= from - 1 + rest and t:sub(1, from - 1) == old:sub(1, from - 1) and (rest == 0 or t:sub(-rest) == old:sub(-rest)) then
+		typed = t:sub(from, #t - rest) -- the selection (which may reach outside the window) was replaced by this
+	else -- backspace, delete and the like
+		local p = same(old, t)
+		local e = sameEnd(old, t, math.min(#old, #t) - p)
+		l1, s1 = fromBox(p + 1)
+		l2, s2 = fromBox(#old - e + 1)
+		typed, native = t:sub(p + 1, #t - e), box.CursorPosition
 	end
-	lastText = t
-	local lo, hi = math.min(aA, cA), math.max(aA, cA)
-	local wS = doc.hLen + 1
-	if lo < hi and (lo < wS or hi > wS + #old) then
-		-- the selection reached outside the window (Ctrl+A, long drag...): the TextBox replaced only the part inside it,
-		-- so rebuild the whole script: everything before the selection + what was typed + everything after it
-		local full0 = doc:full(old)
-		local os_ = math.max(lo - wS + 1, 1) -- selected part of the old window
-		local oe = math.min(hi - wS + 1, #old + 1)
-		local typed = t:sub(os_, #t - (#old - oe + 1))
-		undoSnap, redoSnap = { full0, aA, cA }, nil
-		return reload(full0:sub(1, lo - 1) .. typed .. full0:sub(hi), lo + #typed)
+	local r1, r2 = real(l1, s1), real(l2, s2)
+	if not r1 or not r2 then
+		emit("That line is too long to edit here: select the whole line to replace it", LOG_WARN, true, true)
+		return setWindow(winA, winN)
 	end
-	undoSnap, redoSnap = nil, nil
-	dirty = true
+	local was = #doc.lines
+	cL, cC = doc:replace(l1, r1, l2, r2, norm(typed), { aL, aC, cL, cC }, os.clock())
+	aL, aC = cL, cC
+	if native and native > 0 and not typed:find("[\t\r]") then -- of two equal characters, the cursor knows which one went
+		shown, winN = t, winN + #doc.lines - was
+		cL, cC = fromBox(native)
+		aL, aC = cL, cC
+		winN -= #doc.lines - was
+	end
+	if #doc.lines[cL] > LINE_MAX then cC = #disp(doc.lines[cL]) + 1 aC = cC end
+	edited(l1, was)
 end
-
 bind(box:GetPropertyChangedSignal("Text"), function()
-	if not internal and not hlPending then hlPending = true task.defer(rehighlight) end
+	if not queued then queued = true task.defer(takeEdit) end
 end)
 bind(box.FocusLost, function()
+	takeEdit()
 	caretOn, caret.Visible, pressed, dragging = false, false, false, false
 	updateSelection()
 	save()
 end)
 
+-- the tab strip swaps the whole script through this
+ex.loadText = function(text)
+	doc = newDoc(text)
+	aL, aC, cL, cC, c0, c1, follow, maxCols = 1, 1, 1, 1, 0, -1, 0, 0
+	widest(1, #doc.lines)
+	sf.CanvasPosition = V2(0, 0)
+	setWindow(1, ROWS + 2 * WIN_BUF)
+	dirty = true
+end
+
 ---------------- mouse: drag-select with edge scrolling, shift + click
-local function mouseAbs(m) -- byte position in the whole script under the mouse (the view is always inside the window)
+local function mouseAt(m) -- the place in the script under the mouse
 	local ap, as, pos = sf.AbsolutePosition, sf.AbsoluteSize, sf.CanvasPosition
-	local y = math.clamp(m.Y - ap.Y, 0, as.Y - 1) + pos.Y - winY - TY
+	local y = math.clamp(m.Y - ap.Y, 0, as.Y - 1) + pos.Y - TY
 	local x = math.clamp(m.X - ap.X, 0, as.X - 1) + pos.X - TX
-	local txt = box.Text
-	local ls = lineStart(txt, math.clamp(math.floor(y / PITCH), 0, wN - 1) + 1)
-	local line = txt:sub(ls, (txt:find("\n", ls, true) or #txt + 1) - 1)
-	return doc.hLen + ls + (utf8.offset(line, math.max(math.floor(x / ADV + 0.5), 0) + 1) or #line + 1) - 1
+	local l = math.clamp(math.floor(y / PITCH) + 1, 1, #doc.lines)
+	local s = disp(doc.lines[l])
+	local col = math.max(math.floor(x / ADV + 0.5), 0) + 1
+	return l, utf8.len(s) and utf8.offset(s, col) or math.min(col, #s + 1)
 end
 
 local function dragStep(dt)
-	local m, ap, as = UIS:GetMouseLocation(), sf.AbsolutePosition, sf.AbsoluteSize
+	local m, ap, as = mousePos(), sf.AbsolutePosition, sf.AbsoluteSize
 	local ox = m.X < ap.X and m.X - ap.X or (m.X > ap.X + as.X and m.X - ap.X - as.X or 0)
 	local oy = m.Y < ap.Y and m.Y - ap.Y or (m.Y > ap.Y + as.Y and m.Y - ap.Y - as.Y or 0)
 	if ox ~= 0 or oy ~= 0 then -- mouse outside the editor: scroll, faster the farther out and the longer it stays
@@ -1157,65 +1188,61 @@ local function dragStep(dt)
 	else
 		dragT = 0
 	end
-	cA = mouseAbs(m)
+	cL, cC = mouseAt(m)
 	dirty = true
 	mirror()
+end
+
+local function undoRedo(back) -- a moment later, after the TextBox's own undo
+	task.delay(0.05, function()
+		if not alive then return end
+		takeEdit()
+		local was = #doc.lines
+		local s = doc:step(back)
+		if not s then return end
+		aL, aC, cL, cC = s[1], s[2], s[3], s[4]
+		edited(math.min(aL, cL), was)
+	end)
 end
 
 bind(UIS.InputBegan, function(i)
 	local t = i.UserInputType
 	if t == Enum.UserInputType.MouseButton1 then
-		if overFrame(sf) then
-			local m, ap, as = UIS:GetMouseLocation(), sf.AbsolutePosition, sf.AbsoluteSize
-			if m.X < ap.X + as.X - px(14) and m.Y < ap.Y + as.Y - px(14) then -- not on a scrollbar
-				pressed, pressAt = true, m
-if UIS:IsKeyDown(Enum.KeyCode.LeftShift) or UIS:IsKeyDown(Enum.KeyCode.RightShift) then
-	syncNative()
-	dragging, dragT = true, 0 -- shift + click: extend the selection from its anchor, however far away (even if scrolling released the focus)
-	if not box:IsFocused() then box:CaptureFocus() end
-end
-			end
+		if not overFrame(sf) then return end
+		local m, ap, as = mousePos(), sf.AbsolutePosition, sf.AbsoluteSize
+		if m.X >= ap.X + as.X - px(14) or m.Y >= ap.Y + as.Y - px(14) then return end -- on a scrollbar
+		pressed, pressAt = true, m
+		if UIS:IsKeyDown(Enum.KeyCode.LeftShift) or UIS:IsKeyDown(Enum.KeyCode.RightShift) then
+			-- shift + click: extend the selection from its anchor, however far away (even if scrolling released the focus). No syncNative() here: the TextBox has already moved its caret to the click
+			dragging, dragT = true, 0
+			cL, cC = mouseAt(m) -- here, not only in dragStep(): a quick click is over before the next frame
+			if not box:IsFocused() then box:CaptureFocus() end
 		end
-	elseif t == Enum.UserInputType.Keyboard and box:IsFocused() then
-		local K = Enum.KeyCode
-		local ctrl = UIS:IsKeyDown(K.LeftControl) or UIS:IsKeyDown(K.RightControl) or UIS:IsKeyDown(K.LeftMeta) or UIS:IsKeyDown(K.RightMeta)
-		if not ctrl then return end
+	elseif t == Enum.UserInputType.Keyboard and box:IsFocused() and ctrlDown() then
+		local K, k = Enum.KeyCode, i.KeyCode
 		local shift = UIS:IsKeyDown(K.LeftShift) or UIS:IsKeyDown(K.RightShift)
-		local k = i.KeyCode
+		if k == K.Z or k == K.Y then return undoRedo(k == K.Z and not shift) end
 		syncNative()
 		if k == K.A then -- the whole script, not just the window
-			aA, cA, hold, dirty = 1, doc.hLen + #box.Text + doc.tLen + 1, 3, true
+			local N = #doc.lines
+			aL, aC, cL, cC, hold, dirty = 1, 1, N, #disp(doc.lines[N]) + 1, 3, true
 			mirror()
-		elseif k == K.C or k == K.X then -- copy / cut what is selected, also the part outside the window
-			local lo, hi, wS = math.min(aA, cA), math.max(aA, cA), doc.hLen + 1
-			if lo < hi and (lo < wS or hi > wS + #box.Text) then
-				local s = doc:full(box.Text):sub(lo, hi - 1)
-				local clip = setclipboard or toclipboard
-				if clip then
-					task.delay(0.05, function() pcall(clip, s) end) -- after the TextBox put its own (window only) copy there
-				else
-					emit("setclipboard is unavailable: copy only gets the part inside the window", LOG_WARN, true, true)
-				end
-			end
-		elseif (k == K.Z and not shift and undoSnap) or ((k == K.Y or (k == K.Z and shift)) and redoSnap) then
-			local undo = k == K.Z and not shift
-			local s, cur = undo and undoSnap or redoSnap, { doc:full(box.Text), aA, cA }
-			task.delay(0.05, function() -- after the TextBox's own undo, which can't see outside the window
-				if not alive then return end
-				reload(s[1], s[3])
-				aA = s[2]
-				mirror()
-				if undo then redoSnap = cur else undoSnap = cur end
-				dirty = true
-			end)
+		elseif k == K.C or k == K.X then -- copy / cut what is selected when the TextBox doesn't hold all of it
+			local l1, s1, l2, s2 = ordered()
+			local whole = l1 >= winA and l2 < winA + winN
+			for l = l1, whole and l2 or l1 - 1 do whole = whole and #doc.lines[l] <= LINE_MAX end
+			local r1, r2 = real(l1, s1), real(l2, s2)
+			if whole or not r1 or not r2 then return end
+			local clip = setclipboard or toclipboard
+			if not clip then return emit("setclipboard is unavailable: copy only gets the part inside the window", LOG_WARN, true, true) end
+			local s = doc:slice(l1, r1, l2, r2)
+			task.delay(0.05, function() pcall(clip, s) end) -- after the TextBox put its own (window only) copy there
 		elseif k == K.Home or k == K.End then -- start / end of the whole script
-			local total = doc.hLen + #box.Text + doc.tLen + 1
-			cA = k == K.Home and 1 or total
-			if not shift then aA = cA end
-			setWindow(doc:lineAt(box.Text, cA) - WIN_BUF, ROWS + 2 * WIN_BUF)
-			hold = 2
-			mirror()
-			updateCaret(true)
+			local N = #doc.lines
+			cL, cC = k == K.Home and 1 or N, k == K.Home and 1 or #disp(doc.lines[N]) + 1
+			if not shift then aL, aC = cL, cC end
+			around(cL)
+			hold, dirty, follow = 2, true, 8
 		end
 	end
 end)
@@ -1232,8 +1259,8 @@ end)
 -- every frame: pick up what the TextBox did, run a drag, redraw caret + selection when they moved, blink the caret
 bind(RunService.Heartbeat, function(dt)
 	if ex.state ~= "open" then caretOn, caret.Visible = false, false return end
-	onEdited()
-	if pressed and not dragging and box:IsFocused() and (UIS:GetMouseLocation() - pressAt).Magnitude > 4 then
+	takeEdit()
+	if pressed and not dragging and box:IsFocused() and (mousePos() - pressAt).Magnitude > 4 then
 		syncNative() -- the click has put the anchor where it was pressed
 		dragging, dragT = true, 0
 	end
@@ -1248,9 +1275,9 @@ bind(RunService.Heartbeat, function(dt)
 	end
 	if dirty then
 		dirty = false
-		updateCaret(follow)
-		follow = false
+		updateCaret()
 	end
+	if follow > 0 then showCaret() end
 	caret.Visible = caretOn and (os.clock() - lastMove) % 1.06 < 0.53
 end)
 
@@ -1261,7 +1288,8 @@ bind(UIS.InputChanged, function(i)
 	end
 end)
 
-rehighlight()
+widest(1, #doc.lines)
+setWindow(1, ROWS + 2 * WIN_BUF)
 end
 buildEditor()
 end -- do
@@ -1472,7 +1500,7 @@ do local function buildTabs() -- its own function = its own 200-local budget: ex
 		end
 	end
 
-	local function paint(t, soft)
+	function paint(t, soft)
 		local v = views[t]
 		if not v then return end
 		local new = PAL.GLASS
@@ -1650,7 +1678,7 @@ do local function buildTabs() -- its own function = its own 200-local budget: ex
 			{ "Close others", #list > 1 and function() closeOthers(t) end },
 			{ "Close to the right", i < #list and function() closeRight(t) end },
 		}
-		local mx = math.clamp((UIS:GetMouseLocation().X - content.AbsolutePosition.X) / S, 12, 648 - 152)
+		local mx = math.clamp((mousePos().X - content.AbsolutePosition.X) / S, 12, 648 - 152)
 		catch = new("TextButton", { Text = "", AutoButtonColor = false, BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 30 }, content)
 		catch.MouseButton1Click:Connect(closeMenu)
 		catch.MouseButton2Click:Connect(closeMenu)

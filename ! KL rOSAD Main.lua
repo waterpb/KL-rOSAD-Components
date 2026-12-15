@@ -1,35 +1,35 @@
 -- NAV INDEX (tags are truth; line ranges auto-synced by apply_patch.py)
 -- [BOOT] version, env, wait for game, single-run guard, unload old runs | VERSION, DIR, env | deps: none | L31-59
 -- [WM] shared window stacking: getgenv().KLWM, click raises a window above the others (also across scripts) | W.reg(), W.raise() | deps: none | L61-103
--- [LOGCORE] persistent logger in env.KLOSAD_LOG, survives unload / relaunch, backfills chat + console | LG.add(), LG.sub(), LG.tabs | deps: BOOT | L105-285
--- [DATA] builtin slots, GitHub links, welcome/home/tip text | BUILTIN, GITHUB, WELCOME, TIPS | deps: BOOT | L287-416
--- [STATE] service cache, settings load/save, Module Cfg defaults | S, cfg, save(), MODDEF | deps: BOOT | L418-563
--- [THEME] colors, repaint registry, tween, text helpers | THEMES, col(), paint(), tw(), dur(), split(), score() | deps: STATE | L565-755
--- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L757-1530
--- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1532-2447
--- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2449-7715
--- [UI_SHARED] gui root, widget builders, window style (S.halo glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7717-8933
--- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L8935-9517
--- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9519-9667
--- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9670-10097
--- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10099-10415
--- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10417-10984
--- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L10985-11388
--- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE | ui.logs, rich(), rebuild(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11390-12270
+-- [LOGCORE] persistent logger in env.KLOSAD_LOG, survives unload / relaunch, backfills chat + console | LG.add(), LG.sub(), LG.tabs | deps: BOOT | L105-283
+-- [DATA] builtin slots, GitHub links, welcome/home/tip text | BUILTIN, GITHUB, WELCOME, TIPS | deps: BOOT | L285-414
+-- [STATE] service cache, settings load/save, Module Cfg defaults | S, cfg, save(), MODDEF | deps: BOOT | L416-556
+-- [THEME] colors, repaint registry, tween, text helpers | THEMES, col(), paint(), tw(), dur(), split(), score() | deps: STATE | L558-748
+-- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L750-1523
+-- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1525-2440
+-- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2442-7708
+-- [UI_SHARED] gui root, widget builders, window style (S.halo glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7710-8959
+-- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L8961-9543
+-- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9545-9693
+-- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9696-10123
+-- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10125-10441
+-- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10443-11010
+-- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11011-11414
+-- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11416-12400
 
--- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12273-12372
--- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12374-12435
--- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12437-12488
--- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12490-12602
--- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12605-12789
--- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L12791-14254
--- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14256-14294
--- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14296-14544
--- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14546-14709
--- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14711-14894
--- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L14896-15129
+-- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12403-12502
+-- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12504-12565
+-- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12567-12618
+-- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12620-12734
+-- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12737-12921
+-- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L12923-14387
+-- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14389-14427
+-- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14429-14677
+-- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14679-14842
+-- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14844-15027
+-- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15029-15263
 -- [BOOT]
-local VERSION = "1.3.5"
+local VERSION = "1.3.6"
 local DIR = "KLOSAD"
 local env = (getgenv and getgenv()) or _G
 local PROF = { t0 = os.clock(), last = os.clock(), n = {} } -- load timing: run work per stage, printed once at the end (compile time is NOT in here: it happens before line 1)
@@ -105,12 +105,12 @@ end
 -- [LOGCORE]
 -- ===== persistent logger. Installed ONCE per session into env.KLOSAD_LOG and never taken down: closing the logs window, ;unload, ;kill, a relaunch or a re-execute of rOSAD
 -- leave it running, so nothing is missed in between and the history is still there when the window comes back. The window (LOGS) only subscribes to it.
--- Records: { n, ts, tab, tag, text, who, wcol, badge }. Tabs hold MAX lines each, the oldest fall off. The LOGS block writes them to a file of their own (KLOSAD/logs/auto); this table is still the live copy.
+-- Records: { n, ts, tab, tag, text, who, wcol, badge }. Tabs keep every line of the session. The LOGS block writes them to a file of their own (KLOSAD/logs/auto); this table is still the live copy.
 do
 	local LG = env.KLOSAD_LOG
 	if not (LG and LG.v == 2) then
 		if LG then LG.dead = true end -- an older logger: its hooks stay but go quiet
-		LG = { v = 2, MAX = 10000, tabs = {}, subs = {}, nsub = 0, seq = 0, friends = {} }
+		LG = { v = 2, tabs = {}, subs = {}, nsub = 0, seq = 0, friends = {} }
 		env.KLOSAD_LOG = LG
 		local Players, LogService, TCS = game:GetService("Players"), game:GetService("LogService"), game:GetService("TextChatService")
 		local plr = Players.LocalPlayer
@@ -135,10 +135,7 @@ do
 			if #body > 2000 then body = body:sub(1, 2000) .. " ..." end -- shortcut: one dumped table is longer than the whole tab is worth drawing, when to upgrade: wrapping long lines in the view
 			local r = { n = LG.seq, ts = clock(x.t), tab = tab, tag = tag, text = body, who = x.who, wcol = x.wcol, badge = x.badge, pm = x.pm }
 			list[#list + 1] = r
-			-- one C-level shift down, not #list table.remove(1) calls: that copy is what made a busy chat stutter once the cap got big
-			if #list > LG.MAX then
-				if table.move then table.move(list, 2, #list, 1); list[#list] = nil else table.remove(list, 1) end
-			end
+
 			for id, fn in pairs(LG.subs) do if not pcall(fn, "add", r) then LG.subs[id] = nil end end
 			return r
 		end
@@ -281,6 +278,7 @@ do
 			for _, p in ipairs(Players:GetPlayers()) do pcall(plog, "HERE", p) end
 		end)
 	end
+	LG.MAX = math.huge -- a logger that an older rOSAD started in this session still looks at its cap
 end
 -- [/LOGCORE]
 
@@ -436,7 +434,7 @@ local HAS_LOAD = pcall(function() return loadstring("return 1")() end)
 
 -- ===== settings ============================================================
 local DEFAULTS = {
-	theme = "Dark", opacity = 0.8, glow = 75, banner = {}, accent = "#FF2356", anim = 1, scale = 1, logsGeo = {}, logsOpt = {}, uiMode = "new",
+	theme = "Dark", opacity = 0.8, glow = 75, shadow = 50, banner = {}, accent = "#FF2356", anim = 1, scale = 1, logsGeo = {}, logsOpt = {}, uiMode = "new",
 	lines = 12, blur = 1, pos = "Center", barKey = "Semicolon", panelKey = "RightShift",
 	toasts = true, bio = "", bios = {}, binds = {}, autoExec = false, avc = false, mod = {}, util = {}, exp = {}, hist = {}, startBar = true, autostart = {},
 	fpsOff = 0, renderOff = true, ramHold = true, -- background window: FPS cap (0 = off), 3D rendering off, RAM hold while several clients run
@@ -482,14 +480,9 @@ if readfile and isfile then
 end
 -- logs options (Preferences > Logs): a missing value takes its default, so an older settings file just works
 do
-	local D = { font = "Code", size = 9, gap = 1, time = "ms", tags = true, nameCol = true, tint = true, follow = true, max = 1000, tab = "Last", fx = true, keep = 604800 }
+	local D = { font = "Code", size = 9, gap = 1, time = "ms", tags = true, nameCol = true, tint = true, follow = true, tab = "Last", fx = true, keep = 604800 }
 	for k, v in pairs(D) do if cfg.logsOpt[k] == nil then cfg.logsOpt[k] = v end end
-	-- four caps only: an old saved 200 or 500 snaps to the nearest one instead of showing nothing selected
-	local v, best = tonumber(cfg.logsOpt.max) or D.max
-	for _, o in ipairs({ 1000, 2500, 5000, 10000 }) do
-		if not best or math.abs(o - v) < math.abs(best - v) then best = o end
-	end
-	cfg.logsOpt.max = best
+
 	if not ({ [86400] = true, [259200] = true, [604800] = true, [1209600] = true })[cfg.logsOpt.keep] then cfg.logsOpt.keep = D.keep end
 end
 -- background FPS has five settings (0 / 5 / 15 / 30 / 60): an old saved 10 / 20 snaps to the nearest one instead of showing nothing selected
@@ -6203,7 +6196,7 @@ def({ "unshowfps", "hidefps", "unshowping", "hideping", "unshowperf", "hideperf"
 	if ui.showHud then ui.showHud(false) end
 	active("showfps", nil)
 end)
-def({ "showpos", "coords", "stats" }, "", "Add coordinates, speed, yaw / pitch, state and HP under the FPS / ping pill", "position coordinates speed rotation overlay hud stats where", function()
+def({ "showpos", "coords", "stats" }, "", "Add coordinates, speed, yaw / pitch, state, HP and the camera (position, direction, zoom, what it points at) under the FPS / ping pill", "position coordinates speed rotation overlay hud stats where camera aim look direction compass", function()
 	if ui.showPos then ui.showPos(true) end
 	active("showpos", true)
 end)
@@ -7769,24 +7762,24 @@ ST.surf = {
 	strip = { "ctrlOff", 0.55, ST.rCtrl, 0.75 }, -- toolbar / tab bar behind buttons
 }
 -- EXTERIOR GLOW + LIT EDGE around a window. The glow is rings of UIStroke (a stroke draws outside its frame, so the translucent window itself is never tinted): a neutral black
--- shadow plus the accent, strongest on the left. Strength follows Look and feel > Glow Opacity. Dark only; the edge shows in both themes, nothing shows in Legacy UI.
+-- shadow (Look and feel > Shadow Opacity) plus the accent, strongest on one side, which travels around the window (S.haloSpin). Strength follows Look and feel > Glow Opacity. Dark only; the edge shows in both themes, nothing shows in Legacy UI.
 -- Companion modules call this too (KLOSAD.S.halo). line = the window's own border stroke, if it should turn neutral while the lit edge is there.
 -- A clipping frame would cut its own children, so its halo is a sibling that follows it. H.color = another colour than the accent, H.glow = false leaves only the shadow,
--- H.on = false hides all of it; call H.sync() after a change
+-- H.on = false hides all of it; call H.sync() after a change. H.still = true keeps the light in one place
 S.halos = {}
 S.col = col -- companion modules read the palette from here
 function S.halo(f, radius, line)
 	local out = f.ClipsDescendants or f:IsA("CanvasGroup")
 	local root = new("Frame", { Name = "Halo", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 0, Interactable = false }, out and f.Parent or f)
 	local H = { f = f, root = root, on = true, glow = true }
-	local N, shade, lit = 6, {}, {}
+	local N, shade, lit, spin = 6, {}, {}, {}
 	local function ring(thick, color, keys)
 		local r = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, Interactable = false }, root)
 		new("UICorner", { CornerRadius = UDim.new(0, radius) }, r)
 		local s = new("UIStroke", { Thickness = thick, Color = color, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, r)
 		if keys then
 			for i, k in ipairs(keys) do keys[i] = NumberSequenceKeypoint.new(k[1], k[2]) end
-			new("UIGradient", { Rotation = 15, Transparency = NumberSequence.new(keys) }, s)
+			spin[#spin + 1] = new("UIGradient", { Rotation = 15, Transparency = NumberSequence.new(keys) }, s)
 		end
 		return s
 	end
@@ -7798,7 +7791,8 @@ function S.halo(f, radius, line)
 		local new, dark = cfg.uiMode ~= "legacy", cfg.theme == "Dark"
 		root.Visible = H.on and new and (not out or f.Visible)
 		local peak = 0.16 * math.clamp((tonumber(cfg.glow) or 75) / 75, 0, 1.3)
-		for _, s in ipairs(shade) do s.Transparency = dark and 0.68 ^ (1 / M) or 1 end
+		local drop = 0.64 * math.clamp((tonumber(cfg.shadow) or 50) / 100, 0, 1)
+		for _, s in ipairs(shade) do s.Transparency = dark and (1 - drop) ^ (1 / M) or 1 end
 		for _, s in ipairs(lit) do s.Color, s.Transparency = H.color or S.accent, dark and H.glow and (1 - peak) ^ (1 / N) or 1 end
 		edge.Color, edge.Transparency = H.color or S.accent, H.glow and 0 or 1
 		if line then line.Color, line.Thickness, line.Transparency = col(new and "edge" or "accent"), new and 1 or 1.5, new and 0.15 or 0.1 end
@@ -7809,9 +7803,21 @@ function S.halo(f, radius, line)
 		f:GetPropertyChangedSignal("Visible"):Connect(H.sync)
 		follow()
 	end
+	function H.turn(a) for _, g in ipairs(spin) do g.Rotation = a end end
 	H.sync()
 	S.halos[#S.halos + 1] = H
 	return H
+end
+-- the lit edge and its glow travel around every window that is on screen, one lap in 7 s at Animation Speed 1x (ENTRY calls this every frame)
+local lap = 15
+function S.haloSpin(dt)
+	if cfg.anim == 0 then return end
+	lap = (lap + dt * 360 / 7 * cfg.anim) % 360
+	for _, H in ipairs(S.halos) do
+		local o = not H.still and H.root or nil
+		while o and o:IsA("GuiObject") do o = o.Visible and o.Parent or nil end
+		if o then H.turn(lap) end
+	end
 end
 function S.haloSync()
 	for i = #S.halos, 1, -1 do
@@ -8662,11 +8668,9 @@ do
 	new("UICorner", { CornerRadius = UDim.new(0, ST.rCtrl) }, hud)
 	if NEWUI then
 		paint(new("UIStroke", { Thickness = 1, Transparency = 0.45, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, hud), "Color", "edge")
-		local hdot = new("Frame", { AnchorPoint = Vector2.new(0, 0), Position = UDim2.fromOffset(11, 9), Size = UDim2.fromOffset(5, 5), BorderSizePixel = 0, ZIndex = 46 }, hud)
-		paint(hdot, "BackgroundColor3", "accent")
-		new("UICorner", { CornerRadius = UDim.new(1, 0) }, hdot)
+
 	end
-	new("UIPadding", { PaddingLeft = UDim.new(0, NEWUI and 24 or 10), PaddingRight = UDim.new(0, NEWUI and 12 or 10), PaddingTop = UDim.new(0, NEWUI and 7 or 5), PaddingBottom = UDim.new(0, NEWUI and 7 or 5) }, hud)
+	new("UIPadding", { PaddingLeft = UDim.new(0, NEWUI and 12 or 10), PaddingRight = UDim.new(0, NEWUI and 12 or 10), PaddingTop = UDim.new(0, NEWUI and 7 or 5), PaddingBottom = UDim.new(0, NEWUI and 7 or 5) }, hud)
 	ui.hudScale = new("UIScale", {}, hud)
 	function ui.layoutHud()
 		local c = cfg.mod.fpsCorner
@@ -8702,6 +8706,8 @@ do
 		end
 		ui.layoutHud(); refresh()
 	end
+	local AIM_FAR, WIND, aim = 5000, { "N", "NW", "W", "SW", "S", "SE", "E", "NE" }, RaycastParams.new()
+	aim.FilterType = Enum.RaycastFilterType.Exclude
 	-- ;showpos: one line per idea in fixed monospace columns, so a changing digit never moves a column; it sits under the FPS line in the same pill
 	function ui.showPos(on)
 		onPos, posTxt = on, on and "..." or ""
@@ -8713,13 +8719,33 @@ do
 				if acc < 0.1 then return end
 				acc = 0
 				local r, h = ctx.root(), ctx.hum()
-				if not (r and h) then posTxt = "no character"; return refresh() end
-				local v, p = r.AssemblyLinearVelocity, r.Position
-				local rx, ry = r.CFrame:ToOrientation()
+
 				-- every column is the same width and every number after the label starts on the same column, so a changing digit never shifts a line
-				posTxt = ("POS %7.2f %7.2f %7.2f\nANG %7.2f %+7.2f\nVEL %7.2f %7.2f %+7.2f\n%s  %d HP"):format(
-					p.X, p.Y, p.Z, math.deg(ry), math.deg(rx), v.Magnitude, Vector3.new(v.X, 0, v.Z).Magnitude, v.Y,
-					(h:GetState()).Name, math.floor(h.Health + 0.5))
+				local body = "no character"
+				if r and h then
+					local v, p = r.AssemblyLinearVelocity, r.Position
+					local rx, ry = r.CFrame:ToOrientation()
+					body = ("POS %7.2f %7.2f %7.2f\nANG %7.2f %+7.2f\nVEL %7.2f %7.2f %+7.2f\n%s  %d HP"):format(
+						p.X, p.Y, p.Z, math.deg(ry), math.deg(rx), v.Magnitude, Vector3.new(v.X, 0, v.Z).Magnitude, v.Y,
+						(h:GetState()).Name, math.floor(h.Health + 0.5))
+				end
+				-- the camera: where it is, where it points (yaw, pitch, compass with -Z as north), field of view, zoom, and the first thing in the middle of the screen
+				local cam = workspace.CurrentCamera
+				local at, look = cam.CFrame.Position, cam.CFrame.LookVector
+				local cx, cy = cam.CFrame:ToOrientation()
+				aim.FilterDescendantsInstances = { ctx.lp.Character }
+				local hit = workspace:Raycast(at, look * AIM_FAR, aim)
+				local name, spot = "nothing", ""
+				if hit then
+					local m = hit.Instance:FindFirstAncestorOfClass("Model")
+					local who = m and S.Players:GetPlayerFromCharacter(m)
+					name = (who and "@" .. who.Name or hit.Instance.Name):gsub("[^%g ]+", "?"):sub(1, 14)
+					spot = ("\nHIT %7.2f %7.2f %7.2f"):format(hit.Position.X, hit.Position.Y, hit.Position.Z)
+				end
+				posTxt = body .. ("\nCAM %7.2f %7.2f %7.2f\nDIR %7.2f %+7.2f  %s\nFOV %7.2f ZOOM %7.2f\nAIM %-14s "):format(
+					at.X, at.Y, at.Z, math.deg(cy), math.deg(cx), WIND[math.floor(math.deg(cy) / 45 + 0.5) % 8 + 1],
+					cam.FieldOfView, (at - cam.Focus.Position).Magnitude, name):gsub("[&<>]", { ["&"] = "&amp;", ["<"] = "&lt;", [">"] = "&gt;" })
+					.. (hit and ("%8.1f"):format(hit.Distance) or "") .. spot
 				refresh()
 			end)
 		end
@@ -11399,7 +11425,7 @@ do
 	local LG = env.KLOSAD_LOG
 	local TABS = { "Chat", "Players", "Scripts", "Effects", "Console" }
 	local MINW, MINH = 380, 384
-	local LO = cfg.logsOpt -- the options set in Preferences > Logs (font, size, line gap, time format, tags, name colours, tint, follow newest, lines shown, start tab, effects logging)
+	local LO = cfg.logsOpt -- the options set in Preferences > Logs (font, size, line gap, time format, tags, name colours, tint, follow newest, start tab, effects logging)
 	-- pm = the player the Chat tab is isolated to (nil = everyone), sent = whispers you sent (their echo is dropped), ok = per userId whisper permission
 	local L = { tab = "Chat", visible = false, filter = "", w = 760, h = 480, sent = {}, ok = {} }
 	ui.logs = L
@@ -11416,7 +11442,7 @@ do
 	local function tagger(p) return state.alts and state.alts[p.UserId] and "ALT" or nil end
 	LG.tagger = tagger
 
-	-- one record -> a list of { text, colour } pieces. rich() draws them coloured, vis() joins the same texts: the selectable layer over each line holds exactly the characters you see
+	-- one record -> a list of { text, colour } pieces. rich() draws them coloured, vis() is the same text without them: the selectable layer over each line holds exactly the characters you see
 	local function segs(r)
 		local out, dim, tx = {}, hex(col("dim")), hex(col("text"))
 		local function add(t, c) out[#out + 1] = { t, c } end
@@ -11431,15 +11457,14 @@ do
 		add(r.text, c)
 		return out
 	end
-	local function rich(r, s) -- s = segs(r) from the caller: a new line needs both texts, and calling segs() twice did the work twice
+	local function rich(r)
 		local o = {}
-		for _, q in ipairs(s or segs(r)) do o[#o + 1] = ('<font color="%s">%s</font>'):format(q[2], esc(q[1])) end
+		for _, q in ipairs(segs(r)) do o[#o + 1] = ('<font color="%s">%s</font>'):format(q[2], esc(q[1])) end
 		return table.concat(o)
 	end
-	local function vis(r, s)
-		local o = {}
-		for _, q in ipairs(s or segs(r)) do o[#o + 1] = q[1] end
-		return table.concat(o)
+	local function vis(r) -- the same characters as segs(), straight: find and the row heights ask for every line of a tab
+		return (LO.time == "off" and "" or (LO.time == "sec" and r.ts:sub(1, 8) or r.ts) .. " ") .. (LO.tags and "[" .. r.tag .. "] " or "")
+			.. (r.badge and "[" .. r.badge .. "] " or "") .. (r.who and r.who .. ": " or "") .. r.text
 	end
 	local function rfont() -- the font chosen in Preferences (falls back to Code)
 		local ok, f = pcall(function() return Enum.Font[LO.font] end)
@@ -11536,10 +11561,10 @@ do
 
 	-- ---- auto save: every tab, to KLOSAD/logs/auto, on its own timer. A fresh VM (rejoin, teleport, relaunch) finds no logger and starts a new file;
 	-- a re-execute finds env.KLOSAD_LOG already there, so the same logger and the same file carry on and nothing is written twice from scratch.
-	-- shortcut: the whole file is rewritten when a line came in, when to upgrade: append only the new lines if an executor can
-	local AS = LG.auto or {}
+	-- Only new lines are added to the file, so a long session costs no more than a short one. The whole file is written once at the start and after a Clear.
+	local AS = { t = LG.auto and LG.auto.t, path = LG.auto and LG.auto.path, done = {}, full = true, dirty = true }
+	if LG.auto then LG.auto.dirty = false end -- the loop of the run before this one has nothing left to write
 	LG.auto = AS
-	AS.dirty = true
 	local AUTO_KEEP = { [86400] = true, [259200] = true, [604800] = true, [1209600] = true }
 	local function autoDir() return DIR .. "/logs/auto" end
 	local function autoJob()
@@ -11550,16 +11575,27 @@ do
 	AS.path = AS.path or (autoDir() .. "/" .. ("%d - %d - %s.txt"):format(AS.t, game.PlaceId, autoJob()))
 	local function autoSave()
 		AS.dirty = false -- one failed write must not spin: the next line marks it again
-		if not (writefile and makefolder and isfolder) then return end
+		if LG.auto ~= AS or not (writefile and makefolder and isfolder) then return end
+		local full = AS.full or not appendfile
 		local o = {}
 		for _, tab in ipairs(TABS) do
-			o[#o + 1] = "== " .. tab .. " =="
-			for _, r in ipairs(LG.tabs[tab] or {}) do o[#o + 1] = LG.plain(r) end
-			o[#o + 1] = ""
+			local all = LG.tabs[tab] or {}
+			local from = full and 1 or (AS.done[tab] or 0) + 1
+			if full or #all >= from then
+				o[#o + 1] = "== " .. tab .. " =="
+				for i = from, #all do
+					local r = all[i]
+					o[#o + 1] = LG.plain(r)
+					r.p = nil -- not kept: it would double the memory of a long session
+				end
+				o[#o + 1] = ""
+			end
+			AS.done[tab] = #all
 		end
-		pcall(function()
+		if #o == 0 then return end
+		AS.full = not pcall(function()
 			ensureDir(autoDir())
-			writefile(AS.path, table.concat(o, "\n"))
+			if full then writefile(AS.path, table.concat(o, "\n") .. "\n") else appendfile(AS.path, table.concat(o, "\n") .. "\n") end
 		end)
 	end
 	local function autoPrune() -- the session start is in the name: listfiles gives no timestamps
@@ -11574,112 +11610,187 @@ do
 		end
 	end
 	if LG.autoSub then LG.unsub(LG.autoSub) end
-	LG.autoSub = LG.sub(function() AS.dirty = true end)
+	LG.autoSub = LG.sub(function(kind) AS.dirty = true; if kind == "clear" then AS.full = true end end)
 	pcall(function() game:GetService("Players").LocalPlayer.OnTeleport:Connect(function() autoSave() end) end)
 	task.spawn(function() -- outside the window, so a run that never opens Logs still saves
 		autoPrune()
 		local nextPrune = os.time() + 3600
-		while env.KLOSAD_LOG == LG do
+		while env.KLOSAD_LOG == LG and LG.auto == AS do
 			task.wait(10)
 			if AS.dirty then autoSave() end
 			if os.time() >= nextPrune then autoPrune(); nextPrune = os.time() + 3600 end
 		end
 	end)
 
-	local win, frame, inner, entry, filt, status, jump, tb, fbar, fdirty, pmb, pmlist, pmsc, layout -- built on the first ;logs, so a run that never opens it pays nothing
-	local panes = {} -- tab -> { sc, q = rows in order, has = record numbers on screen, stick, token, filter, selFrom, selTo }
+	local win, frame, inner, entry, filt, status, jump, tb, fbar, pmb, pmlist, pmsc, layout -- built on the first ;logs, so a run that never opens it pays nothing
+	-- A tab has no line limit: only the lines on screen are GuiObjects, and those are reused while you scroll. Lines are only ever added at the end, so a line keeps its number and its place
+	local panes = {} -- tab -> { sc, q = lines that pass the filter, top = y of each, H = height of all of them, rows = line number -> its row on screen, free = rows to reuse, stick, token, filter, selFrom, selTo = line numbers }
+	local PADX, PADR, PADY = NEWUI and 16 or 10, NEWUI and 16 or 12, NEWUI and 10 or 6
 	-- more than one line: a click marks the line, a Shift + click takes every line between it and the mark, Copy / Ctrl+C take that range
+	local function selRange()
+		local p = panes[L.tab]
+		if p and p.selFrom and p.selTo then return math.min(p.selFrom, p.selTo), math.max(p.selFrom, p.selTo) end
+	end
 	local function copySel()
-		local p, out = panes[L.tab], {}
-		local a, b = p and p.selFrom and table.find(p.q, p.selFrom), p and p.selTo and table.find(p.q, p.selTo)
-		if a and b then for i = math.min(a, b), math.max(a, b) do local o = p.q[i]; if o then out[#out + 1] = vis(o.r) end end end
+		local out, a, b = {}, selRange()
+		if a then for i = a, b do out[#out + 1] = vis(panes[L.tab].q[i]) end end
 		local text = #out > 0 and table.concat(out, "\n") or plainText(L.tab)
 		local ok = pcall(function() (setclipboard or toclipboard)(text) end)
 		local n = select(2, text:gsub("\n", "\n")) + 1
 		ctx.notify(ok and (#out > 0 and ("Copied " .. n .. " selected lines") or ("Copied " .. L.tab .. " logs (" .. n .. " lines)")) or "This executor cannot copy to the clipboard")
 	end
-	local function selRange()
-		local p = panes[L.tab]
-		if not (p and p.selFrom and p.selTo) then return nil end
-		local a, b = table.find(p.q, p.selFrom), table.find(p.q, p.selTo)
-		if a and b then return math.min(a, b), math.max(a, b) end
+	local function measure(p) -- the font and width the heights of this tab are for
+		local f, sz = rfont(), fs(LO.size)
+		p.font, p.size = f, sz
+		p.w = p.sc.AbsoluteWindowSize.X / ui.logsScale.Scale - PADX - PADR
+		p.lh = S.TextService:GetTextSize("A", sz, f, Vector2.new(1e4, 1e4)).Y
+		local abc = "the quick brown fox jumps over the lazy dog 0123456789"
+		p.cw = S.TextService:GetTextSize(abc, sz, f, Vector2.new(1e4, 1e4)).X / #abc
+	end
+	-- a good guess from the number of characters (asking Roblox for the size of 20,000 texts takes seconds). draw() puts it right when the line comes on screen
+	local function height(p, r)
+		local n = #r.text + (r.who and #r.who + 2 or 0) + (r.badge and #r.badge + 3 or 0) + (LO.tags and #r.tag + 3 or 0) + (LO.time == "off" and 0 or LO.time == "sec" and 9 or 13)
+		if not r.text:find("\n", 1, true) then return math.max(math.ceil(n * p.cw / p.w), 1) * p.lh end
+		local lines, pre = 0, n - #r.text
+		for part in (r.text .. "\n"):gmatch("(.-)\n") do lines, pre = lines + math.max(math.ceil((#part + pre) * p.cw / p.w), 1), 0 end
+		return lines * p.lh
+	end
+	local function place(p, o) o.l.Position, o.l.Size = UDim2.fromOffset(PADX, PADY + p.top[o.i]), UDim2.new(1, -PADX - PADR, 0, (p.top[o.i + 1] or p.H) - p.top[o.i] - LO.gap) end
+	local function drop(p, o) -- a row goes back to the pool
+		p.rows[o.i] = nil
+		o.l.Visible = false
+		p.free[#p.free + 1] = o
+	end
+	local function reset(p, q, top, H) -- swaps the lines of a tab
+		for _, o in pairs(p.rows) do if o == p.selecting then o.b:ReleaseFocus() end drop(p, o) end
+		p.q, p.top, p.H, p.selFrom, p.selTo, p.dirty = q, top, H, nil, nil, true
 	end
 	local function addRow(p, r)
-		if p.has[r.n] then return end
-		p.has[r.n], fdirty = true, true
-		local f, sz, s = rfont(), fs(LO.size), segs(r)
-		local l = new("TextLabel", { LayoutOrder = r.n, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, BorderSizePixel = 0,
-			Font = f, TextSize = sz, TextWrapped = true, RichText = true, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
-			TextColor3 = col("text"), Text = rich(r, s) }, p.sc)
+		p.q[#p.q + 1], p.top[#p.top + 1] = r, p.H
+		p.H = p.H + height(p, r) + LO.gap
+		p.dirty = true
+	end
+	local function newRow(p)
+		local l = new("TextLabel", { BackgroundTransparency = 1, BorderSizePixel = 0, TextWrapped = true, RichText = true, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top }, p.sc)
 		-- selectable: a TextBox over the label with the same characters, same font and width, its own text invisible. Drag or double click selects (a name, an id), Ctrl+C copies it
-		local b = new("TextBox", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, Font = f, TextSize = sz, TextWrapped = true, MultiLine = true,
-			TextEditable = false, ClearTextOnFocus = false, TextTransparency = 1, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, Text = vis(r, s) }, l)
+		local b = new("TextBox", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, TextWrapped = true, MultiLine = true,
+			TextEditable = false, ClearTextOnFocus = false, TextTransparency = 1, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, Text = "" }, l)
 		pcall(function() b.ShowNativeInput = false end)
+		local o = { l = l, b = b } -- i, r = the line it shows
 		-- while a line is being selected its own text is drawn (plain, same characters, same place) so the selection highlight shows; the coloured text is hidden meanwhile.
 		-- And the list holds still: nothing follows the newest line until the selection is let go
-		b.Focused:Connect(function() b.TextColor3, b.TextTransparency, l.TextTransparency, p.selecting = col("text"), 0, 1, true end)
+		b.Focused:Connect(function() b.TextColor3, b.TextTransparency, l.TextTransparency, p.selecting = col("text"), 0, 1, o end)
 		b.FocusLost:Connect(function()
-			b.TextTransparency, l.TextTransparency, p.selecting = 1, 0, false
-			if p.stick and LO.follow then p.sc.CanvasPosition = Vector2.new(0, 1e7) end
+			b.TextTransparency, l.TextTransparency, p.selecting, p.dirty = 1, 0, nil, true
 		end)
-		local row = { l = l, r = r }
-		p.q[#p.q + 1] = row
-b.InputBegan:Connect(function(i)
+		b.InputBegan:Connect(function(i)
 			if i.UserInputType == Enum.UserInputType.MouseButton2 then -- right-click a chat line: whisper whoever wrote it
-				local who = r.tab == "Chat" and rowPerson(r)
+				local who = o.r.tab == "Chat" and rowPerson(o.r)
 				if who then L.setPm(who) end
 				return
 			end
 			if i.UserInputType ~= Enum.UserInputType.MouseButton1 then return end
 			local sh = S.UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) or S.UserInputService:IsKeyDown(Enum.KeyCode.RightShift)
-			if not (sh and p.selFrom) then p.selFrom = row end
-			p.selTo = row
+			if not (sh and p.selFrom) then p.selFrom = o.i end
+			p.selTo = o.i
 			L.fmark()
 		end)
-		if #p.q > p.cap then
-			local o = p.q[1]
-			if table.move then table.move(p.q, 2, #p.q, 1); p.q[#p.q] = nil else table.remove(p.q, 1) end -- one shift, same reason as LG.add
-			p.has[o.r.n] = nil
-			if p.selFrom == o then p.selFrom = nil end
-			if p.selTo == o then p.selTo = nil end
-			-- the oldest line leaving shifts everything up by its height: when you are reading or selecting, scroll by the same amount so what you look at stays under the cursor
-			if p.selecting or not p.stick then p.sc.CanvasPosition = Vector2.new(0, math.max(0, p.sc.CanvasPosition.Y - o.l.AbsoluteSize.Y - LO.gap)) end
-			o.l:Destroy()
-		end
+		return o
 	end
-	local function rebuild(p) -- fills a tab from the logger (a copy of it, in chunks, so a full tab never freezes a frame)
+	local function lineAt(p, y) -- the line at height y of the list
+		local lo, hi = 1, #p.q
+		while lo < hi do
+			local m = math.ceil((lo + hi) / 2)
+			if p.top[m] <= y then lo = m else hi = m - 1 end
+		end
+		return lo
+	end
+	local function draw(p) -- canvas, then a row for every line in view
+		local sc, k = p.sc, ui.logsScale.Scale
+		sc.CanvasSize = UDim2.fromOffset(0, p.H + 2 * PADY)
+		if p.stick and LO.follow and not p.selecting then sc.CanvasPosition = Vector2.new(0, 1e7) end
+		if #p.q == 0 then return end
+		local y, view = sc.CanvasPosition.Y / k - PADY, sc.AbsoluteWindowSize.Y / k
+		local first, shift = lineAt(p, y), 0
+		local a, b = math.max(first - 2, 1), math.min(lineAt(p, y + view) + 2, #p.q)
+		for i, o in pairs(p.rows) do if (i < a or i > b) and o ~= p.selecting then drop(p, o) end end
+		for i = a, b do
+			if not p.rows[i] then
+				local r, o = p.q[i], table.remove(p.free) or newRow(p)
+				o.i, o.r, p.rows[i] = i, r, o
+				place(p, o)
+				o.l.Font, o.l.TextSize, o.l.TextColor3, o.l.Text = p.font, p.size, col("text"), rich(r)
+				o.b.Font, o.b.TextSize, o.b.Text = p.font, p.size, vis(r)
+				o.l.Visible = true
+				local off = math.ceil(o.l.TextBounds.Y / k - 0.5) - ((p.top[i + 1] or p.H) - p.top[i] - LO.gap)
+				if math.abs(off) > p.lh / 2 then -- the guess was a line off: everything below moves, and what you are reading stays where it is
+					for j = i + 1, #p.top do p.top[j] = p.top[j] + off end
+					p.H, p.dirty = p.H + off, true
+					for _, q in pairs(p.rows) do place(p, q) end
+					if i < first and not p.stick then shift = shift + off end
+				end
+			end
+		end
+		if shift ~= 0 then
+			sc.CanvasSize = UDim2.fromOffset(0, p.H + 2 * PADY)
+			sc.CanvasPosition = sc.CanvasPosition + Vector2.new(0, shift * k)
+		end
+		L.fmark()
+	end
+	local function rebuild(p) -- fills a tab from the logger, a few ms per frame; the old lines stay up until the new ones are ready
 		p.token = p.token + 1
-		local tok = p.token
-		for _, o in ipairs(p.q) do o.l:Destroy() end
-		p.q, p.has, p.filter, p.stale, p.stick = {}, {}, L.filter, false, true
-		p.selFrom, p.selTo = nil, nil
-		local all, cap, snap = LG.tabs[p.tab] or {}, math.min(LG.MAX, LO.max), {}
-		p.cap = cap
-		for i = #all, 1, -1 do -- the newest lines that pass the filter, oldest first
-			if passes(all[i]) then table.insert(snap, 1, all[i]) end
-			if #snap >= cap then break end
+		local tok, q, top, H, i, t0 = p.token, {}, {}, 0, 0, os.clock()
+		p.filter, p.stale, p.building = L.filter, false, true
+		measure(p)
+		local all, gap = LG.tabs[p.tab] or {}, LO.gap
+		while i < #all do -- lines that arrive meanwhile are at the end of all, so they are picked up too
+			i = i + 1
+			local r = all[i]
+			if passes(r) then
+				q[#q + 1], top[#top + 1] = r, H
+				H = H + height(p, r) + gap
+			end
+			if i % 64 == 0 and os.clock() - t0 > 0.005 then
+				task.wait()
+				if p.token ~= tok or not p.sc.Parent then return end
+				t0 = os.clock()
+			end
 		end
-		for i, r in ipairs(snap) do
-			if p.token ~= tok or not p.sc.Parent then return end
-			addRow(p, r)
-			if i % 300 == 0 then task.wait() end -- bigger chunks: a full tab arrives in about half the frames, and one chunk is still short
-		end
-		L.status()
+		p.building, p.stick = false, true
+		reset(p, q, top, H)
 	end
 	local function newPane(tab)
 		local sc = new("ScrollingFrame", { Name = tab, Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 4, Visible = false,
-			AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(), ElasticBehavior = Enum.ElasticBehavior.Never }, inner)
+			CanvasSize = UDim2.new(), ElasticBehavior = Enum.ElasticBehavior.Never }, inner)
 		paint(sc, "ScrollBarImageColor3", NEWUI and "dim" or "accent")
-		local lay = new("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, LO.gap) }, sc)
-		new("UIPadding", { PaddingLeft = UDim.new(0, NEWUI and 16 or 10), PaddingRight = UDim.new(0, NEWUI and 16 or 12), PaddingTop = UDim.new(0, NEWUI and 10 or 6), PaddingBottom = UDim.new(0, NEWUI and 10 or 6) }, sc)
-		local p = { tab = tab, sc = sc, lay = lay, q = {}, has = {}, stick = true, token = 0, cap = math.min(LG.MAX, LO.max) }
+		local p = { tab = tab, sc = sc, q = {}, top = {}, H = 0, rows = {}, free = {}, stick = true, token = 0 }
 		-- follow the newest line only while you are at the bottom; scrolling up lets go, "Latest" (or scrolling back down) picks it up again
 		sc:GetPropertyChangedSignal("CanvasPosition"):Connect(function()
 			p.stick = sc.CanvasPosition.Y >= sc.AbsoluteCanvasSize.Y - sc.AbsoluteWindowSize.Y - 40
 			if p == panes[L.tab] then jump.Visible = not p.stick end
+			p.dirty = true
 		end)
 		sc:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(function()
 			if p.stick and LO.follow and not p.selecting then sc.CanvasPosition = Vector2.new(0, 1e7) end
+		end)
+		local v = 0
+		sc:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(function() -- resized: the lines wrap differently. Once it stops, and the line at the top stays there
+			p.dirty = true
+			v = v + 1
+			local my = v
+			task.delay(0.15, function()
+				local k = ui.logsScale.Scale
+				if my ~= v or not sc.Parent or p.w == sc.AbsoluteWindowSize.X / k - PADX - PADR then return end
+				if p.building or #p.q == 0 then return rebuild(p) end
+				local keep, stick = lineAt(p, sc.CanvasPosition.Y / k - PADY), p.stick
+				measure(p)
+				p.H = 0
+				for i, r in ipairs(p.q) do p.top[i] = p.H; p.H = p.H + height(p, r) + LO.gap end
+				for _, o in pairs(p.rows) do if o == p.selecting then place(p, o) else drop(p, o) end end
+				sc.CanvasSize = UDim2.fromOffset(0, p.H + 2 * PADY)
+				if not stick then sc.CanvasPosition = Vector2.new(0, (p.top[keep] + PADY) * k) end
+				p.dirty = true
+			end)
 		end)
 		return p
 	end
@@ -11702,6 +11813,7 @@ b.InputBegan:Connect(function(i)
 			panes[name] = p
 			task.spawn(rebuild, p)
 		elseif p.stale or p.filter ~= L.filter then task.spawn(rebuild, p) end
+		p.dirty = true
 		for t, q in pairs(panes) do q.sc.Visible = t == name end
 		entry.PlaceholderText = name == "Chat" and (L.pm and ("whisper to " .. L.pm .. ", Enter sends it") or "type a message, Enter sends it")
 			or name == "Scripts" and "type a message to log it, or  exec <lua>  to run code  (Ctrl+F finds)"
@@ -11715,16 +11827,15 @@ b.InputBegan:Connect(function(i)
 			local p = panes[a.tab]
 			-- closed window or a tab you are not on: no GuiObjects at all, the pane is just marked stale and rebuild() fills it from the logger on sight
 			if p then
-				if L.visible and a.tab == L.tab and passes(a) then addRow(p, a) else p.stale = true end
+				if not (L.visible and a.tab == L.tab) then p.stale = true elseif not p.building and passes(a) then addRow(p, a) end
+				p.dirty = true
 			end
-			if a.tab == L.tab then L.status() end
+
 		elseif kind == "clear" then
 			local p = panes[a]
 			if p then
-				p.token = p.token + 1
-				for _, o in ipairs(p.q) do o.l:Destroy() end
-				p.q, p.has = {}, {}
-				p.selFrom, p.selTo = nil, nil
+				p.token, p.building = p.token + 1, false
+				reset(p, {}, {}, 0)
 			end
 			L.status()
 		end
@@ -11735,7 +11846,7 @@ b.InputBegan:Connect(function(i)
 		local v = styleV
 		task.delay(0.3, function()
 			if v ~= styleV then return end
-			for _, p in pairs(panes) do p.stale = true; p.lay.Padding = UDim.new(0, LO.gap) end
+			for _, p in pairs(panes) do p.stale = true end
 			if frame and L.visible and panes[L.tab] then task.spawn(rebuild, panes[L.tab]) end
 		end)
 	end
@@ -11794,8 +11905,9 @@ b.InputBegan:Connect(function(i)
 	end
 
 	-- ===== Ctrl+F: find in the tab you are looking at. Options: match case, whole word, wrap around. Matches are tinted, the current one stronger, and the list scrolls to it =====
-	local fbox, fcount, fcur
+	local fbox, fcount, fcur -- fcur = number of the line of the current match
 	local fopt = { case = false, word = false, wrap = true }
+	local hits, seen, fq, want = {}, 0, nil, nil -- matching line numbers, how many lines of fq (the p.q they belong to) were looked at, the step to take once that is all of them
 	local function hit(r)
 		local q = fbox.Text
 		if q == "" then return false end
@@ -11809,49 +11921,58 @@ b.InputBegan:Connect(function(i)
 			i = a + 1
 		end
 	end
-	function L.fmark()
+	function L.fmark() -- tints the rows on screen: matches, the current one, the lines you marked
 		local p = panes[L.tab]
 		if not (p and fbox) then return end
-		local n, ord = 0, 0
-		local sa, sb = selRange()
-		for i, o in ipairs(p.q) do
-			local m, sel = hit(o.r), sa and i >= sa and i <= sb
-			if m then n = n + 1; if o == fcur then ord = n end end
+		local a, b = selRange()
+		local on = fbox.Text ~= ""
+		for i, o in pairs(p.rows) do
 			o.l.BackgroundColor3 = col("accent")
-			o.l.BackgroundTransparency = sel and 0.55 or m and (o == fcur and 0.45 or 0.82) or 1
+			o.l.BackgroundTransparency = a and i >= a and i <= b and 0.55 or on and hit(o.r) and (i == fcur and 0.45 or 0.82) or 1
 		end
-		fcount.Text = fbox.Text == "" and "" or n == 0 and "no results" or ((ord > 0 and (ord .. " / ") or "") .. n)
+		local ord = on and fcur and table.find(hits, fcur)
+		fcount.Text = not on and "" or seen < #p.q and "..." or #hits == 0 and "no results" or ((ord and (ord .. " / ") or "") .. #hits)
 	end
 	local function fstep(dir) -- dir 1 = down to newer lines, -1 = up to older ones
 		local p = panes[L.tab]
-		if not (p and fbox) then return end
-		if fbox.Text == "" then return L.fmark() end
-		local n, start = #p.q, 0
-		for i, o in ipairs(p.q) do if o == fcur then start = i end end
-		if start == 0 then start = dir > 0 and 0 or n + 1 end
-		local i, found = start, nil
-		for _ = 1, n do
-			i = i + dir
-			if i > n or i < 1 then
-				if not fopt.wrap then break end
-				i = i > n and 1 or n
-			end
-			if hit(p.q[i].r) then found = p.q[i]; break end
+		if not (p and fbox) or fbox.Text == "" then return L.fmark() end
+		if fq ~= p.q or seen < #p.q then want = dir; return end -- still looking: fwork() takes the step
+		local found
+		for n = dir > 0 and 1 or #hits, dir > 0 and #hits or 1, dir do
+			if not fcur or (hits[n] - fcur) * dir > 0 then found = hits[n]; break end
 		end
+		if not found and fopt.wrap then found = hits[dir > 0 and 1 or #hits] end
 		if found then
 			fcur = found
-			local sc = p.sc
-			local y = found.l.AbsolutePosition.Y - sc.AbsolutePosition.Y + sc.CanvasPosition.Y - sc.AbsoluteWindowSize.Y / 2 + found.l.AbsoluteSize.Y / 2
-			sc.CanvasPosition = Vector2.new(0, math.max(0, y))
+			local sc, k = p.sc, ui.logsScale.Scale
+			sc.CanvasPosition = Vector2.new(0, math.max(0, (p.top[found] + PADY) * k - sc.AbsoluteWindowSize.Y / 2))
+			p.dirty = true
 		end
 		L.fmark()
-		if not found and fcur and fcount.Text ~= "no results" then fcount.Text = fcount.Text .. "  (end)" end
+		if not found and fcur and #hits > 0 then fcount.Text = fcount.Text .. "  (end)" end
+	end
+	local function fnew() -- other words or options: look at every line again
+		hits, seen, fcur, want = {}, 0, nil, -1
+		L.fmark()
+	end
+	local function fwork(p) -- every frame the find bar is open: a few ms of looking, so 20,000 lines never stop the game; new lines are looked at as they come
+		if fq ~= p.q then fq = p.q; hits, seen, fcur = {}, 0, nil end
+		if fbox.Text == "" or seen >= #p.q then return end
+		local t0 = os.clock()
+		repeat
+			seen = seen + 1
+			if hit(p.q[seen]) then hits[#hits + 1] = seen end
+		until seen >= #p.q or (seen % 64 == 0 and os.clock() - t0 > 0.004)
+		if seen < #p.q then return end
+		local d = want
+		want = nil
+		if d then fstep(d) else L.fmark() end
 	end
 	local function fclose()
 		if not fbar then return end
-		fbar.Visible, fcur = false, nil
+		fbar.Visible = false
 		fbox.Text = ""
-		L.fmark()
+		fnew()
 	end
 	local function fopen()
 		if not (fbar and L.visible) then return end
@@ -11940,8 +12061,7 @@ b.InputBegan:Connect(function(i)
 				local b = btn(fbar, label, x, 3, w, 26, fopt[key] and "ctrlOn" or "ctrlOff", BTN_OFF, function(b)
 					fopt[key] = not fopt[key]
 					setFill(b, fopt[key] and "ctrlOn" or "ctrlOff", BTN_OFF)
-					fcur = nil
-					fstep(-1)
+					fnew()
 				end, 9)
 				fparts[#fparts + 1] = b
 				return b
@@ -11952,7 +12072,7 @@ b.InputBegan:Connect(function(i)
 			fparts[4] = btn(fbar, "▲", 360, 3, 26, 26, "btnFill", nil, function() fstep(-1) end, 9)
 			fparts[5] = btn(fbar, "▼", 390, 3, 26, 26, "btnFill", nil, function() fstep(1) end, 9)
 			fparts[6] = btn(fbar, "×", 420, 3, 24, 26, "ghost", nil, fclose, 13)
-			fbox:GetPropertyChangedSignal("Text"):Connect(function() fcur = nil; fstep(-1) end) -- typing lands on the newest match
+			fbox:GetPropertyChangedSignal("Text"):Connect(fnew) -- typing lands on the newest match
 			fbox.FocusLost:Connect(function(enter)
 				if not enter then return end
 				fstep(S.UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) and -1 or 1)
@@ -12224,7 +12344,12 @@ L.pm = name
 		if os.clock() - lastFx < 0.25 then return end
 		lastFx = os.clock()
 		pcall(fxPoll)
-		if fdirty and fbar and fbar.Visible then fdirty = false; pcall(L.fmark) end -- new lines while the find bar is open: re-mark, at most 4 times a second
+	end)
+	conn(S.RunService.RenderStepped, function()
+		local p = L.visible and panes[L.tab]
+		if not p then return end
+		if fbar.Visible then fwork(p) end
+		if p.dirty then p.dirty = false; draw(p); L.status() end
 	end)
 	do -- ;selftest also checks the whisper view of the Chat tab
 		local st0 = ctx.selftest
@@ -12235,6 +12360,11 @@ L.pm = name
 			assert(pmHit({ tag = "CHAT", text = "join us", who = "Bob" }, "Bob"), "whisper view: their own chat")
 			assert(not pmHit({ tag = "CHAT", text = "hi", who = "Bobby" }, "Bob"), "whisper view: a longer name that contains theirs")
 			assert(pmHit({ tag = "WHISPER", text = "yo", who = "[To Bob]" }, "Bob"), "whisper view: a whisper you sent them")
+			for _, rec in ipairs({ { ts = "12:00:00.123", tag = "CHAT", text = "hi", who = "Bob", badge = "ALT" }, { ts = "12:00:00.123", tag = "INFO", text = "a <b>" } }) do
+				local t = {}
+				for i, q in ipairs(segs(rec)) do t[i] = q[1] end
+				assert(table.concat(t) == vis(rec), "logs: the selectable text is the drawn text")
+			end
 			st0()
 		end
 	end
@@ -12497,6 +12627,7 @@ ui.prefTab["Look and feel"] = function(c)
 	seg(frow(c, "Default theme", 224), 0, { 0, 116 }, 108, { { "Dark Mode", "Dark" }, { "Light Mode", "Light" } }, "theme")
 	seg(frow(c, "UI Opacity", 232), 0, cols(4, 60), 52, { { "20%", 0.2 }, { "50%", 0.5 }, { "80%", 0.8 }, { "100%", 1 } }, "opacity")
 	seg(frow(c, "Glow Opacity", 232), 0, cols(4, 60), 52, { { "0%", 0 }, { "25%", 25 }, { "50%", 50 }, { "75%", 75 }, { "100%", 100 } }, "glow")
+	seg(frow(c, "Shadow Opacity", 232), 0, cols(4, 60), 52, { { "0%", 0 }, { "25%", 25 }, { "50%", 50 }, { "75%", 75 }, { "100%", 100 } }, "shadow")
 	local pg = frow(c, "Accent Color", 146)
 	local o = pg -- the picker hangs out of this row: the row and everything around it draws above the rows that follow
 	while o ~= c do o.ZIndex = 10; o = o.Parent end
@@ -12532,7 +12663,8 @@ ui.prefTab["Look and feel"] = function(c)
 		if picker then picker.frame.Visible = not picker.frame.Visible; if picker.frame.Visible then picker.load() end; return end
 		local H, Sa, Li = 0, 1, 0.5
 		local f = fr(pg, -96, 30, 242, 124, "panel", 0, 10, "edge", 1, 0.3) -- right edges line up
-		f.ZIndex, f.Active = 50, true -- Active: clicks inside the picker never reach the controls under it
+		f.ZIndex = 50
+		S.sink(f) -- clicks inside the picker never reach the controls under it (Active alone let them through)
 		picker = { frame = f }
 		local tracks, last = {}, 0
 		local function push(final)
@@ -14038,6 +14170,7 @@ local UIS = S.UserInputService
 		I.line = new("UIStroke", { Thickness = 1, Transparency = 0.15, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
 		paint(I.line, "Color", "edge")
 		I.halo = S.halo(b, I.H / 2)
+		I.halo.still = true -- on screen during play: nothing that keeps moving
 		I.row = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Interactable = false }, b)
 		-- time left of the timer, along the flat part of the bottom edge
 		I.track = new("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, I.H / 2, 1, 0), Size = UDim2.new(1, -I.H, 0, 2), BackgroundTransparency = 1, Visible = false, Interactable = false }, b)
@@ -14790,7 +14923,7 @@ ui.lazy("Preferences", function() -- built the first time the tab opens, a few r
 	seg(frow(lgp, "Colour player names (chat / team colours)", 102), 0, { 0, 55 }, 47, OO, "nameCol", lrestyle, LOP)
 	seg(frow(lgp, "Tint error and warning lines", 102), 0, { 0, 55 }, 47, OO, "tint", lrestyle, LOP)
 	seg(frow(lgp, "Scroll to the newest line by itself", 102), 0, { 0, 55 }, 47, OO, "follow", function() end, LOP)
-	seg(frow(lgp, "Lines shown per tab", 227), 0, { 0, 59, 118, 177 }, 50, { { "1000", 1000 }, { "2500", 2500 }, { "5000", 5000 }, { "10000", 10000 } }, "max", lrestyle, LOP)
+
 	seg(frow(lgp, "Delete auto-saved logs after", 252), 0, { 0, 59, 118, 177 }, 50, { { "1 day", 86400 }, { "3 days", 259200 }, { "1 week", 604800 }, { "2 weeks", 1209600 } }, "keep", function() end, LOP)
 	seg(frow(lgp, "Log effects (fly on / off, attach...)", 102), 0, { 0, 55 }, 47, OO, "fx", function() end, LOP)
 	seg(frow(lgp, "Tab the window opens on", 360), 0, { 0, 60, 120, 180, 240, 300 }, 56, { { "Last", "Last" }, { "Chat", "Chat" }, { "Players", "Players" }, { "Scripts", "Scripts" }, { "Effects", "Effects" }, { "Console", "Console" } }, "tab", function() end, LOP)
@@ -15008,6 +15141,7 @@ do
 	-- GetMouseLocation includes the topbar inset; this gui's AbsolutePosition does not, so the light sat one inset (36-58 px) too low. Change to 0 if it ever lands too high
 	S.spotDY = 0
 	pcall(function() S.spotDY = S.GuiService:GetGuiInset().Y end)
+	conn(S.RunService.RenderStepped, S.haloSpin)
 	conn(S.RunService.RenderStepped, function()
 		local m = (S.panelOpen or S.barOpen or S.profOpen or S.logsOpen or (S.utilLive and S.utilLive())) and S.UserInputService:GetMouseLocation() or nil
 		if not m then if idle then return end; idle = true else idle = false end -- UI closed: one pass hides the lights, then no per-frame work
