@@ -27,13 +27,13 @@
 --=====================================================================
 
 -- [BOOT]
-local VERSION = "1.3.1"
+local VERSION = "1.3.2"
 local env = (getgenv and getgenv()) or _G
 -- the V2 mic button and V1 mic hud outlive this copy, so the state they depend on lives here: a re-run adopts it instead of redoing the bypass
 local keep = env.KLOSAD_VCB_KEEP
 if not keep then keep = {}; env.KLOSAD_VCB_KEEP = keep end
 local MUTED_ICON = "rbxasset://textures/ui/VoiceChat/MicLight/Muted.png"
-local MIC_SIZE = 30 -- the drawn mic fills 24 of the picture's 36 px; at 30 it is 20 px tall, like the other top bar icons
+local MIC_SIZE = 34 -- size of the whole picture; the drawn mic fills about two thirds of it, so it is 22 px tall
 
 -- The V2 mic button lies exactly on Roblox's own mic and follows it, because the top bar moves (menu open or closed, screen size, other icons).
 -- No fixed offset: the top bar is above the gui inset, so its AbsolutePosition.Y is negative. A "Y >= 0" check used to throw that away and the button stayed on a guessed spot
