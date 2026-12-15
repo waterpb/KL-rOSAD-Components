@@ -4,6 +4,13 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.5.5 - 2026-12-15 (VC Bypass starts when you open it)
+--------------------------------------------------
+- VC Bypass 1.3.6: opening it starts Bypass V2 and unmutes Roblox's mic for it. You end up muted, as before. Opening it again while a
+  bypass is on starts nothing. ;vcb v1 picks Bypass V1 instead.
+- Preferences > General > "Start VC Bypass when it opens" turns that off. It is on by default.
+- Fixed: the bypass took the "connecting" icon for an unmuted mic and could start before voice chat was ready.
+
 1.5.4 - 2026-12-15 (;spider walks up walls without a jump)
 --------------------------------------------------
 - ;spider: walking into a wall takes you up it. The floor under you kept pulling you back, so it often only worked with a jump.

@@ -1,17 +1,17 @@
 --!nocheck
 -- NAV INDEX (tags are truth; line ranges auto-synced by apply_patch.py)
--- [BOOT] re-run guard, services, executor shims, keep (bypass state that survives a re-run), connection bookkeeping, V2 mic button on top of Roblox's own | env, keep, conn(), softService, realMic(), followMic() | deps: none | L29-167
--- [PORTS] rOSAD link: listen()/send(), env.KLOSAD.ctx.bus | listen, send, K_ctx | deps: BOOT | L169-181
--- [LOOK] style tokens, rOSAD palette, accent, opacity, animation speed, repaint | ST, new(), THEMES, col(), paint(), opx(), tw(), applyLook() | deps: PORTS | L183-304
--- [KIT] rOSAD widgets: fr, txt, button, toast | fr(), txt(), mkBtn(), toast() | deps: LOOK | L306-388
--- [GUI_ROOT] gui container + old UI cleanup | guiRoot, attach() | deps: BOOT | L390-450
--- [WM] shared window stacking: getgenv().KLWM, a click raises this window above other KL windows | W.reg(), W.raise() | deps: none | L457-499
--- [PANEL] window, title bar, drag, content, placement | panel, execBtn, micBtn, chips, place() | deps: KIT, GUI_ROOT | L452-615
--- [STATE] mode/executed/muted + status text, push() | mode, executed, muted, setExec(), push() | deps: PANEL | L617-672
--- [MIC_HUD] V1 mic hud | ensureMicHud(), syncHud() | deps: STATE | L674-714
--- [BYPASS_ONE] V1 bypass | waitMicUnmuted(), runBypassV1() | deps: STATE | L716-771
--- [BYPASS_TWO] V2 bypass | runBypassV2() | deps: STATE | L773-908
--- [WIRING] buttons, ports commands, show/hide, kill, ENTRY | doCmd(), setOpen(), Kill(), onMute() | deps: all | L910-1048
+-- [BOOT] re-run guard, services, executor shims, keep (bypass state that survives a re-run), connection bookkeeping, V2 mic button on top of Roblox's own | env, keep, conn(), softService, realMic(), followMic() | deps: none | L30-168
+-- [PORTS] rOSAD link: listen()/send(), env.KLOSAD.ctx.bus | listen, send, K_ctx | deps: BOOT | L170-182
+-- [LOOK] style tokens, rOSAD palette, accent, opacity, animation speed, repaint | ST, new(), THEMES, col(), paint(), opx(), tw(), applyLook() | deps: PORTS | L184-305
+-- [KIT] rOSAD widgets: fr, txt, button, toast | fr(), txt(), mkBtn(), toast() | deps: LOOK | L307-389
+-- [GUI_ROOT] gui container + old UI cleanup | guiRoot, attach() | deps: BOOT | L391-451
+-- [WM] shared window stacking: getgenv().KLWM, a click raises this window above other KL windows | W.reg(), W.raise() | deps: none | L458-500
+-- [PANEL] window, title bar, drag, content, placement | panel, execBtn, micBtn, chips, place() | deps: KIT, GUI_ROOT | L453-616
+-- [STATE] mode/executed/muted + status text, push() | mode, executed, muted, setExec(), push() | deps: PANEL | L618-673
+-- [MIC_HUD] V1 mic hud | ensureMicHud(), syncHud() | deps: STATE | L675-715
+-- [BYPASS_ONE] V1 bypass | waitMicUnmuted(), runBypassV1() | deps: STATE | L717-785
+-- [BYPASS_TWO] V2 bypass | runBypassV2() | deps: STATE | L787-924
+-- [WIRING] buttons, ports commands, show/hide, kill, ENTRY | doCmd(), setOpen(), Kill(), onMute() | deps: all | L926-1081
 --=====================================================================
 --  VC Bypasser (KL rOSAD component)
 --  Same bypass core as before (Bypass V1 / Bypass V2 + mic mute handling).
@@ -24,10 +24,11 @@
 --  Without rOSAD it still works on its own (RightShift toggles the panel,
 --  the "VC Bypass" line at the bottom reopens it). Closing only minimizes the panel; re-running the
 --  script just reopens it and never rebuilds or disturbs a running bypass.
+--  Opening the panel starts Bypass V2 by itself and unmutes Roblox's mic for it (autoStart).
 --=====================================================================
 
 -- [BOOT]
-local VERSION = "1.3.5"
+local VERSION = "1.3.6"
 local env = (getgenv and getgenv()) or _G
 -- the V2 mic button and V1 mic hud outlive this copy, so the state they depend on lives here: a re-run adopts it instead of redoing the bypass
 local keep = env.KLOSAD_VCB_KEEP
@@ -616,7 +617,7 @@ relook.layout = function() layoutPanel(); place() end
 
 -- [STATE]
 local mode, executed, muted = keep.mode, keep.executed or false, keep.muted or false -- adopts a bypass an earlier copy left running
-local version, busy = mode == "v2" and 2 or 1, false
+local version, busy = mode == "v1" and 1 or 2, false
 local v2SetMuted = keep.v2SetMuted -- set by V2
 
 local function push()
@@ -714,7 +715,20 @@ end
 -- [/MIC_HUD]
 
 -- [BYPASS_ONE]
-
+local pressAt = 0
+local function pressRealMic() -- clicks Roblox's own mic, because the bypass needs it unmuted once. Only call it while that mic shows muted
+	if os.clock() < pressAt then return end
+	pressAt = os.clock() + 3
+	local b = realMic()
+	if not b then return end
+	pcall(function()
+		local at = b.AbsolutePosition + b.AbsoluteSize / 2 + GuiService:GetGuiInset()
+		local vim = game:GetService("VirtualInputManager")
+		vim:SendMouseButtonEvent(at.X, at.Y, 0, true, game, 0)
+		task.wait(0.05)
+		vim:SendMouseButtonEvent(at.X, at.Y, 0, false, game, 0)
+	end)
+end
 local function waitMicUnmuted(timeout)
 	timeout = timeout or 45
 	local coreGui = softService("CoreGui")
@@ -741,7 +755,7 @@ local function waitMicUnmuted(timeout)
 		task.wait(1)
 		elapsed = elapsed + 1
 		local image = iconImage()
-		if image and image ~= MUTED_ICON then return true end
+		if image == MUTED_ICON then pressRealMic() elseif image and image:find("Unmuted", 1, true) then return true end
 	until elapsed >= timeout
 	return false
 end
@@ -753,7 +767,7 @@ local function runBypassV1()
 		toast("Voice chat services are unavailable in this game", 5)
 		return false
 	end
-	toast("Unmute your mic to continue bypass...")
+	toast("Unmuting your mic for the bypass. If it stays muted, unmute it yourself")
 	pcall(waitMicUnmuted, 45)
 	pcall(function() voiceService:leaveVoice() end)
 	task.wait(3)
@@ -806,7 +820,7 @@ local function runBypassV2()
 				task.wait(1.5)
 				findMicNodes()
 			end
-			toast("Unmute to continue.", 5)
+			toast("Unmuting your mic for the bypass. If it stays muted, unmute it yourself", 5)
 
 			local function iconImage()
 				if iconHolder and iconHolder:FindFirstChild("1") then return iconHolder["1"].Image end
@@ -815,11 +829,13 @@ local function runBypassV2()
 			local unmuted, waited = false, 0
 			while not unmuted do
 				local image = iconImage()
-				if image and image ~= MUTED_ICON and image ~= "" then
+				if image == MUTED_ICON then pressRealMic()
+				elseif image and image:find("Unmuted", 1, true) then -- not just "no longer muted": while voice connects there is another icon
 					unmuted = true
 				end
 				if not unmuted then
 					if waited >= 60 then error("timed out waiting for your mic to unmute") end
+					if not image then findMicNodes() end -- Roblox built the mic again
 					task.wait(0.5)
 					waited = waited + 0.5
 				end
@@ -970,10 +986,27 @@ local function showPill(on)
 	end
 	if pill then pill.b.Visible = on end
 end
+local starting = false
+local function autoStart() -- opening the panel starts the bypass, unless one is on. The first wait leaves time for ";vcb v1" or a click on Bypass V1
+	if mode or starting then return end
+	local host = env.KLOSAD -- read now, not at load: rOSAD's Preferences > "Start VC Bypass when it opens". Without rOSAD it is on
+	if host and host.cfg and host.cfg.vcbAuto == false then return toast("Unmute your mic, talk into it for 5 seconds, then press Execute Bypass", 5) end
+	starting = true
+	task.spawn(function()
+		task.wait(1.5)
+		for _ = 1, 60 do -- no mic in the top bar after a minute: no voice chat here, the Execute button is still there
+			if not alive or mode then break end
+			if realMic() then runBypass() break end
+			task.wait(1)
+		end
+		starting = false
+	end)
+end
 function setOpen(open)
 	panel.Visible = open
 	showPill(not open)
 	if open then
+		autoStart()
 		WM.raise(wmH) -- started from rOSAD the window used to open behind the main panel (DisplayOrder 180 against 10000)
 		task.defer(place)
 	end
@@ -1044,5 +1077,5 @@ setExec(executed and "done" or "idle")
 selectVersion(version)
 applyMicVisual(muted)
 setOpen(true)
-if not executed then toast("Unmute your mic, talk into it for 5 seconds, then press Execute Bypass", 5) end
+
 -- [/WIRING]

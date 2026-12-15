@@ -26,10 +26,10 @@
 -- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14526-14565
 -- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14567-14815
 -- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14817-14980
--- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14982-15168
--- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15170-15404
+-- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14982-15169
+-- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15171-15405
 -- [BOOT]
-local VERSION = "1.5.4"
+local VERSION = "1.5.5"
 local DIR = "KLOSAD"
 local env = (getgenv and getgenv()) or _G
 local PROF = { t0 = os.clock(), last = os.clock(), n = {} } -- load timing: run work per stage, printed once at the end (compile time is NOT in here: it happens before line 1)
@@ -436,7 +436,7 @@ local HAS_LOAD = pcall(function() return loadstring("return 1")() end)
 local DEFAULTS = {
 	theme = "Dark", opacity = 0.8, glow = 75, shadow = 50, banner = {}, accent = "#FF2356", anim = 1, scale = 1, logsGeo = {}, logsOpt = {}, uiMode = "new",
 	lines = 12, blur = 1, pos = "Center", barKey = "Semicolon", panelKey = "RightShift",
-	toasts = true, bio = "", bios = {}, binds = {}, autoExec = false, avc = false, mod = {}, util = {}, exp = {}, hist = {}, startBar = true, autostart = {},
+	toasts = true, bio = "", bios = {}, binds = {}, autoExec = false, avc = false, vcbAuto = true, mod = {}, util = {}, exp = {}, hist = {}, startBar = true, autostart = {},
 	fpsOff = 0, renderOff = true, ramHold = true, -- background window: FPS cap (0 = off), 3D rendering off, RAM hold while several clients run
 	wps = {}, -- waypoints per experience: { [placeId] = { { name, x, y, z }, ... } }
 	kbTabs = {}, kbActive = "default", expIcon = {}, carry = {}, sugCols = false, selfPath = "", aliases = {}, kbDefName = "Default", listenPad = 0, srvRegion = "", srvSort = "Ping", srvDesc = false, srvMax = 50, notifyUsers = {}, nuPoll = 60, plSort = "A-Z", plPoll = 1,
@@ -15031,6 +15031,7 @@ ui.lazy("Preferences", function() -- built the first time the tab opens, a few r
 	seg(frow(gen, "Open command bar on start", 102), 0, { 0, 55 }, 47, OO, "startBar")
 	seg(frow(gen, "Auto execute", 102), 0, { 0, 55 }, 47, OO, "autoExec", function(v) ctx.setAutoExec(v) end)
 	seg(frow(gen, "Auto rejoin on VC ban", 102), 0, { 0, 55 }, 47, OO, "avc", function(v) ctx.setAvc(v) end)
+	seg(frow(gen, "Start VC Bypass when it opens", 102), 0, { 0, 55 }, 47, OO, "vcbAuto", function() end) -- VC_Bypass.lua reads it
 	seg(frow(gen, "Command list: up to 3 columns", 102), 0, { 0, 55 }, 47, OO, "sugCols")
 	seg(frow(gen, "Settings backups (keep for)", 227), 0, { 0, 59, 118, 177 }, 50, { { "1 day", 86400 }, { "3 days", 259200 }, { "1 week", 604800 }, { "None", 0 } }, "bakKeep", function() backupCfg() end)
 	fhdr(gen, "Server browser")
