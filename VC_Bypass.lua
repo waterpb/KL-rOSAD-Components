@@ -1,17 +1,17 @@
 --!nocheck
 -- NAV INDEX (tags are truth; line ranges auto-synced by apply_patch.py)
--- [BOOT] re-run guard, services, executor shims, keep (bypass state that survives a re-run), connection bookkeeping, V2 mic button on top of Roblox's own | env, keep, conn(), softService, realMic(), followMic() | deps: none | L29-169
--- [PORTS] rOSAD link: listen()/send(), env.KLOSAD.ctx.bus | listen, send, K_ctx | deps: BOOT | L171-183
--- [LOOK] style tokens, rOSAD palette, accent, opacity, animation speed, repaint | ST, new(), THEMES, col(), paint(), opx(), tw(), applyLook() | deps: PORTS | L185-306
--- [KIT] rOSAD widgets: fr, txt, button, toast | fr(), txt(), mkBtn(), toast() | deps: LOOK | L308-390
--- [GUI_ROOT] gui container + old UI cleanup | guiRoot, attach() | deps: BOOT | L392-452
--- [WM] shared window stacking: getgenv().KLWM, a click raises this window above other KL windows | W.reg(), W.raise() | deps: none | L459-501
--- [PANEL] window, title bar, drag, content, placement | panel, execBtn, micBtn, chips, place() | deps: KIT, GUI_ROOT | L454-617
--- [STATE] mode/executed/muted + status text, push() | mode, executed, muted, setExec(), push() | deps: PANEL | L619-674
--- [MIC_HUD] V1 mic hud | ensureMicHud(), syncHud() | deps: STATE | L676-716
--- [BYPASS_ONE] V1 bypass | waitMicUnmuted(), runBypassV1() | deps: STATE | L718-773
--- [BYPASS_TWO] V2 bypass | runBypassV2() | deps: STATE | L775-910
--- [WIRING] buttons, ports commands, show/hide, kill, ENTRY | doCmd(), setOpen(), Kill(), onMute() | deps: all | L912-1050
+-- [BOOT] re-run guard, services, executor shims, keep (bypass state that survives a re-run), connection bookkeeping, V2 mic button on top of Roblox's own | env, keep, conn(), softService, realMic(), followMic() | deps: none | L29-167
+-- [PORTS] rOSAD link: listen()/send(), env.KLOSAD.ctx.bus | listen, send, K_ctx | deps: BOOT | L169-181
+-- [LOOK] style tokens, rOSAD palette, accent, opacity, animation speed, repaint | ST, new(), THEMES, col(), paint(), opx(), tw(), applyLook() | deps: PORTS | L183-304
+-- [KIT] rOSAD widgets: fr, txt, button, toast | fr(), txt(), mkBtn(), toast() | deps: LOOK | L306-388
+-- [GUI_ROOT] gui container + old UI cleanup | guiRoot, attach() | deps: BOOT | L390-450
+-- [WM] shared window stacking: getgenv().KLWM, a click raises this window above other KL windows | W.reg(), W.raise() | deps: none | L457-499
+-- [PANEL] window, title bar, drag, content, placement | panel, execBtn, micBtn, chips, place() | deps: KIT, GUI_ROOT | L452-615
+-- [STATE] mode/executed/muted + status text, push() | mode, executed, muted, setExec(), push() | deps: PANEL | L617-672
+-- [MIC_HUD] V1 mic hud | ensureMicHud(), syncHud() | deps: STATE | L674-714
+-- [BYPASS_ONE] V1 bypass | waitMicUnmuted(), runBypassV1() | deps: STATE | L716-771
+-- [BYPASS_TWO] V2 bypass | runBypassV2() | deps: STATE | L773-908
+-- [WIRING] buttons, ports commands, show/hide, kill, ENTRY | doCmd(), setOpen(), Kill(), onMute() | deps: all | L910-1048
 --=====================================================================
 --  VC Bypasser (KL rOSAD component)
 --  Same bypass core as before (Bypass V1 / Bypass V2 + mic mute handling).
@@ -27,7 +27,7 @@
 --=====================================================================
 
 -- [BOOT]
-local VERSION = "1.3.4"
+local VERSION = "1.3.5"
 local env = (getgenv and getgenv()) or _G
 -- the V2 mic button and V1 mic hud outlive this copy, so the state they depend on lives here: a re-run adopts it instead of redoing the bypass
 local keep = env.KLOSAD_VCB_KEEP
@@ -51,8 +51,8 @@ local function realMic() -- Roblox's mic button in the top bar
 		if n.Name == "toggle_mic_mute" and n:IsA("GuiObject") and onScreen(n) then return n end
 	end
 end
--- your own voice level, 0 to 1. After V2 Roblox still thinks you are muted, so its mic never moves: we have to listen ourselves
-local function micLevel(dt)
+-- the level of the green, 0 to 1. After V2 Roblox still thinks you are muted, so its mic never moves: we have to hear you talk ourselves
+local function micLevel()
 	local m = keep.meter
 	if not (m.dev and m.dev.Parent and m.an and m.an.Parent) and os.clock() >= (m.at or 0) then
 		m.at = os.clock() + 1 -- no voice input yet: look again in a second, not every frame
@@ -67,14 +67,12 @@ local function micLevel(dt)
 			m.dev, m.an = dev, an
 		end)
 	end
-	local want = m.an and math.clamp(math.sqrt(math.max(m.an.PeakLevel, 0)) * 1.8, 0, 1) or 0
-	if want < 0.08 then want = 0 end
-	if want == 0 and m.talking then -- the meter hears nothing but Roblox says you talk: a moving level, the way Roblox's own icon does it
-		if os.clock() >= (m.roll or 0) then m.roll, m.fake = os.clock() + 0.12, 0.3 + math.random() * 0.7 end
-		want = m.fake
-	end
-	m.level = math.max(want, (m.level or 0) - dt * 2.2)
-	return m.level
+	if m.an and m.an.PeakLevel >= 0.002 then m.heard = os.clock() end
+	if not m.talking and os.clock() - (m.heard or -1) > 0.3 then return 0 end -- 0.3 s: the short gaps between words are still talking
+	-- Roblox's own mic does not show loudness: it takes a random level every 3 frames while you talk (VoiceIndicatorFunc)
+	m.frame = (m.frame or 0) + 1
+	if m.frame >= 3 then m.frame, m.level = 0, math.random() end
+	return m.level or 0
 end
 local function followMic() -- safe to call again: a re-run takes over a button that is already there
 	local roots, hit = {}, nil
@@ -96,13 +94,13 @@ local function followMic() -- safe to call again: a re-run takes over a button t
 	end)
 	local btn, pic, scanAt = nil, nil, 0
 	local c
-	c = game:GetService("RunService").RenderStepped:Connect(function(dt)
+	c = game:GetService("RunService").RenderStepped:Connect(function()
 		if not hit.Parent then
 			c:Disconnect()
 			if keep.meter.an then keep.meter.an:Destroy() end
 			return
 		end
-		if icon.Image ~= MUTED_ICON then icon.Image = LEVEL_ICON:format(20 * math.floor(0.5 + 5 * micLevel(dt))) end
+		if icon.Image ~= MUTED_ICON then icon.Image = LEVEL_ICON:format(20 * math.floor(0.5 + 5 * micLevel())) end
 		if not (btn and onScreen(btn)) then
 			if os.clock() < scanAt then return end -- no mic in the top bar right now: stay where we are
 			scanAt = os.clock() + 1
