@@ -4,6 +4,11 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.4.1 - 2026-12-15 (follow glides up)
+--------------------------------------------------
+- ;follow: when the player is more than 10 studs above you, you glide up to them at walking speed, like on a ramp, and stay
+  at their height until there is floor under you. A ceiling still stops you, unless ;noclip is on.
+
 1.4.0 - 2026-12-15 (follow teleports and uses coordinates)
 --------------------------------------------------
 - ;follow: when the player gets 200 studs away, you teleport to 90 studs from them and walk on from there. It picks a place
