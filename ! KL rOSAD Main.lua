@@ -7,29 +7,29 @@
 -- [THEME] colors, repaint registry, motion (tw = every tween, S.pop = open / close, S.slide = page change), text helpers | THEMES, col(), paint(), tw(), dur(), S.pop(), S.slide(), split(), score() | deps: STATE | L558-786
 -- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L788-1563
 -- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1565-2480
--- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2482-7814
--- [UI_SHARED] gui root, widget builders, window style (S.halo shadow + glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7816-9087
--- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9089-9671
--- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9673-9824
--- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9827-10257
--- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10259-10578
--- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10580-11149
--- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11150-11552
--- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11554-12536
+-- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2482-7822
+-- [UI_SHARED] gui root, widget builders, window style (S.halo shadow + glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7824-9095
+-- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9097-9679
+-- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9681-9832
+-- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9835-10265
+-- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10267-10586
+-- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10588-11157
+-- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11158-11560
+-- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11562-12544
 
--- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12539-12638
--- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12640-12701
--- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12703-12757
--- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12759-12874
--- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12877-13062
--- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L13064-14516
--- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14518-14557
--- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14559-14807
--- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14809-14972
--- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14974-15160
--- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15162-15396
+-- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12547-12646
+-- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12648-12709
+-- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12711-12765
+-- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12767-12882
+-- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12885-13070
+-- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L13072-14524
+-- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14526-14565
+-- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14567-14815
+-- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14817-14980
+-- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14982-15168
+-- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15170-15404
 -- [BOOT]
-local VERSION = "1.5.3"
+local VERSION = "1.5.4"
 local DIR = "KLOSAD"
 local env = (getgenv and getgenv()) or _G
 local PROF = { t0 = os.clock(), last = os.clock(), n = {} } -- load timing: run work per stage, printed once at the end (compile time is NOT in here: it happens before line 1)
@@ -3720,7 +3720,10 @@ do
 			local cf = cam.CFrame
 			-- screen-forward along the surface: where the camera looks plus where its top points (facing a wall, W climbs it); a blend, so no jump between the two
 			local lv, uv = cf.LookVector, cf.UpVector
-			local look = (lv - up * lv:Dot(up)) + (uv - up * uv:Dot(up)) * math.abs(lv:Dot(up))
+			local flat = lv - up * lv:Dot(up)
+			-- facing a wall with the camera tilted down: the tilt must not turn W into "down the wall"
+			flat = flat - Vector3.yAxis * math.min(flat.Y, 0) * (1 - math.abs(up.Y)) * math.clamp(-4 * lv:Dot(up), 0, 1)
+			local look = flat + (uv - up * uv:Dot(up)) * math.abs(lv:Dot(up))
 			for _, ax in ipairs({ s.face, Vector3.xAxis, Vector3.zAxis }) do
 				if look.Magnitude >= 0.05 then break end
 				look = ax - up * ax:Dot(up)
@@ -3733,16 +3736,21 @@ do
 			-- which surface is the floor now: wall in front > floor under you > the edge you are walking around
 			local hit = workspace:Raycast(pos, -up * (stand + 1.5), rp)
 			local want, ahead, wh, edge -- edge = the new surface is the side of the part you just walked off; ahead = the new surface is a wall in front of you, wh = the ray hit on it
+			if s.turn then -- a wall you walked into is held until you stand on it: the floor is still under you while you turn and used to pull you back
+				s.turnT = s.turnT - dt
+				if not moving or s.turnT <= 0 or s.jumpT > 0 or up:Dot(s.turn) > 0.98 then s.turn = nil end
+			end
 			if s.jumpT > 0 then
 				s.jumpT = s.jumpT - dt
 				hit = nil
 			else
 				local wd = moving and wish.Unit
-				if wd then
+				if s.turn then want, ahead = s.turn, true
+				elseif wd then
 					local reach = math.max(4.5, stand + 1.2) -- further than the body is wide: the turn starts before you touch the wall
 					for _, dy in ipairs({ 0, -stand * 0.5 }) do -- chest and knee height, so low walls count too
 						local fh = workspace:Raycast(pos + up * dy, wd * reach, rp)
-						if fh and s.dwell <= 0 and math.abs(fh.Normal:Dot(up)) < 0.9 then if not lowWall(fh, wd, up, pos - up * stand, mod.spWall) then want, ahead, wh = fh.Normal, true, fh; break end -- lower than Module Cfg wall height (stairs, curbs): not hooked
+						if fh and s.dwell <= 0 and math.abs(fh.Normal:Dot(up)) < 0.9 then if not lowWall(fh, wd, up, pos - up * stand, mod.spWall) then want, ahead, wh = fh.Normal, true, fh; s.turn, s.turnT = want, 0.6; break end -- lower than Module Cfg wall height (stairs, curbs): not hooked
 					end
 					end
 				end
