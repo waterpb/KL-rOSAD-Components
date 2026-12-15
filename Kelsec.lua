@@ -20,7 +20,7 @@
 -- [WINDOW] minimize / restore / close, header drag | minimize(), restore(), closeExecutor(), api | deps: all | L1956-2082
 -- [ENTRY] startup | popOpen(ex) | deps: all | L2084-2088
 
---// >kelsec v1.3.0 : LocalScript executor (1.1: script tabs, follows rOSAD's accent; 1.2: Chrome-style tabs; 1.3: rOSAD window style, Light theme, window stacking)
+--// >kelsec v1.3.1 : LocalScript executor (1.1: script tabs, follows rOSAD's accent; 1.2: Chrome-style tabs; 1.3: rOSAD window style, Light theme, window stacking)
 --// All sizes are the deck's 1080p pixels (1 slide inch = 144 px).
 --// Save this file as "kelsec.lua" in your executor's workspace folder if you want
 --// "Keep executor between sessions" to work (it re-loads that file after a teleport).
@@ -704,7 +704,7 @@ end
 repaintAdd(function() for i = 2, #chars do chars[i].TextColor3 = INK end end)
 local rule = box2(content, 12, 40, 624, 1, { BackgroundColor3 = EDGE, BackgroundTransparency = 0.6 })
 repaintAdd(function() rule.BackgroundColor3 = EDGE end)
-local verLbl = label(content, "v1.3.0", 14 + 7 * cwE / S + 6, 13, 60, 15, F_CODE, 11, Color3.fromRGB(128, 128, 128))
+local verLbl = label(content, "v1.3.1", 14 + 7 * cwE / S + 6, 13, 60, 15, F_CODE, 11, Color3.fromRGB(128, 128, 128))
 repaintAdd(function() verLbl.TextColor3 = PAL.INK and Color3.fromRGB(107, 103, 103) or PAL.GLASS and Color3.fromRGB(158, 156, 168) or Color3.fromRGB(128, 128, 128) end)()
 local header = box2(content, 0, 0, 560, 40, { BackgroundTransparency = 1 })
 
@@ -1278,7 +1278,7 @@ dot = new("Frame", { Position = UDim2.fromOffset(px(49), px(-3)), Size = UDim2.f
 new("UICorner", { CornerRadius = UDim.new(1, 0) }, dot)
 local runBtn = btn(content, "Run", 564, 314, 72, 26, ACCENT, 0.08) -- the one primary action: solid accent
 runBtn.Font = Enum.Font.SourceSansSemibold
-btnRepaint = function()
+local function btnRepaint()
 	local new = PAL.GLASS
 	bottomBar.Visible = new
 	bottomBar.BackgroundColor3 = CTRL_OFF
@@ -1311,7 +1311,7 @@ repaintAdd(function() chars[1].TextColor3 = ACCENT end)
 --   drag a tab to reorder it (it opens as you grab it), double-click to rename it in place (Enter keeps, Esc cancels)
 --   + sits right after the last tab, right-click a tab for the menu
 -- Every colour is read from the theme values above, so the tabs follow ACCENT (and rOSAD's accent through it).
-do
+do local function buildTabs() -- its own function = its own 200-local budget: executors that compile without optimisation hit the limit here
 	local BAR_Y, VW = 42, 592 -- bar top and the width of its scrolling part (design px)
 	local MINW, MAXW, GAPD = 76, 170, 2 -- narrowest / widest tab and the gap between tabs
 	local TSIZE = tpx(fs(10.5)) -- same text size as every rOSAD button
@@ -1752,7 +1752,7 @@ do
 			end
 		end
 	end)
-end
+end buildTabs() end
 -- [/TABS]
 
 -- [LOGS]

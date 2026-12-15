@@ -1739,7 +1739,7 @@ rebuildMap()
 -- [OPTROWS]
 -- Options rows -------------------------------------------------------------------------------------------------
 local finishCapture -- the only helper the rest of the script needs from the rows builder below
-do -- options rows builder: its helpers stay private (a script may hold at most 200 locals at once)
+do local function buildOptionRows() -- options rows builder: its own function = its own 200-local budget. A plain block shared the main chunk's, and executors that compile without optimisation hit the limit
 local order, curSec = 0, nil
 local gates, secs = {}, {} -- gates[row] = function telling when a row shows; secs = every section
 local function fxBtn(b) -- press scale + hover lift shared by every option button
@@ -2117,7 +2117,7 @@ end
 for i = 2, #secs do secs[i].set(false) end -- only Game starts open
 refreshGates()
 recount()
-end -- options rows builder
+end buildOptionRows() end
 -- [/OPTROWS]
 
 -- follow rOSAD's look bus when it exists: theme + New/Legacy UI switch apply live; standalone keeps the New UI look

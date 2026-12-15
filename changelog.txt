@@ -4,6 +4,12 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.3.3 - 2026-12-15 (Tetris and Kelsec start again)
+--------------------------------------------------
+- Tetris and Kelsec stopped with "Out of local registers ... exceeded limit 200". Some executors compile without
+  optimisation, and there every top-level local counts towards a limit of 200. The Tetris options menu and the
+  Kelsec tab bar now have their own function, so their locals no longer count. The 1.3.1 files had it too.
+
 1.3.2 - 2026-12-15 (interface rework, VC Bypass repaired, every window checked)
 --------------------------------------------------
 VC Bypass
