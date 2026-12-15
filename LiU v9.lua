@@ -2817,6 +2817,26 @@ minimizeBtn.MouseButton1Click:Connect(function()
 	animateHide(frame, frameScale, iconShow)
 end)
 
+do -- rOSAD link
+	local env = (type(getgenv) == "function" and getgenv()) or _G
+	local quiet = env.KLOSAD and env.KLOSAD.ctx and env.KLOSAD.ctx.quiet
+	if quiet and quiet.liu then -- started by its Autostart: begin minimized
+		quiet.liu = nil
+		frame.Visible = false
+		minimizedIcon.Visible = true
+	end
+	function env.__LiUtOpen() -- ;liu while this is running: show the menu. false = this copy is gone
+		if not screenGui.Parent then return false end
+		screenGui.Enabled = true
+		if minimizedIcon.Visible then
+			iconHide(function() animateShow(frame, frameScale) end)
+		elseif not frame.Visible then
+			animateShow(frame, frameScale)
+		end
+		return true
+	end
+end
+
 minimizedIcon.MouseButton1Click:Connect(function()
 	if minimizedIconWasDragged() then return end
 	frame.Position = UDim2.new(minimizedIcon.Position.X.Scale, minimizedIcon.Position.X.Offset, minimizedIcon.Position.Y.Scale, minimizedIcon.Position.Y.Offset)

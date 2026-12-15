@@ -11,7 +11,7 @@
 -- [MIC_HUD] V1 mic hud | ensureMicHud(), syncHud() | deps: STATE | L675-715
 -- [BYPASS_ONE] V1 bypass | waitMicUnmuted(), runBypassV1() | deps: STATE | L717-785
 -- [BYPASS_TWO] V2 bypass | runBypassV2() | deps: STATE | L787-924
--- [WIRING] buttons, ports commands, show/hide, kill, ENTRY | doCmd(), setOpen(), Kill(), onMute() | deps: all | L926-1081
+-- [WIRING] buttons, ports commands, show/hide, kill, ENTRY | doCmd(), setOpen(), Kill(), onMute() | deps: all | L926-1088
 --=====================================================================
 --  VC Bypasser (KL rOSAD component)
 --  Same bypass core as before (Bypass V1 / Bypass V2 + mic mute handling).
@@ -28,7 +28,7 @@
 --=====================================================================
 
 -- [BOOT]
-local VERSION = "1.3.6"
+local VERSION = "1.3.7"
 local env = (getgenv and getgenv()) or _G
 -- the V2 mic button and V1 mic hud outlive this copy, so the state they depend on lives here: a re-run adopts it instead of redoing the bypass
 local keep = env.KLOSAD_VCB_KEEP
@@ -1077,5 +1077,12 @@ setExec(executed and "done" or "idle")
 selectVersion(version)
 applyMicVisual(muted)
 setOpen(true)
+if K_ctx and K_ctx.quiet and K_ctx.quiet.vcb then -- started by rOSAD's Autostart: the panel goes away once the bypass is on. If that fails it stays, so you can see why
+	K_ctx.quiet.vcb = nil
+	task.spawn(function()
+		while alive and not executed do task.wait(0.5) end
+		if alive and panel.Visible then setOpen(false) end
+	end)
+end
 
 -- [/WIRING]

@@ -7,29 +7,29 @@
 -- [THEME] colors, repaint registry, motion (tw = every tween, S.pop = open / close, S.slide = page change), text helpers | THEMES, col(), paint(), tw(), dur(), S.pop(), S.slide(), split(), score() | deps: STATE | L558-786
 -- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L788-1563
 -- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1565-2480
--- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2482-7822
--- [UI_SHARED] gui root, widget builders, window style (S.halo shadow + glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7824-9095
--- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9097-9679
--- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9681-9832
--- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9835-10265
--- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10267-10586
--- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10588-11157
--- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11158-11560
--- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11562-12544
+-- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2482-7842
+-- [UI_SHARED] gui root, widget builders, window style (S.halo shadow + glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7844-9115
+-- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9117-9699
+-- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9701-9852
+-- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9855-10285
+-- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10287-10606
+-- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10608-11177
+-- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11178-11580
+-- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11582-12564
 
--- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12547-12646
--- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12648-12709
--- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12711-12765
--- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12767-12882
--- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12885-13070
--- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L13072-14524
--- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14526-14565
--- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14567-14815
--- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14817-14980
--- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14982-15169
--- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15171-15405
+-- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12567-12666
+-- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12668-12729
+-- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12731-12785
+-- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12787-12902
+-- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12905-13090
+-- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L13092-14544
+-- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14546-14585
+-- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14587-14835
+-- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14837-15000
+-- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L15002-15189
+-- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15191-15425
 -- [BOOT]
-local VERSION = "1.5.5"
+local VERSION = "1.5.6"
 local DIR = "KLOSAD"
 local env = (getgenv and getgenv()) or _G
 local PROF = { t0 = os.clock(), last = os.clock(), n = {} } -- load timing: run work per stage, printed once at the end (compile time is NOT in here: it happens before line 1)
@@ -2683,6 +2683,16 @@ def({ "unorbit" }, "", "Stop orbiting", "circle rotate spin", function()
 	if state.orbitStop then state.orbitStop() end
 end)
 
+-- Which way ;fly and ;cfly turn you. Roblox's camera script sets CameraRelative for shift lock and first person only: then you face the camera.
+-- Otherwise the camera is free: you face where you fly, and you level out and keep your direction when you hover.
+local gameSettings = UserSettings():GetService("UserGameSettings")
+local function flyFacing(now, cam, dir, dt)
+	if gameSettings.RotationType == Enum.RotationType.CameraRelative then return cam.CFrame.Rotation end
+	local flat = Vector3.new(1, 0, 1)
+	if (dir * flat).Magnitude <= dir.Magnitude * 0.1 then dir = now.LookVector * flat end -- hovering, or straight up / down
+	if dir.Magnitude < 1e-4 then return now end
+	return now:Lerp(CFrame.lookAlong(Vector3.zero, dir), math.min(dt * 12, 0.5))
+end
 -- Infinite Yield's cframefly (credit peyton / apeyton): your head is anchored and moved through the camera. There is no
 -- BodyMover and no velocity, so anti cheats that watch speed or forces do not see a fly, and a phone thumbstick works
 -- because the move comes from the humanoid's MoveDirection, not from key reads.
@@ -2699,12 +2709,9 @@ def({ "cfly", "cframefly" }, "[speed]", "CFrame fly written on your head (bypass
 		local hh, cam, hum = state.cflyHead, workspace.CurrentCamera, ctx.hum()
 		if not (hh and hh.Parent and cam and hum) then return ctx.Run("uncfly") end -- respawned: the head went with the old body
 		local move = hum.MoveDirection * (s * dt)
-		local ccf = cam.CFrame
-		local off = hh.CFrame:ToObjectSpace(ccf).Position
-		ccf = ccf * CFrame.new(-off.X, -off.Y, -off.Z + 1)
-		local pos, hp = ccf.Position, hh.CFrame.Position
-		local flat = CFrame.new(pos, Vector3.new(hp.X, pos.Y, hp.Z))
-		hh.CFrame = CFrame.new(hp) * (ccf - pos) * CFrame.new(flat:VectorToObjectSpace(move))
+		local yaw = CFrame.fromMatrix(Vector3.zero, cam.CFrame.RightVector, Vector3.yAxis) -- the camera without its tilt: MoveDirection is flat, the fly follows the tilt
+		local step = cam.CFrame.Rotation * yaw:VectorToObjectSpace(move)
+		hh.CFrame = CFrame.new(hh.Position + step) * flyFacing(hh.CFrame.Rotation, cam, step, dt)
 	end)
 	ctx.connect("cflyJump", UIS.JumpRequest, function() ctx.Run("uncfly") end)
 end)
@@ -2776,9 +2783,10 @@ def({ "fly" }, "[speed]", "Fly with WASD, E up and Q down", "flight air", functi
 	bv.MaxForce = Vector3.one * 1e9; bv.Velocity = Vector3.zero; bv.Name = "_flyBV"
 	local bg = Instance.new("BodyGyro")
 	bg.MaxTorque = Vector3.one * 1e9; bg.P = 9e4; bg.Name = "_flyBG"
+	bg.CFrame = r.CFrame.Rotation
 	bv.Parent, bg.Parent = r, r
 	h.PlatformStand = true
-	ctx.connect("fly", RS.RenderStepped, function()
+	ctx.connect("fly", RS.RenderStepped, function(dt)
 		if not bv.Parent then return ctx.Run("unfly") end -- respawned: the movers died with the old body
 		local cam = workspace.CurrentCamera
 		local d = Vector3.zero
@@ -2791,7 +2799,7 @@ def({ "fly" }, "[speed]", "Fly with WASD, E up and Q down", "flight air", functi
 			if down(Enum.KeyCode.Q) then d = d - Vector3.yAxis end
 		end
 		bv.Velocity = d.Magnitude > 0 and d.Unit * s or Vector3.zero
-		bg.CFrame = cam.CFrame
+		bg.CFrame = flyFacing(bg.CFrame, cam, d, dt)
 	end)
 end)
 def({ "unfly" }, "", "Stop flying", "flight air", function()
@@ -4559,7 +4567,7 @@ function ctx.antiManip()
 		if last then
 			local jump = (cf.Position - last.Position).Magnitude
 			local turn = math.deg(math.acos(math.clamp(cf.LookVector:Dot(last.LookVector), -1, 1)))
-			local steer = state.active.fly or state.active.vfly -- their gyro turns you with the camera: that turn is yours
+			local steer = state.active.fly or state.active.vfly or state.active.cfly -- they turn you themselves: that turn is yours
 			if jump > 60 or (turn > 150 and not steer) then
 				r.CFrame = last
 				r.AssemblyLinearVelocity = Vector3.zero
@@ -7300,7 +7308,12 @@ ctx.killTools = function()
 	end
 end
 def({ "hlxp" }, "", "Load KL HL XP (half-life movement and physics)", "movement physics half life", function() openTool("hlxp") end)
-def({ "liu", "lighting", "lightingutility" }, "", "Open LiU (Lighting Utility)", "lighting camera blur shaders", function() openTool("liu") end)
+def({ "liu", "lighting", "lightingutility" }, "", "Open LiU (Lighting Utility)", "lighting camera blur shaders", function()
+	local show = state.tools.liu and env.__LiUtOpen
+	if show and ctx.quiet.liu then ctx.quiet.liu = nil return end -- Autostart again (respawn) and it is already running: leave it as it is
+	if show and show() then return end -- running: minimized or hidden, the menu comes back
+	openTool("liu")
+end)
 def({ "dex", "explorer", "dexpp" }, "", "Open Dex++ Explorer (loads once, then reopens)", "explorer instances tree", function() openTool("dex") end)
 def({ "cobalt", "cspy", "cobaltspy" }, "", "Open Cobalt remote spy", "remote spy", function() openTool("cobalt") end)
 def({ "kelsec", "executor", "exec" }, "", "Open Kelsec, the in-game executor (loads once, then reopens)", "execute script run", function() openTool("kelsec") end)
@@ -7615,7 +7628,14 @@ function ctx.leaves(line)
 	if w == "all" or w == "alt" then return ctx.leaves((rest:gsub("^@%S+%s*", ""))) end
 	return w ~= nil and LEAVES[ctx.Aliases[w] or w] == true
 end
+ctx.quiet = {} -- tools Autostart is loading right now: LiU starts minimized, Mic Up Grass without its window, VC Bypasser closes once it is on (they read this)
 function ctx.autoRun(it)
+	local w = it.kind == "cmd" and it.ref:lower():match("%a+")
+	local tool = ctx.toolKey[it.name] or (w and ctx.Aliases[w] or w)
+	if tool then
+		ctx.quiet[tool] = true
+		task.delay(30, function() ctx.quiet[tool] = nil end) -- a load that failed must not hide the window later
+	end
 	if it.kind == "cmd" and ctx.leaves(it.ref) then return ctx.notify("Autostart skipped '" .. it.ref .. "': leave / rejoin / hop commands never run on startup", 5) end
 	if it.kind == "cmd" then return task.spawn(ctx.Run, it.ref) end -- a command line, e.g. "antiearrape"
 	local key = ctx.toolKey[it.name]

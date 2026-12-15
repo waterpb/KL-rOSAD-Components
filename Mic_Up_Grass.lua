@@ -30,7 +30,7 @@ local function notify(msg)
 end
 if not MICUP[game.PlaceId] then return notify("Grass only works in Mic Up") end
 
-local M = { version = "1.2", visible = false, dead = false }
+local M = { version = "1.2.1", visible = false, dead = false }
 env.KLGrass = M
 
 local function rgb(r, g, b) return Color3.fromRGB(r, g, b) end
@@ -660,5 +660,6 @@ end)
 if not okT then warn("[KLGrass] self-test failed: " .. tostring(errT)) end
 
 applyTheme()
-M.open()
+local quiet = K and K.ctx and K.ctx.quiet
+if quiet and quiet.grass then quiet.grass = nil else M.open() end -- started by rOSAD's Autostart: no window (;grass open)
 apply()

@@ -4,6 +4,15 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.5.6 - 2026-12-15 (free look while flying, quiet autostart)
+--------------------------------------------------
+- ;fly and ;cfly: your character only turns with the camera in Roblox's own shift lock (and first person). Otherwise you can look around
+  freely, and your character faces where you fly. ;vfly still steers the vehicle with the camera.
+- Fixed: ;cfly could get stuck after a quick turn, because anti manipulation kept undoing it.
+- Autostart: LiU starts minimized and Mic Up Grass starts without its window. Click the LU button or use ;grass open to show them.
+- Autostart: the VC Bypass panel closes by itself once the bypass is on (VC Bypass 1.3.7). ;vcb brings it back.
+- ;liu always opens the LiU menu, also when it is minimized or hidden with L.
+
 1.5.5 - 2026-12-15 (VC Bypass starts when you open it)
 --------------------------------------------------
 - VC Bypass 1.3.6: opening it starts Bypass V2 and unmutes Roblox's mic for it. You end up muted, as before. Opening it again while a
