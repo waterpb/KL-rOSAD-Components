@@ -4,6 +4,14 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.5.2 - 2026-12-15 (serverhop skips full servers, the VC Bypass mic moves when you talk)
+--------------------------------------------------
+- ;serverhop, ;serverhop <region> and ;smallserver: a full or closed server is skipped and the next one is tried. They used to stay
+  on the same full server. Servers with only one free spot are tried last, and Roblox's "server is full" popup stays away.
+- Join in the Servers tab still waits for the one server you picked.
+- VC Bypass 1.3.4: the green in the mic goes up when you talk after Bypass V2. Roblox still thinks you are muted then, so the script
+  now measures your voice itself.
+
 1.5.1 - 2026-12-15 (VC Bypass mic is as big as the real one)
 --------------------------------------------------
 - VC Bypass 1.3.3: the mic is 24 px tall, exactly like Roblox's own. It was 22.

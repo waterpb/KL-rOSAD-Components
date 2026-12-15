@@ -5,31 +5,31 @@
 -- [DATA] builtin slots, GitHub links, welcome/home/tip text | BUILTIN, GITHUB, WELCOME, TIPS | deps: BOOT | L285-414
 -- [STATE] service cache, settings load/save, Module Cfg defaults | S, cfg, save(), MODDEF | deps: BOOT | L416-556
 -- [THEME] colors, repaint registry, motion (tw = every tween, S.pop = open / close, S.slide = page change), text helpers | THEMES, col(), paint(), tw(), dur(), S.pop(), S.slide(), split(), score() | deps: STATE | L558-786
--- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L788-1561
--- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1563-2478
--- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2480-7797
--- [UI_SHARED] gui root, widget builders, window style (S.halo shadow + glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7799-9070
--- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9072-9654
--- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9656-9807
--- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9810-10240
--- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10242-10561
--- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10563-11132
--- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11133-11535
--- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11537-12519
+-- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L788-1563
+-- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1565-2480
+-- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2482-7814
+-- [UI_SHARED] gui root, widget builders, window style (S.halo shadow + glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7816-9087
+-- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9089-9671
+-- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9673-9824
+-- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9827-10257
+-- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10259-10578
+-- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10580-11149
+-- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11150-11552
+-- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11554-12536
 
--- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12522-12621
--- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12623-12684
--- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12686-12740
--- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12742-12857
--- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12860-13045
--- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L13047-14499
--- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14501-14540
--- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14542-14790
--- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14792-14955
--- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14957-15143
--- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15145-15379
+-- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12539-12638
+-- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12640-12701
+-- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12703-12757
+-- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12759-12874
+-- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12877-13062
+-- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L13064-14516
+-- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14518-14557
+-- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14559-14807
+-- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14809-14972
+-- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14974-15160
+-- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15162-15396
 -- [BOOT]
-local VERSION = "1.5.1"
+local VERSION = "1.5.2"
 local DIR = "KLOSAD"
 local env = (getgenv and getgenv()) or _G
 local PROF = { t0 = os.clock(), last = os.clock(), n = {} } -- load timing: run work per stage, printed once at the end (compile time is NOT in here: it happens before line 1)
@@ -984,18 +984,20 @@ function ctx.hop(sort)
 	if not ctx.httpRequest then return ctx.notify("No request function available") end
 	local ok, data = pcall(function()
 		local res = ctx.httpRequest({
-			Url = ("https://games.roblox.com/v1/games/%d/servers/Public?sortOrder=%s&limit=100"):format(game.PlaceId, sort),
+			Url = ("https://games.roblox.com/v1/games/%d/servers/Public?sortOrder=%s&limit=100&excludeFullGames=true"):format(game.PlaceId, sort),
 			Method = "GET",
 		})
 		return S.HttpService:JSONDecode(res.Body).data
 	end)
 	if not ok or type(data) ~= "table" then return ctx.notify("Server list failed, try again in a moment") end
+	local ids, tight = {}, {}
 	for _, s in ipairs(data) do
-		if s.id ~= game.JobId and s.playing < s.maxPlayers then
-			return S.TeleportService:TeleportToPlaceInstance(game.PlaceId, s.id, lp)
-		end
+		local room = (s.maxPlayers or 0) - (s.playing or 0)
+		if s.id ~= game.JobId and room > 0 then table.insert(room > 1 and ids or tight, s.id) end
 	end
-	ctx.notify("No server found")
+	table.move(tight, 1, #tight, #ids + 1, ids) -- one free spot is usually gone before you get there: those go last
+	if #ids == 0 then return ctx.notify("No server found") end
+	ctx.SRV.join(game.PlaceId, ids[1], ids)
 end
 
 -- chat hook: one handler that chains the game's own, used by mute and anti spam
@@ -5518,7 +5520,8 @@ do
 		if not quiet then ctx.notify("Join cancelled", 3) end
 		if SRV.onJoin then SRV.onJoin() end
 	end
-	function SRV.join(placeId, id)
+	-- ids (optional, id is its first entry): a hop. A server that is full or gone is skipped and the next one is tried, instead of retrying the same one
+	function SRV.join(placeId, id, ids)
 		SRV.save()
 		SRV.cancelJoin(true) -- joining another server replaces the attempt that is running
 		local TS, GS = S.TeleportService, S.GuiService
@@ -5531,20 +5534,32 @@ do
 		local function hush() pcall(function() GS:ClearError() end) end
 		j.conns[1] = TS.TeleportInitFailed:Connect(function(_, res) j.res = res; hush() end)
 		j.conns[2] = GS.ErrorMessageChanged:Connect(hush)
-		ctx.notify("Joining server... it keeps retrying if it is full. Press Cancel to stop", 5)
+		j.conns[3] = lp.OnTeleport:Connect(function(st) if st == Enum.TeleportState.InProgress then j.going = true end end)
+		ctx.notify(ids and "Server hop: looking for a server with room..." or "Joining server... it keeps retrying if it is full. Press Cancel to stop", 5)
 		if SRV.onJoin then SRV.onJoin() end
 		task.spawn(function()
-			local errs, fatal = 0, nil
+			local errs, fatal, at = 0, nil, 1
 			while not j.stop and SRV.joining == j and S.alive do
-				j.res = nil
+				j.res, j.going = nil, false
 				local ok, err = pcall(function() TS:TeleportToPlaceInstance(placeId, id, lp) end)
 				local pause = 2
 				if ok then
 					errs = 0
 					local t = os.clock()
-					while not j.stop and j.res == nil and os.clock() - t < 12 do task.wait(0.1) end
+					while not j.stop and j.res == nil and os.clock() - t < (j.going and 60 or 12) do task.wait(0.1) end
 					local r = j.res
 					if r == Enum.TeleportResult.Flooded then pause = 5
+					elseif ids and not j.stop and r ~= Enum.TeleportResult.IsTeleporting then
+						if r == nil then pcall(function() TS:TeleportCancel() end) end -- Roblox can wait on a full server for minutes without an answer
+						at, pause = at + 1, 1
+						id = ids[at]
+						if id then
+							j.id = id
+							ctx.notify(("Server full, trying the next one (%d / %d)"):format(at, #ids), 2)
+							if SRV.onJoin then SRV.onJoin() end
+						else
+							fatal = "Every server was full. Try again in a moment"
+						end
 					elseif r == Enum.TeleportResult.GameEnded or r == Enum.TeleportResult.GameNotFound then fatal = "That server no longer exists"
 					elseif r == Enum.TeleportResult.Unauthorized then fatal = "You are not allowed to join that server"
 					elseif r == nil then pause = 3 end -- no answer: the teleport is probably still going
@@ -5641,12 +5656,14 @@ function SRV.hop(q)
 	local pid = game.PlaceId
 	local list, err = SRV.list(pid, 1)
 	if #list == 0 then return ctx.notify("Server list failed: " .. tostring(err), 5) end
-	local best
+	local hits, ids = {}, {}
 	for _, s in ipairs(list) do
-		if s.id ~= game.JobId and (s.playing or 0) < (s.maxPlayers or 1) and SRV.match(s.id, q) and (not best or (s.ping or 9e9) < (best.ping or 9e9)) then best = s end
+		if s.id ~= game.JobId and (s.playing or 0) < (s.maxPlayers or 1) and SRV.match(s.id, q) then hits[#hits + 1] = s end
 	end
-	if not best then return ctx.notify("No scanned server in '" .. q .. "'. Run ;scanregions first", 5) end
-	SRV.join(pid, best.id)
+	if #hits == 0 then return ctx.notify("No scanned server in '" .. q .. "'. Run ;scanregions first", 5) end
+	table.sort(hits, function(a, b) return (a.ping or 9e9) < (b.ping or 9e9) end)
+	for i, s in ipairs(hits) do ids[i] = s.id end
+	SRV.join(pid, ids[1], ids)
 end
 def({ "scanregions", "scanservers" }, "", "Scan the regions of this game's public servers (up to Preferences > Servers to scan); saved for ;serverhop and the Servers tab. Good for autostart", "server region scan ping", function()
 	local pid = game.PlaceId
