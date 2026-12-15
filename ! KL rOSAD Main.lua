@@ -5,29 +5,29 @@
 -- [DATA] builtin slots, GitHub links, welcome/home/tip text | BUILTIN, GITHUB, WELCOME, TIPS | deps: BOOT | L287-416
 -- [STATE] service cache, settings load/save, Module Cfg defaults | S, cfg, save(), MODDEF | deps: BOOT | L418-563
 -- [THEME] colors, repaint registry, tween, text helpers | THEMES, col(), paint(), tw(), dur(), split(), score() | deps: STATE | L565-755
--- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L757-1529
--- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1531-2446
--- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2448-7690
--- [UI_SHARED] gui root, widget builders, window style (S.halo glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7692-8908
--- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L8910-9492
--- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9494-9642
--- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9645-10072
--- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10074-10390
--- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10392-10959
--- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L10960-11363
--- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE | ui.logs, rich(), rebuild(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11365-12245
+-- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L757-1530
+-- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1532-2447
+-- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2449-7715
+-- [UI_SHARED] gui root, widget builders, window style (S.halo glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7717-8933
+-- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L8935-9517
+-- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9519-9667
+-- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9670-10097
+-- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10099-10415
+-- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10417-10984
+-- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L10985-11388
+-- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE | ui.logs, rich(), rebuild(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11390-12270
 
--- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12248-12347
--- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12349-12410
--- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12412-12463
--- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12465-12577
--- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12580-12764
--- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L12766-14229
--- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14231-14269
--- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14271-14519
--- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14521-14684
--- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14686-14869
--- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L14871-15104
+-- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12273-12372
+-- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12374-12435
+-- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12437-12488
+-- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12490-12602
+-- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12605-12789
+-- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L12791-14254
+-- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14256-14294
+-- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14296-14544
+-- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14546-14709
+-- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L14711-14894
+-- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L14896-15129
 -- [BOOT]
 local VERSION = "1.3.5"
 local DIR = "KLOSAD"
@@ -1278,6 +1278,7 @@ local TOGGLES = {
 TOGGLES.spider, TOGGLES.serverpos = "unspider", "unserverpos"
 TOGGLES.antigameplaypaused = "unantigameplaypaused"
 TOGGLES.autovoid = "unautovoid"
+TOGGLES.destroyvoid = "undestroyvoid" -- also turned off by stopall / Reset all effects / exit, so the destroy height always comes back
 TOGGLES.autojump = "unautojump"
 TOGGLES.norender = "render"
 TOGGLES.showpos = "unshowpos"
@@ -1287,7 +1288,7 @@ TOGGLES.orbit = "unorbit"
 
 TOGGLES.freecam = "unfreecam" -- also turned off by stopall / Reset all effects / exit, so the camera always comes back
 TOGGLES.vfly, TOGGLES.flyjump, TOGGLES.swim, TOGGLES.vnoclip = "unfly", "unflyjump", "unswim", "vclip"
-TOGGLES.fling = "unfling" -- also turned off by stopall / Reset all effects / exit
+TOGGLES.fling, TOGGLES.touchfling = "unfling", "unfling" -- also turned off by stopall / Reset all effects / exit
 TOGGLES.playernames = "hidenames" -- also turned off by stopall / Reset all effects / exit
 TOGGLES.hideui = "unhideui" -- also turned off by stopall / Reset all effects / exit, so the interface always comes back
 -- commands that flip themselves on and off and keep state.active up to date on their own
@@ -1468,8 +1469,8 @@ CATS.Visuals = CATS.Visuals .. " norender render showpos unshowpos waypoints set
 CATS.Players = CATS.Players .. " staffwatch unstaffwatch rolewatch rolewatchstop rolewatchleave notify ping"
 CATS.Tools = CATS.Tools .. " equiptools unequiptools"
 CATS.Players = CATS.Players .. " copypos"
-CATS.Defense = CATS.Defense .. " void autovoid unautovoid"
-CATS.Offense = CATS.Offense .. " fling unfling drag stand push explode"
+CATS.Defense = CATS.Defense .. " void autovoid unautovoid destroyvoid undestroyvoid"
+CATS.Offense = CATS.Offense .. " fling touchfling unfling drag stand push explode"
 ctx.catOf = {}
 for cat, names in pairs(CATS) do
 	for w in names:gmatch("%S+") do ctx.catOf[w] = cat end
@@ -3380,7 +3381,7 @@ do
 	local function finish(ok)
 		if not busy then return end
 		busy = nil; state.voiding = nil
-		if S.orgDestroyH then workspace.FallenPartsDestroyHeight = S.orgDestroyH end
+		if S.orgDestroyH and not S.noVoid then workspace.FallenPartsDestroyHeight = S.orgDestroyH end -- ;destroyvoid keeps it off
 		local r = ctx.root()
 		if ok and r and r == rootR and back then -- a respawned character stays where the game puts it
 			ctx.markMove()
@@ -3752,9 +3753,15 @@ end)
 -- shortcut: putting the spot back every step (the old way) stopped the throw, so a touch fling can drift you a little; use ;antivoid if you fall
 local flingBack
 local function flingTo(tgt)
-	ctx.disconnect("fling"); ctx.disconnect("flingKeep")
+	ctx.disconnect("fling"); ctx.disconnect("flingKeep"); ctx.disconnect("flingSpace")
 	local r = ctx.root()
 	flingBack = tgt and r and r.CFrame or nil
+	if tgt then -- Space lets go of the player (tgt is the loop's upvalue) and the touch fling keeps running
+		ctx.connect("flingSpace", UIS.InputBegan, function(i, gp)
+			if gp or i.KeyCode ~= Enum.KeyCode.Space then return end
+			tgt = nil; ctx.disconnect("flingSpace")
+		end)
+	end
 	local keep
 	ctx.connect("fling", RS.PreSimulation, function()
 		local rr = ctx.root()
@@ -3771,7 +3778,7 @@ local function flingTo(tgt)
 		if rr and keep then rr.AssemblyLinearVelocity = keep end
 	end)
 end
-def({ "fling" }, "[player]", "Fling anyone who touches you, or jump on a player and fling them (off with ;unfling)", "fling touch velocity throw net target", function(q)
+def({ "fling" }, "[player]", "Touch fling (anyone who touches you is thrown), or jump on a player and fling them; Space lets go of the player and keeps flinging (off with ;unfling)", "fling touch velocity throw net target", function(q)
 	local t
 	if q and q ~= "" then
 		t = ctx.findPlayers(q)[1]
@@ -3781,8 +3788,12 @@ def({ "fling" }, "[player]", "Fling anyone who touches you, or jump on a player 
 	if not ctx.root() then return ctx.notify("No character") end
 	flingTo(t)
 end)
+def({ "touchfling", "tfling" }, "", "Touch fling: anyone who touches you is thrown (off with ;unfling)", "fling touch velocity throw net", function()
+	if not ctx.root() then return ctx.notify("No character") end
+	flingTo(nil)
+end)
 def({ "unfling" }, "", "Stop the fling and go back to your spot", "fling touch velocity throw", function()
-	ctx.disconnect("fling"); ctx.disconnect("flingKeep")
+	ctx.disconnect("fling"); ctx.disconnect("flingKeep"); ctx.disconnect("flingSpace")
 	local r, b = ctx.root(), flingBack
 	flingBack = nil
 	if r and b then ctx.markMove(); r.CFrame = b end
@@ -4392,6 +4403,20 @@ def({ "antivoid" }, "[height]", "Catch you before the void and put you back on s
 	end)
 end)
 def({ "unantivoid" }, "", "Turn anti void off", "fall void safe", function() ctx.disconnect("antivoid") end)
+
+-- ;destroyvoid / ;novoid: switches the destroy height off (NaN, so nothing counts as under it) until ;undestroyvoid.
+-- shortcut: ;antivoid does nothing while it is on (it reads the destroy height); when to upgrade: if you want both, make antivoid use S.orgDestroyH.
+def({ "destroyvoid", "novoid" }, "", "Switch the destroy height off so nothing is destroyed for falling into the void (back on with ;undestroyvoid)", "fall void destroy height fallen parts safe", function()
+	local cur = workspace.FallenPartsDestroyHeight
+	if cur == cur then S.orgDestroyH = cur end -- keep the real height (a NaN left by an earlier run is not it)
+	S.noVoid = true
+	workspace.FallenPartsDestroyHeight = 0 / 0
+end)
+def({ "undestroyvoid", "udv", "unnovoid" }, "", "Put the destroy height back", "fall void destroy height fallen parts safe", function()
+	S.noVoid = nil
+	local o = S.orgDestroyH
+	if o then workspace.FallenPartsDestroyHeight = o end
+end)
 
 def({ "antiteleport", "antitp" }, "[min distance]", "Revert sudden position changes you didn't cause", "teleport safe lock", function(m)
 	local minD, last, lastRoot = tonumber(m) or mod.atpMin, nil, nil
