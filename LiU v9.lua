@@ -860,13 +860,19 @@ do
 	if type(hookmetamethod) == "function" and type(newcclosure) == "function" and type(checkcaller) == "function" then
 		S = env.__LiUtSpoof
 		if not S then
-			local T = {ours = {}, gv = {}} -- hooks keep T forever; S may be dropped below
+			local T = {ours = {}, gv = {}, keep = {}} -- hooks keep T forever; S may be dropped below
+			local function hold(f) -- a strong reference, in case the executor keeps a hook only weakly and a garbage collection takes it
+				local c = newcclosure(f)
+				table.insert(T.keep, f)
+				table.insert(T.keep, c)
+				return c
+			end
 			S = T
 			env.__LiUtSpoof = T -- hooks are installed once per session; a re-run only swaps the tables
 			local cc = checkcaller
 			local oldIndex, oldNew
 			local okH = pcall(function()
-				oldIndex = hookmetamethod(game, "__index", newcclosure(function(self, k)
+				oldIndex = hookmetamethod(game, "__index", hold(function(self, k)
 					local g = T.gv[self]
 					if g then
 						local v = g[k]
@@ -874,7 +880,7 @@ do
 					end
 					return oldIndex(self, k)
 				end))
-				oldNew = hookmetamethod(game, "__newindex", newcclosure(function(self, k, v)
+				oldNew = hookmetamethod(game, "__newindex", hold(function(self, k, v)
 					local o = T.ours[self]
 					if o and k ~= "Parent" and k ~= "Name" then
 						if cc() then
@@ -893,6 +899,19 @@ do
 				end))
 			end)
 			if not okH then S = nil; env.__LiUtSpoof = nil end
+			if okH then -- a dead __index hook makes every property in the game read nil: watch for it as long as the hook is there
+				task.spawn(function()
+					local function readsWork()
+						local ok, v = pcall(function() return Lighting.ClassName end)
+						return ok and v == "Lighting"
+					end
+					while readsWork() do task.wait(1) end
+					pcall(hookmetamethod, game, "__index", oldIndex)
+					pcall(hookmetamethod, game, "__newindex", oldNew)
+					local text = readsWork() and "Game reads broke. LiU removed its hook and they work again." or "Game reads are broken. Rejoin the game."
+					pcall(function() game:GetService("StarterGui"):SetCore("SendNotification", {Title = "LiU", Text = text, Duration = 12}) end)
+				end)
+			end
 		end
 		if S then S.ours, S.gv = {}, {} end
 	end
