@@ -27,13 +27,13 @@
 --=====================================================================
 
 -- [BOOT]
-local VERSION = "1.3.2"
+local VERSION = "1.3.3"
 local env = (getgenv and getgenv()) or _G
 -- the V2 mic button and V1 mic hud outlive this copy, so the state they depend on lives here: a re-run adopts it instead of redoing the bypass
 local keep = env.KLOSAD_VCB_KEEP
 if not keep then keep = {}; env.KLOSAD_VCB_KEEP = keep end
 local MUTED_ICON = "rbxasset://textures/ui/VoiceChat/MicLight/Muted.png"
-local MIC_SIZE = 34 -- size of the whole picture; the drawn mic fills about two thirds of it, so it is 22 px tall
+local MIC_SIZE = 36 -- Roblox's own top bar icon size; the drawn mic is 24 px of it
 
 -- The V2 mic button lies exactly on Roblox's own mic and follows it, because the top bar moves (menu open or closed, screen size, other icons).
 -- No fixed offset: the top bar is above the gui inset, so its AbsolutePosition.Y is negative. A "Y >= 0" check used to throw that away and the button stayed on a guessed spot
@@ -76,7 +76,7 @@ local function followMic() -- safe to call again: a re-run takes over a button t
 		if not (pic and pic:IsDescendantOf(btn)) then -- new button, or Roblox drew its icon again
 			local holder = btn:FindFirstChild("IntegrationIcon", true)
 			pic = holder and (holder:FindFirstChild("1") or holder)
-			if pic and not pic:IsA("ImageLabel") then pic = nil end
+			if pic and not (pic:IsA("ImageButton") or pic:IsA("ImageLabel")) then pic = nil end -- Roblox's voice mic is an ImageButton
 			for _, d in ipairs(btn:GetDescendants()) do
 				if d:IsA("ImageLabel") or d:IsA("ImageButton") then d.ImageTransparency = 1
 				elseif d:IsA("TextLabel") or d:IsA("TextButton") then d.TextTransparency = 1 end

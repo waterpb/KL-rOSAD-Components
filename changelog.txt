@@ -4,6 +4,12 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.5.1 - 2026-12-15 (VC Bypass mic is as big as the real one)
+--------------------------------------------------
+- VC Bypass 1.3.3: the mic is 24 px tall, exactly like Roblox's own. It was 22.
+- Fixed: VC Bypass did not recognise Roblox's real mic picture, so it could not copy the voice level or keep the real one hidden
+  when Roblox redrew it.
+
 1.5.0 - 2026-12-15 (new shadow, glow, hover and animations; follow walks in the air)
 --------------------------------------------------
 - ;follow: while you glide up or stay up in the air, your own walk and idle animations play instead of the falling one.
