@@ -4,6 +4,13 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.6.3 - 2026-12-16 (;spider no longer gets stuck)
+--------------------------------------------------
+- ;spider: blocks, fences and curbs 2 to 3 studs high no longer stop you. They were too low to climb (Module Cfg wall height) but too high to walk over;
+  now you step onto them.
+- ;spider: holding W over the top of a wall or onto a ceiling keeps you going. It used to turn you back at the edge, over and over.
+- ;spider: going round a thin edge no longer throws you off it.
+
 1.6.2 - 2026-12-16 (everyone sees ;touch)
 --------------------------------------------------
 - ;touch: other players now see the limb stretch toward your cursor too. Your body turns to the cursor and holds a stretched pose from a catalog

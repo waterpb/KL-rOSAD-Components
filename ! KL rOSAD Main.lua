@@ -7,30 +7,30 @@
 -- [THEME] colors, repaint registry, motion (tw = every tween, S.pop = open / close, S.slide = page change), text helpers | THEMES, col(), paint(), tw(), dur(), S.pop(), S.slide(), split(), score() | deps: STATE | L559-787
 -- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L789-1566
 -- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1568-2483
--- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2485-7999
--- [UI_SHARED] gui root, widget builders, window style (S.halo shadow + glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L8001-9272
--- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9274-9856
--- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9858-10009
--- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L10012-10442
--- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10444-10763
--- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10765-11334
--- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11335-11737
--- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11739-12721
+-- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2485-8012
+-- [UI_SHARED] gui root, widget builders, window style (S.halo shadow + glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L8014-9285
+-- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9287-9869
+-- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9871-10022
+-- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L10025-10455
+-- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10457-10776
+-- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10778-11347
+-- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11348-11750
+-- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11752-12734
 
--- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12724-12823
--- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12825-12886
--- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12888-12942
--- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12944-13059
--- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L13062-13247
--- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L13249-14707
--- [EMOTES] catalog emotes, owned or not: ;emote / ;unemote and the Emotes window (search, favorites) | play(), stop(), search(), U.openEmotes() | deps: UTIL | L14709-14886
--- [PG_UTIL] Utilities page: the launcher for the three floating windows | launch() | deps: PG_FLOW | L14888-14929
--- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14931-15179
--- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L15181-15344
--- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L15346-15533
--- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15535-15769
+-- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12737-12836
+-- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12838-12899
+-- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12901-12955
+-- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12957-13072
+-- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L13075-13260
+-- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L13262-14720
+-- [EMOTES] catalog emotes, owned or not: ;emote / ;unemote and the Emotes window (search, favorites) | play(), stop(), search(), U.openEmotes() | deps: UTIL | L14722-14899
+-- [PG_UTIL] Utilities page: the launcher for the three floating windows | launch() | deps: PG_FLOW | L14901-14942
+-- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14944-15192
+-- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L15194-15357
+-- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L15359-15546
+-- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15548-15782
 -- [BOOT]
-local VERSION = "1.6.2"
+local VERSION = "1.6.3"
 local DIR = "KLOSAD"
 local env = (getgenv and getgenv()) or _G
 local PROF = { t0 = os.clock(), last = os.clock(), n = {} } -- load timing: run work per stage, printed once at the end (compile time is NOT in here: it happens before line 1)
@@ -3744,6 +3744,11 @@ do
 			local wish = look * iz + right * ix
 			if wish.Magnitude > 1 then wish = wish.Unit end
 			local moving = wish.Magnitude > 0.1
+			-- the same key held over an edge keeps going: past the top of a wall or onto a ceiling the camera's "forward" points back where you came from
+			local on = moving and s.wish and s.wish - up * s.wish:Dot(up)
+			s.carry = on and on.Magnitude > 0.25 and wish:Dot(on) < 0 and ix * s.ix + iz * s.iz > 0 and (s.carry or up:Dot(s.wUp) < 0.9999)
+			if s.carry then wish = on.Unit * wish.Magnitude end
+			s.ix, s.iz, s.wUp = ix, iz, up
 			-- which surface is the floor now: wall in front > floor under you > the edge you are walking around
 			local hit = workspace:Raycast(pos, -up * (stand + 1.5), rp)
 			local want, ahead, wh, edge -- edge = the new surface is the side of the part you just walked off; ahead = the new surface is a wall in front of you, wh = the ray hit on it
@@ -3766,6 +3771,10 @@ do
 					end
 				end
 				if not hit then hit = workspace:Raycast(pos - (wd or s.face) * 1.2, -up * (stand + 1.5), rp) end -- overhanging an edge by up to 1.2 studs still counts as standing on it
+				if wd and not want and s.gT < 0.4 and mod.spWall > 0 then -- a step too low to hook (Module Cfg wall height): lifted onto it, your body would stop against it; a box, so a thin fence is not skipped
+					local st = workspace:Blockcast(CFrame.lookAlong(pos + wd * 0.9 + up * (mod.spWall + 0.15 - stand), wd, up), Vector3.new(0.2, 0.2, 1.2), -up * (mod.spWall + 0.5), rp)
+					if st and st.Normal:Dot(up) > 0.9 and (not hit or (st.Position - hit.Position):Dot(up) > 0.15) then hit = st end
+				end
 				if not want and hit then want = hit.Normal end
 				if not want then
 					local ed = wd or s.face -- also when standing still half off an edge
@@ -3795,16 +3804,20 @@ do
 			local vel
 			if hit then
 				s.fall = Vector3.zero
-				vel = up * math.clamp((stand - hit.Distance) * 14, -30, 30)
+				vel = up * math.clamp((stand - (pos - hit.Position):Dot(up)) * 14, -30, 30)
 			else
 				if edge then -- no falling while turning round an edge: carried to the standing spot on the face under the lip
-					s.fall = (wh.Position + want * stand - pos) * 12
-					if s.fall.Magnitude > 40 then s.fall = s.fall.Unit * 40 end
-				else s.fall = s.fall - up * workspace.Gravity * dt end
-				vel = s.fall
+					s.fall = Vector3.zero -- the pull ends with the edge: kept, it threw you off a thin lip
+					vel = (wh.Position + want * stand - pos) * 12
+					if vel.Magnitude > 40 then vel = vel.Unit * 40 end
+				else
+					s.fall = s.fall - up * workspace.Gravity * dt
+					vel = s.fall
+				end
 			end
 			s.grounded = hit ~= nil
 			rr.AssemblyLinearVelocity = wish * hh.WalkSpeed + vel
+			s.wish = moving and wish or nil
 			-- face the way you walk, feet on the surface
 			local fwd = moving and wish.Unit or s.face
 			fwd = fwd - up * fwd:Dot(up)
