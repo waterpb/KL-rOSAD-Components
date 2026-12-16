@@ -4,6 +4,12 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.6.2 - 2026-12-16 (everyone sees ;touch)
+--------------------------------------------------
+- ;touch: other players now see the limb stretch toward your cursor too. Your body turns to the cursor and holds a stretched pose from a catalog
+  emote, so others see it reach about 3 to 9 studs, with gaps between the pieces of an arm or leg. On your screen it still reaches the cursor.
+  With ;touch all they see both arms. On R6 only you see it, and rOSAD says so.
+
 1.6.1 - 2026-12-16 (stretch your limbs to the cursor)
 --------------------------------------------------
 - ;touch stretches your right arm to your cursor, and the hand touches what you point at. Also ;touch head/h, leftarm/la, rightarm/ra,

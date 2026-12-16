@@ -7,30 +7,30 @@
 -- [THEME] colors, repaint registry, motion (tw = every tween, S.pop = open / close, S.slide = page change), text helpers | THEMES, col(), paint(), tw(), dur(), S.pop(), S.slide(), split(), score() | deps: STATE | L559-787
 -- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L789-1566
 -- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1568-2483
--- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2485-7958
--- [UI_SHARED] gui root, widget builders, window style (S.halo shadow + glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7960-9231
--- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9233-9815
--- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9817-9968
--- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9971-10401
--- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10403-10722
--- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10724-11293
--- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11294-11696
--- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11698-12680
+-- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2485-7999
+-- [UI_SHARED] gui root, widget builders, window style (S.halo shadow + glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L8001-9272
+-- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9274-9856
+-- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9858-10009
+-- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L10012-10442
+-- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10444-10763
+-- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10765-11334
+-- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11335-11737
+-- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11739-12721
 
--- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12683-12782
--- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12784-12845
--- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12847-12901
--- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12903-13018
--- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L13021-13206
--- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L13208-14666
--- [EMOTES] catalog emotes, owned or not: ;emote / ;unemote and the Emotes window (search, favorites) | play(), stop(), search(), U.openEmotes() | deps: UTIL | L14668-14845
--- [PG_UTIL] Utilities page: the launcher for the three floating windows | launch() | deps: PG_FLOW | L14847-14888
--- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14890-15138
--- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L15140-15303
--- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L15305-15492
--- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15494-15728
+-- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12724-12823
+-- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12825-12886
+-- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12888-12942
+-- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12944-13059
+-- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L13062-13247
+-- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L13249-14707
+-- [EMOTES] catalog emotes, owned or not: ;emote / ;unemote and the Emotes window (search, favorites) | play(), stop(), search(), U.openEmotes() | deps: UTIL | L14709-14886
+-- [PG_UTIL] Utilities page: the launcher for the three floating windows | launch() | deps: PG_FLOW | L14888-14929
+-- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14931-15179
+-- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L15181-15344
+-- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L15346-15533
+-- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15535-15769
 -- [BOOT]
-local VERSION = "1.6.1"
+local VERSION = "1.6.2"
 local DIR = "KLOSAD"
 local env = (getgenv and getgenv()) or _G
 local PROF = { t0 = os.clock(), last = os.clock(), n = {} } -- load timing: run work per stage, printed once at the end (compile time is NOT in here: it happens before line 1)
@@ -4269,7 +4269,8 @@ def({ "firetouch", "touchpart" }, "", "Touch the part under your mouse, like wal
 	ctx.notify("Touched " .. hit.Instance:GetFullName(), 4)
 end)
 -- ;touch: an arm, a leg or the head stretches to the cursor. After the animations ran (Stepped) the parts of the limb get the length they need and their joints are
--- aimed through their Transform. Others do not see it (sizes and joints do not replicate), but in your own physics the hand really is there, so its touches count.
+-- aimed through their Transform. Sizes and joints do not replicate, but in your own physics the hand really is there, so its touches count. Others see a real
+-- animation instead (those do replicate): a catalog emote frozen where it stretches that limb, with your body turned so it points at the cursor.
 do
 	local LIMBS = { -- the R15 parts from the body outward, then the R6 part
 		rightarm = { { "RightUpperArm", "RightLowerArm", "RightHand" }, "Right Arm" }, leftarm = { { "LeftUpperArm", "LeftLowerArm", "LeftHand" }, "Left Arm" },
@@ -4277,6 +4278,39 @@ do
 		head = { { "Head" }, "Head" },
 	}
 	local SHORT = { h = "head", la = "leftarm", ra = "rightarm", ll = "leftleg", rl = "rightleg" }
+	local SHOWN = { -- what others see, in order of preference: animation id, time of the stretched pose, where the limb points then (x, z from the root). Measured in Studio 2026-12-16
+		{ "arms", 116107835122621, 1.87, 0, -1 }, { "rightarm", 120937895234660, 3.33, 0.4, -4.4 }, { "leftarm", 101030063578922, 5.31, -0.7, -3.5 },
+		{ "head", 72456626496179, 2.94, 0.2, -2.6 }, { "legs", 85282577240060, 1.77, 0, -1 }, { "rightleg", 100319598771715, 0.3, 3.4, -1.3 }, { "leftleg", 112214689776102, 0.5, 0.7, -3.5 },
+	}
+	local pose, track, turned -- the SHOWN row in use, its track, the Humanoid whose AutoRotate is off
+	local function hide()
+		if track then pcall(function() track:Stop(0.1); track:Destroy() end) end
+		if turned then pcall(function() turned.AutoRotate = true end) end
+		track, turned = nil, nil
+	end
+	local function show(c)
+		local h = c:FindFirstChildOfClass("Humanoid")
+		local an = h and h:FindFirstChildOfClass("Animator")
+		if not (pose and an) then return end
+		if h.RigType ~= Enum.HumanoidRigType.R15 then return ctx.notify("Touch: your character is R6, so only you see the stretch") end
+		local ok, t = pcall(an.LoadAnimation, an, new("Animation", { AnimationId = "rbxassetid://" .. pose[2] }))
+		if not ok then return ctx.notify("Touch: the pose did not load, so only you see the stretch") end
+		t.Priority, t.Looped = Enum.AnimationPriority.Action4, true
+		t:Play(0.1, 1, 0)
+		t.TimePosition = pose[3]
+		track = t
+		if h.AutoRotate then turned, h.AutoRotate = h, false end
+		task.delay(5, function() if track == t and t.Length == 0 then ctx.notify("Touch: the pose did not load, so only you see the stretch") end end)
+	end
+	local function face(c, to) -- turns the body so that the limb others see points at the cursor
+		local r, h = c:FindFirstChild("HumanoidRootPart"), c:FindFirstChildOfClass("Humanoid")
+		if not (track and r and h) or h.Sit then return end
+		if track.Length > 0 and math.abs(track.TimePosition - pose[3]) > 0.05 then track.TimePosition = pose[3] end -- a time set before it loaded is lost
+		local d = (to - r.Position) * Vector3.new(1, 0, 1)
+		if d.Magnitude < 1 then return end
+		local rot = CFrame.lookAlong(Vector3.zero, d) * CFrame.lookAlong(Vector3.zero, Vector3.new(pose[4], 0, pose[5])):Inverse()
+		if rot.LookVector:Dot(r.CFrame.LookVector) < 0.998 then r.CFrame = rot + r.Position end -- about 3.5 degrees. Every write cancels Humanoid:MoveTo, so not every frame
+	end
 	local want, limbs, char = {}, {}, nil -- names asked for, the limbs of the current character
 	local function ends(j) -- part before the joint, joint in that part, joint in the limb part. Newer avatars have AnimationConstraints instead of Motor6Ds
 		if j:IsA("Motor6D") then return j.Part0, j.C0, j.C1, j.Part1 end
@@ -4284,6 +4318,7 @@ do
 		if a and b then return a.Parent, a.CFrame, b.CFrame, b.Parent end
 	end
 	local function putBack()
+		hide()
 		for _, limb in ipairs(limbs) do
 			if limb.neck then limb.neck:Destroy() end
 			for _, s in ipairs(limb) do pcall(function() s.part.Size, s.part.Massless, s.part.CanTouch, s.part.CanCollide, s.joint.Transform = s.size, s.massless, s.canTouch, s.canCollide, CFrame.identity end) end
@@ -4317,6 +4352,7 @@ do
 		end
 		for _, limb in ipairs(limbs) do for _, s in ipairs(limb) do s.part.Massless, s.part.CanTouch = true, false end end -- a long limb would tip you over
 		char = c
+		show(c)
 	end
 	local function stretch(limb, to, dt)
 		local tipS = limb[#limb]
@@ -4351,7 +4387,7 @@ do
 			parent = cf
 		end
 	end
-	def({ "touch", "stretch" }, "[head/h | leftarm/la | rightarm/ra | leftleg/ll | rightleg/rl | arms | legs | all]", "Stretch a limb to your cursor and touch what you point at (default: right arm). Only you see it stretched", "arm leg head neck stretch reach hand foot cursor mouse long", function(...)
+	def({ "touch", "stretch" }, "[head/h | leftarm/la | rightarm/ra | leftleg/ll | rightleg/rl | arms | legs | all]", "Stretch a limb to your cursor and touch what you point at (default: right arm). Others see it stretch a few studs toward your cursor (R15)", "arm leg head neck stretch reach hand foot cursor mouse long", function(...)
 		local q = table.concat({ ... }, " "):lower():gsub("%a+", SHORT):gsub("%s", "") -- "la", "left arm" and "la rl" all work
 		local list = {}
 		for name in pairs(LIMBS) do
@@ -4359,7 +4395,11 @@ do
 		end
 		if #list == 0 then error("pick head/h, leftarm/la, rightarm/ra, leftleg/ll, rightleg/rl, arms, legs or all", 0) end
 		putBack()
-		want = list
+		want, pose = list, nil
+		local has = {}
+		for _, n in ipairs(list) do has[n] = true end
+		has.arms, has.legs = has.leftarm and has.rightarm, has.leftleg and has.rightleg
+		for _, p in ipairs(SHOWN) do if has[p[1]] then pose = p; break end end
 		ctx.connect("touchLimb", RS.Stepped, function(_, dt)
 			local c, cam = ctx.char(), workspace.CurrentCamera
 			if not (c and cam) then return end
@@ -4368,6 +4408,7 @@ do
 			local m, hit = UIS:GetMouseLocation(), ctx.mouseHit(1000)
 			local ray = cam:ViewportPointToRay(m.X, m.Y)
 			local to = hit and hit.Position or ray.Origin + ray.Direction * 60
+			face(c, to)
 			for _, limb in ipairs(limbs) do stretch(limb, to, dt) end
 		end)
 	end)
