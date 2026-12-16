@@ -4,6 +4,15 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.6.0 - 2026-12-16 (emotes)
+--------------------------------------------------
+- ;emote <name or id> plays any emote from Roblox's catalog, owned or not. Your favorites are checked first, then the first search result.
+  Needs an R15 character.
+- ;emote without a name opens the Emotes window on your favorites. Catalog searches all emotes: click one to play it, click the star to
+  keep it in Favorites. The window is also on the Utilities page.
+- ;unemote, the Stop button or a right click on the line in Active effects stops the emote. Walking stops it too, unless ;keepemotes is
+  on or you started it while walking.
+
 1.5.7 - 2026-12-16 (LU button sits in the topbar)
 --------------------------------------------------
 - LiU: the minimized LU button sits right after Roblox's mic button and looks like the buttons next to it. It moves along when Roblox's

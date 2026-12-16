@@ -1,35 +1,36 @@
 -- NAV INDEX (tags are truth; line ranges auto-synced by apply_patch.py)
--- [BOOT] version, env, wait for game, single-run guard, unload old runs | VERSION, DIR, env | deps: none | L31-59
--- [WM] shared window stacking: getgenv().KLWM, click raises a window above the others (also across scripts) | W.reg(), W.raise() | deps: none | L61-103
--- [LOGCORE] persistent logger in env.KLOSAD_LOG, survives unload / relaunch, backfills chat + console | LG.add(), LG.sub(), LG.tabs | deps: BOOT | L105-283
--- [DATA] builtin slots, GitHub links, welcome/home/tip text | BUILTIN, GITHUB, WELCOME, TIPS | deps: BOOT | L285-414
--- [STATE] service cache, settings load/save, Module Cfg defaults | S, cfg, save(), MODDEF | deps: BOOT | L416-556
--- [THEME] colors, repaint registry, motion (tw = every tween, S.pop = open / close, S.slide = page change), text helpers | THEMES, col(), paint(), tw(), dur(), S.pop(), S.slide(), split(), score() | deps: STATE | L558-786
--- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L788-1563
--- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1565-2480
--- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2482-7842
--- [UI_SHARED] gui root, widget builders, window style (S.halo shadow + glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7844-9115
--- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9117-9699
--- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9701-9852
--- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9855-10285
--- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10287-10606
--- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10608-11177
--- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11178-11580
--- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11582-12564
+-- [BOOT] version, env, wait for game, single-run guard, unload old runs | VERSION, DIR, env | deps: none | L32-60
+-- [WM] shared window stacking: getgenv().KLWM, click raises a window above the others (also across scripts) | W.reg(), W.raise() | deps: none | L62-104
+-- [LOGCORE] persistent logger in env.KLOSAD_LOG, survives unload / relaunch, backfills chat + console | LG.add(), LG.sub(), LG.tabs | deps: BOOT | L106-284
+-- [DATA] builtin slots, GitHub links, welcome/home/tip text | BUILTIN, GITHUB, WELCOME, TIPS | deps: BOOT | L286-415
+-- [STATE] service cache, settings load/save, Module Cfg defaults | S, cfg, save(), MODDEF | deps: BOOT | L417-557
+-- [THEME] colors, repaint registry, motion (tw = every tween, S.pop = open / close, S.slide = page change), text helpers | THEMES, col(), paint(), tw(), dur(), S.pop(), S.slide(), split(), score() | deps: STATE | L559-787
+-- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L789-1565
+-- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1567-2482
+-- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2484-7849
+-- [UI_SHARED] gui root, widget builders, window style (S.halo shadow + glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7851-9122
+-- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9124-9706
+-- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9708-9859
+-- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L9862-10292
+-- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10294-10613
+-- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10615-11184
+-- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11185-11587
+-- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11589-12571
 
--- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12567-12666
--- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12668-12729
--- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12731-12785
--- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12787-12902
--- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12905-13090
--- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L13092-14544
--- [PG_UTIL] Utilities page: the launcher for the two floating windows | launch() | deps: PG_FLOW | L14546-14585
--- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14587-14835
--- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L14837-15000
--- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L15002-15189
--- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15191-15425
+-- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12574-12673
+-- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12675-12736
+-- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12738-12792
+-- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12794-12909
+-- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L12912-13097
+-- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L13099-14557
+-- [EMOTES] catalog emotes, owned or not: ;emote / ;unemote and the Emotes window (search, favorites) | play(), stop(), search(), U.openEmotes() | deps: UTIL | L14559-14736
+-- [PG_UTIL] Utilities page: the launcher for the three floating windows | launch() | deps: PG_FLOW | L14738-14779
+-- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14781-15029
+-- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L15031-15194
+-- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L15196-15383
+-- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15385-15619
 -- [BOOT]
-local VERSION = "1.5.7"
+local VERSION = "1.6.0"
 local DIR = "KLOSAD"
 local env = (getgenv and getgenv()) or _G
 local PROF = { t0 = os.clock(), last = os.clock(), n = {} } -- load timing: run work per stage, printed once at the end (compile time is NOT in here: it happens before line 1)
@@ -1318,6 +1319,7 @@ TOGGLES.showpos = "unshowpos"
 TOGGLES.timer, TOGGLES.stopwatch = "stoptimer", "stopstopwatch" -- the countdown / stopwatch lines in the feed: right click one to stop it
 TOGGLES.iyesp = "uniyesp"
 TOGGLES.orbit = "unorbit"
+TOGGLES.emoting = "unemote" -- not a command: the line in Active effects while an emote plays, also stopped by stopall / Reset all effects / exit
 
 TOGGLES.freecam = "unfreecam" -- also turned off by stopall / Reset all effects / exit, so the camera always comes back
 TOGGLES.vfly, TOGGLES.flyjump, TOGGLES.swim, TOGGLES.vnoclip = "unfly", "unflyjump", "unswim", "vclip"
@@ -1480,7 +1482,7 @@ local CATS = {
 	Voice = "mute unmute listen unlisten nostereo stereo refreshaudio arjvc",
 	Camera = "fov maxzoom minzoom freecam lockmouse unlockmouse enableshiftlock ctrllock unctrllock toggleshiftlock crosshair removecrosshair hidecursor unhidecursor",
 	Visuals = "fullbright unfullbright esp unesp xray unxray nofog time showfps unshowfps baseplate removebaseplate",
-	Character = "reset anim noanim invisible visible jerk unjerk keepemotes unkeepemotes",
+	Character = "reset anim noanim invisible visible jerk unjerk emote unemote keepemotes unkeepemotes",
 	Privacy = "streamer unstreamer name unname",
 	Server = "serverhop smallserver serverinfo rejoin jobid placeid",
 	Tools = "hlxp liu dex cobalt kelsec rspy alogger workwell tetris untetris workwellpf properties tooleditor klpfxp kill saveinstance freezesave tools console avatars avatar grass",
@@ -4030,6 +4032,11 @@ do
 			if old and not quiet and old.IsPlaying then pcall(function() old:Stop(0.1) end) end
 		end
 		pcall(function() t.Priority = Enum.AnimationPriority.Action4 end)
+	end
+	function ctx.dropEmote() -- ;unemote: stop the kept one and do not play it again
+		local t = cur
+		cur = nil
+		if t then pcall(function() t:Stop(0.15) end) end
 	end
 	local function unhook()
 		local k = hooked
@@ -13106,6 +13113,11 @@ do
 		fr(p, 12, 10, 16, 16, "accent", 0.15, 4)
 		fr(p, 16, 15, 8, 2, "onAccent", 0)
 		fr(p, 16, 19, 8, 2, "onAccent", 0)
+	end, function(p) -- a face
+		fr(p, 12, 10, 16, 16, "accent", 0.15, 8)
+		fr(p, 16, 15, 2, 2, "onAccent", 0)
+		fr(p, 22, 15, 2, 2, "onAccent", 0)
+		fr(p, 16, 20, 8, 2, "onAccent", 0)
 	end }
 	if type(cfg.util) ~= "table" then cfg.util = {} end
 	local 	D = { h24 = true, secs = true, dateOn = true, weekOn = true, utcOn = true, wOff = true, wDate = false, analog = false, fmt = 1, handSec = true, sound = true, repeatT = false, deg = true, mem = 0 }
@@ -13206,6 +13218,7 @@ local hx, hy = math.min(0.5, w * k / 2 / v.X), math.min(0.5, h * k / 2 / v.Y)
 		wins[key] = api
 		return api
 	end
+	U.mkWin = mkWin
 
 local function fmtLeft(t)
 		t = math.ceil(math.max(0, t) - 1e-9) -- a countdown shows 05:00 for its first second, not 04:59
@@ -14543,20 +14556,199 @@ for _, row in ipairs(clk.zrows) do
 end
 -- [/UTIL]
 
+-- [EMOTES]
+-- Any emote from Roblox's catalog, owned or not. How: the emote is added to your own HumanoidDescription (on this client only), then
+-- Humanoid:PlayEmote plays it. Animations on your own character replicate, so other players see it too.
+do
+	local CF, U = cfg.util, ui.util
+	if type(CF.emotes) ~= "table" then CF.emotes = {} end -- favorites: { { id = , name = }, ... }
+	local cur, gen = nil, 0 -- the track that plays; a newer emote cancels an older one that still loads
+
+	local function stop()
+		gen = gen + 1
+		local t = cur
+		cur = nil
+		state.active.emoting = nil
+		if ctx.dropEmote then ctx.dropEmote() end
+		if t then pcall(function() t:Stop(0.15) end) end
+	end
+	local function play(id, name)
+		stop()
+		local my, h = gen, ctx.hum()
+		local an = h and h:FindFirstChildOfClass("Animator")
+		if not an then return ctx.notify("Emote: your character is not ready yet") end
+		if h.RigType ~= Enum.HumanoidRigType.R15 then return ctx.notify("Emotes need an R15 character, yours is R6") end
+		local animate, key, got = h.Parent:FindFirstChild("Animate"), "KL" .. id, nil
+		local c = an.AnimationPlayed:Connect(function(t) -- PlayEmote does not hand out its track. The game's own idle / walk animations sit inside Animate
+			if not (animate and t.Animation and t.Animation:IsDescendantOf(animate)) then got = t end
+		end)
+		local ok, played = pcall(function()
+			local d = h:FindFirstChildOfClass("HumanoidDescription") or new("HumanoidDescription", {}, h)
+			if not d:GetEmotes()[key] then d:AddEmote(key, id) end
+			return h:PlayEmote(key)
+		end)
+		c:Disconnect()
+		if not (ok and played) then -- you are moving, or the game has its own animation script: play it without asking that script
+			got = nil
+			pcall(function()
+				local a = game:GetObjects("rbxassetid://" .. id)[1]
+				if not a:IsA("Animation") then a = a:FindFirstChildWhichIsA("Animation", true) end
+				local t = an:LoadAnimation(a)
+				if my ~= gen then return end
+				t.Priority = Enum.AnimationPriority.Action
+				t:Play(0.1)
+				got = t
+			end)
+			if my == gen and not got then return ctx.notify("Could not play " .. (name or id) .. ". Stand still and try again") end
+		end
+		if my ~= gen then -- stopped, or another emote was picked, while this one loaded
+			if got and got ~= cur then pcall(function() got:Stop(0) end) end
+			return
+		end
+		if not got then return end
+		cur = got
+		state.active.emoting = true
+		state.val = state.val or {}
+		state.val.emoting = name or got.Name
+		got.Stopped:Connect(function()
+			task.wait(0.1) -- ;keepemotes plays it again at once when walking cut it off
+			if cur == got and not got.IsPlaying then cur, state.active.emoting = nil, nil end
+		end)
+	end
+	local function search(q)
+		local p = CatalogSearchParams.new()
+		p.SearchKeyword = q
+		p.AssetTypes = { Enum.AvatarAssetType.EmoteAnimation }
+		return S.AvatarEditorService:SearchCatalog(p)
+	end
+	local function favAt(id) for i, f in ipairs(CF.emotes) do if f.id == id then return i end end end
+
+	local EW
+	local function build()
+		local W, H, tab, tok = 340, 460, "cat", 0
+		EW = U.mkWin("emotes", "Emotes", W, H, 0, -15, U.icons[3])
+		local body = EW.body
+		local box = input(body, "search emotes…", 12, 10, W - 24, 28, 10)
+		local refresh, catB, favB
+		local function pick(t)
+			tab = t
+			setFill(catB, t == "cat" and "ctrlOn" or "btnFill", t == "cat" and BTN_ON or BTN_OFF)
+			setFill(favB, t == "fav" and "ctrlOn" or "btnFill", t == "fav" and BTN_ON or BTN_OFF)
+			refresh()
+		end
+		catB = btn(body, "Catalog", 12, 46, 100, 26, "btnFill", BTN_OFF, function() pick("cat") end)
+		favB = btn(body, "Favorites", 120, 46, 100, 26, "btnFill", BTN_OFF, function() pick("fav") end)
+		btn(body, "Stop", 228, 46, 100, 26, "danger", nil, stop)
+		local list = scroller(body, 12, 80, W - 18, H - 39 - 90)
+		new("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, list)
+		local function row(id, name, by)
+			local b = new("TextButton", { Size = UDim2.new(1, -8, 0, 46), BackgroundTransparency = S.opx(0.88), BorderSizePixel = 0, AutoButtonColor = false, Text = "", LayoutOrder = nx() }, list)
+			paint(b, "BackgroundColor3", "row")
+			new("UICorner", { CornerRadius = UDim.new(0, 8) }, b)
+			new("ImageLabel", { Position = UDim2.fromOffset(5, 3), Size = UDim2.fromOffset(40, 40), BackgroundTransparency = 1, Image = thumb("Asset", id, 150) }, b)
+			txt(b, name, 10, "text", 54, by and 7 or 14, W - 120, 18, { TextTruncate = Enum.TextTruncate.AtEnd })
+			if by then txt(b, by, 8, "hint", 54, 25, W - 120, 14, { TextTruncate = Enum.TextTruncate.AtEnd }) end
+			btn(b, favAt(id) and "★" or "☆", W - 62, 10, 28, 26, "ghost", nil, function(s)
+				local i = favAt(id)
+				if i then table.remove(CF.emotes, i) else CF.emotes[#CF.emotes + 1] = { id = id, name = name } end
+				save()
+				if tab == "fav" then refresh() else s.Text = i and "☆" or "★" end
+			end, 14)
+			S.hover(b, function(v) tw(b, { BackgroundTransparency = S.opx(v and 0.78 or 0.88) }, 0.1) end)
+			b.MouseButton1Click:Connect(function() play(id, name) end)
+		end
+		refresh = function()
+			tok = tok + 1
+			local my, q = tok, box.Text:match("^%s*(.-)%s*$")
+			clear(list)
+			list.CanvasPosition = Vector2.zero
+			if tab == "fav" then
+				for _, f in ipairs(CF.emotes) do if f.name:lower():find(q:lower(), 1, true) then row(f.id, f.name) end end
+				if #list:GetChildren() == 1 then empty(list, #CF.emotes == 0 and "No favorites yet. Click the star next to an emote." or "No favorite with that name.") end
+				return
+			end
+			empty(list, "Searching…")
+			task.spawn(function()
+				local ok, pages = pcall(search, q)
+				if my ~= tok then return end
+				clear(list)
+				if not ok then return empty(list, "Roblox's catalog did not answer. Try again in a moment.") end
+				local function draw()
+					for _, e in ipairs(pages:GetCurrentPage()) do row(e.Id, e.Name, e.CreatorName) end
+					if pages.IsFinished then return end
+					local more
+					more = btn(list, "Show more", 0, 0, W - 26, 28, "btnFill", BTN_OFF, function()
+						more.Active = false
+						local went = pcall(pages.AdvanceToNextPageAsync, pages)
+						if my ~= tok then return end
+						if not went then more.Active = true; return ctx.notify("Roblox's catalog did not answer. Try again in a moment") end
+						more:Destroy()
+						draw()
+					end)
+					more.LayoutOrder = nx()
+				end
+				draw()
+				if #list:GetChildren() == 1 then empty(list, "No emote found.") end
+			end)
+		end
+		box:GetPropertyChangedSignal("Text"):Connect(function() -- search once you stop typing
+			tok = tok + 1
+			local my = tok
+			task.delay(0.4, function() if my == tok and S.alive then refresh() end end)
+		end)
+		function EW.home() box.Text = ""; pick("fav") end
+	end
+	function U.openEmotes()
+		if not EW then
+			local ok, e = pcall(build)
+			if not ok then return ctx.notify("Emotes: " .. tostring(e)) end
+		end
+		EW.home() -- always opens on your favorites
+		EW.show()
+	end
+
+	ctx.register(function() return { names = { "emote", "emotes" }, args = "[name | id]", tags = "dance animation catalog menu gesture free",
+		desc = "Play any catalog emote, owned or not: your favorites first, then the first search result. No name opens the menu", run = function(...)
+			local q = table.concat({ ... }, " ")
+			if q == "" then return U.openEmotes() end
+			local id = q:match("^%d%d%d%d%d%d%d+$") or q:match("catalog/(%d+)") -- shorter numbers are names ("67")
+			if id then return task.spawn(play, tonumber(id)) end
+			local l, hit, rank = q:lower(), nil, 4
+			for _, f in ipairs(CF.emotes) do
+				local n = f.name:lower()
+				local r = n == l and 1 or n:sub(1, #l) == l and 2 or n:find(l, 1, true) and 3 or 4
+				if r < rank then hit, rank = f, r end
+			end
+			if hit then return task.spawn(play, hit.id, hit.name) end
+			stop()
+			local my = gen
+			task.spawn(function()
+				local ok, pages = pcall(search, q)
+				if my ~= gen then return end -- ;unemote or another emote while it searched
+				local e = ok and pages:GetCurrentPage()[1]
+				if not e then return ctx.notify(ok and "No emote found for " .. q or "Roblox's catalog did not answer. Try again in a moment") end
+				ctx.notify("Emote: " .. e.Name)
+				play(e.Id, e.Name)
+			end)
+		end } end)
+	ctx.register(function() return { names = { "unemote", "stopemote" }, args = "", desc = "Stop the emote", tags = "dance animation stop", run = stop } end)
+end
+-- [/EMOTES]
+
 -- [PG_UTIL]
--- Utilities: the launcher for the two floating windows above. Two cards, nothing else, so the page costs nothing.
--- Goal: one place to open Time Tools and the Calculator. The windows keep their own state, so leaving this page never
+-- Utilities: the launcher for the three floating windows above. Three cards, nothing else, so the page costs nothing.
+-- Goal: one place to open Time Tools, the Calculator and Emotes. The windows keep their own state, so leaving this page never
 -- stops a running timer or loses a lap.
 ui.lazy("Utilities", function()
 	local pg = flow("Utilities", "Floating tools that keep running while the panel is closed")
 	if not NEWUI then fhdr(pg, "Utilities") end
 	local W = L.FW
-	local HELP = ";timer 5m, ;timer 1h30m30, ;stopwatch, ;clock and ;calc open these from the command bar. Both windows float over the game and over this panel, keep their own position and minimise state, and need no relay and no login: the clock reads your device time and the calculator only does arithmetic. A running timer or stopwatch also shows in Active effects and in the pill at the top of the screen."
+	local HELP = ";timer 5m, ;timer 1h30m30, ;stopwatch, ;clock, ;calc and ;emote open these from the command bar. The windows float over the game and over this panel, keep their own position and minimise state, and need no relay and no login: the clock reads your device time and the calculator only does arithmetic. A running timer or stopwatch also shows in Active effects and in the pill at the top of the screen."
 	if NEWUI then
-		local row = new("Frame", { Size = UDim2.new(1, 0, 0, 124), BackgroundTransparency = 1, LayoutOrder = nx() }, pg)
+		local row = new("Frame", { Size = UDim2.new(1, 0, 0, 260), BackgroundTransparency = 1, LayoutOrder = nx() }, pg)
 		local TW = math.floor((W - 12) / 2)
 		local function tile(title, sub, open, i)
-			local c = fr(row, (i - 1) * (TW + 12), 0, TW, 124, "row", 0.6, ST.rPane, "edge", 1, 0.8)
+			local c = fr(row, (i - 1) % 2 * (TW + 12), i > 2 and 136 or 0, TW, 124, "row", 0.6, ST.rPane, "edge", 1, 0.8)
 			S.lit(c)
 			local ic = new("Frame", { Position = UDim2.fromOffset(6, 7), Size = UDim2.fromOffset(34, 34), BackgroundTransparency = 1 }, c)
 			ui.util.icons[i](ic) -- the same mark the window itself carries
@@ -14566,6 +14758,7 @@ ui.lazy("Utilities", function()
 		end
 		tile("Time Tools", "Clock, countdown timer and stopwatch in one window.", function() local ok, e = pcall(ui.util.openTime); if not ok then ctx.notify("Time Tools: " .. tostring(e)) end end, 1)
 		tile("Calculator", "Standard and scientific calculator with memory and history.", function() local ok, e = pcall(ui.util.openCalc); if not ok then ctx.notify("Calculator: " .. tostring(e)) end end, 2)
+		tile("Emotes", "Play any emote from Roblox's catalog, with search and favorites.", ui.util.openEmotes, 3)
 		local note = fr(pg, 0, 0, W, 76, "ctrlOff", 0.55, ST.rCtrl, "edge", 1, 0.8)
 		note.Size, note.LayoutOrder = UDim2.new(1, 0, 0, 76), nx()
 		txt(note, HELP, 9, "sub", 14, 10, W - 28, 56, { TextWrapped = true })
@@ -14579,6 +14772,7 @@ ui.lazy("Utilities", function()
 		end
 		launch("Time Tools", "Clock, countdown timer and stopwatch in one window.", function() local ok, e = pcall(ui.util.openTime); if not ok then ctx.notify("Time Tools: " .. tostring(e)) end end)
 		launch("Calculator", "Standard and scientific calculator with memory and history.", function() local ok, e = pcall(ui.util.openCalc); if not ok then ctx.notify("Calculator: " .. tostring(e)) end end)
+		launch("Emotes", "Play any emote from Roblox's catalog, with search and favorites.", ui.util.openEmotes)
 		txt(pg, HELP, 9, "sub", 0, 0, W, 84, { TextWrapped = true, LayoutOrder = nx() })
 	end
 end)
