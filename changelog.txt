@@ -4,6 +4,12 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.6.1 - 2026-12-16 (stretch your limbs to the cursor)
+--------------------------------------------------
+- ;touch stretches your right arm to your cursor, and the hand touches what you point at. Also ;touch head/h, leftarm/la, rightarm/ra,
+  leftleg/ll, rightleg/rl, arms, legs or all, or a few at once (;touch la rl). Works on R15 and R6. Only you see the stretched limbs.
+- ;untouch puts your body back to normal.
+
 1.6.0 - 2026-12-16 (emotes)
 --------------------------------------------------
 - ;emote <name or id> plays any emote from Roblox's catalog, owned or not. Your favorites are checked first, then the first search result.
