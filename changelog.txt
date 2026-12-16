@@ -4,6 +4,17 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.7.0 - 2026-12-16 (orbit for everyone, camera lock, new ;spider)
+--------------------------------------------------
+- ;orbit: everyone sees you circle the player now. Your character was anchored on your side only, so the server left you standing still.
+  The camera stays on the player you orbit. ;unattach and a jump stop it too.
+- Attach commands (;backpack, ;baby, ;headsit, ;heada, ;backa, ;lefta, ;righta, ;drag, ;stand): the weld could freeze you in place for everyone else. Fixed.
+- Attach commands: the camera follows the target. On by default; Module Cfg "Attach: lock the camera to the target" turns it off.
+- ;spider: new way to stand on things. A ball around your feet feels every surface near you and you stand on their average, so stairs feel like one
+  slope and a corner is a smooth turn. The "Wall height" setting is gone, it is no longer needed.
+- ;spider: the keys are no longer flipped on a ceiling, and tilting the camera never changes where a key takes you.
+- ;spider: a jump keeps the speed of a moving platform and lands back on the surface. With nothing to land on, you fall to the ground like normal.
+
 1.6.3 - 2026-12-16 (;spider no longer gets stuck)
 --------------------------------------------------
 - ;spider: blocks, fences and curbs 2 to 3 studs high no longer stop you. They were too low to climb (Module Cfg wall height) but too high to walk over;

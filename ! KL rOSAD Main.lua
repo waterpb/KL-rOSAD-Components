@@ -7,30 +7,30 @@
 -- [THEME] colors, repaint registry, motion (tw = every tween, S.pop = open / close, S.slide = page change), text helpers | THEMES, col(), paint(), tw(), dur(), S.pop(), S.slide(), split(), score() | deps: STATE | L559-787
 -- [CMD_CORE] ctx, player find, chat hook, mute/listen, keybind helpers, Run(), TOGGLES, register | ctx, ctx.Run, ctx.register, TOGGLES | deps: STATE, THEME | L789-1566
 -- [CMD_BUILTIN] small built-in command files | CMD[] | deps: CMD_CORE | L1568-2483
--- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2485-8012
--- [UI_SHARED] gui root, widget builders, window style (S.halo shadow + glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L8014-9285
--- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9287-9869
--- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9871-10022
--- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L10025-10455
--- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10457-10776
--- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10778-11347
--- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11348-11750
--- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11752-12734
+-- [CMD_EXTRA] movement, defense, blink, names, servers (ctx.SRV), voice, hide, hideui, baseplate, tools (also the ;avatars and ;grass launchers), autoexec, autostart, notifier, cleanup, playernames, update, void/autovoid | def(), SRV, TOOLS, openTool, setAutoExec | deps: CMD_CORE | L2485-7993
+-- [UI_SHARED] gui root, widget builders, window style (S.halo shadow + glow + lit edge, S.chrome window border, S.winTr() the one UI Opacity curve, S.surf card / well / strip), toast, welcome, HUD, search, mouse sync | fr(), txt(), btn(), input(), seg(), S.switch, S.notch, ST, ui.toast, ui.matches, ctx.AV | deps: THEME, CMD_CORE | L7995-9266
+-- [UI_BAR] command bar, suggestions, history | ui.openBar, ui.closeBar, ui.search, ui.sugRender | deps: UI_SHARED | L9268-9850
+-- [AUTOFILL] click sink, suggestion lists under text boxes | S.sink(), ui.autofill(), ui.cmdFill(), ui.listFill(), ui.nameFill() | deps: UI_SHARED | L9852-10003
+-- [UI_PANEL] panel frame, layout table L, sidebar tabs, page motion, loading | L, S.page() page header, pages, onShow, ui.selectTab, ui.setPanel, ui.busy, ui.lazy | deps: UI_SHARED | L10006-10436
+-- [PG_HOME] Home page: profile, bio/tip, server hero, stats, actions | bannerShow(), stats loop, avatar total | deps: UI_PANEL | L10438-10757
+-- [PG_PLAYERS] Players page (cards, sort, voice) and Servers page | render(), card(), slider(), ctx.SRV | deps: UI_PANEL | L10759-11328
+-- [PROFILE] player profile window | ui.openProfile, ui.closeProfile, build() | deps: UI_PANEL, PG_PLAYERS | L11329-11731
+-- [LOGS] resizable logs window (coloured, filter, copy / clear / save, autofill), a view on LOGCORE that only draws the lines on screen | ui.logs, rich(), rebuild(), draw(), L.open() | deps: UI_SHARED, LOGCORE, AUTOFILL | L11733-12715
 
--- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12737-12836
--- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12838-12899
--- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12901-12955
--- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12957-13072
--- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L13075-13260
--- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L13262-14720
--- [EMOTES] catalog emotes, owned or not: ;emote / ;unemote and the Emotes window (search, favorites) | play(), stop(), search(), U.openEmotes() | deps: UTIL | L14722-14899
--- [PG_UTIL] Utilities page: the launcher for the three floating windows | launch() | deps: PG_FLOW | L14901-14942
--- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14944-15192
--- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L15194-15357
--- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L15359-15546
--- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15548-15782
+-- [PG_SCRIPTS] Load scripts page | item(), ghInfo() | deps: UI_PANEL, DATA | L12718-12817
+-- [PG_CMDS] Commands page | render() | deps: UI_PANEL | L12819-12880
+-- [PG_FLOW] flow layout helpers for simple pages | flow(), fhdr(), fgroup(), frow(), S.fhdr(), S.frow() (floating windows) | deps: UI_PANEL | L12882-12936
+-- [PG_LOOK] Look and feel Preferences tab (ui.prefTab) | card rows, HSL picker | deps: PG_FLOW | L12938-13053
+-- [PG_AUTOSTART] Autostart page | add(), QUICK, render() | deps: PG_FLOW | L13056-13241
+-- [UTIL] floating utility windows: Time Tools (clock with world clocks / timer / stopwatch) and Calculator, built once then shown / hidden; ;timer / ;sw / ;clock / ;calc, the clock settings sheet (24h, seconds, date, weekday, UTC, world offset / date), the timer and stopwatch lines of Active effects and the segmented dynamic island (text island in Legacy UI) | ui.util.openTime, ui.util.openCalc, ui.utilRescale, ui.utilOn, ui.utilLine, parseDur, ZONES, zoneText, islandTick, mkWin, evalExpr | deps: UI_PANEL | L13243-14701
+-- [EMOTES] catalog emotes, owned or not: ;emote / ;unemote and the Emotes window (search, favorites) | play(), stop(), search(), U.openEmotes() | deps: UTIL | L14703-14880
+-- [PG_UTIL] Utilities page: the launcher for the three floating windows | launch() | deps: PG_FLOW | L14882-14923
+-- [PG_KEYS] Keybinds page | keyTile(), card(), ui.refreshKeys | deps: PG_FLOW | L14925-15173
+-- [PG_MODCFG] Module Cfg page | numRow(), strRow(), togRow(), optRow(), section search box | deps: PG_FLOW | L15175-15337
+-- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L15339-15526
+-- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15528-15762
 -- [BOOT]
-local VERSION = "1.6.3"
+local VERSION = "1.7.0"
 local DIR = "KLOSAD"
 local env = (getgenv and getgenv()) or _G
 local PROF = { t0 = os.clock(), last = os.clock(), n = {} } -- load timing: run work per stage, printed once at the end (compile time is NOT in here: it happens before line 1)
@@ -530,11 +530,11 @@ local MODDEF = {
 	afRadius = 15, afThreshold = 120, afRestore = 1.5, atpMin = 40, akMax = 80, aeThreshold = 500, aeDuration = 2,
 	afkInterval = 60, spamCount = 3, avHeight = 50, defNotify = true,
 	floatStep = 2, floatSpeed = 20, floatCarry = true, floatStyle = "rosad", floatDebug = false, antiManip = true, lockGuard = true, espCustom = false, espColor = "#FF3B3B", actOn = true, actCorner = "BL",
-	predOn = false, predMult = 1, srvShow = false, srvHide = 0.5, attachVel = true, attachLead = 0, attachRoot = false, attachWeld = "both", -- attachWeld: "rep" / "weld" / "both" / "off" (on by default, "both", so the weld is always made, see ;attachweld)
+	predOn = false, predMult = 1, srvShow = false, srvHide = 0.5, attachVel = true, attachLead = 0, attachRoot = false, attachCam = true, attachWeld = "both", -- attachWeld: "rep" / "weld" / "both" / "off" (on by default, "both", so the weld is always made, see ;attachweld)
 	chStyle = "Cross", chLen = 6, chGap = 4, chThick = 2, chOutline = 1, chOutlineAlpha = 1, chColor = "#00FF00", chCursor = false,
 	headDist = 1.5, headHeight = 1.5, headSide = 0, headSweep = true, headSweepAmp = 0.5, headSweepSpeed = 10,
 	backDist = 1.2, backHeight = 0.5, backSide = 0, backSweep = true, backSweepAmp = 0.5, backSweepSpeed = 20, srvPingMult = 2,
-	ph1Mult = 1, spWall = 3, fcDef = 50, fcSens = 1, autoScan = true,
+	ph1Mult = 1, fcDef = 50, fcSens = 1, autoScan = true,
 }
 for k, v in pairs(MODDEF) do
 	if type(cfg.mod[k]) ~= type(v) then cfg.mod[k] = v end
@@ -1318,7 +1318,7 @@ TOGGLES.norender = "render"
 TOGGLES.showpos = "unshowpos"
 TOGGLES.timer, TOGGLES.stopwatch = "stoptimer", "stopstopwatch" -- the countdown / stopwatch lines in the feed: right click one to stop it
 TOGGLES.iyesp = "uniyesp"
-TOGGLES.orbit = "unorbit"
+TOGGLES.orbit = "unattach"
 TOGGLES.touch = "untouch"
 TOGGLES.emoting = "unemote" -- not a command: the line in Active effects while an emote plays, also stopped by stopall / Reset all effects / exit
 
@@ -1497,7 +1497,7 @@ CATS.Server = (CATS.Server or "") .. " region serverbrowser scanregions serverho
 CATS.Players = CATS.Players .. " report"
 	CATS.rOSAD = CATS.rOSAD .. " alt all timer stoptimer sw stopwatch stopstopwatch clock calc calculator"
 CATS.Visuals = CATS.Visuals .. " playernames hidenames iyesp uniyesp"
-CATS.Movement = CATS.Movement .. " orbit unorbit antimanip"
+CATS.Movement = CATS.Movement .. " orbit antimanip"
 CATS.Tools = CATS.Tools .. " update"
 CATS.Movement = CATS.Movement .. " togglenoclip autojump unautojump"
 CATS.Movement = CATS.Movement .. " vfly unvfly flyspeed vflyspeed cflyspeed qefly togglefly togglevfly vnoclip vclip flyjump unflyjump swim unswim"
@@ -2647,44 +2647,7 @@ def({ "floatstyle", "floatmode" }, "[iy|rosad]", "Float step: iy = any floor bel
 end)
 def({ "unfloat" }, "", "Remove the float base", "hover levitate air step platform", unfloat)
 
--- ORBIT: circle around a player, client side (Infinite Yield's orbit). Your root is anchored and written every frame, so no mover or
--- seat can fight it. Module goal: stay at a fixed radius and height around a moving target, and stop cleanly on death or a seat.
-def({ "orbit" }, "[player] [speed] [distance]", "Circle around a player (client side)", "circle rotate spin around", function(who, spd, dist)
-	ctx.Run("unorbit")
-	if not who or who == "" or who:lower() == "me" then return ctx.notify("Orbit: name a player (;orbit bob)") end
-	local ps = ctx.findPlayers(who)
-	local p = ps and ps[1]
-	if not p or p == lp then return ctx.notify("Player not found") end
-	local r, h = ctx.root(), ctx.hum()
-	if not (r and h) then return end
-	local s, rad, ang = tonumber(spd) or 1.5, tonumber(dist) or 8, 0
-	local was = r.Anchored
-	r.Anchored = true
-	h.PlatformStand = true
-	state.orbitStop = function()
-		ctx.disconnect("orbit")
-		ctx.disconnect("orbitSeat")
-		ctx.disconnect("orbitJump")
-		local rr = ctx.root()
-		if rr then rr.Anchored = was end
-		if ctx.hum() then ctx.hum().PlatformStand = false end
-		state.orbitStop = nil
-	end
-	ctx.connect("orbit", RS.RenderStepped, function(dt)
-		local t = p.Character and p.Character:FindFirstChild("HumanoidRootPart")
-		local me = ctx.root()
-		if not (t and me and state.orbitStop) then return ctx.Run("unorbit") end
-		ang = ang + s * dt
-		ctx.markMove()
-		me.CFrame = CFrame.lookAt(t.Position + Vector3.new(math.cos(ang) * rad, 2, math.sin(ang) * rad), t.Position)
-	end)
-	ctx.connect("orbitSeat", h.Seated, function(v) if v then ctx.Run("unorbit") end end)
-	ctx.connect("orbitJump", UIS.JumpRequest, function() ctx.Run("unorbit") end) -- jump cancels the orbit, the same way it cancels an attach
-	ctx.notify("Orbiting " .. p.Name)
-end)
-def({ "unorbit" }, "", "Stop orbiting", "circle rotate spin", function()
-	if state.orbitStop then state.orbitStop() end
-end)
+
 
 -- Which way ;fly and ;cfly turn you. Roblox's camera script sets CameraRelative for shift lock and first person only: then you face the camera.
 -- Otherwise the camera is free: you face where you fly, and you level out and keep your direction when you hover.
@@ -3169,9 +3132,13 @@ if mod.predOn or mod.srvShow then task.defer(function() if mod.srvShow then ctx.
 --   weld = a local WeldConstraint between your root and the target's root, so on your own screen the two are one rigid body
 --   both = both of them. Everything is pcall'd and undone by detach(), so a missing executor function just does nothing. Prediction (predOn) is skipped while a weld mode is on
 local W = { weld = nil, rep = nil }
-local function weldClear()
-	if W.weld then pcall(function() W.weld:Destroy() end) end
+local function unweld()
+	local w = W.weld
 	W.weld = nil
+	if w then pcall(function() w.Part0.RootPriority = W.prio; w:Destroy() end) end
+end
+local function weldClear()
+	unweld()
 	local r = W.rep
 	W.rep = nil
 	if r and r.Parent and sethiddenproperty then
@@ -3190,6 +3157,7 @@ local function weldPost(r, tr, mode) -- after the loop moved your root onto the 
 		if not (W.weld and W.weld.Parent) then
 			local w = Instance.new("WeldConstraint")
 			w.Name = "_KLAttachWeld"
+			W.prio, r.RootPriority = r.RootPriority, 127 -- you lead the welded pair: with the target's root in the lead your moves are not sent, and the server keeps you where you attached
 			w.Part0, w.Part1 = r, tr
 			w.Parent = r
 			W.weld = w
@@ -3199,10 +3167,7 @@ local function weldPost(r, tr, mode) -- after the loop moved your root onto the 
 		end
 		W.weld.Part1 = tr -- the target respawned: new root part
 		W.weld.Enabled = true -- re-captures the offset the loop just set (the offsets change live: sweep, Module Cfg)
-	elseif W.weld then
-		pcall(function() W.weld:Destroy() end)
-		W.weld = nil
-	end
+	else unweld() end
 	if rep and sethiddenproperty then
 		pcall(sethiddenproperty, r, "PhysicsRepRootPart", tr)
 		local IH = env.InstanceHandle
@@ -3268,8 +3233,18 @@ local function animMirror(tc)
 		end
 	end
 end
+local function camLock(h) -- the camera follows this humanoid; nil = back to you (;view goes first)
+	if not h then
+		if not state.attachCam then return end
+		state.attachCam = nil
+		h = ctx.hum()
+	else state.attachCam = true end
+	local cam = workspace.CurrentCamera
+	if h and cam and not state.viewing and cam.CameraSubject ~= h then cam.CameraSubject = h end
+end
 local function detach()
 	ctx.disconnect("attach"); ctx.disconnect("attachJump")
+	camLock(nil)
 	weldClear()
 	animStop()
 	-- the feed entry goes with the attach, however you left it: ;unattach, a jump, or standing up out of the seat
@@ -3294,12 +3269,13 @@ local function detach()
 	end
 	state.attachPS = nil
 end
-local function attach(kind, q, off)
+local function attach(kind, q, off, spin) -- spin: ;orbit, radians per second
+	local ang = 0
 	local p = ctx.findPlayer(q)
 	if not p or p == lp then return end
 	detach()
 	state.attach = kind
-	local ps = kind == "heada" or kind == "backa" or kind == "lefta" or kind == "righta" or kind == "drag" or kind == "stand" -- these use PlatformStand instead of sitting
+	local ps = kind == "heada" or kind == "backa" or kind == "lefta" or kind == "righta" or kind == "drag" or kind == "stand" or kind == "orbit" -- these use PlatformStand instead of sitting
 	state.attachPS = ps or nil
 	local h = ctx.hum()
 	if h then
@@ -3324,7 +3300,7 @@ local function attach(kind, q, off)
 		end
 		return curHrp.CFrame * rs
 	end
-	ctx.connect("attach", ps and RS.PreSimulation or RS.Heartbeat, function()
+	ctx.connect("attach", ps and RS.PreSimulation or RS.Heartbeat, function(dt)
 		if not p.Parent then return ctx.Run("unattach") end -- the target left: let go (it kept anti sit / anti knockback off and you in PlatformStand)
 		if not ps then -- you jumped / stood up out of the seat: the attach is over, not just hidden
 			local sh = ctx.hum()
@@ -3335,11 +3311,22 @@ local function attach(kind, q, off)
 		local tt = tc and (tc:FindFirstChild("UpperTorso") or tc:FindFirstChild("Torso") or tc:FindFirstChild("HumanoidRootPart"))
 		if not (r and tt) then return end
 		curHrp = tc:FindFirstChild("HumanoidRootPart")
+		camLock((kind == "orbit" or mod.attachCam) and tc:FindFirstChildOfClass("Humanoid") or nil)
 		local cf
 		if kind == "backpack" then
 			cf = cfOf(tt) * CFrame.new(0, mod.bpHeight, tonumber(off) or mod.bpDist) * CFrame.Angles(0, math.pi, 0)
 		elseif kind == "baby" then
 			cf = cfOf(tt) * CFrame.new(0, mod.babyHeight, -(tonumber(off) or mod.babyDist)) * CFrame.Angles(0, math.rad(180 + mod.babyRot), 0) * CFrame.Angles(math.rad(tonumber(mod.babyLean) or 0), 0, 0)
+		elseif kind == "orbit" then
+			local hh = ctx.hum()
+			if hh and hh.SeatPart then return ctx.Run("unattach") end
+			if hh then hh.PlatformStand = true; hh.AutoRotate = false end
+			for _, part in ipairs(r.Parent:GetDescendants()) do
+				if part:IsA("BasePart") then part.CanCollide = false end
+			end
+			ang = ang + spin * dt
+			local at = (curHrp or tt).Position
+			cf = CFrame.lookAt(at + Vector3.new(math.cos(ang) * off, 2, math.sin(ang) * off), at)
 		elseif kind == "drag" or kind == "stand" then -- ;drag holds their right hand, ;stand stands beside them
 			local hh = ctx.hum()
 			if hh then hh.PlatformStand = true; hh.AutoRotate = false end
@@ -3384,13 +3371,13 @@ local function attach(kind, q, off)
 			cf = cfOf(head) * CFrame.new(0, head.Size.Y / 2 + (tonumber(off) or 1.6), 0)
 		end
 		local wm = mod.attachWeld -- "rep" / "weld" / "both" (;attachweld); on by default
-		if wm == "off" then wm = nil end
+		if wm == "off" or kind == "orbit" then wm = nil end -- orbit: turning a welded pair would swing the target round with you
 		if wm then weldPre() elseif W.weld or W.rep then weldClear() end
 		r.CFrame = cf
 		-- your velocity is sent with your position and other clients extrapolate from it between network updates, so zero made you trail a moving target on their screens. Match the target's instead (capped; Module Cfg "Attach: match the target's speed" switches it off)
 		local tv, tw = Vector3.zero, nil
 		if mod.attachVel ~= false then
-			tw = tt.AssemblyAngularVelocity
+			tw = kind == "orbit" and Vector3.new(0, -spin, 0) or tt.AssemblyAngularVelocity
 			if tw.Magnitude > 30 then tw = tw.Unit * 30 end
 			tv = tt.AssemblyLinearVelocity + tw:Cross(cf.Position - tt.Position) -- turning swings you round the target: its speed plus the swing speed at your offset (0 when it goes straight)
 			if tv.Magnitude > 100 then tv = tv.Unit * 100 end
@@ -3448,6 +3435,10 @@ end
 	def({ "righta", "rightattach" }, "<player> [distance]", "Attach at a player's right side (default 3 studs) as a clone that copies their animation (jump to detach)", "attach clone animation copy right", function(q, o) cloneAttach("righta", q, o) end)
 def({ "drag" }, "<player>", "Hold a player's right hand and be dragged along (jump to detach)", "attach drag hand carry", function(q) attach("drag", q) end)
 def({ "stand" }, "<player>", "Stand beside a player and move with them (jump to detach)", "attach stand beside follow", function(q) attach("stand", q) end)
+def({ "orbit" }, "<player> [speed] [distance]", "Circle around a player, everyone sees it (jump to stop)", "circle rotate spin around attach", function(q, spd, dist)
+	if not q or q == "" or q:lower() == "me" then return ctx.notify("Orbit: name a player (;orbit bob)") end
+	attach("orbit", q, tonumber(dist) or 8, tonumber(spd) or 1.5)
+end)
 def({ "attachweld", "aweld" }, "[rep|weld|both|off]", "Welds the attach commands (backpack, baby, headsit, heada, backa) to the target for less lag. On by default (rep). rep = replicate your root relative to theirs (needs sethiddenproperty), weld = local weld, both, off. No argument toggles on / off", "attach backpack baby headsit heada backa lag latency weld replication", function(a)
 	a = (a or ""):lower()
 	if a == "" then a = (mod.attachWeld ~= "off") and "off" or "both" end -- no argument toggles
@@ -3465,7 +3456,7 @@ def({ "attachweld", "aweld" }, "[rep|weld|both|off]", "Welds the attach commands
 		ctx.notify(a ~= "off" and ("Attach weld: " .. a .. " (applies to the next attach, or right away if you are attached)") or "Attach weld off")
 	end
 end)
-def({ "unattach" }, "", "Detach from a player", "backpack baby headsit heada backa lefta righta", detach)
+def({ "unattach", "unorbit" }, "", "Detach from a player", "backpack baby headsit heada backa lefta righta orbit", detach)
 
 -- ===== VOID: ;void / ;fakeout / ;autovoid =====
 -- Switches the destroy height off (NaN, so nothing counts as under it), drops you 25 studs under the real destroy height, waits (default 1 s), puts you back and turns the destroy height on again.
@@ -3602,10 +3593,42 @@ end)
 def({ "unragdoll", "unrag" }, "", "Get up from ragdoll", "fall limp stiff physics", function() if state.ragdollStop then state.ragdollStop() end end)
 
 -- ===== SPIDER / WALLWALK: every surface is a floor =====
--- Your "up" becomes the surface normal (walls, ceilings, slopes, edges), gravity pulls you into it. The camera is never touched.
--- Three rays decide the surface: a wall in front of you, the floor under you, and the edge you are walking around.
+-- A ball around your feet feels every surface in reach; you stand on their average, so stairs are one slope and a corner is a ramp. The camera is never touched.
 do
 	local SP
+	local REACH, SNAP, BALL = 3, 20, {} -- rays spread evenly in every direction, from 1 stud above your feet; SNAP: the turn is done in about 0.1 s, so the edge of every step does not shake you
+	for i = 1, 60 do
+		local y, a = 1 - (2 * i - 1) / 60, i * 2.39996
+		local q = math.sqrt(1 - y * y)
+		BALL[i] = Vector3.new(q * math.cos(a), y, q * math.sin(a)) * REACH
+	end
+	-- the average surface round your feet: its normal, a point on it, and the nearest hit; nil = nothing in reach
+	local function ground(pos, feet, up, rp)
+		local o = feet + up
+		local wall = workspace:Raycast(pos, o - pos, rp)
+		if wall then o = wall.Position + wall.Normal * 0.2 end -- your legs are inside something: feel it from outside
+		local n, c, w, near = Vector3.zero, Vector3.zero, 0, nil
+		for _, d in ipairs(BALL) do
+			local h = workspace:Raycast(o, d, rp)
+			if h and h.Normal:Dot(up) > -0.5 then -- not the ceiling above you
+				local k = 1 - (h.Distance / REACH) ^ 2
+				n, c, w = n + h.Normal * k, c + h.Position * k, w + k
+				if not near or h.Distance < near.Distance then near = h end
+			end
+		end
+		if w > 0 and n.Magnitude > 0.1 * w then return n.Unit, c / w, near end
+	end
+	-- does this jump or fall come down on a surface: the arc is followed until it is 4 studs under where your feet left
+	local function lands(pos, v, up, floor, rp)
+		local p, g = pos, up * workspace.Gravity
+		for i = 1, 20 do
+			local q = pos + v * (i * 0.1) - g * (0.5 * (i * 0.1) ^ 2)
+			if workspace:Raycast(p, q - p, rp) then return true end
+			if (q - floor):Dot(up) < -4 then return false end
+			p = q
+		end
+		return false
+	end
 	local function toward(a, b, k)
 		local v = a:Lerp(b, k)
 		if v.Magnitude < 0.05 then v = a:Cross(Vector3.xAxis); if v.Magnitude < 0.05 then v = a:Cross(Vector3.zAxis) end end
@@ -3642,8 +3665,8 @@ do
 		if not (h and c and r) then return end
 		stopSpider()
 		local cam = workspace.CurrentCamera
-		local s = { up = Vector3.yAxis, dwell = 0, fall = Vector3.zero, face = r.CFrame.LookVector, objs = {}, tracks = {},
-			air = 0, jumpT = 0, gT = 0, fT = 0, grounded = false, autoRotate = h.AutoRotate }
+		local s = { up = Vector3.yAxis, fall = Vector3.zero, plat = Vector3.zero, face = r.CFrame.LookVector, objs = {}, tracks = {},
+			air = 0, fT = 0, arcT = 0, floor = r.Position, grounded = false, autoRotate = h.AutoRotate }
 		SP = s
 		local stand = h.RigType == Enum.HumanoidRigType.R6 and 3 or (h.HipHeight + r.Size.Y / 2) -- root centre to feet
 		-- the engine's gravity is cancelled by a force, ours acts along the surface normal
@@ -3654,18 +3677,7 @@ do
 		s.objs = { att, vf }
 		local rp = RaycastParams.new()
 		rp.FilterType, rp.RespectCanCollide, rp.FilterDescendantsInstances = Enum.RaycastFilterType.Exclude, true, { c }
-		-- height (studs above the feet) of the top of the step in front of you; nil = a real wall (higher than Module Cfg step size)
-		-- shortcut: one ray down just past the face, so a step whose tread is under 0.35 studs deep or a wall with a ledge right behind it can be misjudged
-		local function lowWall(fh, wd, up, feet, st) -- the surface in front is lower than st studs above your feet (its top is found by a ray down just past the face)
-			if not (st and st > 0) then return end
-			local o = fh.Position + wd * 0.35
-			o = o + up * (st + 0.05 - (o - feet):Dot(up))
-			local d = workspace:Raycast(o, -up * (st + 0.65), rp)
-			if d and d.Normal:Dot(up) > 0.7 then
-				local h = (d.Position - feet):Dot(up)
-				if h > 0.15 and h <= st + 0.05 then return h end
-			end
-		end
+
 		-- animations: the game's own walk / idle / fall, played by hand because the humanoid is in the Physics state
 		local an, animate = h:FindFirstChildOfClass("Animator"), c:FindFirstChild("Animate")
 		local function load(folder, name)
@@ -3726,106 +3738,75 @@ do
 			end
 			vf.Force = Vector3.new(0, rr.AssemblyMass * workspace.Gravity, 0)
 			local pos, up = rr.Position, s.up
-			-- walk direction: camera relative, flattened onto the surface you stand on
+			-- walk direction: the camera's turn only (its tilt never flips a key), laid on the surface. Walking into a wall climbs it, away from it goes down it
 			local ix, iz = moveInput()
-			local cf = cam.CFrame
-			-- screen-forward along the surface: where the camera looks plus where its top points (facing a wall, W climbs it); a blend, so no jump between the two
-			local lv, uv = cf.LookVector, cf.UpVector
-			local flat = lv - up * lv:Dot(up)
-			-- facing a wall with the camera tilted down: the tilt must not turn W into "down the wall"
-			flat = flat - Vector3.yAxis * math.min(flat.Y, 0) * (1 - math.abs(up.Y)) * math.clamp(-4 * lv:Dot(up), 0, 1)
-			local look = flat + (uv - up * uv:Dot(up)) * math.abs(lv:Dot(up))
-			for _, ax in ipairs({ s.face, Vector3.xAxis, Vector3.zAxis }) do
-				if look.Magnitude >= 0.05 then break end
-				look = ax - up * ax:Dot(up)
-			end
-			look = look.Unit
-			local right = look:Cross(up).Unit
-			local wish = look * iz + right * ix
-			if wish.Magnitude > 1 then wish = wish.Unit end
-			local moving = wish.Magnitude > 0.1
+			local right = cam.CFrame.RightVector * Vector3.new(1, 0, 1)
+			right = right.Magnitude > 0.05 and right.Unit or Vector3.xAxis
+			local go = Vector3.yAxis:Cross(right) * iz + right * ix
+			if go.Magnitude > 1 then go = go.Unit end
+			local moving = go.Magnitude > 0.1
+			local wish = go - up * go:Dot(up) - (Vector3.yAxis - up * up.Y) * go:Dot(up)
+			if wish.Magnitude < 0.05 then wish = s.face - up * s.face:Dot(up) end
+			wish = moving and wish.Unit * go.Magnitude or Vector3.zero
 			-- the same key held over an edge keeps going: past the top of a wall or onto a ceiling the camera's "forward" points back where you came from
 			local on = moving and s.wish and s.wish - up * s.wish:Dot(up)
 			s.carry = on and on.Magnitude > 0.25 and wish:Dot(on) < 0 and ix * s.ix + iz * s.iz > 0 and (s.carry or up:Dot(s.wUp) < 0.9999)
 			if s.carry then wish = on.Unit * wish.Magnitude end
 			s.ix, s.iz, s.wUp = ix, iz, up
-			-- which surface is the floor now: wall in front > floor under you > the edge you are walking around
-			local hit = workspace:Raycast(pos, -up * (stand + 1.5), rp)
-			local want, ahead, wh, edge -- edge = the new surface is the side of the part you just walked off; ahead = the new surface is a wall in front of you, wh = the ray hit on it
-			if s.turn then -- a wall you walked into is held until you stand on it: the floor is still under you while you turn and used to pull you back
-				s.turnT = s.turnT - dt
-				if not moving or s.turnT <= 0 or s.jumpT > 0 or up:Dot(s.turn) > 0.98 then s.turn = nil end
+			-- what you stand on moves: how far the spot under you went since the last frame
+			if s.part and s.part.Parent then
+				s.plat = (s.part.CFrame * s.spot - s.was) / dt
+				if s.plat.Magnitude > 300 then s.plat = Vector3.zero end -- it teleported
 			end
-			if s.jumpT > 0 then
-				s.jumpT = s.jumpT - dt
-				hit = nil
-			else
-				local wd = moving and wish.Unit
-				if s.turn then want, ahead = s.turn, true
-				elseif wd then
-					local reach = math.max(4.5, stand + 1.2) -- further than the body is wide: the turn starts before you touch the wall
-					for _, dy in ipairs({ 0, -stand * 0.5 }) do -- chest and knee height, so low walls count too
-						local fh = workspace:Raycast(pos + up * dy, wd * reach, rp)
-						if fh and s.dwell <= 0 and math.abs(fh.Normal:Dot(up)) < 0.9 then if not lowWall(fh, wd, up, pos - up * stand, mod.spWall) then want, ahead, wh = fh.Normal, true, fh; s.turn, s.turnT = want, 0.6; break end -- lower than Module Cfg wall height (stairs, curbs): not hooked
-					end
-					end
-				end
-				if not hit then hit = workspace:Raycast(pos - (wd or s.face) * 1.2, -up * (stand + 1.5), rp) end -- overhanging an edge by up to 1.2 studs still counts as standing on it
-				if wd and not want and s.gT < 0.4 and mod.spWall > 0 then -- a step too low to hook (Module Cfg wall height): lifted onto it, your body would stop against it; a box, so a thin fence is not skipped
-					local st = workspace:Blockcast(CFrame.lookAlong(pos + wd * 0.9 + up * (mod.spWall + 0.15 - stand), wd, up), Vector3.new(0.2, 0.2, 1.2), -up * (mod.spWall + 0.5), rp)
-					if st and st.Normal:Dot(up) > 0.9 and (not hit or (st.Position - hit.Position):Dot(up) > 0.15) then hit = st end
-				end
-				if not want and hit then want = hit.Normal end
-				if not want then
-					local ed = wd or s.face -- also when standing still half off an edge
-					local eh = workspace:Raycast(pos + ed * 2.4 - up * (stand + 0.15), -ed * 4.2, rp) -- under the feet, reaching back under you: finds the side of a thin roof / fence you just walked off
-					if eh then
-						want = eh.Normal
-						edge, wh = s.gT < 0.4, eh -- just off the ground (0.4 s): pulled round the edge under the lip instead of falling while turning
-					end
-				end
+			local feet = pos - up * stand
+			local n, c, near = ground(pos, feet, up, rp)
+			if not n and s.grounded and s.wish then -- a fast step past an edge: the side you just walked off is behind your feet
+				near = workspace:Raycast(feet - up * 0.5, -s.wish.Unit * (REACH + hh.WalkSpeed * dt * 2), rp)
+				if near then n, c = near.Normal, near.Position end
 			end
-			s.dwell = s.dwell - dt
-			s.gT = hit and 0 or s.gT + dt
-			
-			if want and (not s.want or want:Dot(s.want) < 0.95) then s.want, s.dwell = want, 0.12 end -- new surface: no other wall switch for 0.2 s (no flip-flop at corners and bumps)
-			if want then
-				s.air = 0
-				s.up = toward(s.up, want, 1 - math.exp(-((ahead or edge) and 14 or 8) * dt)) -- smooth turn; a wall in front or an edge turns faster
-			else
-				s.air = s.air + dt
-				if s.air > 0.6 then s.up = toward(s.up, Vector3.yAxis, 1 - math.exp(-3 * dt)) end
+			if n and s.grounded and moving then -- something at chest height that your feet cannot feel (a ball, a table edge): you step onto that
+				local dir = wish.Unit
+				local b = workspace:Raycast(pos, dir * 1.3, rp)
+				if b and b.Normal:Dot(dir) < -0.3 and b.Normal:Dot(n) < 0.5 then near, n, c, feet = b, b.Normal, b.Position, b.Position end
 			end
-			up = s.up
-			local wm = wish.Magnitude
-			wish = wish - up * wish:Dot(up) -- the walk direction follows the surface you are turning onto
-			if wm > 0 and wish.Magnitude > 0.25 * wm then wish = wish.Unit * wm end -- ...at the same speed (the projection alone shrinks it while the surface turns)
-			-- gravity along the normal: a spring holds you at standing height on a surface, in the air you fall along -up
+			if n and not s.grounded and ((s.fall + wish * hh.WalkSpeed - s.plat):Dot(n) > 0 or (feet - c):Dot(n) > 0.6) then n = nil end -- in the air: only a surface you come down on
 			local vel
-			if hit then
-				s.fall = Vector3.zero
-				vel = up * math.clamp((stand - (pos - hit.Position):Dot(up)) * 14, -30, 30)
-			else
-				if edge then -- no falling while turning round an edge: carried to the standing spot on the face under the lip
-					s.fall = Vector3.zero -- the pull ends with the edge: kept, it threw you off a thin lip
-					vel = (wh.Position + want * stand - pos) * 12
-					if vel.Magnitude > 40 then vel = vel.Unit * 40 end
-				else
-					s.fall = s.fall - up * workspace.Gravity * dt
-					vel = s.fall
+			if n then
+				n = toward(up, n, 1 - math.exp(-SNAP * dt))
+				pos = feet + n * stand -- you turn round your feet, not your middle
+				local tip = pos + n * 2
+				local b = workspace:Raycast(feet + n * 0.3, tip - feet, rp)
+				local out = b and b.Normal - n * b.Normal:Dot(n)
+				if b and out.Magnitude > 0.3 then -- a corner tighter than 90 degrees: slide along the surface until your body fits
+					pos = pos + out * math.clamp((b.Position - tip):Dot(b.Normal) / out:Dot(b.Normal), 0, 1)
 				end
+				wish = CFrame.fromRotationBetweenVectors(up, n) * wish -- the same step, on the new surface
+				s.up, s.grounded, s.air, s.floor = n, true, 0, feet
+				s.part, s.spot, s.was = near.Instance, near.Instance.CFrame:PointToObjectSpace(near.Position), near.Position
+				vel = s.plat + n * math.clamp((c - feet):Dot(n) * 20, -40, 40)
+			else
+				if s.grounded then s.fall, s.grounded = s.plat, false end -- walked off: you keep the speed of what you stood on
+				s.part = nil
+				s.air, s.arcT = s.air + dt, s.arcT - dt
+				if s.arcT <= 0 and not s.lost then
+					s.arcT = 0.1
+					s.lost = not lands(pos, s.fall + wish * hh.WalkSpeed, up, s.floor, rp)
+				end
+				if s.lost then s.up = toward(up, Vector3.yAxis, 1 - math.exp(-8 * dt)) end -- nothing to land on: you fall like normal
+				s.fall = s.fall - (s.lost and Vector3.yAxis or up) * workspace.Gravity * dt
+				vel = s.fall
 			end
-			s.grounded = hit ~= nil
+			if s.grounded then s.lost, s.arcT = nil, 0 end
+			up = s.up
 			rr.AssemblyLinearVelocity = wish * hh.WalkSpeed + vel
 			s.wish = moving and wish or nil
 			-- face the way you walk, feet on the surface
-			local fwd = moving and wish.Unit or s.face
+			local fwd = toward(s.face, moving and wish.Unit or s.face, 1 - math.exp(-12 * dt))
 			fwd = fwd - up * fwd:Dot(up)
-			if fwd.Magnitude < 0.05 then fwd = look end
-			fwd = fwd.Unit
-			s.face = fwd
-			local target = CFrame.fromMatrix(Vector3.zero, fwd:Cross(up).Unit, up, -fwd)
-			rr.CFrame = CFrame.new(pos) * rr.CFrame.Rotation:Lerp(target, 1 - math.exp(-12 * dt))
+			if fwd.Magnitude < 0.05 then fwd = rr.CFrame.UpVector - up * rr.CFrame.UpVector:Dot(up) end -- you faced straight into the new surface
+			if fwd.Magnitude < 0.05 then fwd = up:Cross(right) end
+			s.face = fwd.Unit
+			rr.CFrame = CFrame.lookAlong(pos, s.face, up)
 			rr.AssemblyAngularVelocity = Vector3.zero
 			if not s.grounded and s.air > 0.25 and fallT then setTrack(fallT)
 			elseif moving and s.grounded and walkT then setTrack(walkT); walkT:AdjustSpeed(hh.WalkSpeed / 14.5)
@@ -3835,7 +3816,7 @@ do
 			local hh = ctx.hum()
 			if hh and (s.grounded or s.air < 0.15) then
 				local jp = hh.UseJumpPower and hh.JumpPower or math.sqrt(2 * workspace.Gravity * hh.JumpHeight)
-				s.fall, s.jumpT, s.grounded = s.up * jp, 0.25, false
+				s.fall, s.grounded, s.air = s.up * jp + s.plat, false, 1
 			end
 		end)
 		
@@ -15285,14 +15266,13 @@ ui.lazy("Module Cfg", function() -- built on first open, not at execute
 	togRow("Float: show the base under your feet (debug)", "floatDebug")
 	fhdr(pg, "Freecam (;freecam / ;fc)")
 	numRow("Fly: default speed", "fcDef"); numRow("Look sensitivity (multiplier, 1 = normal)", "fcSens")
-	fhdr(pg, "Spider (;spider)")
-	
-	numRow("Wall height (studs, hook only taller walls, 0 = any)", "spWall")
+
 	fhdr(pg, "Tpwalk")
 	optRow("Mode", "tpMode", { { "Multiplier", "Multiplier" }, { "Additive", "Additive" } }, 84)
 	numRow("Default amount", "tpDef"); numRow("Maximum (cap)", "tpCap")
 	fhdr(pg, "Follow, backpack, baby")
 	numRow("Follow: default radius (studs)", "followRadius")
+	togRow("Attach: lock the camera to the target (orbit always does)", "attachCam")
 	togRow("Attach: match the target's speed", "attachVel")
 	numRow("Attach: acceleration lead (seconds, 0 = off, try 0.05 to 0.15)", "attachLead")
 	togRow("Attach: follow the target's root part (steadier when they speed up / stop)", "attachRoot")
