@@ -4,6 +4,11 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.7.1 - 2026-12-16 (;orbit is welded like ;backpack)
+--------------------------------------------------
+- ;orbit: uses the same weld as ;backpack (;attachweld rep or both), so you should trail a walking player less. With ;attachweld weld or off it
+  circles without a weld, because a local weld drags the player around with you on your screen.
+
 1.7.0 - 2026-12-16 (orbit for everyone, camera lock, new ;spider)
 --------------------------------------------------
 - ;orbit: everyone sees you circle the player now. Your character was anchored on your side only, so the server left you standing still.
