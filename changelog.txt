@@ -4,6 +4,13 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.5.7 - 2026-12-16 (LU button sits in the topbar)
+--------------------------------------------------
+- LiU: the minimized LU button sits right after Roblox's mic button and looks like the buttons next to it. It moves along when Roblox's
+  buttons change.
+- LiU: you can still drag the LU button anywhere and it stays there until LiU restarts. Drop it near the mic and it snaps back.
+- LiU: the window opens where you left it, no longer where the LU button is.
+
 1.5.6 - 2026-12-15 (free look while flying, quiet autostart)
 --------------------------------------------------
 - ;fly and ;cfly: your character only turns with the camera in Roblox's own shift lock (and first person). Otherwise you can look around

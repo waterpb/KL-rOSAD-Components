@@ -2656,16 +2656,19 @@ title.TextXAlignment = Enum.TextXAlignment.Left
 title.ZIndex = 2
 title.Parent = titleBar
 
--- Minimized state: a small draggable pill that replaces the full window
+-- Minimized state: a round button next to Roblox's own topbar buttons, in their size and color. Draggable.
+-- shortcut: 44 px is Roblox's size on a normal screen, scale it if Roblox's topbar is ever bigger (TV mode)
 local minimizedIcon = Instance.new("TextButton")
 minimizedIcon.Name = "MinimizedIcon"
-minimizedIcon.Size = UDim2.new(0, 46, 0, 46)
-minimizedIcon.Position = UDim2.new(0.05, 0, 0.1, 0)
-minimizedIcon.BackgroundColor3 = Color3.fromRGB(24, 24, 26)
+minimizedIcon.Size = UDim2.new(0, 44, 0, 44)
+minimizedIcon.AnchorPoint = Vector2.new(0.5, 0.5)
+minimizedIcon.BackgroundColor3 = Color3.fromRGB(18, 18, 21)
+minimizedIcon.BackgroundTransparency = 0.08
+minimizedIcon.BorderSizePixel = 0
 minimizedIcon.Text = "LU"
-minimizedIcon.TextColor3 = Color3.fromRGB(240, 240, 245)
-minimizedIcon.Font = Enum.Font.GothamBold
-minimizedIcon.TextSize = 14
+minimizedIcon.TextColor3 = Color3.fromRGB(255, 255, 255)
+minimizedIcon.Font = Enum.Font.BuilderSansBold
+minimizedIcon.TextSize = 20
 minimizedIcon.AutoButtonColor = false
 minimizedIcon.Active = true
 minimizedIcon.Visible = false
@@ -2678,10 +2681,40 @@ minimizedIconCorner.CornerRadius = UDim.new(1, 0)
 minimizedIconCorner.Parent = minimizedIcon
 end
 
-local minimizedIconStroke = Instance.new("UIStroke")
-minimizedIconStroke.Color = Color3.fromRGB(60, 60, 65)
-minimizedIconStroke.Thickness = 1
-minimizedIconStroke.Parent = minimizedIcon
+local minimizedIconHover = Instance.new("Frame") -- the light circle Roblox's own buttons get under the mouse
+minimizedIconHover.Size = UDim2.new(0, 36, 0, 36)
+minimizedIconHover.AnchorPoint = Vector2.new(0.5, 0.5)
+minimizedIconHover.Position = UDim2.new(0.5, 0, 0.5, 0)
+minimizedIconHover.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+minimizedIconHover.BackgroundTransparency = 0.9
+minimizedIconHover.BorderSizePixel = 0
+minimizedIconHover.Visible = false
+minimizedIconHover.Parent = minimizedIcon
+do
+local hoverCorner = Instance.new("UICorner")
+hoverCorner.CornerRadius = UDim.new(1, 0)
+hoverCorner.Parent = minimizedIconHover
+end
+minimizedIcon.MouseEnter:Connect(function() minimizedIconHover.Visible = true end)
+minimizedIcon.MouseLeave:Connect(function() minimizedIconHover.Visible = false end)
+
+-- Its default place: right after Roblox's last button. Roblox reports where its buttons end (TopbarInset),
+-- so the icon follows when the mic shows up or the menu unfolds. Dragged somewhere else, it stays there.
+local iconDock
+do
+local GuiService = game:GetService("GuiService")
+local moved = false
+function iconDock(dropped)
+	local slot = UDim2.new(0, GuiService.TopbarInset.Min.X + 8 + 22, 0, 34 - GuiService:GetGuiInset().Y)
+	if dropped then -- let go near the slot = back into it
+		local p = minimizedIcon.AbsolutePosition + minimizedIcon.AbsoluteSize / 2
+		moved = (p - Vector2.new(slot.X.Offset, slot.Y.Offset)).Magnitude > 30
+	end
+	if not moved then minimizedIcon.Position = slot end
+end
+iconDock()
+CamSys.track(GuiService:GetPropertyChangedSignal("TopbarInset"), function() iconDock() end)
+end
 
 local minimizeBtn = Instance.new("TextButton")
 minimizeBtn.Size = UDim2.new(0, 28, 0, 28)
@@ -2753,15 +2786,14 @@ end
 -- of GroupTransparency.
 local function iconHide(onComplete)
 	TweenService:Create(minimizedIconScale, POPDOWN_TWEEN_INFO, {Scale = 0.05}):Play()
-	TweenService:Create(minimizedIcon, POPDOWN_TWEEN_INFO, {BackgroundTransparency = 1, TextTransparency = 1}):Play()
-	local tw = TweenService:Create(minimizedIconStroke, POPDOWN_TWEEN_INFO, {Transparency = 1})
+	minimizedIconHover.Visible = false
+	local tw = TweenService:Create(minimizedIcon, POPDOWN_TWEEN_INFO, {BackgroundTransparency = 1, TextTransparency = 1})
 	tw:Play()
 	tw.Completed:Connect(function()
 		minimizedIcon.Visible = false
 		minimizedIconScale.Scale = 1
-		minimizedIcon.BackgroundTransparency = 0
+		minimizedIcon.BackgroundTransparency = 0.08
 		minimizedIcon.TextTransparency = 0
-		minimizedIconStroke.Transparency = 0
 		if onComplete then onComplete() end
 	end)
 end
@@ -2770,11 +2802,9 @@ local function iconShow()
 	minimizedIconScale.Scale = 0.05
 	minimizedIcon.BackgroundTransparency = 1
 	minimizedIcon.TextTransparency = 1
-	minimizedIconStroke.Transparency = 1
 	minimizedIcon.Visible = true
 	TweenService:Create(minimizedIconScale, POPUP_TWEEN_INFO, {Scale = 1}):Play()
-	TweenService:Create(minimizedIcon, POPUP_TWEEN_INFO, {BackgroundTransparency = 0, TextTransparency = 0}):Play()
-	TweenService:Create(minimizedIconStroke, POPUP_TWEEN_INFO, {Transparency = 0}):Play()
+	TweenService:Create(minimizedIcon, POPUP_TWEEN_INFO, {BackgroundTransparency = 0.08, TextTransparency = 0}):Play()
 end
 
 -- X = full uninstall: put every value back, release the camera/effects, disconnect everything,
@@ -2813,7 +2843,6 @@ end)
 local minimizedIconWasDragged -- forward-declared; assigned once makeDraggable exists below
 
 minimizeBtn.MouseButton1Click:Connect(function()
-	minimizedIcon.Position = UDim2.new(frame.Position.X.Scale, frame.Position.X.Offset, frame.Position.Y.Scale, frame.Position.Y.Offset)
 	animateHide(frame, frameScale, iconShow)
 end)
 
@@ -2839,7 +2868,6 @@ end
 
 minimizedIcon.MouseButton1Click:Connect(function()
 	if minimizedIconWasDragged() then return end
-	frame.Position = UDim2.new(minimizedIcon.Position.X.Scale, minimizedIcon.Position.X.Offset, minimizedIcon.Position.Y.Scale, minimizedIcon.Position.Y.Offset)
 	iconHide(function()
 		animateShow(frame, frameScale)
 	end)
@@ -2847,7 +2875,7 @@ end)
 
 -- Reusable drag handler: dragging `handle` moves `target`. Used for the
 -- title bar (moves the full window) and the minimized icon (moves itself).
-local function makeDraggable(handle, target)
+local function makeDraggable(handle, target, onDrop)
 	local dragging = false
 	local dragStart, startPos
 	local moved = false
@@ -2859,8 +2887,9 @@ local function makeDraggable(handle, target)
 			dragStart = input.Position
 			startPos = target.Position
 			input.Changed:Connect(function()
-				if input.UserInputState == Enum.UserInputState.End then
+				if dragging and input.UserInputState == Enum.UserInputState.End then
 					dragging = false
+					if moved and onDrop then onDrop(true) end
 				end
 			end)
 		end
@@ -2881,7 +2910,7 @@ local function makeDraggable(handle, target)
 end
 
 makeDraggable(titleBar, frame)
-minimizedIconWasDragged = makeDraggable(minimizedIcon, minimizedIcon)
+minimizedIconWasDragged = makeDraggable(minimizedIcon, minimizedIcon, iconDock)
 
 local scroll = Instance.new("ScrollingFrame")
 scroll.Size = UDim2.new(1, -20, 1, -50)
