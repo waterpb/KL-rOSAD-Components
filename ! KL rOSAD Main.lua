@@ -30,7 +30,7 @@
 -- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L15340-15527
 -- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15529-15763
 -- [BOOT]
-local VERSION = "1.7.3"
+local VERSION = "1.7.4"
 local DIR = "KLOSAD"
 local env = (getgenv and getgenv()) or _G
 local PROF = { t0 = os.clock(), last = os.clock(), n = {} } -- load timing: run work per stage, printed once at the end (compile time is NOT in here: it happens before line 1)
@@ -952,7 +952,7 @@ do -- live spot of every player, every frame (for ;goto, ;view and ctx.reach)
 end
 
 -- antispyblacklist: user IDs that no command can target. ;view, ;goto, ;heada, all / others / random ... skip them, so they fail with the normal "No player matches" notice, with nothing else said. Add user IDs here, separated by commas. A listed player running this script can still use "me".
-local antispyblacklist = { 668486568 }
+local antispyblacklist = {}
 -- me, all, others, random, exact name, or partial name / display name
 function ctx.findPlayers(q)
 	q = (q or "me"):lower()

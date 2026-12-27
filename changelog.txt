@@ -4,6 +4,10 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.7.4 - 2026-12-27 (blacklist emptied)
+--------------------------------------------------
+- The list of players that commands skip (antispyblacklist) is empty now.
+
 1.7.3 - 2026-12-27 (see the pets of others)
 --------------------------------------------------
 - You see the pets (Verity and the dragon) of people who run the full script. View only: this version has no pets of its own.
