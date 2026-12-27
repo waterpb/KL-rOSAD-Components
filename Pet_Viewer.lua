@@ -98,8 +98,11 @@ do
 	local RADII, MODES = { 3, 5, 10, 15, 25, 40, 70, 100 }, { "follow", "held", "placed" } -- what the signal can say
 	local B -- your ball; while someone else's is moved, theirs (everything between the swap and the swap back runs without a pause)
 	local others, warm = {}, false -- player -> their ball; the faces are loaded
-	local TRICKS = { "spin", "flip", "dance", "roll", "sleep", "wave", "dizzy", "love", "big", "transform", "stalk" } -- the number is sent to the others: 11 is the most that fits, so this is full
-	local SECS = { spin = 2.2, flip = 1.1, dance = 6, roll = 6, sleep = math.huge, wave = 3, dizzy = 5, love = 5, big = 3.2, joy = 1, transform = math.huge, stalk = math.huge }
+	local TRICKS = { "spin", "flip", "dance", "roll", "sleep", "wave", "dizzy", "love", "big", "transform", "stalk", "hunt" } -- the number is sent to the others (the 12th as 0), so this is full
+	local function trickOf(code) return TRICKS[(code - 1) % 12 + 1] end
+	do assert(trickOf(0) == "hunt" and trickOf(36) == "hunt" and trickOf(1) == "spin" and trickOf(47) == "stalk", "verity: trickOf") end
+	local MONSTER = { transform = true, stalk = true, hunt = true }
+	local SECS = { spin = 2.2, flip = 1.1, dance = 6, roll = 6, sleep = math.huge, wave = 3, dizzy = 5, love = 5, big = 3.2, joy = 1, transform = math.huge, stalk = math.huge, hunt = math.huge }
 	local WHIMS = { "flip", "spin", "dance", "wave", "roll", "big" } -- by itself
 	-- a changed picture needs a new name: the executor keeps showing the old one under the old name until Roblox restarts
 	local YELLOW = Color3.fromRGB(238, 222, 22)
@@ -141,6 +144,7 @@ do
 	local function near(home, r, slot) local d = dice(slot, 7); local a, l = d:NextNumber() * 2 * math.pi, r * (0.35 + 0.65 * d:NextNumber()) return home + Vector3.new(math.cos(a) * l, 0, math.sin(a) * l) end
 	local function play(trick, auto)
 		B.trick, B.tt, B.auto = trick, 0, auto
+		if B.mon then B.mon.kill, B.mon.dead, B.mon.did, B.mon.from, B.mon.hungry, B.mon.hands, B.mon.rest, B.mon.round, B.mon.act, B.mon.frame, B.mon.late = nil end
 		for _, k in ipairs({ "yaw", "pitch", "roll" }) do B[k] = (B[k] + math.pi) % (2 * math.pi) - math.pi end -- whole turns are done: the rest blends back to zero
 	end
 	-- the head it can sit on: only of someone alive. Read only, nothing of the other player is touched
@@ -223,7 +227,7 @@ do
 		local m = B.mon
 		local from = Vector3.new(m.at.X, m.y + 2.5, m.at.Z)
 		if now > (m.seeAt or 0) then m.seeAt = now + 0.25; m.open = not ray(from, Vector3.new(goal.X, m.y + 2.5, goal.Z) - from) end
-		if m.open or m.ghost or flat(m.at, goal).Magnitude < 4 then m.path = nil; return goal end
+		if m.open or m.ghost or m.hungry and m.direct or flat(m.at, goal).Magnitude < 4 then m.path = nil; return goal end
 		if not m.asking and now > (m.askAt or 0) and (not m.path or flat(m.pathTo, goal).Magnitude > 6) then
 			m.asking, m.askAt = true, now + 1.5
 			task.spawn(function()
@@ -262,7 +266,7 @@ do
 		if want <= 0 then m.toWas = nil		end
 		if now > m.floorAt then
 			m.floorAt = now + 0.1
-			local f = ground(Vector3.new(m.at.X, math.clamp(m.y, to.Y - 12, to.Y + 12), m.at.Z))
+			local f = ground(Vector3.new(m.at.X, m.hungry and m.y or math.clamp(m.y, to.Y - 12, to.Y + 12), m.at.Z)) -- on the hunt it may be up on a roof
 			m.floor = f and f.Y or to.Y
 		end
 		m.y += ((m.floor or to.Y) - m.y) * (1 - math.exp(-10 * dt))
@@ -335,7 +339,181 @@ do
 		local see = p == lp and workspace.CurrentCamera and workspace.CurrentCamera.CFrame.LookVector or head.CFrame.LookVector
 		return d.Magnitude > 0.1 and see:Dot(d.Unit) > 0.96
 	end
-	local function hunt(dt, home, now) -- hides behind walls around someone, leans out to stare and ducks when they look
+	local hunt -- the stalking, below: a chase rests with it
+	-- ;verity hunt: how it ends. Only drawn here: the monster stays in front of whoever it caught, their own script moves them. The hands follow the real neck, see pose
+	local HOLD, OVER = 3.3, 2.8 -- how far in front of it, seconds until the impact
+	local function kill(dt, head)
+		local m = B.mon
+		m.kill += dt
+		m.speed, m.crawl, m.crouch = 0, 0, 0
+		local t = m.kill
+		local function ease(a, b) local u = math.clamp((t - a) / (b - a), 0, 1) return u * u * (3 - 2 * u) end
+		if head and not m.dead then
+			local low = head.Size.Y * 0.6 -- from the middle of the head to the neck
+			local neck = head.Position - head.CFrame.UpVector * low
+			if not m.from then
+				m.from, m.y = neck, math.clamp(m.y, neck.Y - 8.4, neck.Y - 1) -- up to someone who flies
+			end
+			m.at = m.at:Lerp(Vector3.new(neck.X, m.at.Y, neck.Z) - m.dir * HOLD, 1 - math.exp(-12 * dt))
+			m.y = math.clamp(m.y, neck.Y - 9, neck.Y - 0.5)
+			m.throat = neck
+			if t > OVER + 5 then m.dead, m.failed = t, true end -- god mode, or a version without this
+		elseif not m.dead then m.dead = t end -- on every screen the end comes with their death, not with the clock
+		m.hands = (not m.dead or t < m.dead + 0.9) and not m.failed and m.throat or nil
+		m.tilt, m.twitch = 0.8 * ease(1.1, 2.4), B.now + 1
+		B.pos = Vector3.new(m.at.X, m.y, m.at.Z)
+		if m.dead and t > m.dead + (m.failed and 0.3 or 1.8) then
+			m.failed = nil
+			play(nil)
+		end
+	end
+	-- over things on the hunt: a leap over what is low, up the wall like a spider for the rest
+	local function tilted(up, look) return CFrame.fromMatrix(Vector3.zero, look:Cross(up), up, -look) end
+	local function leap(to, clear2, a, b) -- a jump to a spot; clear2 = how high it must be between a and b (0 to 1 of the way)
+		local m = B.mon
+		local from = Vector3.new(m.at.X, m.y, m.at.Z)
+		local h = 1.5
+		for _, u in ipairs(clear2 and { math.clamp(a, 0.15, 0.85), math.clamp(b, 0.15, 0.85) } or {}) do h = math.max(h, (clear2 - (from.Y + (to.Y - from.Y) * u)) / (4 * u * (1 - u))) end
+		m.act = { t = 0, from = from, to = to, h = h, secs = math.clamp(0.35 + (to - from).Magnitude / 60 + h / 40, 0.45, 1.6), dir = flat(from, to).Magnitude > 0.5 and flat(from, to).Unit or m.dir }
+	end
+	local function obstacle(aim, far) -- what is right in front of it: starts the leap or the climb, true when it did
+		local m = B.mon
+		local at = Vector3.new(m.at.X, m.y, m.at.Z)
+		local hit
+		for _, y in ipairs({ 1.3, 2.8, 4.6 }) do
+			local o = ray(at + Vector3.new(0, y, 0), aim * far)
+			if o and math.abs(o.Normal.Y) < 0.5 and (not hit or o.Distance < hit.Distance) then hit = o end
+		end
+		if not hit then
+			-- the edge of a roof: down in one leap
+			local f = m.y - ((ground(at) or at).Y) < 1 and not ray(at + Vector3.new(0, 3, 0), aim * 7) and ray(at + aim * 3 + Vector3.new(0, 3, 0), Vector3.new(0, -200, 0))
+			if f and m.y - f.Position.Y > 8 then
+				local g = ray(at + aim * 8 + Vector3.new(0, 3, 0), Vector3.new(0, -200, 0)) or f
+				leap(g.Position, m.y + 0.5, 0.15, 0.42) -- clear of the edge
+				return true
+			end
+			return false
+		end
+		local n = Vector3.new(hit.Normal.X, 0, hit.Normal.Z).Unit
+		local inner = hit.Position - n * 0.4
+		local function top2(h) -- its upper edge, looked for from that high above the feet; started inside of it the ray sees nothing or the floor
+			local o = ray(Vector3.new(inner.X, m.y + h, inner.Z), Vector3.new(0, -h - 1, 0))
+			return o and o.Position.Y > hit.Position.Y - 0.1 and o.Position.Y or nil
+		end
+		local low = top2(9.5)
+		if low then
+			if low - m.y < 1.2 or ray(at + Vector3.new(0, 1, 0), Vector3.new(0, low - m.y + 4, 0)) then return false end
+			local land, wide = Vector3.new(inner.X, low, inner.Z) + aim * 1.5, 1.5
+			if not ray(Vector3.new(hit.Position.X, low + 2, hit.Position.Z) - aim, aim * 16) then
+				for s = 1, 12 do -- where it ends; wider than that: onto it
+					local q = hit.Position + aim * (s + 1)
+					local f = ray(Vector3.new(q.X, low + 2, q.Z), Vector3.new(0, -60, 0))
+					if f and f.Position.Y < low - 1 then land, wide = f.Position + aim * 2, s; break end
+				end
+			end
+			local len = math.max(flat(at, land).Magnitude, 0.1)
+			leap(land, low + 0.8, flat(at, hit.Position).Magnitude / len, (flat(at, hit.Position).Magnitude + wide) / len)
+			return true
+		end
+		local high = top2(200)
+		local up = m.prey.Position.Y - m.y > 8 -- they are up there
+		if not high or m.under2 or high - m.y > (up and 200 or 60) or ray(hit.Position + n * 1.5, Vector3.new(0, high - hit.Position.Y + 2, 0)) then -- they are inside, it is too high or something sticks out: around it
+			m.around = B.now + 6
+			return false
+		end
+		m.act = { t = 0, n = n, wall = hit.Position, from = at, y = m.y + 1, top = high, turn = m.dir }
+		return true
+	end
+	local PULL = 2.6 -- seconds it takes to drag itself onto the roof
+	local function acting(dt) -- one step of the leap or the climb
+		local m = B.mon
+		local a = m.act
+		a.t += dt
+		local function ease(x, y) local u = math.clamp((a.t - x) / (y - x), 0, 1) return u * u * (3 - 2 * u) end
+		m.crawl, m.crouch, m.peek, m.hands, m.late = 1, 0, 0, nil, nil
+		local pos
+		if a.to then
+			local u = math.min(a.t / a.secs, 1)
+			pos = a.from:Lerp(a.to, u) + Vector3.new(0, 4 * a.h * u * (1 - u), 0)
+			local rise = math.clamp((a.to.Y - a.from.Y + 4 * a.h * (1 - 2 * u)) / math.max(flat(a.from, a.to).Magnitude, 6), -1, 1) * 0.6 * math.min(1, 6 * u, 6 * (1 - u)) -- nose up, then down
+			local r = math.atan(rise)
+			m.dir, m.speed, m.stretch = a.dir, 1, math.sin(math.pi * u)
+			m.frame = tilted(Vector3.yAxis * math.cos(r) - a.dir * math.sin(r), a.dir * math.cos(r) + Vector3.yAxis * math.sin(r))
+			if u >= 1 then m.act = nil end
+		else
+			local n = a.n
+			local edge = Vector3.new(a.wall.X, a.top, a.wall.Z)
+			local turn = 1 -- 0 = flat on the wall, 1 = on the floor
+			if not a.pull then
+				turn = 1 - ease(0, 0.35)
+				if turn < 0.3 then a.y = math.min(a.y + math.clamp(15 + (m.hungry or 0) * 0.4, 15, 30) * dt, a.top - 2.3) end
+				m.speed = 9
+				pos = a.from:Lerp(Vector3.new(a.wall.X, a.y, a.wall.Z), 1 - turn)
+				if a.y >= a.top - 2.3 and turn <= 0 then a.pull, a.t = a.y, 0 end -- its head is over the edge
+			else
+				-- one hand over the edge, then the other, a look, two slow heaves
+				local u = a.t / PULL
+				local heave = 0.45 * ease(0.3 * PULL, 0.55 * PULL) + 0.55 * ease(0.65 * PULL, PULL)
+				turn = math.clamp((heave - 0.3) / 0.7, 0, 1)
+				local out = math.clamp((heave - 0.45) / 0.55, 0, 1)
+				pos = Vector3.new(edge.X, a.pull + (a.top - a.pull) * math.min(heave / 0.45, 1), edge.Z) - n * 3.2 * out
+				m.speed = heave > 0.45 and u < 1 and 2 or 0
+				m.late = ease(0.1 * PULL, 0.22 * PULL)
+				m.hands = heave < 0.7 and edge - n * 1.3 + Vector3.new(0, 0.1, 0) or nil
+				if u >= 1 then m.act = nil end
+			end
+			local r = turn * math.pi / 2
+			m.frame = tilted(n * math.cos(r) + Vector3.yAxis * math.sin(r), Vector3.yAxis * math.cos(r) - n * math.sin(r))
+			m.dir = -n
+		end
+		m.at, m.y = Vector3.new(pos.X, m.at.Y, pos.Z), pos.Y
+		if not m.act then m.frame, m.stretch, m.floor, m.floorAt, m.ghost, m.stuck = nil, 0, pos.Y, 0, nil, 0 end
+		B.pos = Vector3.new(pos.X, m.y, pos.Z)
+	end
+	local HUNTS, RESTS = 30, 20 -- seconds of running after someone, then of hiding and staring, over and over; everyone's screen counts the same
+	local function chase(dt, home, now) -- on all fours until it is close, faster the longer it takes
+		local m, p = B.mon, B.prey
+		if m.rest and p and headOf(p) then
+			if now < m.rest then return hunt(dt, home, now) end
+			m.rest, m.round = nil, (m.round or 0) + 1
+		end
+		B.now = now
+		local head = p and headOf(p)
+		if m.kill then return kill(dt, head) end
+		if not head then
+			if p then play(nil) end -- gone, or something else was faster
+			return walk(dt, home, 10, now)
+		end
+		m.prey, m.spot, m.peek, m.crouch = head, nil, 0, 0
+		local eye = head.Position
+		if now > (m.underAt or 0) or m.underOf ~= p then m.underAt, m.underOf = now + 0.1, p; local f = ground(eye); m.under = f and f.Y or eye.Y - 4.5; m.under2 = eye.Y - m.y < 8 and ray(eye, Vector3.new(0, 60, 0)) ~= nil end
+		if m.act then return acting(dt) end
+		local floor = Vector3.new(eye.X, m.under, eye.Z)
+		if flat(m.at, eye).Magnitude > FAR + 80 then m.at, m.y = floor - Vector3.new(head.CFrame.LookVector.X, 0, head.CFrame.LookVector.Z) * NEAR, floor.Y end
+		if (m.hungry or 0) > HUNTS and math.abs(m.y - m.under) < 8 then -- not this time: back into hiding
+			m.rest, m.hungry, m.hands, m.spot, m.ways, m.nextLook = now + RESTS, nil, nil, nil, nil, nil
+			return hunt(dt, home, now)
+		end
+		local d = flat(m.at, eye).Magnitude
+		if B.form >= 1 then m.hungry = (m.hungry or 0) + dt end
+		m.crawl = d > 25 and 1 or 0
+		m.hands = d < 25 and m.at + m.dir * 6 + Vector3.new(0, m.y - m.at.Y + 7.5, 0) or nil
+		local high = eye.Y - m.y
+		if B.form >= 1 and d < 4.5 and high < 14 and high > -4 then
+			m.kill, m.dir = 0, d > 0.3 and flat(m.at, eye).Unit or m.dir
+			return kill(dt, head)
+		end
+		m.direct = not m.under2 and now > (m.around or 0)
+		m.above = high < -4 and d < 6 and (m.above or 0) + dt or 0 -- on the roof over them: after a second through it
+		if m.above > 1 then m.y, m.floor, m.above = m.under, m.under, 0 end
+		if B.form >= 1 and not m.ghost and d > 0.5 then
+			if high >= 14 and d < 9 and not ray(Vector3.new(m.at.X, m.y + 5, m.at.Z), Vector3.new(0, high, 0)) then leap(eye - Vector3.new(0, 8, 0)) -- they fly
+			else obstacle(flat(m.at, eye).Unit, math.min(d, 4 + m.speed * 0.08)) end
+			if m.act then return acting(dt) end
+		end
+		move(dt, floor, math.clamp(22 + d * 0.5 + (m.hungry or 0) * 2.5 + (m.round or 0) * 8, 22, 160), now)
+	end
+	hunt = function(dt, home, now) -- hides behind walls around someone, leans out to stare and ducks when they look
 		local m = B.mon
 		local p = B.prey and headOf(B.prey) and B.prey or B.owner or lp
 		local head = headOf(p)
@@ -431,13 +609,13 @@ do
 	-- the jitter: joints jump to a new wrong angle 18 times a second. Always a little, wild in short bursts, worse the longer it stares at someone
 	local LOOSE = { head = 1, neck = 0.6, torso = 0.18, armR = 0.7, armL = 0.7, foreR = 0.9, foreL = 0.9 } -- legs stay put, it has to stand
 	local function crazy(m, dt, now)
-		m.stare = (m.peekNow > 0.8 or m.state == "peek" and m.spot and m.over) and math.min((m.stare or 0) + dt / 6, 1) or math.max((m.stare or 0) - dt * 2, 0)
+		m.stare = (m.kill and not m.dead or m.peekNow > 0.8 or m.state == "peek" and m.spot and m.over) and math.min((m.stare or 0) + dt / 6, 1) or math.max((m.stare or 0) - dt * 2, 0)
 		if now > (m.fitAt or 0) then m.fitTill = now + 0.25 + 0.7 * math.random(); m.fitAt = m.fitTill + (2 + 5 * math.random()) * (1 - 0.7 * m.stare) end
 		if now > (m.jitAt or 0) then
 			m.jitAt, m.jit = now + 1 / 18, m.jit or {}
 			local much = math.max(0.025, now < m.fitTill and 0.32 or 0, 0.2 * m.stare)
 			for n, k in pairs(LOOSE) do
-				if n:find("^arm") or n:find("^fore") then k *= 1 - 0.7 * (m.crawlNow or 0) end -- it stands on those then
+				if n:find("^arm") or n:find("^fore") then k *= (1 - 0.7 * (m.crawlNow or 0)) * (1 - (m.gripNow or 0)) end -- it stands on those, or holds someone
 				m.jit[n] = CFrame.Angles((math.random() - 0.5) * 2 * much * k, (math.random() - 0.5) * 2 * much * k, (math.random() - 0.5) * 2.4 * much * k)
 			end
 		end
@@ -453,8 +631,13 @@ do
 		m.crouchNow = (m.crouchNow or 0) + ((m.crouch or 0) - (m.crouchNow or 0)) * (1 - math.exp(-5 * dt))
 		m.peekNow = (m.peekNow or 0) + ((m.peek or 0) - (m.peekNow or 0)) * (1 - math.exp(-((m.peek or 0) > 0 and 2.5 or 12) * dt)) -- slowly out, quickly back
 		crazy(m, dt, now)
+		m.gripNow = (m.gripNow or 0) + ((m.hands and (m.kill and 1 or 0.7) or 0) - (m.gripNow or 0)) * (1 - math.exp(-14 * dt))
+		if m.kill then m.gripNow = math.max(m.gripNow, m.hands and math.min(m.kill / 0.3, 1) or 0) end
+		if m.hands then m.handsAt = m.hands end
+		local grab = m.handsAt and (CFrame.new(B.pos) * (m.frame or base0(m.dir))):PointToObjectSpace(m.handsAt) -- where its hands go
+		local bow = m.kill and grab and math.clamp((7.6 - grab.Y) / 7, 0, 1) * m.gripNow or 0 -- down to someone lower
 		local out = m.peekNow * (m.side and base0(m.dir):VectorToObjectSpace(m.side).X or 0) -- how far it leans to its right
-		local low = math.max(1 - k, m.crouchNow) -- folded up at first, it unfolds while it grows
+		local low = math.max(1 - k, m.crouchNow, bow * 0.55) -- folded up at first, it unfolds while it grows
 		a += low * 1.45; b += low * 1.35; ka += low * 2.7; kb += low * 2.6
 		local hip = hips(a, ka, b, kb)
 		if now > m.twitch then m.twitch = now + 1.5 + 4 * math.random(); m.tilt = (math.random() < 0.5 and -1 or 1) * (0.25 + 0.4 * math.random()) end -- the head snaps over to the other side
@@ -462,8 +645,8 @@ do
 		local breath = math.sin(now * 1.6)
 		local s = 0.08 + 0.92 * k
 		local shake = f < 1 and CFrame.new(math.sin(now * 61) * 0.12, 0, math.cos(now * 53) * 0.12) or CFrame.new()
-		local lean = 0.06 + amp * 0.35 + low * 0.9
-		local base = CFrame.new(B.pos) * shake * base0(m.dir)
+		local lean = 0.06 + amp * 0.35 + low * 0.9 + bow * 0.55
+		local base = CFrame.new(B.pos) * shake * (m.frame or base0(m.dir))
 		local function put(n, at) -- joints are moved by the scale too, so it stays in one piece
 			if m.jit[n] then at = at * m.jit[n] end
 			m[n].CFrame = base * CFrame.new(at.Position * s) * at.Rotation
@@ -476,7 +659,7 @@ do
 		local waist = CFrame.new(out * 0.5, hip, 1.8 * four)
 		local torso = put("torso", waist * CFrame.Angles(0, 0, -0.62 * out) * CFrame.Angles(-lean, 0.12 * math.sin(m.step) * (amp + 0.5 * four * go), 0.02 * breath))
 		-- it looks down at whoever is closest, else at its owner
-		local eye = B.trick == "stalk" and m.prey or B.eye and B.eye.Character and B.eye.Character:FindFirstChild("Head") or m.owner
+		local eye = m.kill and { Position = m.throat + Vector3.new(0, 0.7, 0) } or (B.trick == "stalk" or B.trick == "hunt") and m.prey or B.eye and B.eye.Character and B.eye.Character:FindFirstChild("Head") or m.owner
 		local yaw, pitch = 0, 0
 		if eye and k > 0.9 then
 			local d = base:PointToObjectSpace(eye.Position) - Vector3.new(0, hip + 4.2 * math.cos(lean), -4.2 * math.sin(lean) + 1.8 * four)
@@ -497,14 +680,20 @@ do
 					local z = p < 0.5 and 4 * p - 1 or 3 - 4 * p
 					return at + Vector3.new(0, p >= 0.5 and 0.7 * math.sin((p - 0.5) * 2 * math.pi) * go or 0, 1.1 * z * go)
 				end
-				aU, aF = reach(shoulder.Position, print2(Vector3.new(x * 2.1, 0.12, -2.6), i * 0.5), 3.7, 4.1, Vector3.new(x * 1.3, 1, 0.5), Vector3.new(0, 0.3, -1))
-				lU, lF = reach(socket.Position, print2(Vector3.new(x * 1.7, 0.1, 1.9), i * 0.5 + 0.5), LEG, SHIN, Vector3.new(x * 1.2, 1, -0.4), Vector3.new(x * 0.5, 0, -1))
+				aU, aF = reach(shoulder.Position, print2(Vector3.new(x * 2.1, 0.12, -2.6 - 1.6 * (m.stretch or 0)), i * 0.5), 3.7, 4.1, Vector3.new(x * 1.3, 1, 0.5), Vector3.new(0, 0.3, -1))
+				lU, lF = reach(socket.Position, print2(Vector3.new(x * 1.7, 0.1, 1.9 + 2 * (m.stretch or 0)), i * 0.5 + 0.5), LEG, SHIN, Vector3.new(x * 1.2, 1, -0.4), Vector3.new(x * 0.5, 0, -1))
 			end
-			local function turn(at, cf, to) return to and CFrame.new(at) * cf.Rotation:Lerp(to, four) or CFrame.new(at) * cf.Rotation end
+			local gU, gF
+			local tight = m.gripNow * (i == 2 and m.late or 1)
+			if grab and tight > 0.01 then gU, gF = reach(shoulder.Position, grab + Vector3.new(x * (m.act and 1.5 or 0.4), 0, 0), 3.7, 4.1, Vector3.new(x, -0.7, 0.3), Vector3.new(-x, 0.2, -0.3)) end -- elbows out
+			local function turn(at, cf, to, hold)
+				local r = to and cf.Rotation:Lerp(to, four) or cf.Rotation
+				return CFrame.new(at) * (hold and r:Lerp(hold, tight) or r)
+			end
 			local arm = shoulder * CFrame.Angles(swing + 0.7 * grip, 0, x * (0.1 + 0.02 * breath + 0.25 * grip))
-			arm = put("arm" .. n, turn(arm.Position, arm, aU))
+			arm = put("arm" .. n, turn(arm.Position, arm, aU, gU))
 			local fore = arm * CFrame.new(0, -3.7, 0) * CFrame.Angles(0.2 + amp * 0.5 + low * 1.2 + 1.5 * grip, 0, 0)
-			put("fore" .. n, turn(fore.Position, fore, aF))
+			put("fore" .. n, turn(fore.Position, fore, aF, gF))
 			local thigh = socket * CFrame.Angles(leg, 0, x * 0.04)
 			thigh = put("thigh" .. n, turn(thigh.Position, thigh, lU))
 			local shin = thigh * CFrame.new(0, -LEG, 0) * CFrame.Angles(-knee, 0, 0)
@@ -515,10 +704,15 @@ do
 		local hue = not B.owner and cfg.verityTint and S.accent or nil -- Preferences > My Verity in my accent colour
 		if B.hue ~= hue or B.hueMon ~= B.mon or B.hueTool ~= B.tool then
 			B.hue, B.hueMon, B.hueTool = hue, B.mon, B.tool
-			B.ball.Color = hue or YELLOW
+			local tone = hue and ctx.petTones(hue)
+			B.ball.Color = tone or YELLOW
 			local h = B.tool and B.tool:FindFirstChild("Handle")
-			if h then h.Color = hue or YELLOW end
-			for _, n in ipairs(B.mon and BONES or {}) do B.mon[n .. "M"].VertexColor = hue and Vector3.new(hue.R, hue.G, hue.B) * 1.6 + Vector3.one * 0.12 or Vector3.one end
+			if h then h.Color = tone or YELLOW end
+			for _, n in ipairs(B.mon and BONES or {}) do
+				local o = B.mon[n .. "M"]
+				o.TextureId = tone and model["gray.png"] or model["skin.png"]
+				o.VertexColor = tone and Vector3.new(tone.R, tone.G, tone.B) * 1.1 + Vector3.one * 0.06 or Vector3.one
+			end
 		end
 		local char = B.owner and B.owner.Character
 		if B.owner then
@@ -540,17 +734,18 @@ do
 		local feet = r and r.Position - Vector3.new(0, r.Size.Y / 2 + (h and h.RigType == Enum.HumanoidRigType.R15 and h.HipHeight or 2), 0)
 		if not feet then B.gone = true end
 		local home, R = B.mode == "placed" and B.home or feet, B.mode == "placed" and math.min(B.radius, 5) or B.radius
+		home = home or B.mon and B.pos -- hunted yourself: it goes on while you respawn
 		if not home then return end
 		dt = math.clamp(dt, 1e-3, 0.1)
-		if B.gone and feet then B.gone = nil; if B.trick ~= "transform" and B.trick ~= "stalk" then play("joy", true) end end -- you are back
+		if B.gone and feet then B.gone = nil; if not MONSTER[B.trick] then play("joy", true) end end -- you are back
 		-- the other shape: the ball shakes for a moment, then the monster grows out of it. It shrinks back into the ball
-		local turned = B.trick == "transform" or B.trick == "stalk"
-		if turned and B.head then local p = B.head; ride(nil); if B.trick == "stalk" then B.prey = p end end -- the signal says "head" for whom it stalks too
+		local turned = MONSTER[B.trick]
+		if turned and B.head then local p = B.head; ride(nil); if B.trick == "stalk" then B.prey = p elseif B.trick == "hunt" then B.prey = B.prey or p end end -- the signal says "head" for whom it stalks too; a hunt keeps the first one
 		if turned and B.tt > 1.6 and not B.mon then monster() end
 		if B.mon then
 			B.form = math.clamp(B.form + (turned and dt / 1.3 or -dt / 0.7), 0, 1)
 			if B.form <= 0 and not turned then B.mon.box:Destroy(); B.mon = nil; B.squash = 1
-			else B.mon.owner = char and char:FindFirstChild("Head") or not B.owner and headOf(lp) or nil; if B.trick == "stalk" then hunt(dt, home, now) else walk(dt, home, R, now) end; pose(dt, now) end
+			else B.mon.owner = char and char:FindFirstChild("Head") or not B.owner and headOf(lp) or nil; if B.trick == "stalk" then hunt(dt, home, now) elseif B.trick == "hunt" then chase(dt, home, now) else walk(dt, home, R, now) end; pose(dt, now) end
 		end
 		if turned or B.mon then B.t, B.leap, B.on, B.rest, B.missed, B.down = nil, false, false, 1, nil, nil end -- no hops
 
@@ -758,9 +953,11 @@ do
 				local trick, hc = tricks and tricks[p], heads and heads[p]
 				if B.trickCode ~= trick then
 					B.trickCode = trick
-					if trick and TRICKS[trick % 12] then play(TRICKS[trick % 12]) elseif B.trick and not B.auto then play(nil) end
+					B.prey = nil
+					if trick then play(trickOf(trick)) elseif B.trick and not B.auto then play(nil) end
 				end
-				if not hc then B.prey = nil end
+				if trick and trickOf(trick) == "hunt" and B.trick ~= "hunt" then hc = nil end -- over here already, the signal is late
+				if B.headCode ~= hc then B.prey = nil end
 				if B.headCode ~= hc or hc and not B.head then
 					B.headCode = hc
 					local to = hc and mode == "follow" and whose(hc, root.Position) or nil
