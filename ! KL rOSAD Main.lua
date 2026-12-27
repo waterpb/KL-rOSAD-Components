@@ -30,7 +30,7 @@
 -- [PG_PREFS] Preferences page, tab strip (General / Look and feel / Performance / Logs / System) | preftab(), refresh(), refreshSys(), ui.refreshNu | deps: PG_FLOW, PG_LOOK | L15340-15527
 -- [ENTRY] apply settings, input wiring, unload, startup | ui.apply, ui.rescale, ui.unload, env.KLOSAD | deps: all | L15529-15763
 -- [BOOT]
-local VERSION = "1.7.1"
+local VERSION = "1.7.3"
 local DIR = "KLOSAD"
 local env = (getgenv and getgenv()) or _G
 local PROF = { t0 = os.clock(), last = os.clock(), n = {} } -- load timing: run work per stage, printed once at the end (compile time is NOT in here: it happens before line 1)
@@ -15759,5 +15759,13 @@ do
 		if ctx.Aliases[c] and not ctx.Aliases[a] then ctx.Aliases[a] = ctx.Aliases[c] end
 	end
 end
+-- Pets of people who run the full script: only shown, this script has none of its own (Pet_Viewer.lua)
+task.spawn(function()
+	local body = HAS_LOAD and ctx.fetch("https://raw.githubusercontent.com/waterpb/KL-rOSAD-Components/main/Pet_Viewer.lua")
+	local fn = body and loadstring(body)
+	if not fn then return end
+	local ok, err = pcall(fn, ctx)
+	if not ok then warn("[KLOSAD] pets: " .. tostring(err)) end
+end)
 warn("[KLOSAD] load run-work: " .. table.concat(PROF.n, ", ") .. ", ENTRY " .. math.floor((os.clock() - PROF.last) * 1000) .. "ms | wall " .. math.floor((os.clock() - PROF.t0) * 1000) .. "ms")
 -- [/ENTRY]

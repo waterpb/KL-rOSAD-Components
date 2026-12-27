@@ -14,6 +14,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/waterpb/KL-rOSAD-Comp
 | `Mic_Up_Grass.lua` | Mic Up baseplate grass | `;grass` |
 | `VC_Bypass.lua` | VC Bypasser | `;vcb` |
 | `Tetris.lua`, `blocks.png`, `puyo2.png` | Tetris and its block sheets | `;tetris` |
+| `Pet_Viewer.lua`, `pets/` | Shows the pets of people who run the full script (view only) | |
 | `HLXP.lua` | Half-life movement | `;hlxp` |
 | `LiU v9.lua`, `Liu Stock Presets.json` | Lighting Utility and its presets | `;liu` |
 

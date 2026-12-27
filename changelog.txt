@@ -4,6 +4,11 @@ Newest first. Dates are local, YYYY-MM-DD. One entry per meaningful change.
 The running version is set by `local VERSION` near the top of KL_rOSAD_1_3.lua;
 keep this file and that value in step.
 
+1.7.3 - 2026-12-27 (see the pets of others)
+--------------------------------------------------
+- You see the pets (Verity and the dragon) of people who run the full script. View only: this version has no pets of its own.
+  The models are downloaded the first time one shows up (about 3 MB).
+
 1.7.1 - 2026-12-16 (;orbit is welded like ;backpack)
 --------------------------------------------------
 - ;orbit: uses the same weld as ;backpack (;attachweld rep or both), so you should trail a walking player less. With ;attachweld weld or off it
